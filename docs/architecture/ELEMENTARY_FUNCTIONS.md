@@ -3,9 +3,12 @@
 This delivery adds 81 immutable `elementary-*-v1` providers, with explicitly
 allocated `EFAA` through `EFDC` prefixes. The 239 previously shipped versions,
 their permanent codes and all existing golden entries remain unchanged.
-There are now 320 registered versions and 49 served topics. This is the
-computational subset of AM1 1-23, plus the domain components of four exam
-questions; learner proof/sketch tasks remain #244.
+At the completion of this delivery, the registry contained 320 versions and
+served 49 topics. The current Analysis branch adds a separately scoped
+function-composition provider under #314; it is not part of this AM1 source
+delivery. This delivery is the computational subset of AM1 1-23, plus the
+domain components of four exam questions; learner proof/sketch tasks remain
+#244.
 
 The [source index](analysis_pdf_source_index.json) is authoritative: 102 source
 references/components link to concrete verified versions under 20 family

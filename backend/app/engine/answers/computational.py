@@ -157,11 +157,41 @@ class RealSetAnswer:
     def check(self, tree: MathNode) -> Outcome:
         try:
             candidate = _set(tree)
+            if isinstance(candidate, sp.Interval) and isinstance(self.expected, sp.Interval):
+                comparisons = []
+                for actual, expected in zip(
+                    (candidate.start, candidate.end),
+                    (self.expected.start, self.expected.end),
+                    strict=True,
+                ):
+                    if actual == expected:
+                        comparisons.append(True)
+                    elif actual in {-sp.oo, sp.oo} or expected in {-sp.oo, sp.oo}:
+                        comparisons.append(False)
+                    else:
+                        delta = sp.simplify(actual - expected)
+                        comparisons.append(True if delta == 0 else delta.is_zero)
+                if all(value is True for value in comparisons):
+                    return (
+                        "correct"
+                        if (candidate.left_open, candidate.right_open)
+                        == (self.expected.left_open, self.expected.right_open)
+                        else "incorrect"
+                    )
+                if any(value is False for value in comparisons):
+                    return "incorrect"
             difference = sp.SymmetricDifference(candidate, self.expected)
             if difference == sp.S.EmptySet:
                 return "correct"
             if difference.is_empty is False:
                 return "incorrect"
+            if isinstance(candidate, sp.FiniteSet) and isinstance(self.expected, sp.FiniteSet):
+                if len(candidate) == len(self.expected) == 1:
+                    delta = sp.simplify(next(iter(candidate)) - next(iter(self.expected)))
+                    if delta == 0:
+                        return "correct"
+                    if delta.is_zero is False:
+                        return "incorrect"
             return "inconclusive"
         except _Invalid:
             return "invalid"

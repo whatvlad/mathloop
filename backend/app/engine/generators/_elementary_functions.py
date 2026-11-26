@@ -59,9 +59,10 @@ def evaluate(template: str, p: ElementaryParams) -> Built:
                 r"\quad \text{numerator and denominator have the same sign.}"
             )
         elif template == "domain-arcsin-affine":
-            formula = rf"\arcsin({a}x-{b})"
+            linear = "x" if a == 1 else f"{a}x"
+            formula = rf"\arcsin({linear}-{b})"
             domain = sp.Interval(sp.Rational(b - 1, a), sp.Rational(b + 1, a))
-            method = rf"-1\le {a}x-{b}\le1."
+            method = rf"-1\le {linear}-{b}\le1."
         elif template == "domain-arccos-square":
             q = sp.Rational(v + 1, 8)
             formula = rf"\arccos\left((x-{a})^2+{tex(q)}\right)"
@@ -116,6 +117,42 @@ def evaluate(template: str, p: ElementaryParams) -> Built:
             calculation,
         )
     if template.startswith("composition-"):
+        if template == "composition-three-function":
+            h = x**2 - c
+            g = sp.sqrt(b * x)
+            d = a + v % 2
+            b_tex = "" if b == 1 else str(b)
+            f = 1 / (x - d)
+            expression = sp.cancel(f.subs(x, g.subs(x, h)))
+            boundary = sp.sqrt(c)
+            excluded = sp.sqrt(sp.Rational(c * b + d**2, b))
+            domain = sp.Union(
+                sp.Interval(-sp.oo, -excluded, right_open=True),
+                sp.Interval(-excluded, -boundary, left_open=True),
+                sp.Interval(boundary, excluded, right_open=True),
+                sp.Interval(excluded, sp.oo, left_open=True),
+            )
+            answer = OrderedAnswer(
+                (
+                    DomainFormulaAnswer(expression, domain),
+                    RealSetAnswer(domain),
+                ),
+                ("Composite expression", "Composite domain"),
+            )
+            derivation = (
+                rf"h(x)=x^2-{c};\quad g(h(x))=\sqrt{{{b_tex}(x^2-{c})}};\quad "
+                rf"f(g(h(x)))=\frac{{1}}{{\sqrt{{{b_tex}(x^2-{c})}}-{d}}}."
+            )
+            return finish(
+                rf"Given \(h(x)=x^2-{c}\), \(g(u)=\sqrt{{{b_tex}u}}\), and "
+                rf"\(f(v)=\frac{{1}}{{v-{d}}}\), "
+                rf"find \(F(x)=f(g(h(x)))\) "
+                "and its complete natural real domain.",
+                answer,
+                r"Apply h, then g, then f. Keep each intermediate restriction.",
+                derivation,
+                (("Allowed inputs", domain),),
+            )
         if template == "composition-affine":
             f, g = a * x - b, c * x + a
             domains = (sp.S.Reals,) * 4

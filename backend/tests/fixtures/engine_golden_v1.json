@@ -78004,5 +78004,153 @@
         "difficulty": 2
       }
     }
+  ],
+  "elementary-composition-three-function-v1": [
+    {
+      "code": "EFDD-1-0000000000000000-10",
+      "statement": "Given \\(h(x)=x^2-1\\), \\(g(u)=\\sqrt{4u}\\), and \\(f(v)=\\frac{1}{v-4}\\), find \\(F(x)=f(g(h(x)))\\) and its complete natural real domain.",
+      "steps": [
+        [
+          "method",
+          "Apply h, then g, then f. Keep each intermediate restriction."
+        ],
+        [
+          "calculation",
+          "h(x)=x^2-1;\\quad g(h(x))=\\sqrt{4(x^2-1)};\\quad f(g(h(x)))=\\frac{1}{\\sqrt{4(x^2-1)}-4}."
+        ],
+        [
+          "result",
+          "\\left(\\frac{1}{2 \\sqrt{x^{2} - 1} - 4},\\;\\left(-\\infty, - \\sqrt{5}\\right) \\cup \\left(- \\sqrt{5}, -1\\right] \\cup \\left[1, \\sqrt{5}\\right) \\cup \\left(\\sqrt{5}, \\infty\\right)\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{1}{2 \\sqrt{x^{2} - 1} - 4},\\;\\left(-\\infty, - \\sqrt{5}\\right) \\cup \\left(- \\sqrt{5}, -1\\right] \\cup \\left[1, \\sqrt{5}\\right) \\cup \\left(\\sqrt{5}, \\infty\\right)\\right)",
+      "metadata": {
+        "difficulty": 4,
+        "template": "composition-three-function"
+      }
+    },
+    {
+      "code": "EFDD-1-0000000000000001-27",
+      "statement": "Given \\(h(x)=x^2-2\\), \\(g(u)=\\sqrt{u}\\), and \\(f(v)=\\frac{1}{v-4}\\), find \\(F(x)=f(g(h(x)))\\) and its complete natural real domain.",
+      "steps": [
+        [
+          "method",
+          "Apply h, then g, then f. Keep each intermediate restriction."
+        ],
+        [
+          "calculation",
+          "h(x)=x^2-2;\\quad g(h(x))=\\sqrt{(x^2-2)};\\quad f(g(h(x)))=\\frac{1}{\\sqrt{(x^2-2)}-4}."
+        ],
+        [
+          "result",
+          "\\left(\\frac{1}{\\sqrt{x^{2} - 2} - 4},\\;\\left(-\\infty, - 3 \\sqrt{2}\\right) \\cup \\left(- 3 \\sqrt{2}, - \\sqrt{2}\\right] \\cup \\left[\\sqrt{2}, 3 \\sqrt{2}\\right) \\cup \\left(3 \\sqrt{2}, \\infty\\right)\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{1}{\\sqrt{x^{2} - 2} - 4},\\;\\left(-\\infty, - 3 \\sqrt{2}\\right) \\cup \\left(- 3 \\sqrt{2}, - \\sqrt{2}\\right] \\cup \\left[\\sqrt{2}, 3 \\sqrt{2}\\right) \\cup \\left(3 \\sqrt{2}, \\infty\\right)\\right)",
+      "metadata": {
+        "difficulty": 4,
+        "template": "composition-three-function"
+      }
+    },
+    {
+      "code": "EFDD-1-0000000000000512-38",
+      "statement": "Given \\(h(x)=x^2-4\\), \\(g(u)=\\sqrt{3u}\\), and \\(f(v)=\\frac{1}{v-4}\\), find \\(F(x)=f(g(h(x)))\\) and its complete natural real domain.",
+      "steps": [
+        [
+          "method",
+          "Apply h, then g, then f. Keep each intermediate restriction."
+        ],
+        [
+          "calculation",
+          "h(x)=x^2-4;\\quad g(h(x))=\\sqrt{3(x^2-4)};\\quad f(g(h(x)))=\\frac{1}{\\sqrt{3(x^2-4)}-4}."
+        ],
+        [
+          "result",
+          "\\left(\\frac{1}{\\sqrt{3} \\sqrt{x^{2} - 4} - 4},\\;\\left(-\\infty, - \\frac{2 \\sqrt{21}}{3}\\right) \\cup \\left(- \\frac{2 \\sqrt{21}}{3}, -2\\right] \\cup \\left[2, \\frac{2 \\sqrt{21}}{3}\\right) \\cup \\left(\\frac{2 \\sqrt{21}}{3}, \\infty\\right)\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{1}{\\sqrt{3} \\sqrt{x^{2} - 4} - 4},\\;\\left(-\\infty, - \\frac{2 \\sqrt{21}}{3}\\right) \\cup \\left(- \\frac{2 \\sqrt{21}}{3}, -2\\right] \\cup \\left[2, \\frac{2 \\sqrt{21}}{3}\\right) \\cup \\left(\\frac{2 \\sqrt{21}}{3}, \\infty\\right)\\right)",
+      "metadata": {
+        "difficulty": 4,
+        "template": "composition-three-function"
+      }
+    }
+  ],
+"analysis-trig-equations-basic-v1": [
+    {
+      "code": "EFDE-1-0000000000000000-23",
+      "statement": "Find all real solutions of \\(\\cos\\left(4x+\\frac{2 \\pi}{3}\\right)=\\frac{\\sqrt{2}}{2}\\). Give the period \\(T\\) and the base set \\(B\\subset[0,T)\\).",
+      "steps": [
+        [
+          "method",
+          "u=4x+\\frac{2 \\pi}{3},\\quad T=\\frac{\\pi}{2}"
+        ],
+        [
+          "calculation",
+          "\\alpha=\\frac{\\pi}{4},\\quad u\\equiv\\alpha\\text{ or }- \\frac{\\pi}{4}\\pmod{2\\pi}"
+        ],
+        [
+          "result",
+          "\\left\\{\\frac{13 \\pi}{48}, \\frac{19 \\pi}{48}\\right\\}+\\frac{\\pi}{2}\\,k,\\quad k\\in\\mathbb{Z}"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left\\{\\frac{13 \\pi}{48}, \\frac{19 \\pi}{48}\\right\\}+\\frac{\\pi}{2}\\,k,\\quad k\\in\\mathbb{Z}",
+      "metadata": {
+        "difficulty": 1,
+        "exercise_type": "trig-equations-basic"
+      }
+    },
+    {
+      "code": "EFDE-1-0000000000000001-40",
+      "statement": "Find all real solutions of \\(\\sin\\left(x+\\frac{\\pi}{2}\\right)=- \\frac{\\sqrt{3}}{2}\\). Give the period \\(T\\) and the base set \\(B\\subset[0,T)\\).",
+      "steps": [
+        [
+          "method",
+          "u=x+\\frac{\\pi}{2},\\quad T=2 \\pi"
+        ],
+        [
+          "calculation",
+          "\\alpha=- \\frac{\\pi}{3},\\quad u\\equiv\\alpha\\text{ or }\\frac{4 \\pi}{3}\\pmod{2\\pi}"
+        ],
+        [
+          "result",
+          "\\left\\{\\frac{5 \\pi}{6}, \\frac{7 \\pi}{6}\\right\\}+2 \\pi\\,k,\\quad k\\in\\mathbb{Z}"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left\\{\\frac{5 \\pi}{6}, \\frac{7 \\pi}{6}\\right\\}+2 \\pi\\,k,\\quad k\\in\\mathbb{Z}",
+      "metadata": {
+        "difficulty": 1,
+        "exercise_type": "trig-equations-basic"
+      }
+    },
+    {
+      "code": "EFDE-1-0000000000000200-53",
+      "statement": "Find all real solutions of \\(\\cos\\left(x+\\frac{\\pi}{6}\\right)=\\frac{1}{2}\\). Give the period \\(T\\) and the base set \\(B\\subset[0,T)\\).",
+      "steps": [
+        [
+          "method",
+          "u=x+\\frac{\\pi}{6},\\quad T=2 \\pi"
+        ],
+        [
+          "calculation",
+          "\\alpha=\\frac{\\pi}{3},\\quad u\\equiv\\alpha\\text{ or }- \\frac{\\pi}{3}\\pmod{2\\pi}"
+        ],
+        [
+          "result",
+          "\\left\\{\\frac{\\pi}{6}, \\frac{3 \\pi}{2}\\right\\}+2 \\pi\\,k,\\quad k\\in\\mathbb{Z}"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left\\{\\frac{\\pi}{6}, \\frac{3 \\pi}{2}\\right\\}+2 \\pi\\,k,\\quad k\\in\\mathbb{Z}",
+      "metadata": {
+        "difficulty": 1,
+        "exercise_type": "trig-equations-basic"
+      }
+    }
   ]
 }
