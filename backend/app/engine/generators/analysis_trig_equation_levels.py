@@ -24,6 +24,8 @@ TARGETS = (
     -sp.sqrt(3) / 2,
 )
 VERSION = "analysis-trig-equations-basic-v1"
+MIDDLE_VERSION = "elementary-trig-equation-sine-sum-v1"
+ADVANCED_VERSION = "elementary-trig-equation-cos-mixed-v1"
 
 
 class TrigEquationParams(Drawn):

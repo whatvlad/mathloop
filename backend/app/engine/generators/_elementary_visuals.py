@@ -28,6 +28,21 @@ def inverse_diagram(template: str, params: ElementaryParams) -> dict[str, Any]:
         closed.append(curves[0][0])
         continuation = True
         extent = float(max(a + 3, b + 3, 6))
+    elif template in {"inverse-quadratic-scaled-branch", "inverse-quadratic-general-branch"}:
+        direction = 1 if v % 2 else -1
+        if template == "inverse-quadratic-scaled-branch":
+            coefficient, vertex, minimum = a, float(b), float(-c)
+        else:
+            coefficient = a
+            vertex = -float(b) / (2 * a)
+            minimum = float(c) - b * b / (4 * a)
+        vertex_x, vertex_y = float(vertex), float(minimum)
+        curves.append(
+            [[vertex_x + direction * t, coefficient * t * t + vertex_y] for t in grid(0.0, 2.0)]
+        )
+        closed.append(curves[0][0])
+        continuation = True
+        extent = float(max(9, abs(vertex_x) + 4, abs(vertex_y) + coefficient * 5 + 4))
     elif template == "inverse-negative-fourth":
         curves.append([[-t, -a * t**4] for t in grid(0.0, (16 / a) ** 0.25)])
         closed.append(curves[0][0])
@@ -37,6 +52,17 @@ def inverse_diagram(template: str, params: ElementaryParams) -> dict[str, Any]:
         curves.append([[x, b - math.sqrt(max(0.0, a * a - x * x))] for x in grid(float(-a), 0.0)])
         closed.extend((curves[0][0], curves[0][-1]))
         extent = float(max(a, b) + 2)
+    elif template == "inverse-semicircle-shifted-right-branch":
+        curve_x = grid(float(b), float(b + a))
+        curves.append([[x, c - math.sqrt(max(0.0, a * a - (x - b) ** 2))] for x in curve_x])
+        closed.extend((curves[0][0], curves[0][-1]))
+        extent = float(max(abs(b) + a, abs(c), a) + 2)
+    elif template == "inverse-semicircle-scaled-left-branch":
+        scale = 2 + v % 3
+        curve_x = grid(float(b - a), float(b))
+        curves.append([[x, c - scale * math.sqrt(max(0.0, a * a - (x - b) ** 2))] for x in curve_x])
+        closed.extend((curves[0][0], curves[0][-1]))
+        extent = float(max(abs(b) + a, abs(c) + scale * a, a) + 2)
     elif template == "inverse-exponential":
         extent = float(max(b + 3, 6))
         logarithm = math.log(c + 1) if v % 2 else 1.0

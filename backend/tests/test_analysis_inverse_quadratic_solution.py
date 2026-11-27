@@ -110,6 +110,59 @@ def test_number_line_marks_closed_range_ray():
     assert visual["paths"][0]["arrow"] is True
 
 
+@pytest.mark.parametrize(
+    ("version", "template", "level"),
+    [
+        ("elementary-inverse-quadratic-scaled-branch-v1", "inverse-quadratic-scaled-branch", 3),
+        ("elementary-inverse-quadratic-general-branch-v1", "inverse-quadratic-general-branch", 4),
+    ],
+)
+def test_new_quadratic_inverse_families_have_exact_answers_steps_and_graphs(
+    version, template, level
+):
+    generator = engine._registry().get(version)
+    assert generator.template == template
+    assert generator.difficulty == level
+    x = sp.Symbol("x", real=True)
+    y = sp.Symbol("y", real=True)
+    for seed in (3, 27, 105):
+        params = generator.draw(seed)
+        task = generator.build(params)
+        issued = engine.render(task, engine._registry())
+        steps = inverse_quadratic_steps(issued.record)
+        assert steps is not None and len(steps) >= 7
+        assert any(step.get("rules") for step in steps)
+        assert steps[0]["visual"]["paths"][0]["label"].startswith("Given")
+        assert steps[-2]["visual"]["paths"]
+        if template == "inverse-quadratic-scaled-branch":
+            coefficient, shift, offset = params.a, params.b, params.c
+            direction = 1 if params.variant % 2 else -1
+            original = coefficient * (x - shift) ** 2 - offset
+            inverse = shift + direction * sp.sqrt((y + offset) / coefficient)
+            expected_source_domain = (
+                sp.Interval(shift, sp.oo) if direction > 0 else sp.Interval(-sp.oo, shift)
+            )
+            expected_inverse_domain = sp.Interval(-offset, sp.oo)
+            assert "divide" in steps[1]["say"].lower()
+        else:
+            coefficient, linear, constant = params.a, params.b, params.c
+            vertex = -sp.Rational(linear, 2 * coefficient)
+            minimum = sp.Rational(4 * coefficient * constant - linear**2, 4 * coefficient)
+            direction = 1 if params.variant % 2 else -1
+            original = coefficient * x**2 + linear * x + constant
+            inverse = vertex + direction * sp.sqrt((y - minimum) / coefficient)
+            expected_source_domain = (
+                sp.Interval(vertex, sp.oo) if direction > 0 else sp.Interval(-sp.oo, vertex)
+            )
+            expected_inverse_domain = sp.Interval(minimum, sp.oo)
+            assert "complete the square" in steps[1]["say"].lower()
+        assert sp.simplify(task.answer.components[0].expected.subs(x, y) - inverse) == 0
+        assert task.answer.components[1].expected == expected_inverse_domain
+        assert task.answer.components[2].expected == expected_source_domain
+        assert sp.simplify(original.subs(x, inverse) - y) == 0
+        assert prompt_visual(issued.record)["paths"]
+
+
 def test_all_generated_shift_and_branch_cases_match_independent_range_calculation():
     generator = engine._registry().get(VERSION)
     seen: dict[tuple[int, int, int], int] = {}

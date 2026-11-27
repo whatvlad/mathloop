@@ -92,6 +92,12 @@ from app.engine.analysis_exponential_inequalities_solution import (
 )
 from app.engine.analysis_exponential_inequalities_solution import exponential_inequality_steps
 from app.engine.analysis_inverse_quadratic_solution import (
+    ADVANCED_VERSION as INVERSE_QUADRATIC_ADVANCED_VERSION,
+)
+from app.engine.analysis_inverse_quadratic_solution import (
+    MIDDLE_VERSION as INVERSE_QUADRATIC_MIDDLE_VERSION,
+)
+from app.engine.analysis_inverse_quadratic_solution import (
     VERSION as INVERSE_QUADRATIC_VERSION,
 )
 from app.engine.analysis_inverse_quadratic_solution import (
@@ -99,6 +105,12 @@ from app.engine.analysis_inverse_quadratic_solution import (
 )
 from app.engine.analysis_inverse_quadratic_solution import (
     prompt_visual as inverse_quadratic_prompt_visual,
+)
+from app.engine.analysis_inverse_semicircle_solution import (
+    ADVANCED_VERSION as INVERSE_SEMICIRCLE_ADVANCED_VERSION,
+)
+from app.engine.analysis_inverse_semicircle_solution import (
+    MIDDLE_VERSION as INVERSE_SEMICIRCLE_MIDDLE_VERSION,
 )
 from app.engine.analysis_inverse_semicircle_solution import (
     VERSION as INVERSE_SEMICIRCLE_VERSION,
@@ -143,9 +155,22 @@ from app.engine.analysis_range_solution import (
 )
 from app.engine.analysis_trig_equation_solution import prompt_visual as trig_equation_prompt_visual
 from app.engine.analysis_trig_equation_solution import trig_equation_steps
+from app.engine.analysis_trig_square_solution import (
+    ADVANCED_VERSION as TRIG_SQUARE_ADVANCED_VERSION,
+)
+from app.engine.analysis_trig_square_solution import MIDDLE_VERSION as TRIG_SQUARE_MIDDLE_VERSION
 from app.engine.analysis_trig_square_solution import VERSION as TRIG_SQUARE_VERSION
+from app.engine.analysis_trig_square_solution import prompt_visual as trig_square_prompt_visual
 from app.engine.analysis_trig_square_solution import trig_square_steps
-from app.engine.generators.analysis_trig_equation_levels import VERSION as TRIG_EQUATION_VERSION
+from app.engine.generators.analysis_trig_equation_levels import (
+    ADVANCED_VERSION as TRIG_EQUATION_ADVANCED_VERSION,
+)
+from app.engine.generators.analysis_trig_equation_levels import (
+    MIDDLE_VERSION as TRIG_EQUATION_MIDDLE_VERSION,
+)
+from app.engine.generators.analysis_trig_equation_levels import (
+    VERSION as TRIG_EQUATION_VERSION,
+)
 from app.engine.rendering import Issued, render
 from app.engine.topics.catalogue import topics
 
@@ -244,24 +269,46 @@ def generate(body: Generate) -> dict[str, object]:
     if body.level not in topic.levels:
         raise HTTPException(422, "unavailable_level")
     if body.exerciseType is not None:
-        choices = {
-            "trig-square": ("trigonometric-functions", 2, TRIG_SQUARE_VERSION),
-            "trig-equations": ("trigonometric-functions", 1, TRIG_EQUATION_VERSION),
-            "inverse-quadratic": (
-                "functions-and-sequences",
-                3,
-                INVERSE_QUADRATIC_VERSION,
-            ),
-            "inverse-semicircle": (
-                "functions-and-sequences",
-                3,
-                INVERSE_SEMICIRCLE_VERSION,
-            ),
-        }
         topic_slug: str
         level: int
         version: str
-        if body.exerciseType == "function-composition":
+        if body.exerciseType == "trig-square":
+            trig_square_versions = {
+                1: TRIG_SQUARE_VERSION,
+                2: TRIG_SQUARE_MIDDLE_VERSION,
+                3: TRIG_SQUARE_ADVANCED_VERSION,
+            }
+            if body.topic != "trigonometric-functions" or body.level not in trig_square_versions:
+                raise HTTPException(422, "unavailable_exercise_type")
+            topic_slug, level = body.topic, body.level
+            version = trig_square_versions[body.level]
+        elif body.exerciseType == "inverse-quadratic":
+            inverse_quadratic_versions = {
+                1: INVERSE_QUADRATIC_VERSION,
+                2: INVERSE_QUADRATIC_MIDDLE_VERSION,
+                3: INVERSE_QUADRATIC_ADVANCED_VERSION,
+            }
+            if (
+                body.topic != "functions-and-sequences"
+                or body.level not in inverse_quadratic_versions
+            ):
+                raise HTTPException(422, "unavailable_exercise_type")
+            topic_slug, level = body.topic, body.level
+            version = inverse_quadratic_versions[body.level]
+        elif body.exerciseType == "inverse-semicircle":
+            inverse_semicircle_versions = {
+                1: INVERSE_SEMICIRCLE_VERSION,
+                2: INVERSE_SEMICIRCLE_MIDDLE_VERSION,
+                3: INVERSE_SEMICIRCLE_ADVANCED_VERSION,
+            }
+            if (
+                body.topic != "functions-and-sequences"
+                or body.level not in inverse_semicircle_versions
+            ):
+                raise HTTPException(422, "unavailable_exercise_type")
+            topic_slug, level = body.topic, body.level
+            version = inverse_semicircle_versions[body.level]
+        elif body.exerciseType == "function-composition":
             composition_versions = {
                 1: (COMPOSITION_VERSION,),
                 2: tuple(COMPOSITION_MIDDLE_VERSIONS),
@@ -290,6 +337,16 @@ def generate(body: Generate) -> dict[str, object]:
                 body.level,
                 secrets.choice(choices_by_level[body.level]),
             )
+        elif body.exerciseType == "trig-equations":
+            trig_equation_versions = {
+                1: TRIG_EQUATION_VERSION,
+                2: TRIG_EQUATION_MIDDLE_VERSION,
+                3: TRIG_EQUATION_ADVANCED_VERSION,
+            }
+            if body.topic != "trigonometric-functions" or body.level not in trig_equation_versions:
+                raise HTTPException(422, "unavailable_exercise_type")
+            topic_slug, level = body.topic, body.level
+            version = trig_equation_versions[body.level]
         elif body.exerciseType == "exp-equations":
             exp_equations = {
                 1: EXP_LINEAR_VERSION,
@@ -456,7 +513,7 @@ def generate(body: Generate) -> dict[str, object]:
                 secrets.choice(versions[body.level]),
             )
         else:
-            topic_slug, level, version = choices[body.exerciseType]
+            raise HTTPException(422, "unavailable_exercise_type")
         if (body.topic, body.level) != (topic_slug, level):
             raise HTTPException(422, "unavailable_exercise_type")
         generator = engine._registry().get(version)
@@ -491,6 +548,9 @@ def generate(body: Generate) -> dict[str, object]:
         public["promptVisual"] = trig_graph
     if issued.statement_visual is not None:
         public["statementVisual"] = issued.statement_visual
+    trig_square_graph = trig_square_prompt_visual(issued.record)
+    if trig_square_graph is not None:
+        public["promptVisual"] = trig_square_graph
     range_data = range_params(issued.record)
     if range_data is not None:
         public["promptVisual"] = range_graph(*range_data)

@@ -157,3 +157,94 @@ def test_pooled_reveal_has_no_symbolic_rebuild(monkeypatch):
         spec._build.cache_clear()
     assert payload["steps"][1]["say"] == "Apply the power-reduction identity."
     assert not calls
+
+
+@pytest.mark.parametrize(
+    ("version", "level"),
+    [
+        ("elementary-trig-linearization-mixed-square-v1", 3),
+        ("elementary-trig-linearization-product-square-v1", 4),
+    ],
+)
+def test_new_square_families_have_exact_reductions_and_staged_solutions(version, level):
+    from app.engine.analysis_trig_square_solution import trig_square_steps
+
+    x = sp.Symbol("x", real=True)
+    generator = engine._registry().get(version)
+    assert generator.difficulty == level
+    for a, b, c in itertools.product(range(1, 5), repeat=3):
+        params = ElementaryParams(seed=0, a=a, b=b, c=c, variant=0)
+        task = generator.build(params)
+        angle = b * x
+        if "mixed-square" in version:
+            original = a * sp.sin(angle) ** 2 + c * sp.cos(angle) ** 2
+            expected = sp.Rational(a + c, 2) + sp.Rational(c - a, 2) * sp.cos(2 * angle)
+        else:
+            original = (
+                a * sp.sin(angle) ** 2
+                + c * sp.cos(angle) ** 2
+                + b * sp.sin(angle) ** 2 * sp.cos(angle) ** 2
+            )
+            expected = (
+                sp.Rational(4 * a + 4 * c + b, 8)
+                + sp.Rational(c - a, 2) * sp.cos(2 * angle)
+                - sp.Rational(b, 8) * sp.cos(4 * angle)
+            )
+        assert sp.trigsimp(task.answer.expected - expected) == 0
+        assert sp.trigsimp(original - task.answer.expected) == 0
+        issued = render(task, engine._registry())
+        steps = trig_square_steps(issued.record)
+        assert steps is not None and len(steps) >= 5
+        assert all(step["say"] for step in steps)
+        assert any(step.get("rules") for step in steps)
+        assert "x" in steps[-1]["latex"]
+
+
+@pytest.mark.parametrize(
+    ("version", "expected_labels"),
+    [
+        (VERSION, ["Given function = reduced sum", "Constant term", "cos(2u) contribution"]),
+        (
+            "elementary-trig-linearization-mixed-square-v1",
+            ["Given function = reduced sum", "Constant term", "cos(2u) contribution"],
+        ),
+        (
+            "elementary-trig-linearization-product-square-v1",
+            [
+                "Given function = reduced sum",
+                "Constant term",
+                "cos(2u) contribution",
+                "cos(4u) contribution",
+            ],
+        ),
+    ],
+)
+def test_square_reductions_reveal_a_given_graph_and_the_harmonic_components(
+    version, expected_labels
+):
+    from app.engine.analysis_trig_square_solution import prompt_visual, trig_square_steps
+
+    generator = engine._registry().get(version)
+    params = ElementaryParams(seed=0, a=3, b=2, c=1, variant=0)
+    task = generator.build(params)
+    record = {"generator_version": version, "code": task.code}
+    prompt = prompt_visual(record)
+    assert prompt["xLabel"] == "x/pi" and prompt["yLabel"] == "y"
+    assert [path["label"] for path in prompt["paths"]] == ["Given function"]
+    steps = trig_square_steps(record)
+    graph = steps[-1]["visual"]
+    assert graph["title"] == "Trig expression and Fourier components"
+    assert [path["label"] for path in graph["paths"]] == expected_labels
+    assert all(path.get("tone") for path in graph["paths"])
+    assert graph["x"][0] < 0 < graph["x"][1]
+    assert graph["y"][0] < 0 < graph["y"][1]
+    assert len(graph["paths"][0]["points"]) == 37
+    # Exact reductions are independently established above. This checks that
+    # each plotted sample follows the same identity numerically.
+    for given_point, component_points in zip(
+        graph["paths"][0]["points"],
+        zip(*(path["points"] for path in graph["paths"][1:]), strict=True),
+        strict=True,
+    ):
+        assert given_point[0] == component_points[0][0]
+        assert given_point[1] == pytest.approx(sum(point[1] for point in component_points))

@@ -93,18 +93,21 @@ it('groups every Functions and sequences exercise by mathematical objective', as
   await act(async () => (rangesAndInverses.querySelector(':scope > summary') as HTMLElement).click());
   await act(async () => [...rangesAndInverses.querySelectorAll('button')]
     .find(button => button.textContent === 'Inverse of a shifted quadratic')!.click());
-  expect(host.textContent).toContain('One difficulty is currently available for this exercise.');
-  expect(host.querySelectorAll('select option')).toHaveLength(1);
+  expect([...host.querySelector<HTMLSelectElement>('select')!.options].map(option => option.text))
+    .toEqual(['Basic', 'Middle', 'Advanced']);
   await act(async () => [...rangesAndInverses.querySelectorAll('button')]
     .find(button => button.textContent === 'Inverse of a restricted semicircle')!.click());
-  expect(host.textContent).toContain('One difficulty is currently available for this exercise.');
+  const semicircleLevel = host.querySelector<HTMLSelectElement>('select')!;
   expect([...host.querySelector<HTMLSelectElement>('select')!.options].map(option => option.text))
-    .toEqual(['Advanced']);
-  await act(async () => [...host.querySelectorAll('button')]
-    .find(item => item.textContent === 'Generate problem')!.click());
-  expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({
-    topic: 'functions-and-sequences', level: 3, exerciseType: 'inverse-semicircle',
-  });
+    .toEqual(['Basic', 'Middle', 'Advanced']);
+  for (const level of ['1', '2', '3']) {
+    await act(async () => { semicircleLevel.value = level; semicircleLevel.dispatchEvent(new Event('change', { bubbles: true })); });
+    await act(async () => [...host.querySelectorAll('button')]
+      .find(item => item.textContent === 'Generate problem')!.click());
+    expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({
+      topic: 'functions-and-sequences', level: Number(level), exerciseType: 'inverse-semicircle',
+    });
+  }
 
   await act(async () => root.unmount());
   vi.unstubAllGlobals();
@@ -239,12 +242,15 @@ it('opens the Analysis tree and practices without an account', async () => {
     }
   }
   await chooseExercise('Inverse of a shifted quadratic', 'Function composition, ranges and inverse functions');
-  expect(host.textContent).toContain('One difficulty is currently available for this exercise.');
-  expect([...host.querySelector<HTMLSelectElement>('select')!.options]).toHaveLength(1);
-  await act(async () => button('Generate problem').click());
-  expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({
-    topic: 'functions-and-sequences', level: 3, exerciseType: 'inverse-quadratic',
-  });
+  const quadraticLevel = host.querySelector<HTMLSelectElement>('select')!;
+  expect([...quadraticLevel.options].map(option => option.text)).toEqual(['Basic', 'Middle', 'Advanced']);
+  for (const level of ['1', '2', '3']) {
+    await act(async () => { quadraticLevel.value = level; quadraticLevel.dispatchEvent(new Event('change', { bubbles: true })); });
+    await act(async () => button('Generate problem').click());
+    expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({
+      topic: 'functions-and-sequences', level: Number(level), exerciseType: 'inverse-quadratic',
+    });
+  }
   for (const [name, type] of [['Exponential equations', 'exp-equations'], ['Exponential inequalities', 'exp-inequalities']]) {
     await act(async () => button(name).click());
     const levelSelect = host.querySelector<HTMLSelectElement>('select')!;
@@ -257,9 +263,13 @@ it('opens the Analysis tree and practices without an account', async () => {
   }
   await act(async () => button('Sine and cosine squares').click());
   const difficulty = [...host.querySelectorAll('label')].find(label => label.textContent?.startsWith('Difficulty'))!.querySelector('select')!;
+  expect([...difficulty.options].map(option => option.text)).toEqual(['Basic', 'Middle', 'Advanced']);
   expect(difficulty.value).toBe('2');
-  await act(async () => button('Generate problem').click());
-  expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({ topic: 'trigonometric-functions', level: 2, exerciseType: 'trig-square' });
+  for (const level of ['1', '2', '3']) {
+    await act(async () => { difficulty.value = level; difficulty.dispatchEvent(new Event('change', { bubbles: true })); });
+    await act(async () => button('Generate problem').click());
+    expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({ topic: 'trigonometric-functions', level: Number(level), exerciseType: 'trig-square' });
+  }
   const trigonometry = topicGroup('Trigonometric functions and equations');
   await act(async () => trigonometry.querySelector('summary')!.click());
   await act(async () => (trigonometry.querySelector('button') as HTMLButtonElement).click());
@@ -322,7 +332,7 @@ it('offers function composition at Basic, Middle and Advanced levels', async () 
   host.remove();
 });
 
-it('offers the Basic trigonometric-equation type with a function graph', async () => {
+it('offers three difficulty levels for trigonometric equations', async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   const host = document.createElement('div');
   document.body.append(host);
@@ -349,10 +359,14 @@ it('offers the Basic trigonometric-equation type with a function graph', async (
   await act(async () => clickButton('Trigonometric equations'));
   const difficulty = [...host.querySelectorAll('label')]
     .find(label => label.textContent?.startsWith('Difficulty'))!.querySelector('select')!;
-  expect([...difficulty.options].map(option => option.text)).toEqual(['Basic']);
+  expect([...difficulty.options].map(option => option.text)).toEqual(['Basic', 'Middle', 'Advanced']);
+  await act(async () => {
+    difficulty.value = '2';
+    difficulty.dispatchEvent(new Event('change', { bubbles: true }));
+  });
   await act(async () => clickButton('Generate problem'));
   expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({
-    topic: 'trigonometric-functions', level: 1, exerciseType: 'trig-equations',
+    topic: 'trigonometric-functions', level: 2, exerciseType: 'trig-equations',
   });
   expect(host.querySelector('.pl-vis')).not.toBeNull();
   await act(async () => root.unmount());

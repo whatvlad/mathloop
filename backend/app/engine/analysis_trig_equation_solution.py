@@ -3,13 +3,18 @@
 from __future__ import annotations
 
 import math
-from typing import Any
+from typing import Any, cast
 
 import sympy as sp
 
 from app.engine import practice as engine
+from app.engine.answers.computational import PeriodicSetAnswer
 from app.engine.codes import parse_code
+from app.engine.generators._elementary_common import ElementaryParams
+from app.engine.generators._elementary_trigonometry import PeriodicUnionAnswer
 from app.engine.generators.analysis_trig_equation_levels import (
+    ADVANCED_VERSION,
+    MIDDLE_VERSION,
     VERSION,
     TrigEquationParams,
     equation_data,
@@ -45,6 +50,25 @@ def _record_params(record: dict[str, object]) -> TrigEquationParams | None:
     if not isinstance(params, TrigEquationParams):
         raise ValueError("Trigonometric-equation code resolved to unexpected parameters")
     return params
+
+
+def _elementary_context(
+    record: dict[str, object], version: str
+) -> tuple[Any, ElementaryParams, Any] | None:
+    if record.get("generator_version") != version:
+        return None
+    raw_code = record.get("code")
+    if set(record) != {"generator_version", "code"} or not isinstance(raw_code, str):
+        raise ValueError("Invalid trigonometric-equation problem record")
+    registry = engine._registry()
+    code = parse_code(raw_code, registry)
+    generator = registry.get_code(code.prefix, code.version)
+    if generator.version != version:
+        raise ValueError("Trigonometric-equation version differs from its code")
+    params = generator.draw(code.seed)
+    if not isinstance(params, ElementaryParams):
+        raise ValueError("Trigonometric-equation code resolved to unexpected parameters")
+    return generator, params, generator.build(params)
 
 
 def _curve_plot(
@@ -94,10 +118,139 @@ def _curve_plot(
     return validate_plot(graph)
 
 
+def _comparison_plot(
+    first_label: str,
+    first: Any,
+    second_label: str,
+    second: Any,
+    x_end: float,
+    *,
+    roots: tuple[tuple[sp.Expr, float], ...] = (),
+    y_bounds: tuple[float, float] = (-1.25, 1.25),
+    title: str,
+    description: str,
+) -> dict[str, Any]:
+    count = 96
+    xs = [x_end * index / (count - 1) for index in range(count)]
+    graph = {
+        "kind": "plot2d",
+        "version": 1,
+        "title": title,
+        "description": description,
+        "x": [0.0, x_end],
+        "y": list(y_bounds),
+        "xLabel": "x/pi",
+        "yLabel": "y",
+        "paths": [
+            {
+                "label": first_label,
+                "points": [[round(x, 6), round(float(first(x * math.pi)), 6)] for x in xs],
+                "tone": "given",
+            },
+            {
+                "label": second_label,
+                "points": [[round(x, 6), round(float(second(x * math.pi)), 6)] for x in xs],
+                "tone": "given-secondary",
+            },
+        ],
+        "points": [
+            {
+                "label": f"x{index + 1}" if len(roots) > 8 else f"x/pi = {sp.sstr(root / sp.pi)}",
+                "x": round(float(root / sp.pi), 6),
+                "y": round(ordinate, 6),
+                "tone": "active",
+                "labelOffset": [(-8 if index % 2 else 8), (-22 if index % 2 else 22)],
+            }
+            for index, (root, ordinate) in enumerate(roots)
+        ],
+    }
+    return validate_plot(graph)
+
+
+def _elementary_plot(
+    version: str,
+    params: ElementaryParams,
+    answer: Any,
+    *,
+    include_roots: bool,
+) -> dict[str, Any]:
+    phase = sp.Rational(params.a, 6) * sp.pi
+    coefficient = params.b
+    if version == MIDDLE_VERSION:
+        middle_answer = cast(PeriodicSetAnswer, answer)
+        period = middle_answer.period
+        roots = (
+            tuple((root, 0.0) for root in sorted(middle_answer.base, key=sp.default_sort_key))
+            if include_roots
+            else ()
+        )
+
+        def sum_sines(x: float) -> float:
+            u = coefficient * x + float(phase)
+            return math.sin(u) + math.sin(2 * u)
+
+        return _comparison_plot(
+            "sin u + sin 2u",
+            sum_sines,
+            "y = 0",
+            lambda _: 0.0,
+            float(period / sp.pi),
+            roots=roots,
+            y_bounds=(-2.25, 2.25),
+            title="Trigonometric equation over one period",
+            description="The given sum meets the zero level at each marked base solution.",
+        )
+
+    task = engine._registry().get(ADVANCED_VERSION).build(params)
+    common_period = 4 * sp.pi / coefficient
+    roots_set: set[sp.Expr] = set()
+    if include_roots:
+        advanced_answer = cast(PeriodicUnionAnswer, task.answer)
+        for component in advanced_answer.components:
+            branch = cast(PeriodicSetAnswer, component)
+            repeats = int(sp.simplify(common_period / branch.period))
+            for base in branch.base:
+                for index in range(repeats):
+                    roots_set.add(sp.simplify(sp.Mod(base + index * branch.period, common_period)))
+    roots = tuple(
+        (
+            root,
+            math.cos(float(4 * (coefficient * root + phase))),
+        )
+        for root in sorted(roots_set, key=sp.default_sort_key)
+    )
+
+    def cosine_fast(x: float) -> float:
+        u = coefficient * x + float(phase)
+        return math.cos(4 * u)
+
+    def sine_slow(x: float) -> float:
+        u = coefficient * x + float(phase)
+        return math.sin(u / 2)
+
+    return _comparison_plot(
+        "cos 4u",
+        cosine_fast,
+        "sin u/2",
+        sine_slow,
+        float(common_period / sp.pi),
+        roots=roots,
+        title="Two trigonometric functions over one common period",
+        description="The curves meet at the marked solutions in the displayed common period.",
+    )
+
+
 def prompt_visual(record: dict[str, object]) -> dict[str, Any] | None:
     """Public prompt graph contains only the given curve and target line."""
     params = _record_params(record)
     if params is None:
+        for version in (MIDDLE_VERSION, ADVANCED_VERSION):
+            context = _elementary_context(record, version)
+            if context is not None:
+                _, elementary_params, task = context
+                return _elementary_plot(
+                    version, elementary_params, task.answer, include_roots=False
+                )
         return None
     name, target, phase, _, _, period, _ = equation_data(params)
     evaluate = math.sin if name == "sin" else math.cos
@@ -249,7 +402,159 @@ def explain(params: TrigEquationParams) -> list[dict[str, object]]:
     ]
 
 
+def _explain_elementary(
+    version: str, params: ElementaryParams, task: Any
+) -> list[dict[str, object]]:
+    phase = sp.Rational(params.a, 6) * sp.pi
+    x = sp.Symbol("x", real=True)
+    argument = sp.latex(params.b * x + phase)
+    answer = task.answer
+
+    if version == MIDDLE_VERSION:
+        period = answer.period
+        graph = _elementary_plot(version, params, answer, include_roots=True)
+        roots_u = sp.FiniteSet(0, 2 * sp.pi / 3, sp.pi, 4 * sp.pi / 3)
+        return [
+            {
+                "say": (
+                    "Set u equal to the angle in the equation. The task becomes "
+                    "a sum of two sine terms."
+                ),
+                "latex": rf"u={argument},\quad \sin u+\sin(2u)=0",
+            },
+            {
+                "say": "Use the double-angle identity, then factor out sin u.",
+                "latex": r"\sin u+\sin(2u)=\sin u(1+2\cos u)=0",
+                "rules": [
+                    {
+                        "title": "Double-angle identity",
+                        "latex": r"\sin(2u)=2\sin u\cos u",
+                        "explanation": "Replace sin(2u), then collect the common factor sin u.",
+                    }
+                ],
+            },
+            {
+                "say": "Set each factor to zero and list the four angles in one 2π period.",
+                "latex": (
+                    r"\sin u=0\ \text{or}\ \cos u=-\frac12"
+                    rf"\quad\Longrightarrow\quad u\in{sp.latex(roots_u)}+2\pi\mathbb{{Z}}"
+                ),
+                "rules": [
+                    {
+                        "title": "Zero-product property and unit-circle values",
+                        "latex": (
+                            r"ab=0\Rightarrow a=0\text{ or }b=0;\quad "
+                            r"\cos u=-\frac12\Rightarrow "
+                            r"u=\frac{2\pi}{3},\frac{4\pi}{3}\pmod{2\pi}"
+                        ),
+                        "explanation": (
+                            "The factor sin u gives 0 and π. The cosine factor gives 2π/3 and 4π/3."
+                        ),
+                    }
+                ],
+            },
+            {
+                "say": (
+                    "Return to x and reduce the four representatives into the "
+                    "half-open period cell."
+                ),
+                "latex": (
+                    rf"T={sp.latex(period)},\quad B={sp.latex(answer.base)}"
+                    r"\subset[0,T)"
+                ),
+                "visual": graph,
+            },
+            {
+                "say": "The full solution repeats this base set every period T.",
+                "latex": answer.latex(),
+            },
+        ]
+
+    answer = cast(PeriodicUnionAnswer, answer)
+    first_period = sp.simplify(4 * sp.pi / (9 * params.b))
+    second_period = sp.simplify(4 * sp.pi / (7 * params.b))
+    first_base = sp.simplify(sp.Mod((sp.pi / 9 - phase) / params.b, first_period))
+    second_base = sp.simplify(sp.Mod((-sp.pi / 7 - phase) / params.b, second_period))
+    common_period = sp.simplify(4 * sp.pi / params.b)
+    graph = _elementary_plot(version, params, answer, include_roots=True)
+    return [
+        {
+            "say": "Set u to the shared angle and rewrite sine as a cosine.",
+            "latex": (
+                rf"u={argument},\quad \cos(4u)=\sin(u/2)="
+                rf"\cos\left(\frac{{\pi}}{{2}}-\frac{{u}}{{2}}\right)"
+            ),
+            "rules": [
+                {
+                    "title": "Cofunction identity",
+                    "latex": r"\sin v=\cos\left(\frac\pi2-v\right)",
+                    "explanation": (
+                        "This puts both sides in cosine form so the equal-angle "
+                        "cases can be solved."
+                    ),
+                }
+            ],
+        },
+        {
+            "say": "Equal cosine values give two congruence branches.",
+            "latex": (
+                r"A=4u,\ B=\frac\pi2-\frac u2;\quad \cos A=\cos B"
+                r"\Rightarrow A=B+2\pi k\ \text{or}\ A=-B+2\pi k"
+            ),
+            "rules": [
+                {
+                    "title": "Cosine equality",
+                    "latex": r"\cos A=\cos B\iff A=B+2\pi k\ \text{or}\ A=-B+2\pi k",
+                    "explanation": (
+                        "Cosine is even and has period 2π, so each target value "
+                        "has these two angle branches."
+                    ),
+                }
+            ],
+        },
+        {
+            "say": "Solve the first linear branch and return from u to x.",
+            "latex": (
+                r"4u=\frac\pi2-\frac u2+2\pi k"
+                r"\Rightarrow u=\frac\pi9+\frac{4\pi}{9}k"
+                rf"\Rightarrow x=\left\{{{sp.latex(first_base)}\right\}}+{sp.latex(first_period)}k"
+            ),
+        },
+        {
+            "say": (
+                "Solve the second linear branch and reduce its representative "
+                "in its own period cell."
+            ),
+            "latex": (
+                r"4u=-\frac\pi2+\frac u2+2\pi k"
+                r"\Rightarrow u=-\frac\pi7+\frac{4\pi}{7}k"
+                rf"\Rightarrow x=\left\{{{sp.latex(second_base)}\right\}}+"
+                rf"{sp.latex(second_period)}k"
+            ),
+        },
+        {
+            "say": (
+                "The two branches repeat inside the common period. The graph "
+                "marks their intersections."
+            ),
+            "latex": rf"T_{{\mathrm{{common}}}}={sp.latex(common_period)}=9T_1=7T_2",
+            "visual": graph,
+        },
+        {
+            "say": "Take the union of both complete periodic branches.",
+            "latex": answer.latex(),
+        },
+    ]
+
+
 def trig_equation_steps(record: dict[str, object]) -> list[dict[str, object]] | None:
     """Reveal the bounded derivation for this version without rebuilding its task."""
     params = _record_params(record)
-    return None if params is None else explain(params)
+    if params is not None:
+        return explain(params)
+    for version in (MIDDLE_VERSION, ADVANCED_VERSION):
+        context = _elementary_context(record, version)
+        if context is not None:
+            _, elementary_params, task = context
+            return _explain_elementary(version, elementary_params, task)
+    return None

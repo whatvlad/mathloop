@@ -1,6 +1,7 @@
 """Account-free preview stays isolated and reveals private fields only on request."""
 
 import pytest
+import sympy as sp
 from fastapi.testclient import TestClient
 
 from local_analysis_preview import app
@@ -163,7 +164,7 @@ def test_inverse_quadratic_choice_stages_given_and_solved_graphs(variant_parity,
         "/analysis-preview/problems",
         json={
             "topic": "functions-and-sequences",
-            "level": 3,
+            "level": 1,
             "exerciseType": "inverse-quadratic",
         },
     )
@@ -172,7 +173,7 @@ def test_inverse_quadratic_choice_stages_given_and_solved_graphs(variant_parity,
     assert not {"steps", "visual", "answerLatex", "code", "record"} & problem.keys()
     assert problem["promptVisual"]["paths"]
     assert not problem["promptVisual"].get("points")
-    for unavailable_level in (1, 2):
+    for unavailable_level in (4,):
         unavailable = client.post(
             "/analysis-preview/problems",
             json={
@@ -239,7 +240,7 @@ def test_inverse_semicircle_choice_stages_quarter_circle_and_checks_tuple(monkey
         "/analysis-preview/problems",
         json={
             "topic": "functions-and-sequences",
-            "level": 3,
+            "level": 1,
             "exerciseType": "inverse-semicircle",
         },
     )
@@ -252,7 +253,7 @@ def test_inverse_semicircle_choice_stages_quarter_circle_and_checks_tuple(monkey
         (-4.0, 4.0, True),
         (0.0, 0.0, True),
     ]
-    for unavailable_level in (1, 2):
+    for unavailable_level in (4,):
         unavailable = client.post(
             "/analysis-preview/problems",
             json={
@@ -296,7 +297,7 @@ def test_inverse_semicircle_choice_stages_quarter_circle_and_checks_tuple(monkey
         "/analysis-preview/problems",
         json={
             "topic": "functions-and-sequences",
-            "level": 3,
+            "level": 1,
             "exerciseType": "inverse-semicircle",
         },
     )
@@ -603,18 +604,128 @@ def test_basic_trigonometry_explains_only_after_reveal():
     assert steps[1]["rules"]
 
 
-def test_trigonometric_square_is_selectable_at_level_two_only():
+@pytest.mark.parametrize(
+    ("level", "version", "statement_fragment"),
+    [
+        (1, "elementary-trig-linearization-square-v1", "linear combination"),
+        (2, "elementary-trig-linearization-mixed-square-v1", "linear combination"),
+        (3, "elementary-trig-linearization-product-square-v1", "linear combination"),
+    ],
+)
+def test_trigonometric_square_has_three_frozen_levels(level, version, statement_fragment):
+    from local_analysis_preview import _problems
+
     response = client.post(
         "/analysis-preview/problems",
-        json={"topic": "trigonometric-functions", "level": 2, "exerciseType": "trig-square"},
+        json={"topic": "trigonometric-functions", "level": level, "exerciseType": "trig-square"},
     )
     assert response.status_code == 200
     problem = response.json()
+    assert statement_fragment in problem["statement"]
     assert "steps" not in problem and "answerLatex" not in problem
+    assert problem["promptVisual"]["title"] == "Given trigonometric function"
+    assert [path["label"] for path in problem["promptVisual"]["paths"]] == ["Given function"]
+    assert problem["promptVisual"]["xLabel"] == "x/pi"
+    issued = _problems[problem["id"]][1]
+    assert issued.record["generator_version"] == version
     solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
-    assert solution["steps"][1]["say"] == "Apply the power-reduction identity."
-    assert solution["steps"][1]["rules"]
-    for topic, level in (("trigonometric-functions", 1), ("functions-and-sequences", 2)):
+    assert len(solution["steps"]) >= 5
+    assert any("rules" in step for step in solution["steps"])
+    assert solution["steps"][-1]["visual"]["title"] == "Trig expression and Fourier components"
+
+
+@pytest.mark.parametrize(
+    ("level", "version"),
+    [
+        (1, "elementary-inverse-quadratic-branch-v1"),
+        (2, "elementary-inverse-quadratic-scaled-branch-v1"),
+        (3, "elementary-inverse-quadratic-general-branch-v1"),
+    ],
+)
+def test_quadratic_inverse_levels_select_distinct_families_with_private_solutions(level, version):
+    from local_analysis_preview import _problems
+
+    response = client.post(
+        "/analysis-preview/problems",
+        json={
+            "topic": "functions-and-sequences",
+            "level": level,
+            "exerciseType": "inverse-quadratic",
+        },
+    )
+    assert response.status_code == 200
+    problem = response.json()
+    assert problem["promptVisual"]["kind"] == "plot2d"
+    assert "answerLatex" not in problem and "steps" not in problem
+    issued = _problems[problem["id"]][1]
+    assert issued.record["generator_version"] == version
+    solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
+    assert len(solution["steps"]) >= 7
+    assert any(step.get("visual", {}).get("layout") == "number-line" for step in solution["steps"])
+    assert any(step.get("rules") for step in solution["steps"])
+
+
+@pytest.mark.parametrize(
+    ("level", "version"),
+    [
+        (1, "elementary-inverse-semicircle-branch-v1"),
+        (2, "elementary-inverse-semicircle-shifted-right-branch-v1"),
+        (3, "elementary-inverse-semicircle-scaled-left-branch-v1"),
+    ],
+)
+def test_semicircle_inverse_levels_select_distinct_families_with_private_solutions(level, version):
+    from app.engine import practice as engine
+    from app.engine.codes import parse_code
+    from local_analysis_preview import _problems
+
+    response = client.post(
+        "/analysis-preview/problems",
+        json={
+            "topic": "functions-and-sequences",
+            "level": level,
+            "exerciseType": "inverse-semicircle",
+        },
+    )
+    assert response.status_code == 200
+    problem = response.json()
+    assert problem["promptVisual"]["title"] == "Given restricted semicircle arc"
+    assert len(problem["promptVisual"]["paths"]) == 1
+    assert "answerLatex" not in problem and "steps" not in problem
+    issued = _problems[problem["id"]][1]
+    assert issued.record["generator_version"] == version
+    solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
+    assert len(solution["steps"]) >= 6
+    assert any(
+        step.get("visual", {}).get("title") == "Function and inverse" for step in solution["steps"]
+    )
+    assert any(step.get("visual", {}).get("layout") == "number-line" for step in solution["steps"])
+    checked = client.post(
+        f"/analysis-preview/problems/{problem['id']}/check",
+        json={
+            "answer": (
+                lambda params: (
+                    f"({params.b}+sqrt({params.a**2}-({params.c}-x)^2);"
+                    f"[{params.c - params.a},{params.c}];[{params.b},{params.b + params.a}])"
+                    if level == 2
+                    else (
+                        f"({params.b}-sqrt({params.a**2}-((x-{params.c})/"
+                        f"{2 + params.variant % 3})^2);"
+                        f"[{params.c - (2 + params.variant % 3) * params.a},{params.c}];"
+                        f"[{params.b - params.a},{params.b}])"
+                        if level == 3
+                        else f"(-sqrt({params.a**2}-({params.b}-x)^2);"
+                        f"[{params.b - params.a},{params.b}];[-{params.a},0])"
+                    )
+                )
+            )(
+                engine._registry()
+                .get(version)
+                .draw(parse_code(issued.record["code"], engine._registry()).seed)
+            )
+        },
+    )
+    assert checked.json() == {"result": "correct"}
+    for topic, level in (("trigonometric-functions", 4), ("functions-and-sequences", 2)):
         assert (
             client.post(
                 "/analysis-preview/problems",
@@ -645,7 +756,7 @@ def test_basic_trigonometric_equations_show_given_graph_and_private_reveal():
     assert steps[1]["rules"][0]["title"] == "Principal value and symmetry"
     assert len(steps[1]["visual"]["points"]) == 2
     assert len(steps[4]["visual"]["points"]) == 2
-    for topic, level in (("trigonometric-functions", 2), ("functions-and-sequences", 1)):
+    for topic, level in (("trigonometric-functions", 4), ("functions-and-sequences", 1)):
         assert (
             client.post(
                 "/analysis-preview/problems",
@@ -1274,3 +1385,50 @@ def test_absolute_and_composed_range_preview_levels_reveal_privately():
             solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
             assert solution["steps"][-1]["visual"]["layout"] == "number-line"
             assert "visual" not in solution
+
+
+@pytest.mark.parametrize(
+    ("level", "statement_fragment"),
+    [
+        (1, "Find all real solutions"),
+        (2, r"\sin u+\sin(2u)=0"),
+        (3, r"\cos(4u)=\sin(u/2)"),
+    ],
+)
+def test_trigonometric_equation_levels_select_distinct_frozen_families(level, statement_fragment):
+    from app.engine.generators.analysis_trig_equation_levels import (
+        ADVANCED_VERSION,
+        MIDDLE_VERSION,
+        VERSION,
+    )
+    from local_analysis_preview import _problems
+
+    versions = {1: VERSION, 2: MIDDLE_VERSION, 3: ADVANCED_VERSION}
+    response = client.post(
+        "/analysis-preview/problems",
+        json={"topic": "trigonometric-functions", "level": level, "exerciseType": "trig-equations"},
+    )
+    assert response.status_code == 200
+    problem = response.json()
+    assert statement_fragment in problem["statement"]
+    assert not {"steps", "visual", "answerLatex"} & problem.keys()
+    issued = _problems[problem["id"]][1]
+    assert issued.record["generator_version"] == versions[level]
+    solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
+    assert len(solution["steps"]) >= 5
+    assert any("visual" in step and step["visual"]["points"] for step in solution["steps"])
+    from app.engine import practice as engine
+
+    expected = engine.replay(issued.record).answer
+    components = (expected,) if hasattr(expected, "period") else expected.components
+    periodic_inputs = [
+        f"({sp.sstr(component.period)};{sp.sstr(component.base)})" for component in components
+    ]
+    answer_input = (
+        periodic_inputs[0] if len(periodic_inputs) == 1 else "(" + ";".join(periodic_inputs) + ")"
+    )
+    checked = client.post(
+        f"/analysis-preview/problems/{problem['id']}/check",
+        json={"answer": answer_input},
+    )
+    assert checked.json() == {"result": "correct"}

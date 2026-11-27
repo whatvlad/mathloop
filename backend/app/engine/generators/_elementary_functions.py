@@ -205,6 +205,21 @@ def evaluate(template: str, p: ElementaryParams) -> Built:
             expression = (x - a) ** 2 - b
             source_domain = sp.Interval(a, sp.oo) if branch > 0 else sp.Interval(-sp.oo, a)
             inverse, domain = a + branch * sp.sqrt(x + b), sp.Interval(-b, sp.oo)
+        elif template == "inverse-quadratic-scaled-branch":
+            branch = 1 if v % 2 else -1
+            expression = a * (x - b) ** 2 - c
+            source_domain = sp.Interval(b, sp.oo) if branch > 0 else sp.Interval(-sp.oo, b)
+            inverse, domain = b + branch * sp.sqrt((x + c) / a), sp.Interval(-c, sp.oo)
+        elif template == "inverse-quadratic-general-branch":
+            branch = 1 if v % 2 else -1
+            vertex = -sp.Rational(b, 2 * a)
+            minimum = sp.Rational(4 * a * c - b * b, 4 * a)
+            expression = a * x**2 + b * x + c
+            source_domain = (
+                sp.Interval(vertex, sp.oo) if branch > 0 else sp.Interval(-sp.oo, vertex)
+            )
+            inverse = vertex + branch * sp.sqrt((x - minimum) / a)
+            domain = sp.Interval(minimum, sp.oo)
         elif template == "inverse-negative-fourth":
             expression = -a * x**4
             inverse, domain, source_domain = (
@@ -231,6 +246,15 @@ def evaluate(template: str, p: ElementaryParams) -> Built:
             expression = b - sp.sqrt(a * a - x * x)
             inverse = -sp.sqrt(a * a - (b - x) ** 2)
             source_domain, domain = sp.Interval(-a, 0), sp.Interval(b - a, b)
+        elif template == "inverse-semicircle-shifted-right-branch":
+            expression = c - sp.sqrt(a * a - (x - b) ** 2)
+            inverse = b + sp.sqrt(a * a - (c - x) ** 2)
+            source_domain, domain = sp.Interval(b, b + a), sp.Interval(c - a, c)
+        elif template == "inverse-semicircle-scaled-left-branch":
+            scale = 2 + v % 3
+            expression = c - scale * sp.sqrt(a * a - (x - b) ** 2)
+            inverse = b - sp.sqrt(a * a - ((c - x) / scale) ** 2)
+            source_domain, domain = sp.Interval(b - a, b), sp.Interval(c - scale * a, c)
         else:
             raise ValueError(template)
         answer = OrderedAnswer(

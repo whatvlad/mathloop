@@ -13,6 +13,8 @@ from app.engine.analysis_trig_equation_solution import (
     trig_equation_steps,
 )
 from app.engine.generators.analysis_trig_equation_levels import (
+    ADVANCED_VERSION,
+    MIDDLE_VERSION,
     TrigEquationParams,
     TrigonometricEquation,
     target_value,
@@ -162,3 +164,40 @@ def test_bad_solution_record_is_rejected():
         trig_equation_steps(
             {"generator_version": VERSION, "code": "EFDE-1-0000000000000000-00", "extra": 1}
         )
+
+
+@pytest.mark.parametrize(
+    ("version", "identity"),
+    [
+        (MIDDLE_VERSION, r"\sin u(1+2\cos u)"),
+        (ADVANCED_VERSION, r"\cos A=\cos B"),
+    ],
+)
+def test_middle_and_advanced_frozen_families_have_staged_solutions_and_prompt_graphs(
+    version, identity
+):
+    generator = engine._registry().get(version)
+    task = generator.build(generator.draw(123))
+    issued = render(task, engine._registry())
+    record = issued.record
+    steps = trig_equation_steps(record)
+
+    assert steps is not None
+    assert len(steps) >= 5
+    assert any(identity in step["latex"] for step in steps)
+    given = validate_plot(prompt_visual(record))
+    assert given["xLabel"] == "x/pi"
+    assert not given["points"]
+    assert len(given["paths"]) == 2
+    assert all(
+        given["y"][0] <= y <= given["y"][1] for path in given["paths"] for _, y in path["points"]
+    )
+    revealed = [validate_plot(step["visual"]) for step in steps if "visual" in step]
+    assert revealed
+    assert any(graph["points"] for graph in revealed)
+    assert all(
+        graph["y"][0] <= y <= graph["y"][1]
+        for graph in revealed
+        for path in graph["paths"]
+        for _, y in path["points"]
+    )

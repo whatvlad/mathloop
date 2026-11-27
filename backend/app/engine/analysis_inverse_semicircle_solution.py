@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from typing import Any, cast
+from typing import Any
 
 from app.engine import practice as engine
 from app.engine.codes import parse_code
@@ -11,19 +11,23 @@ from app.engine.generators._elementary_common import ElementaryParams
 from app.visuals.plot2d import validate_plot
 
 VERSION = "elementary-inverse-semicircle-branch-v1"
+MIDDLE_VERSION = "elementary-inverse-semicircle-shifted-right-branch-v1"
+ADVANCED_VERSION = "elementary-inverse-semicircle-scaled-left-branch-v1"
+VERSIONS = frozenset({VERSION, MIDDLE_VERSION, ADVANCED_VERSION})
 
 
-def _params(record: dict[str, object]) -> ElementaryParams | None:
-    if record.get("generator_version") != VERSION:
+def _resolve(record: dict[str, object]) -> tuple[str, ElementaryParams] | None:
+    version = record.get("generator_version")
+    if version not in VERSIONS:
         return None
     if set(record) != {"generator_version", "code"} or not isinstance(record["code"], str):
         raise ValueError("Invalid inverse-semicircle problem record")
     registry = engine._registry()
     code = parse_code(record["code"], registry)
     generator = registry.get_code(code.prefix, code.version)
-    if generator.version != VERSION:
+    if generator.version != version:
         raise ValueError("Inverse-semicircle version differs from its code")
-    return cast(ElementaryParams, generator.draw(code.seed))
+    return str(version), generator.draw(code.seed)
 
 
 def _arc(params: ElementaryParams) -> list[list[float]]:
@@ -33,11 +37,107 @@ def _arc(params: ElementaryParams) -> list[list[float]]:
     ]
 
 
+def _extended_shape(version: str, params: ElementaryParams) -> tuple[int, int, int, int]:
+    direction = 1 if version == MIDDLE_VERSION else -1
+    scale = 1 if version == MIDDLE_VERSION else 2 + params.variant % 3
+    return params.a, params.b, params.c, direction * scale
+
+
+def _extended_arc(version: str, params: ElementaryParams) -> list[list[float]]:
+    radius, center, height, signed_scale = _extended_shape(version, params)
+    direction = 1 if signed_scale > 0 else -1
+    scale = abs(signed_scale)
+    return [
+        [
+            center + direction * radius * i / 48,
+            height - scale * radius * math.sqrt(max(0.0, 1 - (i / 48) ** 2)),
+        ]
+        for i in range(49)
+    ]
+
+
+def _extended_plot(
+    version: str, params: ElementaryParams, *, include_inverse: bool
+) -> dict[str, Any]:
+    radius, center, height, signed_scale = _extended_shape(version, params)
+    scale = abs(signed_scale)
+    arc = _extended_arc(version, params)
+    points = [arc[0], arc[-1]]
+    extent = float(max(abs(center) + radius, abs(height) + scale * radius, radius) + 1)
+    paths: list[dict[str, object]] = [{"label": "Given function", "points": arc, "tone": "given"}]
+    if include_inverse:
+        paths.extend(
+            [
+                {"label": "y = x", "points": [[-extent, -extent], [extent, extent]]},
+                {
+                    "label": "Inverse function",
+                    "points": [[y, x] for x, y in arc],
+                    "tone": "active",
+                },
+            ]
+        )
+        points += [[y, x] for x, y in points]
+    return validate_plot(
+        {
+            "kind": "plot2d",
+            "version": 1,
+            "title": "Given restricted semicircle arc"
+            if not include_inverse
+            else "Function and inverse",
+            "description": (
+                f"Included endpoints ({points[0][0]}, {points[0][1]}) and "
+                f"({points[1][0]}, {points[1][1]}). Reflection uses y = x."
+            ),
+            "x": [-extent, extent],
+            "y": [-extent, extent],
+            "xLabel": "x",
+            "yLabel": "y",
+            "paths": paths,
+            "points": [
+                {"label": f"({x:g},{y:g})", "x": x, "y": y, "included": True} for x, y in points
+            ],
+        }
+    )
+
+
+def _extended_domain_line(version: str, params: ElementaryParams) -> dict[str, Any]:
+    radius, _center, height, signed_scale = _extended_shape(version, params)
+    lower, upper = height - abs(signed_scale) * radius, height
+    padding = 1.0
+    return validate_plot(
+        {
+            "kind": "plot2d",
+            "version": 1,
+            "layout": "number-line",
+            "title": "Range and inverse domain",
+            "description": f"Included values run from {lower} to {upper}.",
+            "x": [float(lower - padding), float(upper + padding)],
+            "y": [-1, 1],
+            "xLabel": "x (domain of inverse)",
+            "yLabel": "0",
+            "paths": [
+                {
+                    "label": "Range of f / domain of inverse",
+                    "points": [[lower, 0], [upper, 0]],
+                    "tone": "domain",
+                }
+            ],
+            "points": [
+                {"label": str(lower), "x": lower, "y": 0, "included": True},
+                {"label": str(upper), "x": upper, "y": 0, "included": True},
+            ],
+        }
+    )
+
+
 def prompt_visual(record: dict[str, object]) -> dict[str, Any] | None:
     """Show the given quarter-circle arc without revealing its inverse."""
-    params = _params(record)
-    if params is None:
+    resolved = _resolve(record)
+    if resolved is None:
         return None
+    version, params = resolved
+    if version != VERSION:
+        return _extended_plot(version, params, include_inverse=False)
     a, b = params.a, params.b
     lower_bound, upper_bound = float(-a - 1), float(b + 1)
     return validate_plot(
@@ -134,11 +234,158 @@ def _inverse_domain_line(params: ElementaryParams) -> dict[str, Any]:
     )
 
 
+def _extended_steps(version: str, params: ElementaryParams) -> list[dict[str, object]]:
+    radius, center, height, signed_scale = _extended_shape(version, params)
+    direction, scale = (1 if signed_scale > 0 else -1), abs(signed_scale)
+    lower, upper = height - scale * radius, height
+    source = rf"[{center},{center + radius}]" if direction > 0 else rf"[{center - radius},{center}]"
+    original = (
+        rf"{height}-\sqrt{{{radius**2}-(x-{center})^2}}"
+        if scale == 1
+        else rf"{height}-{scale}\sqrt{{{radius**2}-(x-{center})^2}}"
+    )
+    inverse = (
+        rf"{center}+\sqrt{{{radius**2}-({height}-x)^2}}"
+        if direction > 0
+        else rf"{center}-\sqrt{{{radius**2}-\left(\frac{{{height}-x}}{{{scale}}}\right)^2}}"
+    )
+    if direction > 0:
+        range_rule = {
+            "title": "Range from endpoint values",
+            "latex": rf"f({center})={lower},\quad f({center + radius})={upper}",
+            "explanation": (
+                "The arc is continuous, so it takes every value between its endpoint values."
+            ),
+        }
+        isolate = (
+            rf"y={height}-\sqrt{{{radius**2}-(x-{center})^2}}"
+            rf"\Longrightarrow\sqrt{{{radius**2}-(x-{center})^2}}={height}-y\ge0"
+        )
+        both_roots = (
+            rf"(x-{center})^2={radius**2}-({height}-y)^2"
+            rf"\Longrightarrow x={center}\pm\sqrt{{{radius**2}-({height}-y)^2}}"
+        )
+        selected = rf"x\ge{center}\Longrightarrow x={center}+\sqrt{{{radius**2}-({height}-y)^2}}"
+        identity = rf"f^{{-1}}(f(x))={center}+|x-{center}|=x\quad(x\in D_f)"
+        branch_rule = {
+            "title": "Select the right branch",
+            "latex": rf"x\in[{center},{center + radius}]\Longrightarrow x-{center}\ge0",
+            "explanation": (
+                "The input is at or to the right of the circle's center, so "
+                "choose the positive root."
+            ),
+        }
+    else:
+        range_rule = {
+            "title": "Range from endpoint values",
+            "latex": rf"f({center})={lower},\quad f({center - radius})={upper}",
+            "explanation": (
+                "The arc is continuous, so it takes every value between its endpoint values."
+            ),
+        }
+        isolate = (
+            rf"y={height}-{scale}\sqrt{{{radius**2}-(x-{center})^2}}"
+            rf"\Longrightarrow\sqrt{{{radius**2}-(x-{center})^2}}="
+            rf"\frac{{{height}-y}}{{{scale}}}\ge0"
+        )
+        both_roots = (
+            rf"(x-{center})^2={radius**2}-\left(\frac{{{height}-y}}{{{scale}}}\right)^2"
+            rf"\Longrightarrow x={center}\pm\sqrt{{{radius**2}-"
+            rf"\left(\frac{{{height}-y}}{{{scale}}}\right)^2}}"
+        )
+        selected = (
+            rf"x\le{center}\Longrightarrow"
+            rf"x={center}-\sqrt{{{radius**2}-\left(\frac{{{height}-y}}{{{scale}}}\right)^2}}"
+        )
+        identity = rf"f^{{-1}}(f(x))={center}-|x-{center}|=x\quad(x\in D_f)"
+        branch_rule = {
+            "title": "Select the left branch",
+            "latex": rf"x\in[{center - radius},{center}]\Longrightarrow x-{center}\le0",
+            "explanation": (
+                "The input is at or to the left of the circle's center, so "
+                "choose the negative root."
+            ),
+        }
+    return [
+        {
+            "say": "Read the shifted arc and its stated interval.",
+            "latex": rf"f(x)={original},\quad D_f={source}",
+            "visual": _extended_plot(version, params, include_inverse=False),
+        },
+        {
+            "say": "Find the range from the square-root bounds.",
+            "latex": (
+                rf"0\le{scale}\sqrt{{{radius**2}-(x-{center})^2}}"
+                rf"\le{scale * radius}\Longrightarrow R_f=[{lower},{upper}]"
+            ),
+            "rules": [range_rule],
+        },
+        {
+            "say": "Isolate the radical and keep its sign condition.",
+            "latex": isolate,
+            "rules": [
+                {
+                    "title": "Square-root condition",
+                    "latex": rf"{height}-y\ge0\Longrightarrow y\le{height}",
+                    "explanation": (
+                        "A square root is nonnegative. This condition is required before squaring."
+                    ),
+                }
+            ],
+        },
+        {
+            "say": "Square and solve for both possible inputs.",
+            "latex": both_roots,
+            "rules": [
+                {
+                    "title": "Check after squaring",
+                    "latex": r"z^2=t\Longrightarrow z=\pm\sqrt{t}",
+                    "explanation": (
+                        "Squaring gives two algebraic roots. Only one lies on the stated interval."
+                    ),
+                }
+            ],
+        },
+        {
+            "say": "Choose the root on the original interval.",
+            "latex": selected,
+            "rules": [branch_rule],
+            "visual": _extended_plot(version, params, include_inverse=True),
+        },
+        {
+            "say": "Swap input and output to write the inverse.",
+            "latex": rf"f^{{-1}}(x)={inverse}",
+        },
+        {
+            "say": "Read the inverse domain and range.",
+            "latex": rf"D_{{f^{{-1}}}}=R_f=[{lower},{upper}],\quad R_{{f^{{-1}}}}=D_f={source}",
+            "visual": _extended_domain_line(version, params),
+        },
+        {
+            "say": "Check both inverse identities on their domains.",
+            "latex": rf"f(f^{{-1}}(x))=x\quad(x\in[{lower},{upper}]),\quad {identity}",
+            "rules": [
+                {
+                    "title": "Inverse identities",
+                    "latex": r"f(f^{-1}(y))=y\quad\text{and}\quad f^{-1}(f(x))=x",
+                    "explanation": (
+                        "The first follows by substitution. The branch condition "
+                        "gives the sign needed for the second."
+                    ),
+                }
+            ],
+        },
+    ]
+
+
 def inverse_semicircle_steps(record: dict[str, object]) -> list[dict[str, object]] | None:
     """Derive the full range, correct inverse branch and both identities."""
-    params = _params(record)
-    if params is None:
+    resolved = _resolve(record)
+    if resolved is None:
         return None
+    version, params = resolved
+    if version != VERSION:
+        return _extended_steps(version, params)
     a, b = params.a, params.b
     lower = b - a
     return [

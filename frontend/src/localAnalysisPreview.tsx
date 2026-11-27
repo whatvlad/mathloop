@@ -79,8 +79,7 @@ function LocalAnalysisProblem({ topic, choice }: { topic: PreviewTopic; choice: 
   const [visual, setVisual] = useState<VisualSpec | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const threeLevels = choice?.type === 'function-composition' || (choice?.type.endsWith('range') ?? false) || (choice?.type.startsWith('domain-') ?? false) || (choice?.type.startsWith('log-') ?? false) || (choice?.type.startsWith('exp-') ?? false);
-  const unifiedSingleLevel = choice?.type === 'inverse-quadratic' || choice?.type === 'inverse-semicircle' || choice?.type === 'trig-equations';
+  const threeLevels = choice?.type === 'function-composition' || choice?.type === 'trig-equations' || choice?.type === 'trig-square' || choice?.type === 'inverse-quadratic' || choice?.type === 'inverse-semicircle' || (choice?.type.endsWith('range') ?? false) || (choice?.type.startsWith('domain-') ?? false) || (choice?.type.startsWith('log-') ?? false) || (choice?.type.startsWith('exp-') ?? false);
   const normalizedTopicLevels = !choice && topic.levels.length >= 3
     ? [topic.levels[0], topic.levels[Math.ceil((topic.levels.length - 1) / 2)], topic.levels.at(-1)!]
     : null;
@@ -110,12 +109,12 @@ function LocalAnalysisProblem({ topic, choice }: { topic: PreviewTopic; choice: 
     <h1>{choice?.title ?? analysisGroups[0].items.find(item => item.topic === topic.slug)?.title}</h1>
     <p className="pl-small pl-muted">Choose a current practice level. Problems and answers are not saved.</p>
     <label className="pl-label">Difficulty <select className="pl-input" value={visibleLevel} disabled={busy} onChange={event => { const selected = Number(event.target.value) as Difficulty; setLevel(normalizedTopicLevels ? normalizedTopicLevels[selected - 1] : selected); setProblem(null); setSolution(null); setShownAnswer(null); setResult(null); }}>
-      {(threeLevels ? [1, 2, 3] as Difficulty[] : choice ? [choice.level] : normalizedTopicLevels ?? topic.levels).map((value, index) => <option value={normalizedTopicLevels ? index + 1 : value} key={value}>{threeLevels || unifiedSingleLevel ? ['Basic', 'Middle', 'Advanced'][value - 1] : normalizedTopicLevels ? ['Basic', 'Middle', 'Advanced'][index] : `${value} · ${difficultyLabel(topic.slug, value)}`}</option>)}
+      {(threeLevels ? [1, 2, 3] as Difficulty[] : choice ? [choice.level] : normalizedTopicLevels ?? topic.levels).map((value, index) => <option value={normalizedTopicLevels ? index + 1 : value} key={value}>{threeLevels ? ['Basic', 'Middle', 'Advanced'][value - 1] : normalizedTopicLevels ? ['Basic', 'Middle', 'Advanced'][index] : `${value} · ${difficultyLabel(topic.slug, value)}`}</option>)}
     </select></label>
     {choice && !threeLevels && <p className="pl-small pl-muted">One difficulty is currently available for this exercise.</p>}
     {error && <p role="alert">{error}</p>}
     {!problem && <button type="button" className="pl-btn pl-btn--secondary" disabled={busy} onClick={() => void run(next)}>Generate problem</button>}
-    {problem && <ProblemCard topic={problem.topic} difficulty={problemLevel ?? problem.level} difficultyScale={threeLevels || unifiedSingleLevel || normalizedTopicLevels ? 3 : 5} problemLatex={problem.statement} wrapStatement
+    {problem && <ProblemCard topic={problem.topic} difficulty={problemLevel ?? problem.level} difficultyScale={threeLevels || normalizedTopicLevels ? 3 : 5} problemLatex={problem.statement} wrapStatement
       answerInput={problem.answerInput} selfReview={problem.selfReview} promptVisual={problem.promptVisual} statementVisual={problem.statementVisual}
       answer={answer} onAnswerChange={value => { setAnswer(value); setResult(null); }} result={result} busy={busy}
       onCheck={() => void run(async () => {

@@ -96,6 +96,38 @@ def evaluate(template: str, p: ElementaryParams) -> Built:
         angle = b * x
         cosine = bool(v % 2)
         fourth = template.endswith("fourth")
+        if template == "trig-linearization-mixed-square":
+            expression = a * sp.sin(angle) ** 2 + c * sp.cos(angle) ** 2
+            expected = sp.Rational(a + c, 2) + sp.Rational(c - a, 2) * sp.cos(2 * angle)
+            return finish(
+                rf"Express \({tex(expression)}\) as a linear combination "
+                "of cosines of multiple angles and a constant, with no powers of sine or cosine.",
+                FourierAnswer(expected, (("x", "real"),), (2 * b,)),
+                r"\sin^2u=\frac{1-\cos2u}{2},\quad\cos^2u=\frac{1+\cos2u}{2}.",
+                rf"{tex(expression)}="
+                rf"\frac{{{a}}}{{2}}(1-\cos2u)+\frac{{{c}}}{{2}}(1+\cos2u)"
+                rf"=\frac{{{a + c}}}{{2}}+\frac{{{c - a}}}{{2}}\cos(2u).",
+            )
+        if template == "trig-linearization-product-square":
+            expression = (
+                a * sp.sin(angle) ** 2
+                + c * sp.cos(angle) ** 2
+                + b * sp.sin(angle) ** 2 * sp.cos(angle) ** 2
+            )
+            expected = (
+                sp.Rational(4 * a + 4 * c + b, 8)
+                + sp.Rational(c - a, 2) * sp.cos(2 * angle)
+                - sp.Rational(b, 8) * sp.cos(4 * angle)
+            )
+            return finish(
+                rf"Express \({tex(expression)}\) as a linear combination "
+                "of cosines of multiple angles and a constant, with no powers of sine or cosine.",
+                FourierAnswer(expected, (("x", "real"),), (2 * b, 4 * b)),
+                r"\sin^2u=\frac{1-\cos2u}{2},\quad\cos^2u=\frac{1+\cos2u}{2},"
+                r"\quad\sin^2u\cos^2u=\frac{1-\cos4u}{8}.",
+                rf"{tex(expression)}=\frac{{{4 * a + 4 * c + b}}}{{8}}"
+                rf"+\frac{{{c - a}}}{{2}}\cos(2u)-\frac{{{b}}}{{8}}\cos(4u).",
+            )
         power = 4 if fourth else 2
         trig = sp.cos(angle) if cosine else sp.sin(angle)
         sign = 1 if cosine else -1
@@ -185,7 +217,8 @@ def evaluate(template: str, p: ElementaryParams) -> Built:
             "using arccot with range (0,pi).",
             FormulaAnswer(expected),
             r"\operatorname{arccot}t=\pi/2-\arctan t.",
-            rf"\arctan({tex(value)})={tex(atan)},\quad\operatorname{{arccot}}({tex(value)})={tex(acot)}.",
+            rf"\arctan({tex(value)})={tex(atan)},\quad"
+            rf"\operatorname{{arccot}}({tex(value)})={tex(acot)}.",
         )
     if template == "trig-equation-cos-mixed":
         first, second = 4 * pi / (9 * b), 4 * pi / (7 * b)

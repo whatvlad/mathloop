@@ -159,6 +159,59 @@ def test_all_parameter_pairs_match_attained_range_and_both_inverse_identities():
             assert sp.simplify(inverse_value - x_value) == 0
 
 
+@pytest.mark.parametrize(
+    ("version", "template", "level"),
+    [
+        (
+            "elementary-inverse-semicircle-shifted-right-branch-v1",
+            "inverse-semicircle-shifted-right-branch",
+            3,
+        ),
+        (
+            "elementary-inverse-semicircle-scaled-left-branch-v1",
+            "inverse-semicircle-scaled-left-branch",
+            4,
+        ),
+    ],
+)
+def test_new_semicircle_inverse_families_preserve_branches_and_exact_sets(version, template, level):
+    generator = engine._registry().get(version)
+    assert generator.template == template
+    assert generator.difficulty == level
+    x = sp.Symbol("x", real=True)
+    y = sp.Symbol("y", real=True)
+    for seed in range(12):
+        params = generator.draw(seed)
+        task = generator.build(params)
+        if template == "inverse-semicircle-shifted-right-branch":
+            original = params.c - sp.sqrt(params.a**2 - (x - params.b) ** 2)
+            inverse = params.b + sp.sqrt(params.a**2 - (params.c - y) ** 2)
+            inverse_domain = sp.Interval(params.c - params.a, params.c)
+            inverse_range = sp.Interval(params.b, params.b + params.a)
+        else:
+            scale = 2 + params.variant % 3
+            original = params.c - scale * sp.sqrt(params.a**2 - (x - params.b) ** 2)
+            inverse = params.b - sp.sqrt(params.a**2 - ((params.c - y) / scale) ** 2)
+            inverse_domain = sp.Interval(params.c - scale * params.a, params.c)
+            inverse_range = sp.Interval(params.b - params.a, params.b)
+        actual_inverse = task.answer.components[0].expected.subs(x, y)
+        assert sp.simplify(actual_inverse - inverse) == 0
+        assert task.answer.components[1].expected == inverse_domain
+        assert task.answer.components[2].expected == inverse_range
+        for y_value in (
+            inverse_domain.start,
+            sp.Rational(inverse_domain.start + inverse_domain.end, 2),
+            inverse_domain.end,
+        ):
+            inverse_value = actual_inverse.subs(y, y_value)
+            assert sp.simplify(original.subs(x, inverse_value) - y_value) == 0
+        steps = inverse_semicircle_steps(engine.render(task, engine._registry()).record)
+        assert steps is not None and len(steps) >= 6
+        assert any(step.get("rules") for step in steps)
+        assert any(step.get("visual", {}).get("layout") == "number-line" for step in steps)
+        assert prompt_visual(engine.render(task, engine._registry()).record)["paths"]
+
+
 def test_rejects_malformed_or_unrelated_records():
     assert inverse_semicircle_steps({"generator_version": "other", "code": "invalid"}) is None
     with pytest.raises(ValueError, match="Invalid inverse-semicircle problem record"):
