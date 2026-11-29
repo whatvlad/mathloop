@@ -57,6 +57,46 @@ not change or weaken its legal meaning.
 - Prefer clarity over mechanical compliance when strict wording would sound
   unnatural or change the mathematical meaning.
 
+## Solution presentation
+
+On 2026-11-16 the product owner confirmed the reviewed short-step solution
+appearance as the shared target for all MathLoop exercise solutions. Apply it
+incrementally, one topic and owned batch at a time. The Basic inverse-trig
+preview is a reference for the layout; it does not establish that other
+families already meet this standard.
+
+- Reveal the solution only after the learner requests it through the existing
+  authorized flow. Begin from the given expression or information and continue
+  in the actual order of the mathematical reasoning.
+- Use numbered, visually separated steps. Keep each description concise and each
+  step focused on one meaningful action. Include every significant calculation,
+  transformation, condition and relevant case needed to reach the result.
+- Put expressions on their own lines. Break long expressions at mathematically
+  meaningful points; when a formula cannot safely be broken, keep any horizontal
+  scrolling local to that formula rather than the whole page.
+- For a substantial rule or theorem, provide an expandable general formula and
+  a concise explanation when it helps the learner. Keep the main line readable
+  with details closed. Elementary arithmetic does not need a redundant panel.
+- Reuse existing components, typography and design tokens. Use color or other
+  emphasis to explain relationships, with labels or another non-color cue.
+  Give controls clear names and support keyboard use on mobile and desktop.
+- Show the given objects in the statement. Show new constructions with the
+  solution step that introduces them. Use labeled axes and useful interaction
+  for diagrams when the mathematics benefits from them.
+- For inequalities and domains, emphasize the set of allowed values and identify
+  included or excluded boundaries. Use a number line for one-dimensional sets
+  and an appropriate region or solid for higher-dimensional sets. A parabola
+  is one possible explanatory graph, not a requirement for every problem.
+- On a number line, a hatched band can emphasize the allowed intervals. Make
+  clear that the band marks x-values; distinguish excluded and included points
+  and show arrows when an interval continues beyond the visible window.
+
+Keep the presentation consistent while choosing the method, number of steps,
+rules and visuals needed for each actual problem. Do not trade completeness,
+correctness or accessibility for a fixed number of steps or an identical
+diagram. Preserve existing codes, history, answer privacy and other subjects
+when changing a solution.
+
 ## Development-time enforcement
 
 Content is checked during development, not while the application is running.

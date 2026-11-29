@@ -63,11 +63,14 @@ export interface Solid3dSpec {
 
 export interface Plot2dSpec {
   kind: 'plot2d'; version: 1;
+  layout?: 'number-line';
   title: string; description: string;
   x: Interval; y: Interval; xLabel: string; yLabel: string;
-  paths: { label: string; points: (readonly [number, number])[]; closed: boolean; arrow: boolean }[];
-  points: { label: string; x: number; y: number; included: boolean }[];
+  paths: { label: string; points: (readonly [number, number])[]; closed: boolean; arrow: boolean; tone?: PlotTone }[];
+  points: { label: string; x: number; y: number; included: boolean; tone?: PlotTone; labelOffset?: readonly [number, number] }[];
 }
+
+export type PlotTone = 'given' | 'given-secondary' | 'given-tertiary' | 'active' | 'domain';
 
 export interface ComplexPlaneSpec {
   kind: 'complex-plane'; version: 1;
@@ -188,9 +191,15 @@ const VALIDATORS: Record<string, (data: Record<string, unknown>) => VisualSpec> 
       return number;
     };
     const x = interval(data.x); const y = interval(data.y);
+    if (data.layout !== undefined && data.layout !== 'number-line') throw new Error('Bad plot layout');
     [...x, ...y].forEach(coordinate);
     const label = (value: unknown) => {
       if (typeof value !== 'string' || value.length > 120 || !/^[A-Za-z0-9 .,():/+=-]+$/.test(value)) throw new Error('Bad diagram label');
+      return value;
+    };
+    const tone = (value: unknown): PlotTone | undefined => {
+      if (value === undefined) return undefined;
+      if (value !== 'given' && value !== 'given-secondary' && value !== 'given-tertiary' && value !== 'active' && value !== 'domain') throw new Error('Bad plot tone');
       return value;
     };
     if (!Array.isArray(data.paths) || data.paths.length > 8 || !Array.isArray(data.points) || data.points.length > 32) throw new Error('Bad geometry');
@@ -201,15 +210,25 @@ const VALIDATORS: Record<string, (data: Record<string, unknown>) => VisualSpec> 
         if (!Array.isArray(value) || value.length !== 2) throw new Error('Bad coordinate');
         return [coordinate(value[0]), coordinate(value[1])] as const;
       });
-      return { label: label(path.label), points, closed: path.closed, arrow: path.arrow };
+      const layerTone = tone(path.tone);
+      return { label: label(path.label), points, closed: path.closed, arrow: path.arrow, ...(layerTone ? { tone: layerTone } : {}) };
     });
     if (paths.reduce((sum, path) => sum + path.points.length, 0) > 192 || (!paths.length && !data.points.length)) throw new Error('Unbounded geometry');
     const points = data.points.map(value => {
       const point = record(value); const px = coordinate(point.x); const py = coordinate(point.y);
       if (px < x[0] || px > x[1] || py < y[0] || py > y[1] || typeof point.included !== 'boolean') throw new Error('Bad marked point');
-      return { label: label(point.label), x: px, y: py, included: point.included };
+      const pointTone = tone(point.tone);
+      let labelOffset: readonly [number, number] | undefined;
+      if (point.labelOffset !== undefined) {
+        if (!Array.isArray(point.labelOffset) || point.labelOffset.length !== 2) throw new Error('Bad label offset');
+        const dx = coordinate(point.labelOffset[0]); const dy = coordinate(point.labelOffset[1]);
+        if (Math.abs(dx) > 120 || Math.abs(dy) > 120) throw new Error('Bad label offset');
+        labelOffset = [dx, dy];
+      }
+      return { label: label(point.label), x: px, y: py, included: point.included, ...(pointTone ? { tone: pointTone } : {}), ...(labelOffset ? { labelOffset } : {}) };
     });
-    return { kind: 'plot2d', version: 1, title: label(data.title), description: label(data.description), x, y,
+    if (data.layout === 'number-line' && (!(y[0] < 0 && y[1] > 0) || paths.some(path => path.points.some(point => point[1] !== 0)) || points.some(point => point.y !== 0))) throw new Error('Bad number line');
+    return { kind: 'plot2d', version: 1, ...(data.layout === 'number-line' ? { layout: 'number-line' as const } : {}), title: label(data.title), description: label(data.description), x, y,
       xLabel: label(data.xLabel), yLabel: label(data.yLabel), paths, points };
   },
   definite(data) {

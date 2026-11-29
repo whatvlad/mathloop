@@ -115,7 +115,7 @@ body{--keyboard-background:var(--surface);--keyboard-border:var(--line);--keyboa
 .pl-expr .katex{font-size:1em}
 .pl-expr .katex-display{width:max-content;min-width:100%}
 .pl-geometry-statement{font-size:18px;line-height:1.75;overflow-wrap:break-word}
-.pl-geometry-given{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;margin:0 .15em}
+.pl-geometry-given{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.3em .1em;vertical-align:middle;margin:0 .15em}
 .pl-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
 
 /* result banners */
