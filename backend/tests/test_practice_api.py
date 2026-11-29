@@ -235,6 +235,17 @@ def pin_version(monkeypatch: pytest.MonkeyPatch, version: str | None) -> None:
     monkeypatch.setattr(engine, "pool", engine_pool)
 
 
+def pin_generator(monkeypatch: pytest.MonkeyPatch, *versions: str) -> None:
+    """Pin exact generator versions: shared cells also hold the Analysis families (#232)."""
+
+    from app.engine.catalogue import pool
+
+    def engine_pool(topic: str, level: int):
+        return tuple(p for p in pool(topic, level) if p.generator_version in versions)
+
+    monkeypatch.setattr(engine, "pool", engine_pool)
+
+
 def key() -> dict[str, str]:
     return {"Idempotency-Key": str(uuid4())}
 
@@ -710,30 +721,27 @@ def test_higher_levels_persist_their_family_record_and_check_answers(
     level: int,
     version: str,
 ) -> None:
-    pin_version(monkeypatch, version)
+    expected = {
+        "basic-v1": "practice-basic-v1",
+        "double-v1": "practice-double-v1",
+        "derivatives-v1": "practice-derivative-v1",
+        "partial-v1": "practice-partial-v1",
+        "substitution-v2": "practice-substitution-v1",
+        "parts-v1": "practice-parts-v1",
+        "rational-v1": "practice-rational-v1",
+        "trigonometric-v1": "practice-trigonometric-v1",
+        "definite-v1": "practice-parts-definite-v1"
+        if topic == "integration-by-parts"
+        else "practice-rational-definite-v1",
+    }.get(version, version)
+    pin_generator(monkeypatch, expected)
     problem = generate(client, topic, level)
     assert (problem["topic"], problem["difficulty"]) == (topic, level)
     assert rows(
         url,
         "select generator_version from private.problem_solutions where problem_id = %s",
         problem["id"],
-    ) == [
-        (
-            {
-                "basic-v1": "practice-basic-v1",
-                "double-v1": "practice-double-v1",
-                "derivatives-v1": "practice-derivative-v1",
-                "partial-v1": "practice-partial-v1",
-                "substitution-v2": "practice-substitution-v1",
-                "parts-v1": "practice-parts-v1",
-                "rational-v1": "practice-rational-v1",
-                "trigonometric-v1": "practice-trigonometric-v1",
-                "definite-v1": "practice-parts-definite-v1"
-                if topic == "integration-by-parts"
-                else "practice-rational-definite-v1",
-            }.get(version, version),
-        )
-    ]
+    ) == [(expected,)]
     response = attempt(client, problem["id"], answer_of(url, problem["id"]))
     assert response.status_code == 201, response.text
     assert response.json()["attempt"]["result"] == "correct"
@@ -838,7 +846,10 @@ def test_constant_flag_only_on_incorrect_attempts(url: str, users: Users) -> Non
 # Reveals
 
 
-def test_reveals_set_flags_return_payload_and_are_idempotent(client: TestClient, url: str) -> None:
+def test_reveals_set_flags_return_payload_and_are_idempotent(
+    client: TestClient, url: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pin_generator(monkeypatch, "practice-basic-v1")
     problem = generate(client)
     answer = client.post(f"/problems/{problem['id']}/reveal-answer")
     assert answer.status_code == 200 and answer.json()["answerLatex"].endswith("+ C")
@@ -914,6 +925,13 @@ def test_definite_topic_saves_definite_problems_under_its_own_topic(
     client: TestClient, url: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """#128: the topic offers only bounded integrals, checked and revealed as numbers."""
+    pin_generator(
+        monkeypatch,
+        "practice-basic-definite-v1",
+        "practice-parts-definite-v1",
+        "practice-rational-definite-v1",
+        "practice-trigonometric-definite-v1",
+    )
     problem = generate(client, "definite-integrals", 2)
     assert problem["topic"] == "definite-integrals"
     assert r"\int_{" in problem["problemLatex"]
