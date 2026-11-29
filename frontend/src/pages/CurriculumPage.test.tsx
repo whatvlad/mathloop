@@ -14,6 +14,37 @@ it('includes every numbered PDF exercise exactly once and keeps inverse methods 
   expect(inverse?.pdfExercises).toEqual([20, 21]);
 });
 
+it('groups the first Analysis topic like Algebra while preserving existing routes', async () => {
+  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  const element = document.createElement('div');
+  document.body.append(element);
+  const root = createRoot(element);
+  await act(async () => root.render(<CurriculumPage guest />));
+  const analysis = [...element.querySelectorAll('button')].find(button => button.textContent === 'Mathematical Analysis')!;
+  await act(async () => analysis.click());
+
+  const group = [...element.querySelectorAll('details')].find(item =>
+    item.querySelector(':scope > summary')?.textContent === 'Functions, logic and elementary transformations',
+  );
+  expect(group).toBeDefined();
+  const links = [...group!.querySelectorAll('a')].map(link => link.getAttribute('href'));
+  expect(links).toEqual([
+    '/dashboard?area=mathematical-analysis&topic=logic-and-propositions',
+    '/dashboard?area=mathematical-analysis&topic=functions-and-sequences',
+    '/dashboard?area=mathematical-analysis&topic=exponential-and-logarithmic',
+    '/dashboard?area=mathematical-analysis&topic=trigonometric-functions',
+  ]);
+  expect(group!.textContent).toContain('Combined practice');
+  expect(element.querySelectorAll('a[href="/dashboard?area=mathematical-analysis&topic=functions-and-sequences"]')).toHaveLength(1);
+  expect(element.textContent).toContain('Analysis I: limits and differential calculus');
+  expect(element.textContent).not.toContain('Analysis I: functions, sequences and limits');
+  for (const topic of ['limits-and-continuity', 'basic-integrals', 'triple-integrals']) {
+    expect(element.querySelector(`a[href="/dashboard?area=mathematical-analysis&topic=${topic}"]`)).not.toBeNull();
+  }
+  await act(async () => root.unmount());
+  element.remove();
+});
+
 it('shows both areas, descriptions, subtypes and an inactive placeholder', async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   const element = document.createElement('div');

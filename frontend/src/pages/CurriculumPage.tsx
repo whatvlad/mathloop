@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { algebraSections, analysisSections, probabilitySections } from '../data/curriculum';
+import { analysisSections, probabilitySections } from '../data/curriculum';
 import { algebraGroups } from '../data/algebraGroups';
+import { analysisGroups } from '../data/analysisGroups';
 import { Link } from '../router';
 
 const PRACTICE: Record<string, { topic: string; scope: string }> = {
@@ -70,7 +71,8 @@ const PRACTICE: Record<string, { topic: string; scope: string }> = {
 
 export function CurriculumPage({ guest = false }: { guest?: boolean }) {
   const [area, setArea] = useState<'algebra' | 'analysis' | 'probability'>('algebra');
-  const sections = area === 'algebra' ? algebraSections : area === 'analysis' ? analysisSections : probabilitySections;
+  const sections = area === 'analysis' ? analysisSections : probabilitySections;
+  const groups = area === 'algebra' ? algebraGroups : analysisGroups;
   const practiceArea = area === 'algebra' ? 'algebra' : area === 'analysis' ? 'mathematical-analysis' : 'probability-statistics';
 
   return (
@@ -84,21 +86,26 @@ export function CurriculumPage({ guest = false }: { guest?: boolean }) {
         <button type="button" className="pl-chip" aria-pressed={area === 'probability'} onClick={() => setArea('probability')}>Probability and Statistics</button>
       </div>
       <div className="pl-stack pl-gap-4 pl-mt-4">
-        {area === 'algebra' ? algebraGroups.map(group => (
+        {area !== 'probability' && groups.map(group => (
           <details className="pl-card" key={group.title}>
             <summary className="pl-h-lg">{group.title}</summary>
             <ul>
               {group.items.map(item => <li key={item.title}>
-                {item.topic ? <Link to={`/dashboard?area=algebra&topic=${item.topic}${item.section ? `&section=${item.section}` : ''}`}>{item.title}</Link> : item.title}
+                {item.topic ? <Link to={`/dashboard?area=${practiceArea}&topic=${item.topic}${item.section ? `&section=${item.section}` : ''}`}>{item.title}</Link> : item.title}
                 <span className="pl-small pl-muted"> — {item.topic ? item.note ?? 'Available' : 'Coming soon'}</span>
               </li>)}
             </ul>
           </details>
-        )) : sections.map(section => (
-          <details className="pl-card" key={section.name}>
-            <summary className="pl-h-lg">{section.name} <span className="pl-small pl-muted">— {section.types.some(type => PRACTICE[type.name]) ? 'Selected problems available' : 'Coming soon'}</span></summary>
+        ))}
+        {area !== 'algebra' && sections.map(section => {
+          const types = area === 'analysis' ? section.types.filter(type => type.name !== 'Functions and sequences') : section.types;
+          if (types.length === 0) return null;
+          const heading = area === 'analysis' && section.name === 'Analysis I: functions, sequences and limits'
+            ? 'Analysis I: limits and differential calculus' : section.name;
+          return <details className="pl-card" key={section.name}>
+            <summary className="pl-h-lg">{heading} <span className="pl-small pl-muted">— {types.some(type => PRACTICE[type.name]) ? 'Selected problems available' : 'Coming soon'}</span></summary>
             <div className="pl-stack pl-gap-3 pl-mt-4">
-              {section.types.map(type => (
+              {types.map(type => (
                 <details className="pl-card" key={type.name}>
                   <summary className="pl-h-md">{type.name} <span className="pl-small pl-muted">— {PRACTICE[type.name] ? 'Selected problems available · Coming soon' : 'Coming soon'}</span></summary>
                   <p className="pl-muted">{type.description}</p>
@@ -108,7 +115,7 @@ export function CurriculumPage({ guest = false }: { guest?: boolean }) {
               ))}
             </div>
           </details>
-        ))}
+        })}
       </div>
     </main>
   );
