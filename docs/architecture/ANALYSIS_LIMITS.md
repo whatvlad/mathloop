@@ -185,5 +185,6 @@ separately from the residual curve.
 
 Every computational reference of #236 now names at least one verified version
 in the source index (120 references, no pending computational components).
-Learner proof and sketch components stay deferred to #244. Hosted CI, the
-deployment and the live check of the parent Issue are still to be done.
+Learner proof and sketch components stay deferred to #244. The parent Issue
+was closed on 2026-11-30 after #320: verified locally in WSL (owner decision
+instead of hosted Actions), deployed from `fc1d204` and checked live.
