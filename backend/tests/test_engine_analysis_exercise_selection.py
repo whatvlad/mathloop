@@ -35,7 +35,7 @@ client = TestClient(preview.app)
 
 
 def test_every_preview_type_and_level_is_offered_in_order() -> None:
-    assert len(OFFERED) == 27 * 3
+    assert len(OFFERED) == sum(len(exercises) for exercises in EXERCISES.values()) * 3
     assert sorted(exercise for exercises in EXERCISES.values() for exercise in exercises) == sorted(
         preview.Generate.model_fields["exerciseType"].annotation.__args__[0].__args__
     )
@@ -238,7 +238,43 @@ def test_topics_listing_is_in_preview_order() -> None:
         {"slug": "trig-square", "levels": [1, 2, 3]},
     ]
     assert len(analysis_exercises.offered("functions-and-sequences")) == 20
+    assert analysis_exercises.offered("limits-and-continuity") == [
+        {"slug": "limit-finite-point", "levels": [1, 2, 3]},
+    ]
     assert analysis_exercises.offered("vectors") == []
+
+
+def test_finite_point_limit_type_has_three_registered_levels() -> None:
+    versions = {
+        level: analysis_exercises.versions("limits-and-continuity", "limit-finite-point", level)
+        for level in (1, 2, 3)
+    }
+    assert versions == {
+        1: ("analysis1-limits-finite-heine-limit-v1",),
+        2: ("analysis1-limits-rational-cancellation-v1",),
+        3: ("analysis1-limits-radical-cancellation-v1",),
+    }
+    for _level, choices in versions.items():
+        assert len(choices) == 1
+        generator = practice._registry().get(choices[0])
+        task = generator.build(generator.draw(0))
+        assert task.generator_version == choices[0]
+        assert task.steps
+
+
+def test_finite_point_limit_preview_reveals_its_solution(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(preview.engine, "problem_projection", lambda record: {})
+    response = client.post(
+        "/analysis-preview/problems",
+        json={"topic": "limits-and-continuity", "level": 2, "exerciseType": "limit-finite-point"},
+    )
+    assert response.status_code == 200
+    problem = response.json()
+    assert problem["topic"] == "limits-and-continuity"
+    assert problem["level"] == 2
+    solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution", json={})
+    assert solution.status_code == 200
+    assert len(solution.json()["steps"]) >= 2
 
 
 def _code(version: str) -> str:

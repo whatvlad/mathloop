@@ -164,6 +164,14 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             3: ("elementary-trig-linearization-product-square-v1",),
         },
     },
+    # Section 03: Function limits (matrix order).
+    "limits-and-continuity": {
+        "limit-finite-point": {
+            1: ("analysis1-limits-finite-heine-limit-v1",),
+            2: ("analysis1-limits-rational-cancellation-v1",),
+            3: ("analysis1-limits-radical-cancellation-v1",),
+        },
+    },
 }
 
 # Reserved prepared problems per (topic, level, version); see catalogue.exercise_seed.

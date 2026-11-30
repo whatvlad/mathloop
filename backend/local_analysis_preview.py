@@ -172,6 +172,7 @@ from app.engine.generators.analysis_trig_equation_levels import (
     VERSION as TRIG_EQUATION_VERSION,
 )
 from app.engine.rendering import Issued, render
+from app.engine.topics import analysis_exercises
 from app.engine.topics.catalogue import topics
 
 TOPICS = (
@@ -179,7 +180,9 @@ TOPICS = (
     "functions-and-sequences",
     "exponential-and-logarithmic",
     "trigonometric-functions",
+    "limits-and-continuity",
 )
+LIMIT_EXERCISES = frozenset({"limit-finite-point"})
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 _lock = Lock()
 _check_slot = BoundedSemaphore(1)
@@ -195,6 +198,7 @@ class Generate(BaseModel):
         "functions-and-sequences",
         "exponential-and-logarithmic",
         "trigonometric-functions",
+        "limits-and-continuity",
     ]
     level: int = Field(ge=1, le=5)
     exerciseType: (
@@ -226,6 +230,7 @@ class Generate(BaseModel):
             "domain-quadratic-rational",
             "domain-mixed",
             "domain-piecewise",
+            "limit-finite-point",
         ]
         | None
     ) = None
@@ -512,6 +517,12 @@ def generate(body: Generate) -> dict[str, object]:
                 body.level,
                 secrets.choice(versions[body.level]),
             )
+        elif body.exerciseType in LIMIT_EXERCISES:
+            versions = analysis_exercises.versions(body.topic, body.exerciseType, body.level)
+            if not versions:
+                raise HTTPException(422, "unavailable_exercise_type")
+            topic_slug, level = body.topic, body.level
+            version = versions[secrets.randbelow(len(versions))]
         else:
             raise HTTPException(422, "unavailable_exercise_type")
         if (body.topic, body.level) != (topic_slug, level):

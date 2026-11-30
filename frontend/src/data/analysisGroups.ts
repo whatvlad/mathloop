@@ -8,6 +8,9 @@ export const analysisGroups: AlgebraGroup[] = [
     { title: 'Exponential and logarithmic equations', topic: 'exponential-and-logarithmic', note: 'Chosen exercise types' },
     { title: 'Trigonometric functions and equations', topic: 'trigonometric-functions', note: 'Chosen exercise types' },
   ] },
+  { title: 'Limits and continuity', items: [
+    { title: 'Function limits', topic: 'limits-and-continuity', note: 'Chosen exercise types' },
+  ] },
 ];
 
 export const ANALYSIS_AREA = 'mathematical-analysis';

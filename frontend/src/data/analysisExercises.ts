@@ -33,6 +33,7 @@ export const ANALYSIS_EXERCISES = [
   { slug: 'log-inequalities', topic: 'exponential-and-logarithmic', title: 'Logarithmic inequalities' },
   { slug: 'trig-equations', topic: 'trigonometric-functions', title: 'Trigonometric equations' },
   { slug: 'trig-square', topic: 'trigonometric-functions', title: 'Sine and cosine squares' },
+  { slug: 'limit-finite-point', topic: 'limits-and-continuity', title: 'Limit at a finite point' },
 ] as const;
 
 export type AnalysisExercise = (typeof ANALYSIS_EXERCISES)[number];

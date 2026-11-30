@@ -21,7 +21,7 @@ import type { Plot2dSpec, VisualSpec } from './visual/spec';
 import { startTheme } from './theme';
 
 type PreviewTopic = { slug: string; levels: Difficulty[] };
-type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise'; title: string };
+type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise' | 'limit-finite-point'; title: string };
 const EXERCISES: ExerciseChoice[] = [
   { topic: 'functions-and-sequences', level: 1, type: 'function-composition', title: 'Function composition' },
   { topic: 'functions-and-sequences', level: 1, type: 'function-range', title: 'Range of a function' },
@@ -50,6 +50,7 @@ const EXERCISES: ExerciseChoice[] = [
   { topic: 'functions-and-sequences', level: 1, type: 'domain-log-ratio', title: 'Logarithm of a fraction' },
   { topic: 'trigonometric-functions', level: 1, type: 'trig-equations', title: 'Trigonometric equations' },
   { topic: 'trigonometric-functions', level: 2, type: 'trig-square', title: 'Sine and cosine squares' },
+  { topic: 'limits-and-continuity', level: 1, type: 'limit-finite-point', title: 'Limit at a finite point' },
 ];
 type PreviewProblem = {
   id: string; topic: string; level: Difficulty; statement: string;
@@ -74,7 +75,7 @@ function LocalAnalysisProblem({ topic, choice }: { topic: PreviewTopic; choice: 
   const [visual, setVisual] = useState<VisualSpec | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const threeLevels = choice?.type === 'function-composition' || choice?.type === 'trig-equations' || choice?.type === 'trig-square' || choice?.type === 'inverse-quadratic' || choice?.type === 'inverse-semicircle' || (choice?.type.endsWith('range') ?? false) || (choice?.type.startsWith('domain-') ?? false) || (choice?.type.startsWith('log-') ?? false) || (choice?.type.startsWith('exp-') ?? false);
+  const threeLevels = choice?.type === 'function-composition' || choice?.type === 'trig-equations' || choice?.type === 'trig-square' || choice?.type === 'inverse-quadratic' || choice?.type === 'inverse-semicircle' || (choice?.type.endsWith('range') ?? false) || (choice?.type.startsWith('domain-') ?? false) || (choice?.type.startsWith('log-') ?? false) || (choice?.type.startsWith('exp-') ?? false) || (choice?.type.startsWith('limit-') ?? false);
   const normalizedTopicLevels = !choice && topic.levels.length >= 3
     ? [topic.levels[0], topic.levels[Math.ceil((topic.levels.length - 1) / 2)], topic.levels.at(-1)!]
     : null;
