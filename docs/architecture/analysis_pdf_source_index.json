@@ -33406,7 +33406,7 @@
         "analysis1-limits-horizontal-asymptote-v1",
         "analysis1-limits-infinitesimal-log-v1"
       ],
-      "verification_scope": "local bounded mathematics, replay and Linux worker checks; hosted CI, deployment and live checks remain pending"
+      "verification_scope": "local bounded mathematics, replay and Linux worker checks; verified locally in WSL, deployed from fc1d204 and checked live (#320, 2026-11-30)"
     },
     "237": {
       "status": "computational-delivery-complete",
@@ -33548,7 +33548,7 @@
       ],
       "source_references": 137,
       "computational_components": 137,
-      "verification_scope": "local bounded mathematics, replay and Linux worker checks; hosted CI, deployment and live checks remain pending",
+      "verification_scope": "local bounded mathematics, replay and Linux worker checks; verified locally in WSL, deployed from fc1d204 and checked live (#320, 2026-11-30)",
       "pending_source_references": [],
       "deferred_source_references": {
         "AM1/exam/distinction/single/3": "Open construction: infinitely many polynomials have a strict local minimum only at -1, a strict local maximum only at 2 and an inflection only at 0, so an exact answer contract cannot check a free construction. The computational part of the family (lowest-degree polynomial from extremum and inflection data) is delivered by AM1/51 (polynomial-extrema, polynomial-inflection); a property-checking answer needs its own contract and is left to the proof/construction stage #244."
@@ -33927,7 +33927,7 @@
       ],
       "source_references": 159,
       "computational_components": 161,
-      "verification_scope": "local mathematical, replay, privacy, worksheet preparation and worker checks; hosted CI, merge and deployment remain pending",
+      "verification_scope": "local mathematical, replay, privacy, worksheet preparation and worker checks; verified locally in WSL, deployed from fc1d204 and checked live (#320, 2026-11-30)",
       "pending_source_references": []
     },
     "271": {
@@ -34172,7 +34172,7 @@
       ],
       "source_references": 88,
       "computational_components": 88,
-      "verification_scope": "local mathematical, replay, privacy, worksheet and worker checks; hosted CI, merge and deployment remain pending",
+      "verification_scope": "local mathematical, replay, privacy, worksheet and worker checks; verified locally in WSL, deployed from fc1d204 and checked live (#320, 2026-11-30)",
       "pending_source_references": []
     },
     "277": {

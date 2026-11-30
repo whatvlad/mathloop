@@ -235,6 +235,17 @@ def pin_version(monkeypatch: pytest.MonkeyPatch, version: str | None) -> None:
     monkeypatch.setattr(engine, "pool", engine_pool)
 
 
+def pin_generator(monkeypatch: pytest.MonkeyPatch, *versions: str) -> None:
+    """Pin exact generator versions: shared cells also hold the Analysis families (#232)."""
+
+    from app.engine.catalogue import pool
+
+    def engine_pool(topic: str, level: int):
+        return tuple(p for p in pool(topic, level) if p.generator_version in versions)
+
+    monkeypatch.setattr(engine, "pool", engine_pool)
+
+
 def key() -> dict[str, str]:
     return {"Idempotency-Key": str(uuid4())}
 
@@ -294,8 +305,9 @@ def test_matrix_settings_are_applied_to_saved_problem(client: TestClient, url: s
 
 
 def test_generation_persists_public_problem_and_private_solution_atomically(
-    client: TestClient, users: Users, url: str
+    client: TestClient, users: Users, url: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    pin_generator(monkeypatch, "practice-basic-v1")
     problem = generate(client)
     assert set(problem) == {
         "id",
@@ -527,7 +539,12 @@ def answer_of(url: str, problem_id: str, *, wrong: bool = False) -> str:
     def scalar(value: Any) -> str:
         return str(value).replace("**", "^").replace("E", "e")
 
-    if str(data["generator_version"]).startswith(("analysis1-limits-", "analysis1-derivatives-")):
+    from app.engine.generators.analysis_limits import generators as limit_generators
+
+    # Every analysis_limits family (limits, derivatives, integrals and the Analysis 2
+    # series, improper, multivariable, ODE and Laplace families) shares one answer
+    # source: `e` for Euler's number, `inf` for infinite limits, limits in tuples.
+    if data["generator_version"] in {g.version for g in limit_generators()}:
         from test_engine_analysis_limits import different_source
         from test_engine_analysis_limits import source as limit_source
 
@@ -627,8 +644,18 @@ def test_algebraic_expressions_practice_saves_checks_and_reveals(
     ],
 )
 def test_linear_algebra_practice_saves_checks_and_reveals(
-    client: TestClient, url: str, topic: str, level: int
+    client: TestClient, url: str, monkeypatch: pytest.MonkeyPatch, topic: str, level: int
 ) -> None:
+    from app.engine.generators.self_review import generators as self_reviews
+
+    # Self-review records are never auto-checked ("inconclusive"), so leave them out here.
+    reviews = {g.version for g in self_reviews()}
+    pinned = engine.pool  # the client fixture's indefinite pin
+
+    def checkable_pool(topic: str, level: int):
+        return tuple(p for p in pinned(topic, level) if p.generator_version not in reviews)
+
+    monkeypatch.setattr(engine, "pool", checkable_pool)
     problem = generate(client, topic, level)
     wrong = attempt(client, problem["id"], answer_of(url, problem["id"], wrong=True))
     assert wrong.json()["attempt"]["result"] == "incorrect"
@@ -710,30 +737,27 @@ def test_higher_levels_persist_their_family_record_and_check_answers(
     level: int,
     version: str,
 ) -> None:
-    pin_version(monkeypatch, version)
+    expected = {
+        "basic-v1": "practice-basic-v1",
+        "double-v1": "practice-double-v1",
+        "derivatives-v1": "practice-derivative-v1",
+        "partial-v1": "practice-partial-v1",
+        "substitution-v2": "practice-substitution-v1",
+        "parts-v1": "practice-parts-v1",
+        "rational-v1": "practice-rational-v1",
+        "trigonometric-v1": "practice-trigonometric-v1",
+        "definite-v1": "practice-parts-definite-v1"
+        if topic == "integration-by-parts"
+        else "practice-rational-definite-v1",
+    }.get(version, version)
+    pin_generator(monkeypatch, expected)
     problem = generate(client, topic, level)
     assert (problem["topic"], problem["difficulty"]) == (topic, level)
     assert rows(
         url,
         "select generator_version from private.problem_solutions where problem_id = %s",
         problem["id"],
-    ) == [
-        (
-            {
-                "basic-v1": "practice-basic-v1",
-                "double-v1": "practice-double-v1",
-                "derivatives-v1": "practice-derivative-v1",
-                "partial-v1": "practice-partial-v1",
-                "substitution-v2": "practice-substitution-v1",
-                "parts-v1": "practice-parts-v1",
-                "rational-v1": "practice-rational-v1",
-                "trigonometric-v1": "practice-trigonometric-v1",
-                "definite-v1": "practice-parts-definite-v1"
-                if topic == "integration-by-parts"
-                else "practice-rational-definite-v1",
-            }.get(version, version),
-        )
-    ]
+    ) == [(expected,)]
     response = attempt(client, problem["id"], answer_of(url, problem["id"]))
     assert response.status_code == 201, response.text
     assert response.json()["attempt"]["result"] == "correct"
@@ -838,7 +862,10 @@ def test_constant_flag_only_on_incorrect_attempts(url: str, users: Users) -> Non
 # Reveals
 
 
-def test_reveals_set_flags_return_payload_and_are_idempotent(client: TestClient, url: str) -> None:
+def test_reveals_set_flags_return_payload_and_are_idempotent(
+    client: TestClient, url: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pin_generator(monkeypatch, "practice-basic-v1")
     problem = generate(client)
     answer = client.post(f"/problems/{problem['id']}/reveal-answer")
     assert answer.status_code == 200 and answer.json()["answerLatex"].endswith("+ C")
@@ -914,6 +941,13 @@ def test_definite_topic_saves_definite_problems_under_its_own_topic(
     client: TestClient, url: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """#128: the topic offers only bounded integrals, checked and revealed as numbers."""
+    pin_generator(
+        monkeypatch,
+        "practice-basic-definite-v1",
+        "practice-parts-definite-v1",
+        "practice-rational-definite-v1",
+        "practice-trigonometric-definite-v1",
+    )
     problem = generate(client, "definite-integrals", 2)
     assert problem["topic"] == "definite-integrals"
     assert r"\int_{" in problem["problemLatex"]

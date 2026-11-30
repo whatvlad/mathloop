@@ -6,14 +6,16 @@ from itertools import product
 import pytest
 import sympy as sp
 from engine_fixtures import PUBLISHED_TOPICS
+from test_engine_analysis_limits import source as limit_source
 
 from app.api import practice
 from app.engine import practice as engine
 from app.engine.answers._symbolic import X, components
 from app.engine.answers.antiderivative import AntiderivativeAnswer
 from app.engine.blocks.integral_forms.form import BOUNDS, METHODS, IntegralForm
+from app.engine.generators.analysis_limits import generators as limit_generators
 from app.engine.generators.integrals import IntegralGenerator, integral_generators
-from app.math_input import parse_math_input
+from app.math_input import parse_answer_input, parse_math_input
 from app.services import archive
 from app.services.math_worker import check_answer
 from app.visuals.spec import build_visual
@@ -28,11 +30,35 @@ MIGRATED = {
 }
 
 
+# Since #312 these cells also serve the Analysis 1 integral families, which share
+# one answer source (`e`, `inf`, tuples) and carry a plot2d visual or none.
+ANALYSIS_VERSIONS = frozenset(generator.version for generator in limit_generators())
+NATIVE_VERSIONS = frozenset(generator.version for generator in integral_generators())
+
+
 def answer_text(record: dict[str, object]) -> str:
     answer = engine.replay(record).answer
+    if record["generator_version"] in ANALYSIS_VERSIONS:
+        return limit_source(answer)
     value = answer.primitive if isinstance(answer, AntiderivativeAnswer) else answer.expected
     return str(value).replace("**", "^").replace("Abs", "abs").replace("E", "e") + (
         " + C" if isinstance(answer, AntiderivativeAnswer) else ""
+    )
+
+
+def parsed(record: dict[str, object], text: str):
+    contract = engine.input_contract(record)
+    if contract is None:
+        return parse_math_input(text)
+    return parse_answer_input(text, contract.kind, contract=contract)
+
+
+def native_record(slug: str, level: int) -> dict[str, object]:
+    """The cell's own #193 integral record, whatever the seeded pick is."""
+    return next(
+        record
+        for problem in engine.pool(slug, level)
+        if (record := problem.issued().record)["generator_version"] in NATIVE_VERSIONS
     )
 
 
@@ -84,11 +110,16 @@ def test_each_cell_checks_its_own_answer_and_builds_the_existing_visual(
     slug: str, level: int
 ) -> None:
     issued = engine.issue(slug, level, seed=193)
-    assert engine.check(issued.record, parse_math_input(answer_text(issued.record))) == "correct"
-    spec = build_visual(issued.record)
-    assert spec is not None and spec["kind"] in {"indefinite", "definite"}
-    if slug == "definite-integrals":
-        assert spec["kind"] == "definite"
+    native = native_record(slug, level)
+    for record in (issued.record, native) if native != issued.record else (native,):
+        assert engine.check(record, parsed(record, answer_text(record))) == "correct"
+        spec = build_visual(record)
+        if record["generator_version"] in ANALYSIS_VERSIONS:
+            assert spec is None or spec["kind"] == "plot2d"
+            continue
+        assert spec is not None and spec["kind"] in {"indefinite", "definite"}
+        if slug == "definite-integrals":
+            assert spec["kind"] == "definite"
 
 
 @pytest.mark.parametrize("family", ["basic", "substitution", "parts", "rational", "trigonometric"])
@@ -122,3 +153,5 @@ def test_malformed_parameters_are_refused(family: str, template: str) -> None:
 def test_each_migrated_cell_checks_inside_the_limited_worker(slug: str, level: int) -> None:
     issued = engine.issue(slug, level, seed=193)
     assert check_answer(answer_text(issued.record), issued.record).result == "correct"
+    native = native_record(slug, level)
+    assert check_answer(answer_text(native), native).result == "correct"

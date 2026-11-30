@@ -26,6 +26,7 @@ def gh(*args: str) -> str:
         ["gh", *args],  # noqa: S607
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
     if result.returncode != 0:

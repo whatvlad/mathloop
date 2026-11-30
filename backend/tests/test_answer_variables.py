@@ -333,10 +333,23 @@ def test_public_expression_checker_starts_under_the_limits() -> None:
     assert result.returncode == 0 and result.stdout.strip() == b"correct", result.stderr
 
 
+def polar_partial_record() -> dict[str, object]:
+    """A level-4 practice-partial-v1 record, whose grammar is r, theta (and z)."""
+    return next(
+        p.issued().record
+        for p in engine.pool("partial-derivatives", 4)
+        if p.generator_version == "practice-partial-v1"
+    )
+
+
 def test_record_variables_are_read_and_validated() -> None:
     assert record_variables(native_record("basic", "power")) is None
-    record = engine.issue("partial-derivatives", 4, seed=199).record
+    # #312 mixed Analysis 2 versions into the pool; their grammar is a contract instead.
+    issued = engine.issue("partial-derivatives", 4, seed=199).record
+    assert record_variables(issued) is None and engine.input_contract(issued) is not None
+    record = polar_partial_record()
     variables = record_variables(record)
+    assert variables is not None
     assert variables["r"] == "positive" and variables["theta"] == "real"
     assert set(variables) <= {"r", "theta", "z"}
     with pytest.raises(ValueError):
@@ -348,7 +361,7 @@ def test_answers_are_parsed_with_the_record_variables(monkeypatch: pytest.Monkey
         pytest.fail("worker started for an undeclared variable")
 
     monkeypatch.setattr(math_worker.subprocess, "Popen", forbidden)
-    record = engine.issue("partial-derivatives", 4, seed=199).record
+    record = polar_partial_record()
     assert check_answer("x + y", record) == AnswerCheck("invalid")
     with pytest.raises(ValueError):
         check_answer("r", {**record, "variables": {"r": "real"}})

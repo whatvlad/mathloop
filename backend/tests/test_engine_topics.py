@@ -10,6 +10,7 @@ from app.engine.answers._symbolic import X
 from app.engine.answers.antiderivative import AntiderivativeAnswer
 from app.engine.answers.derivative import DerivativeAnswer
 from app.engine.codes import parse_code
+from app.engine.generators.analysis_limits import generators as limit_generators
 from app.engine.generators.catalogue import registry
 from app.engine.generators.combinations import CombinationParams, Combinations
 from app.engine.generators.definite import DefiniteParams
@@ -79,6 +80,9 @@ def test_five_topics_have_nonempty_levels_and_replay_for_many_seeds() -> None:
         "trigonometric-functions",
     }
     generators = registry()
+    # The retained generator of each level keeps its kind; #312 source-family
+    # versions appended to these topics answer with their own formula/tuple kinds.
+    appended = {g.version for g in limit_generators()}
     expected_kinds = {
         "derivatives": "derivative",
         "indefinite-integrals": "antiderivative",
@@ -98,7 +102,7 @@ def test_five_topics_have_nonempty_levels_and_replay_for_many_seeds() -> None:
                 task = topic.generate(level, seed, generators)
                 if topic.slug == "partial-fractions":
                     assert task.answer.kind in {"expression", "tuple"}
-                elif topic.slug in expected_kinds:
+                elif topic.slug in expected_kinds and task.generator_version not in appended:
                     assert task.answer.kind == expected_kinds[topic.slug]
                 else:
                     assert task.answer.kind in {
@@ -114,6 +118,7 @@ def test_five_topics_have_nonempty_levels_and_replay_for_many_seeds() -> None:
                         "category",
                         "logic",
                         "limit_result",
+                        "self_review",
                     }
                 assert task.statement and task.steps
                 code = parse_code(task.code, generators)

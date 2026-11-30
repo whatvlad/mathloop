@@ -50,7 +50,9 @@ across 777 registered versions, including nine extra bounded family variants.
 Every linked version has three golden seeds. All 412 golden version entries
 from the synchronized main baseline are preserved. The index records 178
 learner proof, sketch and graph components in #244, plus one open polynomial
-construction tracked there. Hosted CI, publication and deployment are pending.
+construction tracked there. #232 and #236-#242 were closed on 2026-11-30 after
+#320: verified locally in WSL (owner decision instead of hosted Actions),
+deployed from `fc1d204` and checked live.
 
 Intake fields such as `candidate_versions` and `existing_coverage` retain their
 historical meaning. Delivery is recorded by the exact component links in

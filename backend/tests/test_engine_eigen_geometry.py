@@ -7,6 +7,8 @@ import sympy as sp
 from pydantic import ValidationError
 from seed_sweep import sweep
 
+from app.engine.answers.computational import OrderedAnswer
+from app.engine.answers.structured import FiniteSetAnswer
 from app.engine.generators.eigen_geometry import (
     AreaPractice,
     DiagonalPower,
@@ -41,7 +43,7 @@ from app.engine.generators.eigen_geometry import (
 from app.engine.opening import rebuild
 from app.engine.practice import input_variables, replay
 from app.engine.topics.catalogue import topics
-from app.math_input import parse_math_input
+from app.math_input import parse_answer_input, parse_math_input
 from app.services.math_worker import check_answer
 
 TOPIC_OF = {
@@ -78,6 +80,32 @@ def check(task, answer: str) -> str:
     return task.answer.check(parse_math_input(answer))
 
 
+def source(answer) -> str:
+    """The learner's exact answer: a vector as an ordered tuple, a parameter set in braces."""
+    if isinstance(answer, OrderedAnswer):
+        return "(" + ";".join(text(part.expected) for part in answer.components) + ")"
+    if isinstance(answer, FiniteSetAnswer):
+        return "{" + ",".join(text(value) for value in answer.expected) + "}"
+    return text(answer.expected)
+
+
+def wrong(answer) -> str:
+    """A near miss of the same shape: the first coordinate or one set element shifted by one."""
+    if isinstance(answer, OrderedAnswer):
+        first, *rest = (text(part.expected) for part in answer.components)
+        return "(" + ";".join([f"({first})+1", *rest]) + ")"
+    if isinstance(answer, FiniteSetAnswer):
+        first, *rest = (text(value) for value in answer.expected)
+        return "{" + ",".join([f"({first})+1", *rest]) + "}"
+    return f"({text(answer.expected)})+1"
+
+
+def check_source(task, answer: str) -> str:
+    kind = getattr(task.answer, "kind", "expression")
+    contract = getattr(task.answer, "contract", None)
+    return task.answer.check(parse_answer_input(answer, kind, contract=contract))
+
+
 @pytest.mark.parametrize(
     ("code", "level", "statement", "answer"),
     [
@@ -105,15 +133,7 @@ def test_every_generator_is_offered_at_its_declared_level() -> None:
         assert declared[slug].mixed_weight == 1
 
 
-@pytest.mark.parametrize(
-    "generator",
-    [
-        g
-        for g in generators()
-        if g.version not in {VectorExpression.version, PerpendicularParameter.version}
-    ],
-    ids=lambda g: g.version,
-)
+@pytest.mark.parametrize("generator", generators(), ids=lambda g: g.version)
 def test_tasks_replay_open_and_accept_only_their_own_answer(generator) -> None:
     slug, level = TOPIC_OF[generator.version]
     for seed in sweep(150):
@@ -121,9 +141,8 @@ def test_tasks_replay_open_and_accept_only_their_own_answer(generator) -> None:
         task = generator.build(params)
         assert task == generator.build(type(params).model_validate_json(params.model_dump_json()))
         assert task.metadata["difficulty"] == level
-        expected = text(task.answer.expected)
-        assert check(task, expected) == "correct"
-        assert check(task, f"({expected})+1") == "incorrect"
+        assert check_source(task, source(task.answer)) == "correct"
+        assert check_source(task, wrong(task.answer)) == "incorrect"
     opened = rebuild(task.code)
     assert (opened.topic, opened.difficulty) == (slug, level)
     assert replay(opened.problem.issued().record) == task
@@ -254,6 +273,5 @@ def test_distances_match_an_independent_projection() -> None:
 def test_geometry_answers_are_checked_in_the_limited_worker(generator) -> None:
     task = generator.build(generator.draw(147))
     record = {"generator_version": generator.version, "code": task.code}
-    answer = text(task.answer.expected)
-    assert check_answer(answer, record).result == "correct"
-    assert check_answer(f"({answer})+1", record).result == "incorrect"
+    assert check_answer(source(task.answer), record).result == "correct"
+    assert check_answer(wrong(task.answer), record).result == "incorrect"

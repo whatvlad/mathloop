@@ -16,9 +16,14 @@ from app.engine.rendering import statement_latex
 from app.engine.topics.catalogue import topics
 from app.engine.topics.probability import TOPIC_SPECS
 from app.math_input import MathInputError, parse_answer_input
-from app.services.math_worker import check_answer
+from app.services.math_worker import CPU_SECONDS, check_answer
 
 R = sp.Rational
+# Each check is a fresh worker, so its CPU time includes about 0.6 s of interpreter and engine
+# catalogue import shared by every template; that fixed cost grows with the catalogue (about
+# 0.1 s more since #231) while the probability replay and check stay under 0.3 s. Three quarters
+# of the worker's RLIMIT_CPU keeps a 0.5 s margin before the kill on a contended CI runner.
+WORKER_CPU_BUDGET = 0.75 * CPU_SECONDS
 
 
 def scalar(value):
@@ -242,7 +247,7 @@ def test_probability_canonical_and_wrong_answers_fit_worker_limits(g):
         assert check_answer(text, record).result == expected
         after = resource.getrusage(resource.RUSAGE_CHILDREN)
         cpu = after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime
-        assert cpu <= 1.0, (g.template, cpu)
+        assert cpu <= WORKER_CPU_BUDGET, (g.template, cpu)
 
 
 def test_unselected_boolean_and_undefined_structured_components_are_invalid():

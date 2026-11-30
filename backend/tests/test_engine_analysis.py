@@ -8,6 +8,7 @@ import pytest
 import sympy as sp
 from engine_fixtures import PUBLISHED_TOPICS
 from pydantic import ValidationError
+from test_engine_analysis_limits import different_source
 from test_engine_analysis_limits import source as limit_source
 
 from app.api import practice
@@ -87,8 +88,10 @@ def test_each_analysis_level_checks_and_preserves_mixed_worksheets_archive(
     if engine.input_kind(record) == "expression":
         assert engine.check(record, parse(f"({text})+1")) == "incorrect"
     else:
-        # A fixed scalar cannot equal the new complete set or ordered answer.
-        assert engine.check(record, parse_math_input("0", variables)) != "correct"
+        # A fixed scalar "0" is the right answer of some #312 limits, so use a
+        # source that differs from this answer.
+        wrong = different_source(engine.replay(record).answer)
+        assert engine.check(record, parse(wrong)) != "correct"
     assert archive.is_archived(slug, {"generator_version": "symbolic-v1"})
     assert not archive.is_archived(slug, record)
     assert practice.capacity(slug, level) == 64
@@ -99,7 +102,9 @@ def test_analysis_variable_metadata_does_no_symbolic_work_and_returns_fresh_mapp
     records = [
         # The historical two-variable version retains its exact grammar after #146.
         {"generator_version": "practice-multivariable-v1", "code": encode("MVF", 1, 197)},
-        engine.issue("differential-equations", 5, seed=197).record,
+        # #312 issues Analysis 2 ODE versions whose grammar is an input contract,
+        # so read the code-declared one-variable version directly.
+        {"generator_version": "practice-ode-v1", "code": encode("ODE", 1, 197)},
     ]
     calls: list[str] = []
 
