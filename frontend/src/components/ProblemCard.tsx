@@ -24,6 +24,8 @@ interface ProblemCardProps {
   difficulty: Difficulty;
   difficultyScale?: 3 | 5 | null;
   problemLatex: string;
+  /** Allow worded statements to wrap, as in the geometry practice view. */
+  wrapStatement?: boolean;
   promptVisual?: Plot2dSpec;
   selfReview?: boolean;
   statementVisual?: VisualSpec | null;
@@ -80,6 +82,7 @@ export function ProblemCard({
   difficulty,
   difficultyScale = 5,
   problemLatex,
+  wrapStatement = false,
   promptVisual,
   selfReview = false,
   statementVisual,
@@ -130,7 +133,7 @@ export function ProblemCard({
         </div>
         {headLabel && <span className="pl-label">{headLabel}</span>}
       </div>
-      <ProblemStatement topic={topic} problemLatex={problemLatex} promptVisual={promptVisual} />
+      <ProblemStatement topic={topic} problemLatex={problemLatex} promptVisual={promptVisual} wrapText={wrapStatement} />
       {statementVisual && <SolutionVisual spec={statementVisual} />}
       {selfReview ? (
         <label className="pl-field">

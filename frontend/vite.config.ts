@@ -38,6 +38,7 @@ function crawlers(): Plugin {
 export default defineConfig({
   plugins: [crawlers()],
   server: { proxy: {
+    '/analysis-preview': { target: 'http://127.0.0.1:8087' },
     '/api': { target: 'http://127.0.0.1:8000', rewrite: path => path.replace(/^\/api/, '') },
     '/local-matrix-preview': { target: 'http://127.0.0.1:8011', rewrite: path => path.replace(/^\/local-matrix-preview/, '') },
   } },

@@ -34,7 +34,8 @@ from app.services import math_worker
 from app.services.owned_records import AttemptRecord, ProblemRecord
 from app.services.shares import SharedProblem
 from app.services.worksheet_graphs import graph
-from app.visuals.spec import _build, build_visual
+from app.visuals.plot2d import validate_plot
+from app.visuals.spec import _build, build_visual, staged_solution_version
 
 REPRESENTATIVES = (
     "logic-negation-not",
@@ -311,7 +312,17 @@ def test_saved_generation_reopen_history_owner_copy_reveal_and_share_are_consist
             solution = client.post(f"/problems/{original_id}/reveal-solution")
             assert solution.status_code == 200, solution.text
             expected_visual = engine.pooled(private.generator_data).visual
-            assert solution.json().get("visual") == expected_visual
+            revealed = solution.json()
+            if staged_solution_version(private.generator_data["generator_version"]):
+                # Staged reveals draw their graphs inside the steps, with no summary visual.
+                assert "visual" not in revealed
+                drawn = [step["visual"] for step in revealed["steps"] if step.get("visual")]
+                assert drawn
+                for step_visual in drawn:
+                    assert step_visual["kind"] == "plot2d"
+                    assert validate_plot(step_visual) == step_visual
+            else:
+                assert revealed.get("visual") == expected_visual
             if expected_visual:
                 assert "pdfliteral" in graph(expected_visual)
                 detached = build_visual(private.generator_data)

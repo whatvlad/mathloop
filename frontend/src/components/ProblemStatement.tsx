@@ -77,17 +77,17 @@ function useFittedFormula(formula: string) {
   return box;
 }
 
-export function ProblemStatement({ topic, problemLatex, promptVisual }: {
-  topic: TopicSlug; problemLatex: string; promptVisual?: Plot2dSpec;
+export function ProblemStatement({ topic, problemLatex, promptVisual, wrapText = false }: {
+  topic: TopicSlug; problemLatex: string; promptVisual?: Plot2dSpec; wrapText?: boolean;
 }) {
   const { instruction, formula } = displayProblem(topic, problemLatex);
   const box = useFittedFormula(formula);
-  if ((topic === 'vectors' || topic === 'lines-and-planes') && problemLatex.startsWith('\\text{')) {
-    return <div className="pl-geometry-statement" role="group" aria-label="Problem statement">
+  if ((wrapText || topic === 'vectors' || topic === 'lines-and-planes') && problemLatex.startsWith('\\text{')) {
+    return <><div className="pl-geometry-statement" role="group" aria-label="Problem statement">
       {geometryFragments(problemLatex).map((part, index) => part.math !== undefined
         ? <span key={index} className="pl-geometry-given" tabIndex={0}><Tex latex={part.math} /></span>
         : <span key={index}>{part.text}</span>)}
-    </div>;
+    </div>{wrapText && promptVisual && <Plot2dView spec={promptVisual} />}</>;
   }
   return (
     <div className="pl-stack pl-gap-3">

@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 Finite = Annotated[float, Field(allow_inf_nan=False, ge=-1e8, le=1e8)]
 Label = Annotated[str, Field(min_length=1, max_length=120, pattern=r"^[A-Za-z0-9 .,():/+=-]+$")]
+Tone = Literal["given", "given-secondary", "given-tertiary", "active", "domain"]
 
 
 class DiagramModel(BaseModel):
@@ -20,6 +21,7 @@ class PlotPath(DiagramModel):
     points: list[tuple[Finite, Finite]] = Field(min_length=2, max_length=96)
     closed: bool = False
     arrow: bool = False
+    tone: Tone | None = None
 
 
 class PlotPoint(DiagramModel):
@@ -27,11 +29,14 @@ class PlotPoint(DiagramModel):
     x: Finite
     y: Finite
     included: bool = True
+    tone: Tone | None = None
+    labelOffset: tuple[Finite, Finite] | None = None
 
 
 class PlotDiagram(DiagramModel):
     kind: Literal["plot2d"] = "plot2d"
     version: Literal[1] = 1
+    layout: Literal["number-line"] | None = None
     title: Label
     description: Label
     x: tuple[Finite, Finite]
@@ -55,7 +60,13 @@ class PlotDiagram(DiagramModel):
         for point in self.points:
             if not (self.x[0] <= point.x <= self.x[1] and self.y[0] <= point.y <= self.y[1]):
                 raise ValueError("Marked point lies outside the window")
-        if len(self.model_dump_json().encode("utf-8")) > 8192:
+        if self.layout == "number-line" and (
+            not self.y[0] < 0 < self.y[1]
+            or any(y != 0 for path in self.paths for _, y in path.points)
+            or any(point.y != 0 for point in self.points)
+        ):
+            raise ValueError("Number-line geometry must lie on the visible axis")
+        if len(self.model_dump_json(exclude_none=True).encode("utf-8")) > 8192:
             raise ValueError("Diagram exceeds the visual budget")
         return self
 
@@ -65,5 +76,5 @@ def validate_plot(value: object) -> dict[str, Any]:
     # JSON mode accepts JSON arrays as fixed coordinate pairs, strict numbers
     # and booleans. No symbolic parsing or arbitrary expression evaluation.
     return PlotDiagram.model_validate_json(json.dumps(value, allow_nan=False)).model_dump(
-        mode="json"
+        mode="json", exclude_none=True
     )

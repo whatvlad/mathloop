@@ -160,6 +160,12 @@ def describe(template: str) -> InputContract:
     formula = InputContract("formula", symbols=(("x", "real"),))
     real_set = InputContract("real_set")
     if template.startswith("composition-"):
+        if template == "composition-three-function":
+            return InputContract(
+                "tuple",
+                components=(formula, real_set),
+                labels=("Composite expression", "Composite domain"),
+            )
         return InputContract(
             "tuple",
             components=(formula, real_set) * 4,

@@ -116,11 +116,102 @@ def _build(canonical: str) -> dict[str, Any] | None:
     return None
 
 
+def staged_solution_version(version: object) -> bool:
+    """Whether this version's reveal draws its graphs only inside the steps.
+
+    Such staged reveals return no top-level solution visual.
+    """
+    if not isinstance(version, str):
+        return False
+    from app.engine.analysis_composition_solution import (
+        ADVANCED_VERSION as COMPOSITION_ADVANCED_VERSION,
+    )
+    from app.engine.analysis_composition_solution import MIDDLE_TEMPLATES as COMPOSITION_MIDDLE
+    from app.engine.analysis_composition_solution import VERSION as COMPOSITION_VERSION
+    from app.engine.analysis_domain_solution import VERSIONS as DOMAIN_VERSIONS
+    from app.engine.analysis_exponential_equations_solution import VERSIONS as EXP_EQUATION_VERSIONS
+    from app.engine.analysis_exponential_inequalities_solution import (
+        VERSIONS as EXP_INEQUALITY_VERSIONS,
+    )
+    from app.engine.analysis_log_equations_solution import VERSIONS as LOG_EQUATION_VERSIONS
+    from app.engine.analysis_log_inequalities_solution import VERSIONS as LOG_INEQUALITY_VERSIONS
+    from app.engine.analysis_log_values_solution import VERSIONS as LOG_VALUE_VERSIONS
+    from app.engine.analysis_range_solution import ALL_RANGE_VERSIONS as RANGE_VERSIONS
+
+    return (
+        version in {COMPOSITION_VERSION, COMPOSITION_ADVANCED_VERSION}
+        or version in COMPOSITION_MIDDLE
+        or version
+        in (
+            DOMAIN_VERSIONS
+            | LOG_VALUE_VERSIONS
+            | LOG_EQUATION_VERSIONS
+            | LOG_INEQUALITY_VERSIONS
+            | EXP_EQUATION_VERSIONS
+            | EXP_INEQUALITY_VERSIONS
+            | RANGE_VERSIONS
+        )
+    )
+
+
 def solution_payload(steps: Any, record: dict[str, object]) -> dict[str, Any]:
     """The worked solution as the API returns it: the steps, and the visual if any."""
-    visual = build_visual(record)
-    rendered = list(steps)
     version = record.get("generator_version")
+    from app.engine.analysis_composition_solution import composition_steps
+    from app.engine.analysis_domain_solution import domain_steps
+
+    composition = composition_steps(record)
+
+    visual = None if staged_solution_version(version) else build_visual(record)
+    rendered = composition if composition is not None else list(steps)
+    domain = domain_steps(record)
+    if composition is None and domain is not None:
+        rendered = domain
+    from app.engine.analysis_inverse_trig_solution import inverse_trig_steps
+
+    detailed = inverse_trig_steps(record)
+    if detailed is not None:
+        rendered = detailed
+    from app.engine.analysis_trig_equation_solution import trig_equation_steps
+
+    equation_steps = trig_equation_steps(record)
+    if equation_steps is not None:
+        rendered = equation_steps
+    from app.engine.analysis_trig_square_solution import trig_square_steps
+
+    square_steps = trig_square_steps(record)
+    if square_steps is not None:
+        rendered = square_steps
+    from app.engine.analysis_log_values_solution import log_value_steps
+
+    logarithm_steps = log_value_steps(record)
+    if logarithm_steps is not None:
+        rendered = logarithm_steps
+    from app.engine.analysis_log_equations_solution import log_equation_steps
+
+    equation_steps = log_equation_steps(record)
+    if equation_steps is not None:
+        rendered = equation_steps
+    from app.engine.analysis_log_inequalities_solution import log_inequality_steps
+
+    inequality_steps = log_inequality_steps(record)
+    if inequality_steps is not None:
+        rendered = inequality_steps
+    from app.engine.analysis_exponential_equations_solution import exponential_equation_steps
+
+    exp_equation_steps = exponential_equation_steps(record)
+    if exp_equation_steps is not None:
+        rendered = exp_equation_steps
+    from app.engine.analysis_exponential_inequalities_solution import exponential_inequality_steps
+
+    exp_inequality_steps = exponential_inequality_steps(record)
+    if exp_inequality_steps is not None:
+        rendered = exp_inequality_steps
+    from app.engine.analysis_range_solution import range_steps
+
+    range_reveal = range_steps(record)
+    if range_reveal is not None:
+        rendered = range_reveal
     from app.visuals.geometry import _VERSIONS
 
     if (version in _VERSIONS or str(version).startswith("geometry-practice-")) and not any(

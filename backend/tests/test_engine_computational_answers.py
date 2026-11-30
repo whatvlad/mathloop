@@ -231,3 +231,16 @@ def test_large_logarithmic_constants_keep_exact_equality(text, expected):
 def test_small_constant_differences_still_require_exact_equality():
     assert verdict(FormulaAnswer(1), "1+1/(10000000*1000000)") == "incorrect"
     assert verdict(FormulaAnswer(0), "log(25)-2*log(5)") == "correct"
+
+
+def test_real_set_logarithm_equivalence_and_wrong_singleton():
+    answer = RealSetAnswer(sp.FiniteSet((-sp.log(2) + 2 * sp.log(3)) / sp.log(sp.Rational(2, 9))))
+    assert verdict(answer, "{(2*ln(3)-ln(2))/(ln(2)-2*ln(3))}") == "correct"
+    assert verdict(answer, "{0}") == "incorrect"
+
+
+def test_real_interval_equivalent_logarithm_boundary_and_open_end():
+    endpoint = 2 * sp.log(3) / sp.log(6)
+    answer = RealSetAnswer(sp.Interval.open(endpoint, sp.oo))
+    assert verdict(answer, "(2*ln(3)/(ln(2)+ln(3)),inf)") == "correct"
+    assert verdict(answer, "[2*ln(3)/(ln(2)+ln(3)),inf)") == "incorrect"

@@ -116,6 +116,42 @@ def evaluate(template: str, p: ElementaryParams) -> Built:
             calculation,
         )
     if template.startswith("composition-"):
+        if template == "composition-three-function":
+            h = x**2 - c
+            g = sp.sqrt(b * x)
+            d = a + v % 2
+            b_tex = "" if b == 1 else str(b)
+            f = 1 / (x - d)
+            expression = sp.cancel(f.subs(x, g.subs(x, h)))
+            boundary = sp.sqrt(c)
+            excluded = sp.sqrt(sp.Rational(c * b + d**2, b))
+            domain = sp.Union(
+                sp.Interval(-sp.oo, -excluded, right_open=True),
+                sp.Interval(-excluded, -boundary, left_open=True),
+                sp.Interval(boundary, excluded, right_open=True),
+                sp.Interval(excluded, sp.oo, left_open=True),
+            )
+            answer = OrderedAnswer(
+                (
+                    DomainFormulaAnswer(expression, domain),
+                    RealSetAnswer(domain),
+                ),
+                ("Composite expression", "Composite domain"),
+            )
+            derivation = (
+                rf"h(x)=x^2-{c};\quad g(h(x))=\sqrt{{{b_tex}(x^2-{c})}};\quad "
+                rf"f(g(h(x)))=\frac{{1}}{{\sqrt{{{b_tex}(x^2-{c})}}-{d}}}."
+            )
+            return finish(
+                rf"Given \(h(x)=x^2-{c}\), \(g(u)=\sqrt{{{b_tex}u}}\), and "
+                rf"\(f(v)=\frac{{1}}{{v-{d}}}\), "
+                rf"find \(F(x)=f(g(h(x)))\) "
+                "and its complete natural real domain.",
+                answer,
+                r"Apply h, then g, then f. Keep each intermediate restriction.",
+                derivation,
+                (("Allowed inputs", domain),),
+            )
         if template == "composition-affine":
             f, g = a * x - b, c * x + a
             domains = (sp.S.Reals,) * 4
@@ -168,6 +204,21 @@ def evaluate(template: str, p: ElementaryParams) -> Built:
             expression = (x - a) ** 2 - b
             source_domain = sp.Interval(a, sp.oo) if branch > 0 else sp.Interval(-sp.oo, a)
             inverse, domain = a + branch * sp.sqrt(x + b), sp.Interval(-b, sp.oo)
+        elif template == "inverse-quadratic-scaled-branch":
+            branch = 1 if v % 2 else -1
+            expression = a * (x - b) ** 2 - c
+            source_domain = sp.Interval(b, sp.oo) if branch > 0 else sp.Interval(-sp.oo, b)
+            inverse, domain = b + branch * sp.sqrt((x + c) / a), sp.Interval(-c, sp.oo)
+        elif template == "inverse-quadratic-general-branch":
+            branch = 1 if v % 2 else -1
+            vertex = -sp.Rational(b, 2 * a)
+            minimum = sp.Rational(4 * a * c - b * b, 4 * a)
+            expression = a * x**2 + b * x + c
+            source_domain = (
+                sp.Interval(vertex, sp.oo) if branch > 0 else sp.Interval(-sp.oo, vertex)
+            )
+            inverse = vertex + branch * sp.sqrt((x - minimum) / a)
+            domain = sp.Interval(minimum, sp.oo)
         elif template == "inverse-negative-fourth":
             expression = -a * x**4
             inverse, domain, source_domain = (
@@ -194,6 +245,15 @@ def evaluate(template: str, p: ElementaryParams) -> Built:
             expression = b - sp.sqrt(a * a - x * x)
             inverse = -sp.sqrt(a * a - (b - x) ** 2)
             source_domain, domain = sp.Interval(-a, 0), sp.Interval(b - a, b)
+        elif template == "inverse-semicircle-shifted-right-branch":
+            expression = c - sp.sqrt(a * a - (x - b) ** 2)
+            inverse = b + sp.sqrt(a * a - (c - x) ** 2)
+            source_domain, domain = sp.Interval(b, b + a), sp.Interval(c - a, c)
+        elif template == "inverse-semicircle-scaled-left-branch":
+            scale = 2 + v % 3
+            expression = c - scale * sp.sqrt(a * a - (x - b) ** 2)
+            inverse = b - sp.sqrt(a * a - ((c - x) / scale) ** 2)
+            source_domain, domain = sp.Interval(b - a, b), sp.Interval(c - scale * a, c)
         else:
             raise ValueError(template)
         answer = OrderedAnswer(
