@@ -46,12 +46,16 @@ export const EXERCISE_LEVELS: readonly { level: Difficulty; name: string }[] = [
 ];
 export const EXERCISE_LEVEL_NAMES = EXERCISE_LEVELS.map(entry => entry.name);
 
-/** Functions and sequences is long, so its types are grouped as in the local preview. */
+/**
+ * Functions and sequences is long, so its types are grouped. The groups follow the
+ * Analysis type list (01.02 domain, 01.03 range, 01.04 composition, 01.05 inverse);
+ * the local preview and the signed-in site share this order.
+ */
 const FUNCTIONS_GROUPS: readonly { title: string; types: readonly AnalysisExerciseMode[] }[] = [
-  { title: 'Function composition, ranges and inverse functions', types: ['function-composition', 'function-range', 'absolute-range', 'composed-range', 'inverse-quadratic', 'inverse-semicircle'] },
   { title: 'Algebraic and logarithmic domains', types: ['domain-parabola', 'domain-quartic', 'domain-root-rational', 'domain-quotient', 'domain-rational', 'domain-quadratic-rational', 'domain-log-ratio'] },
   { title: 'Inverse trigonometric domains', types: ['domain-arcsin-square', 'domain-arccos-square', 'domain-arctan-rational', 'domain-arccot-affine', 'domain-arcsin-affine'] },
   { title: 'Piecewise and mixed-domain practice', types: ['domain-piecewise', 'domain-mixed'] },
+  { title: 'Ranges, composition and inverse functions', types: ['function-range', 'absolute-range', 'composed-range', 'function-composition', 'inverse-quadratic', 'inverse-semicircle'] },
 ];
 
 export function analysisExercise(slug: unknown): AnalysisExercise | undefined {

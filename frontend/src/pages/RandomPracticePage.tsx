@@ -8,6 +8,7 @@ import { difficultyLabel } from '../data/difficultyLabels';
 import { eligibleRandomChoices, loadRandomMatrixOptions, loadRandomSelection, pickRandomChoice, saveRandomMatrixOptions, saveRandomSelection } from '../data/randomPractice';
 import type { RandomSelection } from '../data/randomPractice';
 import type { AvailableTopic, Catalogue, Difficulty } from '../data/types';
+import { hiddenAnalysisTopic } from '../data/analysisGroups';
 import { navigate } from '../router';
 import { useLoad } from '../useLoad';
 
@@ -40,11 +41,15 @@ export function RandomPracticePage({ accountId }: { accountId: string }) {
   const catalogue = useLoad(getCatalogue);
   const currentCatalogue = catalogue.status === 'ready' ? {
     ...catalogue.data,
-    topics: catalogue.data.topics.map(topic => ['vectors', 'lines-and-planes'].includes(topic.slug)
+    // Analysis topics not yet reworked are hidden, so they are never drawn either.
+    topics: catalogue.data.topics.filter(topic => !hiddenAnalysisTopic(topic)).map(topic => ['vectors', 'lines-and-planes'].includes(topic.slug)
       ? { ...topic, availableDifficulties: topic.availableDifficulties.filter(level => level <= 3) } : topic),
   } : null;
   const topics = currentCatalogue?.topics ?? [];
-  const [selection, setSelection] = useState<RandomSelection>(() => loadRandomSelection(accountId));
+  const [storedSelection, setSelection] = useState<RandomSelection>(() => loadRandomSelection(accountId));
+  // A topic chosen before it was hidden cannot be cleared on screen, so it simply drops out.
+  const hidden = new Set(catalogue.status === 'ready' ? catalogue.data.topics.filter(hiddenAnalysisTopic).map(topic => topic.slug) : []);
+  const selection = Object.fromEntries(Object.entries(storedSelection).filter(([slug]) => !hidden.has(slug)));
   const [matrixOptions, setMatrixOptions] = useState(() => loadRandomMatrixOptions(accountId) ?? initialMatrixOptions(1));
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
@@ -79,7 +84,14 @@ export function RandomPracticePage({ accountId }: { accountId: string }) {
         options = matrixOptionsValid(choice.difficulty, matrixOptions) ? matrixOptions : initialMatrixOptions(choice.difficulty);
         saveRandomMatrixOptions(accountId, options);
       }
-      const problem = options ? await generateProblem(choice.topic, choice.difficulty, choice.area, options)
+      // A Topic 01 Analysis topic draws one of its exercise types, never its old pool.
+      const exercises = topics.find(topic => topic.slug === choice.topic)?.exercises ?? [];
+      const fitting = exercises.filter(exercise => exercise.levels.includes(choice.difficulty));
+      const pool = fitting.length > 0 ? fitting : exercises;
+      const exercise = pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : undefined;
+      const problem = exercise
+        ? await generateProblem(choice.topic, exercise.levels.includes(choice.difficulty) ? choice.difficulty : exercise.levels.at(-1)!, choice.area, undefined, undefined, undefined, undefined, undefined, exercise.slug)
+        : options ? await generateProblem(choice.topic, choice.difficulty, choice.area, options)
         : await generateProblem(choice.topic, choice.difficulty, choice.area);
       navigate(`/practice?id=${encodeURIComponent(problem.id)}&mode=random`);
     } catch (failure) {

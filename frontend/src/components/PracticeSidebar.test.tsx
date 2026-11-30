@@ -1,15 +1,16 @@
 // @vitest-environment jsdom
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import { expect, it, vi } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 import { PracticeSidebar } from './PracticeSidebar';
 
-vi.mock('../data/api', () => ({
-  getCatalogue: async () => ({
-    areas: [{ slug: 'algebra', name: 'Algebra', mixed: null }],
-    topics: [{ slug: 'matrix-operations', name: 'Matrix operations', area: 'algebra', availableDifficulties: [1] }],
-  }),
-}));
+const ALGEBRA_ONLY = {
+  areas: [{ slug: 'algebra', name: 'Algebra', mixed: null }],
+  topics: [{ slug: 'matrix-operations', name: 'Matrix operations', area: 'algebra', availableDifficulties: [1] }],
+};
+const mocked = vi.hoisted(() => ({ catalogue: null as unknown }));
+vi.mock('../data/api', () => ({ getCatalogue: async () => mocked.catalogue }));
+beforeEach(() => { mocked.catalogue = ALGEBRA_ONLY; });
 
 it('links available topics and marks unavailable algebra topics', async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -56,6 +57,50 @@ it('links each geometry section separately and marks only its current row', asyn
   expect(new Set(links.map(link => link.href)).size).toBe(6);
   expect(links.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.textContent)).toEqual(['Vector operations']);
   expect(links.find(link => link.textContent === 'Projections and reflections')?.href).toContain('section=projections-and-reflections');
+  await act(async () => root.unmount()); element.remove();
+  window.history.replaceState(null, '', '/');
+});
+
+it('shows Analysis as the local preview tree: reworked topics and their types in list order, old topics hidden', async () => {
+  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  mocked.catalogue = {
+    areas: [{ slug: 'algebra', name: 'Algebra', mixed: null }, { slug: 'mathematical-analysis', name: 'Mathematical Analysis', mixed: null }],
+    topics: [
+      { slug: 'basic-integrals', name: 'Basic integrals', area: 'mathematical-analysis', availableDifficulties: [1, 2] },
+      { slug: 'series', name: 'Series', area: 'mathematical-analysis', availableDifficulties: [1] },
+      { slug: 'trigonometric-functions', name: 'Trigonometric functions', area: 'mathematical-analysis', availableDifficulties: [1, 2],
+        exercises: [{ slug: 'trig-square', levels: [1, 2, 3] }, { slug: 'trig-equations', levels: [1, 2, 3] }] },
+      { slug: 'functions-and-sequences', name: 'Functions and sequences', area: 'mathematical-analysis', availableDifficulties: [1, 2, 3],
+        exercises: [{ slug: 'function-range', levels: [1, 2, 3] }, { slug: 'domain-parabola', levels: [1, 2, 3] }] },
+      { slug: 'logic-and-propositions', name: 'Logic and propositions', area: 'mathematical-analysis', availableDifficulties: [1, 2] },
+    ],
+  };
+  window.history.replaceState(null, '', '/dashboard?area=mathematical-analysis&topic=functions-and-sequences&type=function-range');
+  const element = document.createElement('div'); document.body.append(element);
+  const root = createRoot(element);
+  await act(async () => root.render(<PracticeSidebar />));
+  const analysis = [...element.querySelectorAll('details')].find(item => item.querySelector(':scope > summary')?.textContent === 'Mathematical Analysis')!;
+  // Old, not yet reworked topics are not listed.
+  expect(analysis.textContent).not.toContain('Basic integrals');
+  expect(analysis.textContent).not.toContain('Series');
+  expect([...analysis.querySelectorAll('summary')].map(summary => summary.textContent)).toEqual([
+    'Mathematical Analysis', 'Functions, logic and elementary transformations',
+    'Functions and sequences', 'Algebraic and logarithmic domains', 'Ranges, composition and inverse functions',
+    'Trigonometric functions and equations',
+  ]);
+  const links = [...analysis.querySelectorAll<HTMLAnchorElement>('a')];
+  expect(links.map(link => link.getAttribute('href'))).toEqual([
+    '/dashboard?area=mathematical-analysis&topic=logic-and-propositions',
+    '/dashboard?area=mathematical-analysis&topic=functions-and-sequences&type=domain-parabola',
+    '/dashboard?area=mathematical-analysis&topic=functions-and-sequences&type=function-range',
+    '/dashboard?area=mathematical-analysis&topic=trigonometric-functions&type=trig-equations',
+    '/dashboard?area=mathematical-analysis&topic=trigonometric-functions&type=trig-square',
+  ]);
+  expect(links.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.textContent)).toEqual(['Range of a function']);
+  // The current type's folders are open.
+  const current = links.find(link => link.textContent === 'Range of a function')!;
+  expect((current.closest('details.pl-local-exercise-group') as HTMLDetailsElement).open).toBe(true);
+  expect((current.closest('details.pl-local-topic-group') as HTMLDetailsElement).open).toBe(true);
   await act(async () => root.unmount()); element.remove();
   window.history.replaceState(null, '', '/');
 });

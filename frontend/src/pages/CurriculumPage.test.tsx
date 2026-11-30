@@ -38,10 +38,10 @@ it('groups the first Analysis topic like Algebra while preserving existing route
   expect(group!.textContent).toContain('Chosen exercise types');
   expect(group!.textContent).not.toContain('Combined practice');
   expect(element.querySelectorAll('a[href="/dashboard?area=mathematical-analysis&topic=functions-and-sequences"]')).toHaveLength(1);
-  expect(element.textContent).toContain('Analysis I: limits and differential calculus');
-  expect(element.textContent).not.toContain('Analysis I: functions, sequences and limits');
+  // Only the reworked Topic 01 is listed for now; the later Analysis sections are hidden.
+  expect(element.textContent).not.toContain('Analysis I: limits and differential calculus');
   for (const topic of ['limits-and-continuity', 'basic-integrals', 'triple-integrals']) {
-    expect(element.querySelector(`a[href="/dashboard?area=mathematical-analysis&topic=${topic}"]`)).not.toBeNull();
+    expect(element.querySelector(`a[href="/dashboard?area=mathematical-analysis&topic=${topic}"]`)).toBeNull();
   }
   await act(async () => root.unmount());
   element.remove();
@@ -75,18 +75,13 @@ it('shows both areas, descriptions, subtypes and an inactive placeholder', async
   expect(element.querySelector('button')?.textContent).not.toContain('Generate');
   const analysis = [...element.querySelectorAll('button')].find(button => button.textContent === 'Mathematical Analysis')!;
   await act(async () => analysis.click());
-  expect(ready.querySelector('a[href="/dashboard?area=mathematical-analysis&topic=derivatives"]')).not.toBeNull();
-  expect(ready.querySelector('a[href="/dashboard?area=mathematical-analysis&topic=differential-calculus"]')).not.toBeNull();
-  expect(ready.textContent).toContain('certified bisection');
-  expect(ready.querySelector('a[href="/dashboard?area=mathematical-analysis&topic=series"]')).not.toBeNull();
-  expect(ready.textContent).toContain('Laplace');
-  expect(element.textContent).toContain('Cauchy-Hadamard');
+  for (const topic of ['derivatives', 'differential-calculus', 'series']) {
+    expect(ready.querySelector(`a[href="/dashboard?area=mathematical-analysis&topic=${topic}"]`)).toBeNull();
+  }
+  expect(ready.textContent).toContain('Functions, logic and elementary transformations');
+  expect(ready.textContent).not.toContain('Laplace');
   expect(ready.textContent).not.toContain('Determinants of 2 × 2 matrices');
-  expect(element.textContent).toContain('Partial derivatives');
-  expect(element.textContent).toContain('Differential equations');
-  expect(element.querySelector('a[href="/dashboard?area=mathematical-analysis&topic=derivatives"]')).not.toBeNull();
   expect(element.textContent).not.toContain('Inverse matrices');
-  expect(element.textContent).toContain('Coming soon');
   const probability = [...element.querySelectorAll('button')].find(button => button.textContent === 'Probability and Statistics')!;
   await act(async () => probability.click());
   expect(probabilitySections.flatMap(section => section.types)).toHaveLength(9);
@@ -121,9 +116,10 @@ it('lists the 27 Topic 01 exercise types under their topics with dashboard links
     expect(parent.querySelector(':scope > a')?.getAttribute('href')).toBe(`/dashboard?area=mathematical-analysis&topic=${exercise.topic}`);
   }
   const functions = group.querySelector('a[href="/dashboard?area=mathematical-analysis&topic=functions-and-sequences"]')!.closest('li')!;
-  for (const title of ['Function composition, ranges and inverse functions', 'Algebraic and logarithmic domains', 'Inverse trigonometric domains', 'Piecewise and mixed-domain practice']) {
-    expect(functions.textContent).toContain(title);
-  }
+  // The groups follow the Analysis type list: domains (01.02), then range, composition and inverse (01.03-01.05).
+  expect([...functions.querySelectorAll(':scope > ul > li')].map(item => item.firstChild?.textContent)).toEqual([
+    'Algebraic and logarithmic domains', 'Inverse trigonometric domains', 'Piecewise and mixed-domain practice', 'Ranges, composition and inverse functions',
+  ]);
   for (const [topic, count] of [['functions-and-sequences', 20], ['exponential-and-logarithmic', 5], ['trigonometric-functions', 2]] as const) {
     const item = group.querySelector(`a[href="/dashboard?area=mathematical-analysis&topic=${topic}"]`)!.closest('li')!;
     expect(item.textContent).toContain(`${count} exercise types, each at Basic, Middle and Advanced`);

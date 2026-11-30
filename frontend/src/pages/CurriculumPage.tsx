@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { analysisSections, probabilitySections } from '../data/curriculum';
+import { probabilitySections } from '../data/curriculum';
 import { algebraGroups } from '../data/algebraGroups';
 import { analysisGroups } from '../data/analysisGroups';
 import { analysisExerciseGroups, analysisExerciseModes } from '../data/analysisExercises';
@@ -83,7 +83,6 @@ function ExerciseTypes({ topic, area }: { topic: string; area: string }) {
 
 export function CurriculumPage({ guest = false }: { guest?: boolean }) {
   const [area, setArea] = useState<'algebra' | 'analysis' | 'probability'>('algebra');
-  const sections = area === 'analysis' ? analysisSections : probabilitySections;
   const groups = area === 'algebra' ? algebraGroups : analysisGroups;
   const practiceArea = area === 'algebra' ? 'algebra' : area === 'analysis' ? 'mathematical-analysis' : 'probability-statistics';
 
@@ -110,15 +109,12 @@ export function CurriculumPage({ guest = false }: { guest?: boolean }) {
             </ul>
           </details>
         ))}
-        {area !== 'algebra' && sections.map(section => {
-          const types = area === 'analysis' ? section.types.filter(type => type.name !== 'Functions and sequences') : section.types;
-          if (types.length === 0) return null;
-          const heading = area === 'analysis' && section.name === 'Analysis I: functions, sequences and limits'
-            ? 'Analysis I: limits and differential calculus' : section.name;
-          return <details className="pl-card" key={section.name}>
-            <summary className="pl-h-lg">{heading} <span className="pl-small pl-muted">— {types.some(type => PRACTICE[type.name]) ? 'Selected problems available' : 'Coming soon'}</span></summary>
+        {/* Only Topic 01 of Analysis is reworked; its other sections stay hidden for now. */}
+        {area === 'probability' && probabilitySections.map(section => (
+          <details className="pl-card" key={section.name}>
+            <summary className="pl-h-lg">{section.name} <span className="pl-small pl-muted">— {section.types.some(type => PRACTICE[type.name]) ? 'Selected problems available' : 'Coming soon'}</span></summary>
             <div className="pl-stack pl-gap-3 pl-mt-4">
-              {types.map(type => (
+              {section.types.map(type => (
                 <details className="pl-card" key={type.name}>
                   <summary className="pl-h-md">{type.name} <span className="pl-small pl-muted">— {PRACTICE[type.name] ? 'Selected problems available · Coming soon' : 'Coming soon'}</span></summary>
                   <p className="pl-muted">{type.description}</p>
@@ -128,7 +124,7 @@ export function CurriculumPage({ guest = false }: { guest?: boolean }) {
               ))}
             </div>
           </details>
-        })}
+        ))}
       </div>
     </main>
   );
