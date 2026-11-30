@@ -10,6 +10,7 @@ from engine_fixtures import catalogue, native_data, native_record
 
 from app.api.practice import TOPICS
 from app.engine.answers._symbolic import X
+from app.engine.generators.integrals import integral_generators
 from app.engine.practice import ENGINE_TOPICS, pooled
 from app.engine.practice import issue as engine_issue
 from app.visuals.expression import HEADS, UnsupportedExpression, evaluate, to_tree
@@ -23,6 +24,9 @@ from app.visuals.spec import (
 SINGLE = ("basic-integrals", "substitution", "integration-by-parts")
 SINGLE += ("rational-functions", "trigonometric-integrals")
 POINT_KINDS = {"zero", "extremum", "inflection", "pole"}
+# Since #312 these cells also hold Analysis 1 integral families, which carry no
+# ADR-006 integral visual (or a plot2d); the specs below are for native records.
+NATIVE_VERSIONS = frozenset(generator.version for generator in integral_generators())
 
 
 def single_records() -> list[dict[str, object]]:
@@ -31,6 +35,7 @@ def single_records() -> list[dict[str, object]]:
         for topic in SINGLE
         for level in TOPICS[topic].levels
         for exercise in catalogue(topic, level)
+        if exercise.record["generator_version"] in NATIVE_VERSIONS
     ]
 
 
@@ -136,6 +141,8 @@ def assert_indefinite(spec: dict[str, object]) -> None:
 
 def test_trees_round_trip_against_sympy() -> None:
     for exercise in catalogue("rational-functions", 2) + catalogue("trigonometric-integrals", 3):
+        if exercise.record["generator_version"] not in NATIVE_VERSIONS:
+            continue
         spec = build_visual(exercise.record)
         assert spec is not None
         xs = [-3.7, -1.3, -0.4, 0.6, 1.9, 2.8]

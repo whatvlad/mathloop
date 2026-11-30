@@ -11,7 +11,10 @@ from app.engine.generators.catalogue import registry
 from app.engine.rendering import render
 from app.math_input import parse_answer_input
 
-EXTREMA = [g for g in generators() if g.evaluate.__module__.endswith("_extrema")]
+# Only the single-variable #262 module: "._multivariable_extrema" (#281) has its own independent
+# oracles in test_engine_second_partials_extrema.py, and "._global_extrema" (#282) in
+# test_engine_global_extrema.py.
+EXTREMA = [g for g in generators() if g.evaluate.__module__.endswith("._extrema")]
 E, PI = math.e, math.pi
 
 

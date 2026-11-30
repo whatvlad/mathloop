@@ -4,8 +4,8 @@ from dataclasses import dataclass
 from typing import Any, ClassVar
 
 import sympy as sp
-from sympy.calculus.util import continuous_domain
 
+from app.engine.answers._symbolic import continuous_domain
 from app.engine.models import Outcome
 from app.math_input import MathNode, build_expression
 from app.math_input.contracts import InputContract

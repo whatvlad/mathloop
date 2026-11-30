@@ -104,8 +104,10 @@ jobs:
       # Keep new engine tests under test_engine*.py so they run in normal CI.
       - name: Run critical backend tests
         if: github.event_name != 'workflow_dispatch' || !inputs.full_backend
+        # Serially the suite reached 46% in 33 minutes after the Analysis
+        # generators (#312); spread it over the runner's cores.
         run: >-
-          python -m pytest --durations=10
+          python -m pytest -n auto --durations=10
           tests/test_account.py tests/test_auth.py tests/test_health.py
           tests/test_math_parser.py tests/test_math_worker.py
           tests/test_answer_check.py tests/test_answer_variables.py

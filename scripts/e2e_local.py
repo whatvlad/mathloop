@@ -126,7 +126,41 @@ def correct_answer(url: str, problem_id: str, *, wrong: bool = False) -> str:
         ).fetchone()
     if row is None:
         raise SystemExit(f"no private record for {problem_id}")
+    version = str(row[0]["generator_version"])
+    if version.startswith("geometry-practice-") or version in analysis_versions():
+        # #312/#313 families share cells with the native ones; serialize them with the
+        # same trusted helpers the backend tests use.
+        tests = os.path.join(os.path.dirname(__file__), "..", "backend", "tests")
+        if tests not in sys.path:
+            sys.path.append(tests)
+        answer = engine_answer(row[0])
+        if version.startswith("geometry-practice-"):
+            from test_geometry_practice import answer_text as geometry_text
+            from test_geometry_worker import wrong_answer
+
+            return str(wrong_answer(answer) if wrong else geometry_text(answer))
+        from test_engine_analysis_limits import different_source, source
+
+        return str(different_source(answer) if wrong else source(answer))
     return answer_text(engine_answer(row[0]), wrong=wrong)
+
+
+def analysis_versions() -> frozenset[str]:
+    from app.engine.generators.analysis_limits import generators
+
+    return frozenset(generator.version for generator in generators())
+
+
+def is_self_review(url: str, problem_id: str) -> bool:
+    """Self-review records are compared with the reference solution, never auto-checked."""
+    from app.engine import practice as engine
+
+    with psycopg.connect(url) as conn:
+        row = conn.execute(
+            "select generator_data from private.problem_solutions where problem_id = %s",
+            (problem_id,),
+        ).fetchone()
+    return row is not None and engine.input_kind(row[0]) == "self_review"
 
 
 def engine_answer(record: dict[str, object]) -> Any:
@@ -336,6 +370,19 @@ def full_flow(api: httpx.Client, url: str) -> list[str]:
         created.append(pid)
         leaked = {"answerLatex", "solution", "generator_data", "steps"} & set(problem)
         check(not leaked and not problem["answerRevealed"], f"generate {label} hides the answer")
+        if is_self_review(url, pid):
+            # Since #312 functions-and-sequences also issues self-review exercises.
+            refused = api.post(f"/problems/{pid}/attempts", json={"answer": "x"}, headers=key())
+            solution = api.post(f"/problems/{pid}/reveal-solution")
+            check(
+                refused.status_code == 409
+                and refused.json()["error"]["code"] == "self_review_required"
+                and solution.status_code == 200
+                and solution.json()["steps"],
+                f"self-review {label} refuses attempts and reveals its reference solution",
+                (refused.text, solution.text),
+            )
+            continue
         answer = correct_answer(url, pid)
         # A numeric wrong answer is valid input for both numeric and symbolic cells.
         # A partial answer keeps its declared variables and adds a nonzero offset.
@@ -384,7 +431,10 @@ def full_flow(api: httpx.Client, url: str) -> list[str]:
                     and set(public.json()["problem"])
                     == {"topic", "difficulty", "problemLatex"}
                     | ({"answerInput"} if problem.get("answerInput") else set())
-                    and public.json()["problem"].get("answerInput") == problem.get("answerInput"),
+                    # #312: a statement given by a graph shares that graph, not the solution.
+                    | ({"promptVisual"} if problem.get("promptVisual") else set())
+                    and public.json()["problem"].get("answerInput") == problem.get("answerInput")
+                    and public.json()["problem"].get("promptVisual") == problem.get("promptVisual"),
                     f"safe anonymous share {label}",
                     public.text,
                 )
@@ -611,15 +661,23 @@ def partials(api: httpx.Client, url: str) -> None:
     """#101: declared variables, θ, coordinate changes and mistake feedback."""
     from app.engine import practice as engine
 
-    reset_limits()
-    response = api.post("/problems", json={"topic": PARTIAL, "difficulty": 4}, headers=key())
-    check(response.status_code == 201, "generate a coordinate change", response.text)
-    if response.status_code != 201:
+    # Since #312 level 4 also issues Analysis 2 multivariable families; draw until
+    # the native coordinate-change family this flow is about comes up.
+    for _ in range(40):
+        reset_limits()
+        response = api.post("/problems", json={"topic": PARTIAL, "difficulty": 4}, headers=key())
+        check(response.status_code == 201, "generate a coordinate change", response.text)
+        if response.status_code != 201:
+            return
+        problem = response.json()["problem"]
+        pid = problem["id"]
+        record = private_record(url, pid)
+        if record["generator_version"] == "practice-partial-v1":
+            break
+    else:
+        check(False, "a native coordinate change is issued within 40 draws", record)
         return
-    problem = response.json()["problem"]
-    pid = problem["id"]
     check(r"\theta" in problem["problemLatex"], "a coordinate change names θ", problem)
-    record = private_record(url, pid)
     issued = engine.public_replay(record)
     answer = correct_answer(url, pid).replace("theta", "θ")
     xy = api.post(f"/problems/{pid}/attempts", json={"answer": "x*y"}, headers=key())
@@ -651,12 +709,21 @@ def multiple_integral(api: httpx.Client, url: str, topic: str, starts: tuple[str
     name = topic.replace("-", " ")[:-1]
     reset_limits()
     before = api.get("/statistics").json()["checkedAttempts"]
-    response = api.post("/problems", json={"topic": topic, "difficulty": 3}, headers=key())
-    check(response.status_code == 201, f"generate a {name}", response.text)
-    if response.status_code != 201:
+    # Since #312 double-integral cells also issue Analysis 2 families; this flow is
+    # about the native practice-double/triple-v1 records.
+    for _ in range(400):
+        reset_limits()
+        response = api.post("/problems", json={"topic": topic, "difficulty": 3}, headers=key())
+        check(response.status_code == 201, f"generate a {name}", response.text)
+        if response.status_code != 201:
+            return
+        problem = response.json()["problem"]
+        pid = problem["id"]
+        if str(private_record(url, pid)["generator_version"]).startswith("practice-"):
+            break
+    else:
+        check(False, f"a native {name} is issued within 400 draws", problem)
         return
-    problem = response.json()["problem"]
-    pid = problem["id"]
     check(
         any(start in problem["problemLatex"] for start in starts),
         f"a {name} shows a region or iterated bounds",

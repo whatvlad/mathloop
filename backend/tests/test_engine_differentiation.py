@@ -6,26 +6,65 @@ from typing import Any
 
 import pytest
 from engine_fixtures import PUBLISHED_TOPICS
+from test_engine_analysis_limits import different_source
+from test_engine_analysis_limits import source as limit_source
 
 from app.api import practice
 from app.engine import practice as engine
 from app.engine.answers.expression import ExpressionAnswer
 from app.engine.blocks.differentiation import partial
 from app.engine.generators.differentiation import PartialDerivatives, SingleDerivatives
-from app.math_input import parse_math_input
+from app.math_input import parse_answer_input, parse_math_input
+from app.math_input.contracts import COMPUTATIONAL_KINDS
 from app.services import archive
 from app.services.math_worker import check_answer, record_variables
 
 CASES = [(slug, level) for slug in ("derivatives", "partial-derivatives") for level in range(1, 6)]
 
 
+def computational(record: dict[str, object]) -> bool:
+    return engine.input_kind(record) in COMPUTATIONAL_KINDS
+
+
 def answer_text(record: dict[str, object]) -> str:
-    return (
-        str(engine.replay(record).answer.expected)
-        .replace("**", "^")
-        .replace("E", "e")
-        .replace("Abs", "abs")
+    answer = engine.replay(record).answer
+    if computational(record):
+        # #312 shares the partial-derivatives pools with Analysis 2 versions whose
+        # grammar is an input contract (tuples, formulas), not record variables.
+        return limit_source(answer)
+    return str(answer.expected).replace("**", "^").replace("E", "e").replace("Abs", "abs")
+
+
+def partial_record(level: int) -> dict[str, object]:
+    """The first practice-partial-v1 record of a level's pool (#312 mixed Analysis 2 in)."""
+    return next(
+        p.issued().record
+        for p in engine.pool("partial-derivatives", level)
+        if p.generator_version == PartialDerivatives.version
     )
+
+
+def assert_checks_exactly(record: dict[str, object]) -> None:
+    variables = record_variables(record)
+    assert set(record) == {"generator_version", "code"}
+    if computational(record):
+        # The grammar lives in the trusted contract; no record variables are declared.
+        assert variables is None and engine.input_contract(record) is not None
+    elif record["generator_version"] == PartialDerivatives.version:
+        assert variables
+
+    def parse(value: str):
+        return parse_answer_input(
+            value, engine.input_kind(record), variables, contract=engine.input_contract(record)
+        )
+
+    text = answer_text(record)
+    assert engine.check(record, parse(text)) == "correct"
+    if computational(record):
+        wrong = different_source(engine.replay(record).answer)
+    else:
+        wrong = f"({text}) + 1"
+    assert engine.check(record, parse(wrong)) == "incorrect"
 
 
 @pytest.mark.parametrize("slug,level", CASES)
@@ -39,18 +78,10 @@ def test_each_derivative_cell_checks_with_its_exact_declared_variables(
         old.space_cm,
     )
     issued = engine.issue(slug, level, seed=195)
-    variables = record_variables(issued.record)
-    assert set(issued.record) == {"generator_version", "code"}
-    assert (
-        engine.check(issued.record, parse_math_input(answer_text(issued.record), variables))
-        == "correct"
-    )
-    assert (
-        engine.check(
-            issued.record, parse_math_input(f"({answer_text(issued.record)}) + 1", variables)
-        )
-        == "incorrect"
-    )
+    assert_checks_exactly(issued.record)
+    if slug == "partial-derivatives":
+        # Every level still offers the code-declared variable grammar.
+        assert_checks_exactly(partial_record(level))
     assert archive.is_archived(slug, {"generator_version": "legacy"})
     assert not archive.is_archived(slug, issued.record)
     assert practice.capacity(slug, level) == 64
@@ -58,7 +89,7 @@ def test_each_derivative_cell_checks_with_its_exact_declared_variables(
 
 
 def test_code_derived_variable_metadata_calls_no_sympy_and_returns_fresh_mappings() -> None:
-    records = [engine.issue("partial-derivatives", level, seed=195).record for level in range(1, 6)]
+    records = [partial_record(level) for level in range(1, 6)]
     calls = []
 
     def profile(frame: FrameType, event: str, _arg: Any) -> None:
@@ -85,8 +116,9 @@ def test_partial_positive_domain_and_theta_grammar_are_unchanged() -> None:
     answer = ExpressionAnswer(data.answer, data.variables)
     assert data.variables == {"x": "real", "y": "positive"}
     assert answer.check(parse_math_input("ln(y^2)/2", data.variables)) == "correct"
-    record = engine.issue("partial-derivatives", 4, seed=195).record
+    record = partial_record(4)
     variables = record_variables(record)
+    assert variables is not None
     assert variables["r"] == "positive" and variables["theta"] == "real"
     assert (
         engine.check(
@@ -109,5 +141,8 @@ def test_derivative_drawn_parameters_replay_through_json(generator: Any) -> None
 @pytest.mark.skipif(sys.platform != "linux", reason="Linux resource limits")
 @pytest.mark.parametrize("slug,level", CASES)
 def test_every_derivative_level_checks_in_the_limited_worker(slug: str, level: int) -> None:
-    record = engine.issue(slug, level, seed=195).record
-    assert check_answer(answer_text(record), record).result == "correct"
+    records = [engine.issue(slug, level, seed=195).record]
+    if slug == "partial-derivatives":
+        records.append(partial_record(level))
+    for record in records:
+        assert check_answer(answer_text(record), record).result == "correct"

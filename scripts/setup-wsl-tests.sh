@@ -9,9 +9,9 @@
 # scripts/pre-push.py and scripts/test-db.py --wsl then use them.
 set -euo pipefail
 
-PG_VERSION="17.11-1.pgdg24.04+2"
+PG_VERSION="17.12-1.pgdg24.04+1"
 PG_POOL="https://apt.postgresql.org/pub/repos/apt/pool/main/p/postgresql-17"
-LIBPQ_VERSION="18.6-1.pgdg24.04+2"
+LIBPQ_VERSION="18.7-1.pgdg24.04+2"
 LIBPQ_POOL="https://apt.postgresql.org/pub/repos/apt/pool/main/p/postgresql-18"
 HOME_DIR="${HOME}/.local/share/practiceloop"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

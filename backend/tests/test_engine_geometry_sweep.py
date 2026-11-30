@@ -4,6 +4,7 @@ import json
 
 import sympy as sp
 from seed_sweep import sweep
+from test_geometry_practice import answer_text as geometry_answer_text
 
 from app.engine import practice
 from app.engine.algebra_practice.catalogue_seeds import mode_seeds
@@ -38,7 +39,10 @@ def test_geometry_modes_replay_check_exact_answers_and_bound_worker_payloads() -
         assert "answer" not in json.dumps(issued.statement_visual).lower()
         assert len(opened.model_dump_json().encode()) <= MAX_OUTPUT_BYTES
         answer = task.answer
-        if answer.kind == "tuple":
+        if version.startswith("geometry-practice-"):
+            # Analytic geometry modes answer with vector sets, lines and planes.
+            source = geometry_answer_text(answer)
+        elif answer.kind == "tuple":
             source = "(" + ";".join(_scalar(part.expected) for part in answer.components) + ")"
         elif answer.kind == "finite_set":
             source = "{" + ",".join(_scalar(value) for value in answer.expected) + "}"
