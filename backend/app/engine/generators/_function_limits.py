@@ -19,6 +19,12 @@ from app.engine.generators._sequence_limits import finish
 from app.math_input.contracts import Domain
 
 SIDES = ("Left limit", "Right limit", "Two-sided limit")
+PARAMETER_CLASSES = (
+    "Values of m with a finite limit",
+    "Values of m with limit positive infinity",
+    "Values of m with limit negative infinity",
+    "Values of m with no limit",
+)
 JOINS = ("First parameter", "Second parameter")
 ASYMPTOTES = ("Vertical locations", "Left line", "Right line")
 DISCONTINUITY = ("removable", "jump", "infinite", "oscillatory")
@@ -1283,4 +1289,58 @@ def one_sided_limit_classification(a: int, b: int, c: int) -> Built:
         OrderedAnswer((LimitAnswer(left), LimitAnswer(right), LimitAnswer(both)), SIDES),
         method,
         derivation,
+    )
+
+
+def parameter_remove_pole(a: int, b: int, c: int) -> Built:
+    m = sp.Symbol("m", real=True)
+    expr = (m - a) / (X - c) + b
+    return finish(
+        rf"\text{{Find the real value of }}m\text{{ that makes }}"
+        rf"\lim_{{x\to{c}}}f(x)\text{{ finite, where }}f(x)={tex(expr)}.",
+        FormulaAnswer(a),
+        r"\text{A finite limit requires the coefficient of }1/(x-c)\text{ to be zero.}",
+        rf"m-{a}=0\quad\Rightarrow\quad m={a}."
+        rf"\quad\text{{Then }}f(x)={b}\text{{ for }}x\ne{c},\text{{ so the limit is }}{b}.",
+    )
+
+
+def parameter_match_branches(a: int, b: int, c: int) -> Built:
+    m = sp.Symbol("m", real=True)
+    expr = sp.Piecewise((a * X + b, X < 0), (c * X + m, True))
+    return finish(
+        r"\text{Find the real value of }m\text{ that makes the two-sided limit at }x=0"
+        r"\text{ exist for }f(x)=" + tex(expr),
+        FormulaAnswer(b),
+        r"\text{A two-sided limit exists when the left and right branch limits agree.}",
+        rf"\lim_{{x\to0^-}}f(x)={b},\qquad\lim_{{x\to0^+}}f(x)=m."
+        rf"\quad\text{{Set }}m={b}\text{{ to match the branches.}}",
+    )
+
+
+def parameter_classification(a: int, b: int, c: int) -> Built:
+    m = sp.Symbol("m", real=True)
+    t = X - c
+    expr = 1 + m * (m - 1) / t + (1 - m) * sp.sin(1 / t)
+    expected = OrderedAnswer(
+        (
+            RealSetAnswer(sp.FiniteSet(1)),
+            RealSetAnswer(sp.Interval.open(-sp.oo, 0).union(sp.Interval.open(1, sp.oo))),
+            RealSetAnswer(sp.Interval.open(0, 1)),
+            RealSetAnswer(sp.FiniteSet(0)),
+        ),
+        PARAMETER_CLASSES,
+    )
+    return finish(
+        rf"\text{{For }}m\in\mathbb{{R}},\text{{ classify the right-hand limit of}}"
+        rf"\quad f_m(x)={tex(expr)}\quad\text{{as }}x\to{c}^+."
+        r"\text{Give the parameter set for each result: finite, }+\infty,"
+        r"-\infty,\text{ or no limit.}",
+        expected,
+        r"\text{The sine term is bounded. A nonzero pole coefficient determines}"
+        r"\text{ the infinite limit.}",
+        r"m=1:\ f_m(x)=1\to1.\quad m=0:\ f_m(x)=1+\sin\frac1{x-c},"
+        r"\text{which has no limit.}"
+        r"\quad m(m-1)>0\text{ for }m<0\text{ or }m>1,\text{ so the limit is }+\infty."
+        r"\quad m(m-1)<0\text{ for }0<m<1,\text{ so the limit is }-\infty.",
     )

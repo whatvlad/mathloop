@@ -487,6 +487,17 @@ def reference_functions(name, a, b, c):  # noqa: PLR0911, PLR0912
             if a % 2:
                 return "does_not_exist", "does_not_exist", "does_not_exist"
             return -sp.oo, sp.oo, "does_not_exist"
+        if name == "parameter_remove_pole":
+            return sp.Integer(a)
+        if name == "parameter_match_branches":
+            return sp.Integer(b)
+        if name == "parameter_classification":
+            return (
+                sp.FiniteSet(1),
+                sp.Interval.open(-sp.oo, 0).union(sp.Interval.open(1, sp.oo)),
+                sp.Interval.open(0, 1),
+                sp.FiniteSet(0),
+            )
         if name == "one_sided_absolute_sign":
             return b - a, b + a, "does_not_exist"
         if name == "one_sided_piecewise_branches":

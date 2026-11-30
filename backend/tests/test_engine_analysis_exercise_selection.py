@@ -243,6 +243,7 @@ def test_topics_listing_is_in_preview_order() -> None:
         {"slug": "limit-infinity", "levels": [1, 2, 3]},
         {"slug": "limit-standard", "levels": [1, 2, 3]},
         {"slug": "limit-one-sided", "levels": [1, 2, 3]},
+        {"slug": "limit-parameters", "levels": [1, 2, 3]},
     ]
     assert analysis_exercises.offered("vectors") == []
 
@@ -320,6 +321,29 @@ def test_one_sided_limit_type_has_three_registered_levels() -> None:
     for choices in versions.values():
         generator = practice._registry().get(choices[0])
         assert generator.solution_visual(generator.draw(123))["kind"] == "plot2d"
+
+
+def test_parameter_limit_type_has_three_registered_levels() -> None:
+    versions = {
+        level: analysis_exercises.versions("limits-and-continuity", "limit-parameters", level)
+        for level in (1, 2, 3)
+    }
+    assert versions == {
+        1: ("analysis1-limits-parameter-remove-pole-v1",),
+        2: ("analysis1-limits-parameter-match-branches-v1",),
+        3: ("analysis1-limits-parameter-classification-v1",),
+    }
+    generator = practice._registry().get(versions[3][0])
+    task = generator.build(generator.draw(123))
+    assert task.answer.contract.labels == (
+        "Values of m with a finite limit",
+        "Values of m with limit positive infinity",
+        "Values of m with limit negative infinity",
+        "Values of m with no limit",
+    )
+    assert len(task.answer.components) == 4
+    branch_generator = practice._registry().get(versions[2][0])
+    assert branch_generator.solution_visual(branch_generator.draw(123))["kind"] == "plot2d"
 
 
 def _code(version: str) -> str:

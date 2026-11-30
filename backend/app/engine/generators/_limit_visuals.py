@@ -754,6 +754,21 @@ def one_sided_limit_classification(a: int, b: int, c: int) -> dict[str, Any]:
     )
 
 
+def parameter_match_branches(a: int, b: int, c: int) -> dict[str, Any]:
+    return plot(
+        "Matched piecewise limits",
+        "After choosing the matching parameter, both branches approach the same open point.",
+        [
+            path("Left branch", -3, 0, lambda x: a * x + b),
+            path("Right branch", 0, 3, lambda x: c * x + b),
+        ],
+        [
+            point("Left limit", 0, b, included=False),
+            point("Right limit", 0, b, included=False),
+        ],
+    )
+
+
 diagrams: dict[Callable[[int, int, int], Built], Callable[[int, int, int], dict[str, Any]]] = {
     forms.absolute_jump: absolute_jump,
     forms.essential_exponential: essential_exponential,
@@ -794,6 +809,7 @@ diagrams: dict[Callable[[int, int, int], Built], Callable[[int, int, int], dict[
     forms.one_sided_absolute_sign: absolute_jump,
     forms.one_sided_piecewise_branches: one_sided_piecewise_branches,
     forms.one_sided_limit_classification: one_sided_limit_classification,
+    forms.parameter_match_branches: parameter_match_branches,
     _lhopital.differentiable_join: differentiable_join,
     definite.riemann_power: partial(right_endpoint_rectangles, definite.riemann_power_function),
     definite.riemann_cosine: partial(right_endpoint_rectangles, definite.riemann_cosine_function),

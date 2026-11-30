@@ -277,6 +277,9 @@ TWO_DISCONTINUITIES = InputContract(
 ROOT = InputContract("tuple", components=(CONSTANT, CONSTANT), labels=functions.ROOT)
 # #259: asymptotes by the slope and offset limits at each end of the domain.
 REAL_SET = InputContract("real_set")
+PARAMETER_CLASSIFICATION = InputContract(
+    "tuple", components=(REAL_SET,) * 4, labels=functions.PARAMETER_CLASSES
+)
 ENDS = InputContract(
     "tuple", components=(REAL_SET, LIMIT, LIMIT, LIMIT, LIMIT), labels=functions.ENDS
 )
@@ -1354,6 +1357,10 @@ SPECS = (
     (functions.one_sided_absolute_sign, FUNCTIONS, 1, "FLCX", SIDES),
     (functions.one_sided_piecewise_branches, FUNCTIONS, 2, "FLCY", SIDES),
     (functions.one_sided_limit_classification, FUNCTIONS, 3, "FLCZ", SIDES),
+    # Section 03.05: parameter solution sets and their limit classes.
+    (functions.parameter_remove_pole, FUNCTIONS, 1, "FLDA", CONSTANT),
+    (functions.parameter_match_branches, FUNCTIONS, 2, "FLDB", CONSTANT),
+    (functions.parameter_classification, FUNCTIONS, 3, "FLDC", PARAMETER_CLASSIFICATION),
 )
 
 

@@ -186,6 +186,11 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             2: ("analysis1-limits-one-sided-piecewise-branches-v1",),
             3: ("analysis1-limits-one-sided-limit-classification-v1",),
         },
+        "limit-parameters": {
+            1: ("analysis1-limits-parameter-remove-pole-v1",),
+            2: ("analysis1-limits-parameter-match-branches-v1",),
+            3: ("analysis1-limits-parameter-classification-v1",),
+        },
     },
 }
 

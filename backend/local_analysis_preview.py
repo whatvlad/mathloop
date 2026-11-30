@@ -183,7 +183,13 @@ TOPICS = (
     "limits-and-continuity",
 )
 LIMIT_EXERCISES = frozenset(
-    {"limit-finite-point", "limit-infinity", "limit-standard", "limit-one-sided"}
+    {
+        "limit-finite-point",
+        "limit-infinity",
+        "limit-standard",
+        "limit-one-sided",
+        "limit-parameters",
+    }
 )
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 _lock = Lock()
@@ -236,6 +242,7 @@ class Generate(BaseModel):
             "limit-infinity",
             "limit-standard",
             "limit-one-sided",
+            "limit-parameters",
         ]
         | None
     ) = None
