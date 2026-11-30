@@ -154,6 +154,51 @@ def staged_solution_version(version: object) -> bool:
     )
 
 
+def exercise_staged_version(version: object, exercise: bool) -> bool:
+    """#316: a selected Topic 01 exercise draws these graphs only inside its steps,
+    as the local preview does. Default draws of the same versions keep their reveal.
+    """
+    if not exercise:
+        return False
+    from app.engine.analysis_inverse_quadratic_solution import (
+        VERSIONS as INVERSE_QUADRATIC_VERSIONS,
+    )
+    from app.engine.analysis_inverse_semicircle_solution import (
+        VERSIONS as INVERSE_SEMICIRCLE_VERSIONS,
+    )
+    from app.engine.generators.analysis_trig_equation_levels import (
+        ADVANCED_VERSION as TRIG_EQUATION_ADVANCED,
+    )
+    from app.engine.generators.analysis_trig_equation_levels import (
+        MIDDLE_VERSION as TRIG_EQUATION_MIDDLE,
+    )
+
+    return version in (
+        INVERSE_QUADRATIC_VERSIONS
+        | INVERSE_SEMICIRCLE_VERSIONS
+        | {TRIG_EQUATION_MIDDLE, TRIG_EQUATION_ADVANCED}
+    )
+
+
+def _exercise_steps(record: dict[str, object], rendered: list[Any]) -> list[Any]:
+    """The preview's remaining Topic 01 builders; its two inverse builders take precedence."""
+    from app.engine.analysis_inverse_quadratic_solution import inverse_quadratic_steps
+    from app.engine.analysis_inverse_semicircle_solution import inverse_semicircle_steps
+    from app.engine.analysis_range_compose_solution import compose_steps
+    from app.engine.analysis_range_levels_solution import leveled_range_steps
+
+    for build in (
+        inverse_quadratic_steps,
+        inverse_semicircle_steps,
+        leveled_range_steps,
+        compose_steps,
+    ):
+        staged = build(record)
+        if staged is not None:
+            return list(staged)
+    return rendered
+
+
 def solution_payload(steps: Any, record: dict[str, object]) -> dict[str, Any]:
     """The worked solution as the API returns it: the steps, and the visual if any."""
     version = record.get("generator_version")
@@ -162,7 +207,12 @@ def solution_payload(steps: Any, record: dict[str, object]) -> dict[str, Any]:
 
     composition = composition_steps(record)
 
-    visual = None if staged_solution_version(version) else build_visual(record)
+    exercise = engine.prepared_exercise(record)
+    visual = (
+        None
+        if staged_solution_version(version) or exercise_staged_version(version, exercise)
+        else build_visual(record)
+    )
     rendered = composition if composition is not None else list(steps)
     domain = domain_steps(record)
     if composition is None and domain is not None:
@@ -212,6 +262,8 @@ def solution_payload(steps: Any, record: dict[str, object]) -> dict[str, Any]:
     range_reveal = range_steps(record)
     if range_reveal is not None:
         rendered = range_reveal
+    if exercise:
+        rendered = _exercise_steps(record, rendered)
     from app.visuals.geometry import _VERSIONS
 
     if (version in _VERSIONS or str(version).startswith("geometry-practice-")) and not any(

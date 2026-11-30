@@ -57,6 +57,11 @@ def _opened(code: str) -> OpenedCode:
                 for problem in engine.pool(topic, level):
                     if problem.code == code:
                         return OpenedCode(topic=topic, difficulty=level, problem=problem)
+    prepared = engine.exercise_codes().get(code)
+    if prepared is not None:
+        # #316: a prepared Topic 01 exercise opens in the cell it was issued from.
+        topic, level, problem = prepared
+        return OpenedCode(topic=topic, difficulty=level, problem=problem)
     if not CHECK_SLOTS.acquire(blocking=False):
         raise _worker_unavailable()
     try:

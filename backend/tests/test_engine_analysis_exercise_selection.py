@@ -1,0 +1,356 @@
+"""Topic 01 Analysis exercise types in production practice (#316).
+
+The production mapping, prepared pools, prompt graphs and staged solutions must
+equal the local preview's for every offered (type, level).
+"""
+
+import secrets
+import types
+from collections import Counter
+
+import pytest
+from fastapi.testclient import TestClient
+
+import local_analysis_preview as preview
+from app.api import codes as code_api
+from app.engine import catalogue, opening, practice
+from app.engine.codes import parse_code
+from app.engine.topics import analysis_exercises
+from app.engine.topics.analysis_exercises import EXERCISES, PER_VERSION
+from app.engine.topics.catalogue import topics
+from app.visuals.spec import solution_payload
+
+OFFERED = [
+    (topic, exercise, level, versions)
+    for topic, exercises in EXERCISES.items()
+    for exercise, levels in exercises.items()
+    for level, versions in sorted(levels.items())
+]
+PREPARED = [
+    (topic, exercise, level, version)
+    for topic, exercise, level, versions in OFFERED
+    for version in versions
+]
+client = TestClient(preview.app)
+
+
+def test_every_preview_type_and_level_is_offered_in_order() -> None:
+    assert len(OFFERED) == 27 * 3
+    assert sorted(exercise for exercises in EXERCISES.values() for exercise in exercises) == sorted(
+        preview.Generate.model_fields["exerciseType"].annotation.__args__[0].__args__
+    )
+    assert list(EXERCISES["exponential-and-logarithmic"]) == [
+        "exp-equations",
+        "exp-inequalities",
+        "log-values",
+        "log-equations",
+        "log-inequalities",
+    ]
+    assert list(EXERCISES["trigonometric-functions"]) == ["trig-equations", "trig-square"]
+    assert list(EXERCISES["functions-and-sequences"])[:7] == [
+        "function-composition",
+        "function-range",
+        "absolute-range",
+        "composed-range",
+        "inverse-quadratic",
+        "inverse-semicircle",
+        "domain-mixed",
+    ]
+    registered = set(practice._registry().versions())
+    assert analysis_exercises.all_versions() <= registered
+
+
+def _preview(
+    monkeypatch: pytest.MonkeyPatch, topic: str, exercise: str, level: int, version: str, seed: int
+) -> tuple[dict[str, object], dict[str, object], tuple[str, ...] | None]:
+    """The preview's problem and solution for exactly this version and seed."""
+    offered: list[tuple[str, ...]] = []
+
+    def choice(sequence: tuple[str, ...]) -> str:
+        offered.append(tuple(sequence))
+        return version
+
+    monkeypatch.setattr(
+        preview,
+        "secrets",
+        types.SimpleNamespace(
+            choice=choice, randbelow=lambda _upper: seed, token_urlsafe=secrets.token_urlsafe
+        ),
+    )
+    with preview._lock:
+        preview._requests.clear()
+    response = client.post(
+        "/analysis-preview/problems",
+        json={"topic": topic, "level": level, "exerciseType": exercise},
+    )
+    assert response.status_code == 200, response.text
+    public = response.json()
+    solution = client.post(f"/analysis-preview/problems/{public['id']}/solution").json()
+    return public, solution, offered[0] if offered else None
+
+
+@pytest.mark.parametrize(("topic", "exercise", "level", "version"), PREPARED)
+def test_production_matches_the_preview(
+    monkeypatch: pytest.MonkeyPatch, topic: str, exercise: str, level: int, version: str
+) -> None:
+    problem = next(
+        p for p in practice.exercise_pool(topic, level) if p.generator_version == version
+    )
+    issued = problem.issued()
+    seed = parse_code(problem.code, practice._registry()).seed
+    public, solution, offered = _preview(monkeypatch, topic, exercise, level, version, seed)
+    versions = analysis_exercises.versions(topic, exercise, level)
+    # The preview draws from the same version set; without a choice it has one version,
+    # and the same seed then gives the same statement only for the same version.
+    assert offered == versions or (offered is None and versions == (version,))
+    assert public["statement"] == issued.statement
+    projection = practice.problem_projection(issued.record)
+    for field in ("promptVisual", "answerInput", "selfReview"):
+        assert public.get(field) == projection.get(field), field
+    assert public.get("statementVisual") == issued.statement_visual
+    produced = solution_payload(issued.steps, issued.record)
+    assert produced["steps"] == solution["steps"]
+    assert produced.get("visual") == solution.get("visual")
+
+
+@pytest.mark.parametrize("level", [1, 2, 3])
+@pytest.mark.parametrize("topic", list(EXERCISES))
+def test_every_version_has_prepared_problems(topic: str, level: int) -> None:
+    counts = Counter(p.generator_version for p in practice.exercise_pool(topic, level))
+    expected = analysis_exercises.cell_versions(topic, level)
+    assert set(counts) == set(expected)
+    assert set(counts.values()) == {PER_VERSION}
+
+
+@pytest.mark.parametrize(("topic", "exercise", "level", "versions"), OFFERED)
+def test_selection_draws_each_version_evenly(
+    topic: str, exercise: str, level: int, versions: tuple[str, ...]
+) -> None:
+    drawn = Counter()
+    for seed in range(len(versions) * 4):
+        issued = practice.issue(topic, level, seed, exercise_mode=exercise)
+        drawn[issued.record["generator_version"]] += 1
+        assert issued.record["code"] in catalogue.exercise_codes()
+    assert set(drawn) == set(versions) and len(set(drawn.values())) == 1
+
+
+def test_selection_avoids_recent_problems() -> None:
+    topic, exercise, level = "functions-and-sequences", "domain-quartic", 2
+    prepared = [p.issued().record for p in practice.exercise_pool(topic, level)]
+    version = analysis_exercises.versions(topic, exercise, level)[0]
+    own = [record for record in prepared if record["generator_version"] == version]
+    recent = tuple(own[1:])
+    for seed in range(8):
+        assert (
+            practice.issue(topic, level, seed, recent=recent, exercise_mode=exercise).record
+            == (own[0])
+        )
+    # Everything recent: the whole version set is offered again.
+    assert practice.issue(topic, level, 0, recent=tuple(own), exercise_mode=exercise).record in own
+
+
+@pytest.mark.parametrize(
+    ("topic", "level", "exercise"),
+    [
+        ("functions-and-sequences", 4, "domain-quartic"),
+        ("functions-and-sequences", 1, "trig-square"),
+        ("trigonometric-functions", 1, "log-values"),
+        ("exponential-and-logarithmic", 2, "domain-mixed"),
+        ("logic-and-propositions", 1, "trig-square"),
+        ("trigonometric-functions", 1, "unknown"),
+    ],
+)
+def test_invalid_selection_is_rejected(topic: str, level: int, exercise: str) -> None:
+    with pytest.raises(ValueError):
+        practice.issue(topic, level, 0, exercise_mode=exercise)
+
+
+@pytest.mark.parametrize("topic", list(EXERCISES))
+def test_default_draws_never_return_exercise_only_problems(topic: str) -> None:
+    prepared = catalogue.exercise_codes()
+    for level in topics()[topic].levels:
+        assert not {p.code for p in practice.pool(topic, level)} & prepared.keys()
+        for seed in range(200):
+            assert practice.issue(topic, level, seed).record["code"] not in prepared
+
+
+def test_exercise_mode_only_for_prepared_problems_of_one_type() -> None:
+    unique = analysis_exercises.unique_types()
+    assert unique["analysis-denroot-basic-v1"] == "domain-quotient"
+    assert unique["elementary-trig-linearization-square-v1"] == "trig-square"
+    for shared in (
+        "elementary-domain-root-rational-v1",
+        "elementary-domain-quadratic-rational-v1",
+        "analysis-rational-three-v1",
+        "elementary-domain-arcsin-square-v1",
+    ):
+        assert shared not in unique
+    for topic, exercise, level, version in PREPARED:
+        record = (
+            next(p for p in practice.exercise_pool(topic, level) if p.generator_version == version)
+            .issued()
+            .record
+        )
+        settings = practice.public_settings(record)
+        if version in unique:
+            assert settings == {"exerciseMode": exercise}
+        else:
+            assert settings == {}
+    # A default draw of the same version keeps its payload unchanged.
+    default = next(
+        p
+        for p in practice.pool("trigonometric-functions", 2)
+        if p.generator_version == "elementary-trig-linearization-square-v1"
+    )
+    assert practice.public_settings(default.issued().record) == {}
+
+
+@pytest.mark.parametrize(
+    ("topic", "level", "version"),
+    [
+        ("functions-and-sequences", 4, "elementary-inverse-semicircle-branch-v1"),
+        ("functions-and-sequences", 3, "elementary-inverse-quadratic-branch-v1"),
+        ("trigonometric-functions", 5, "elementary-trig-equation-cos-mixed-v1"),
+        ("functions-and-sequences", 3, "elementary-composition-reciprocal-square-v1"),
+    ],
+)
+def test_default_draws_of_shared_versions_keep_their_payloads(
+    topic: str, level: int, version: str
+) -> None:
+    default = next(p for p in practice.pool(topic, level) if p.generator_version == version)
+    issued = default.issued()
+    assert not practice.prepared_exercise(issued.record)
+    assert "promptVisual" not in practice.problem_projection(issued.record)
+    prepared = next(
+        p
+        for cell in catalogue.load().exercise_cells
+        for p in cell.problems
+        if p.generator_version == version
+    ).issued()
+    assert practice.prepared_exercise(prepared.record)
+    assert "promptVisual" in practice.problem_projection(prepared.record)
+
+
+def test_topics_listing_is_in_preview_order() -> None:
+    listed = analysis_exercises.offered("trigonometric-functions")
+    assert listed == [
+        {"slug": "trig-equations", "levels": [1, 2, 3]},
+        {"slug": "trig-square", "levels": [1, 2, 3]},
+    ]
+    assert len(analysis_exercises.offered("functions-and-sequences")) == 20
+    assert analysis_exercises.offered("vectors") == []
+
+
+def _code(version: str) -> str:
+    """A permanent code of this version that was never prepared."""
+    generator = practice._registry().get(version)
+    for seed in range(1000, 1100):
+        try:
+            return generator.build(generator.draw(seed)).code
+        except ValueError:
+            continue
+    raise AssertionError(f"No buildable seed for {version}")
+
+
+@pytest.mark.parametrize(
+    ("version", "cell"),
+    [
+        ("analysis-denroot-basic-v1", ("functions-and-sequences", 1)),
+        # Shared by two types: it opens where the first listed type offers it.
+        ("analysis-rational-three-v1", ("functions-and-sequences", 3)),
+        ("analysis-function-range-2-v2", ("functions-and-sequences", 2)),
+        ("analysis-trig-equations-basic-v1", ("trigonometric-functions", 1)),
+    ],
+)
+def test_exercise_only_codes_open(version: str, cell: tuple[str, int]) -> None:
+    code = _code(version)
+    assert code not in catalogue.exercise_codes()
+    opened = opening.rebuild(code)
+    assert (opened.topic, opened.difficulty) == cell
+    assert opened.problem.code == code
+
+
+def test_prepared_codes_open_in_their_cell_without_the_worker(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def no_worker(_code: str) -> bytes:
+        raise AssertionError("a prepared exercise needs no worker")
+
+    monkeypatch.setattr(code_api, "open_problem_code", no_worker)
+    code_api._opened.cache_clear()
+    try:
+        # A default version prepared at another level opens where it was issued.
+        problem = next(
+            p
+            for p in practice.exercise_pool("exponential-and-logarithmic", 1)
+            if p.generator_version == "elementary-exponential-product-inequality-v1"
+        )
+        opened = code_api._opened(problem.code)
+        assert (opened.topic, opened.difficulty) == ("exponential-and-logarithmic", 1)
+        assert opened.problem == problem
+        assert catalogue.lookup(problem.issued().record) == problem.issued()
+    finally:
+        code_api._opened.cache_clear()
+
+
+def test_catalogue_validates_exercise_cells() -> None:
+    entries = {"trigonometric-functions": topics()["trigonometric-functions"]}
+    built = catalogue.build(entries, practice._registry(), pool_size=2)
+    assert [(cell.topic, cell.level) for cell in built.exercise_cells] == [
+        ("trigonometric-functions", level) for level in (1, 2, 3)
+    ]
+    assert all(len(cell.problems) == 2 * 2 for cell in built.exercise_cells)
+    assert not {p.code for c in built.cells for p in c.problems} & {
+        p.code for c in built.exercise_cells for p in c.problems
+    }
+    missing = built.model_copy(update={"exercise_cells": built.exercise_cells[:2]})
+    with pytest.raises(ValueError, match="Exercise cells"):
+        missing.validate_cells(entries, practice._registry())
+    first = built.exercise_cells[0]
+    short = built.model_copy(
+        update={
+            "exercise_cells": (
+                first.model_copy(update={"problems": first.problems[1:]}),
+                *built.exercise_cells[1:],
+            )
+        }
+    )
+    with pytest.raises(ValueError, match="Incomplete exercise pool"):
+        short.validate_cells(entries, practice._registry())
+    # Other topics need no exercise cells.
+    vectors = {"logic-and-propositions": topics()["logic-and-propositions"]}
+    assert catalogue.build(vectors, practice._registry(), pool_size=1).exercise_cells == ()
+
+
+@pytest.mark.parametrize(("topic", "exercise", "level", "version"), PREPARED)
+def test_prepared_answers_check_exactly(
+    topic: str, exercise: str, level: int, version: str
+) -> None:
+    from test_engine_elementary import source
+    from test_engine_elementary_api import wrong
+
+    from app.math_input import parse_answer_input
+
+    record = (
+        next(p for p in practice.exercise_pool(topic, level) if p.generator_version == version)
+        .issued()
+        .record
+    )
+
+    def check(text: str) -> str:
+        tree = parse_answer_input(
+            text,
+            practice.input_kind(record),
+            practice.input_variables(record),
+            contract=practice.input_contract(record),
+        )
+        return practice.check(record, tree)
+
+    answer = practice.replay(record).answer
+    if answer.kind == "expression":
+        text = str(answer.expected).replace("**", "^").replace("E", "e")
+        right, incorrect = text, f"({text})+1"
+    else:
+        right, incorrect = source(answer), wrong(answer)
+    assert check(right) == "correct"
+    assert check(incorrect) != "correct"

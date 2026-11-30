@@ -1,0 +1,227 @@
+"""Directly selectable Topic 01 Analysis exercise types (#315, #316).
+
+The single production source for which generator versions an exercise type
+issues at each of its levels (Basic 1, Middle 2, Advanced 3). It copies the
+validated mapping of the local preview (`backend/local_analysis_preview.py`);
+`tests/test_engine_analysis_exercise_selection.py` keeps the two identical.
+
+Plain strings only: the solution modules import the practice engine, so this
+module must not import them.
+"""
+
+from functools import cache
+
+Levels = dict[int, tuple[str, ...]]
+
+ROOT_RATIONAL = "elementary-domain-root-rational-v1"
+QUADRATIC_RATIONAL = "elementary-domain-quadratic-rational-v1"
+QUOTIENT = "elementary-domain-root-quotient-v1"
+LOG_RATIO = "elementary-domain-log-ratio-v1"
+ARCSIN_SQUARE = "elementary-domain-arcsin-square-v1"
+ARCCOS_SQUARE = "elementary-domain-arccos-square-v1"
+PIECEWISE = "analysis-piecewise-domain-v1"
+RATIONAL_THREE = "analysis-rational-three-v1"
+
+
+def _range(exercise: str) -> Levels:
+    return {level: (f"analysis-{exercise}-range-{level}-v2",) for level in (1, 2, 3)}
+
+
+# Topic -> exercise type -> level -> versions, in the preview's display order.
+EXERCISES: dict[str, dict[str, Levels]] = {
+    "functions-and-sequences": {
+        "function-composition": {
+            1: ("analysis1-composition-v1",),
+            2: (
+                "elementary-composition-reciprocal-square-v1",
+                "elementary-composition-root-power-v1",
+            ),
+            3: ("elementary-composition-three-function-v1",),
+        },
+        "function-range": _range("function"),
+        "absolute-range": _range("absolute"),
+        "composed-range": _range("composed"),
+        "inverse-quadratic": {
+            1: ("elementary-inverse-quadratic-branch-v1",),
+            2: ("elementary-inverse-quadratic-scaled-branch-v1",),
+            3: ("elementary-inverse-quadratic-general-branch-v1",),
+        },
+        "inverse-semicircle": {
+            1: ("elementary-inverse-semicircle-branch-v1",),
+            2: ("elementary-inverse-semicircle-shifted-right-branch-v1",),
+            3: ("elementary-inverse-semicircle-scaled-left-branch-v1",),
+        },
+        "domain-mixed": {
+            1: (ROOT_RATIONAL, QUADRATIC_RATIONAL),
+            2: (QUOTIENT, LOG_RATIO),
+            3: (ARCSIN_SQUARE, ARCCOS_SQUARE, PIECEWISE),
+        },
+        "domain-piecewise": {
+            1: ("analysis-piecewise-domain-basic-v1",),
+            2: ("analysis-piecewise-domain-middle-v1",),
+            3: (PIECEWISE,),
+        },
+        "domain-arccot-affine": {
+            1: ("elementary-domain-arccot-affine-v1",),
+            2: ("analysis-arccot-domain-middle-v1",),
+            3: ("analysis-arccot-domain-advanced-v1",),
+        },
+        "domain-quadratic-rational": {
+            1: (QUADRATIC_RATIONAL,),
+            2: ("analysis-cancel-domain-middle-v1",),
+            3: (RATIONAL_THREE,),
+        },
+        "domain-arcsin-square": {
+            1: ("analysis-arcsin-square-basic-v1",),
+            2: (ARCSIN_SQUARE,),
+            3: ("analysis-arcsin-square-advanced-v1",),
+        },
+        "domain-arccos-square": {
+            1: ("analysis-arccos-square-basic-v1",),
+            2: (ARCCOS_SQUARE,),
+            3: ("analysis-arccos-square-advanced-v1",),
+        },
+        "domain-arctan-rational": {
+            1: ("elementary-domain-arctan-rational-v1",),
+            2: ("analysis-arctan-fraction-middle-v1",),
+            3: ("analysis-arctan-fraction-advanced-v1",),
+        },
+        "domain-arcsin-affine": {
+            1: ("elementary-domain-arcsin-affine-v1",),
+            2: ("analysis-arcsin-affine-middle-v1",),
+            3: ("analysis-arcsin-affine-advanced-v1",),
+        },
+        "domain-rational": {
+            1: (QUADRATIC_RATIONAL,),
+            2: ("elementary-domain-rational-v1",),
+            3: (RATIONAL_THREE,),
+        },
+        "domain-root-rational": {
+            1: (ROOT_RATIONAL,),
+            2: ("analysis-root-quadratic-middle-v1",),
+            3: ("analysis-root-quadratic-advanced-v1",),
+        },
+        "domain-quartic": {
+            1: ("elementary-domain-quartic-root-v1",),
+            2: ("analysis-quartic-root-middle-v1",),
+            3: ("analysis-quartic-root-advanced-v1",),
+        },
+        "domain-parabola": {
+            1: (ROOT_RATIONAL,),
+            2: ("elementary-domain-exponential-root-v1",),
+            3: ("analysis-root-fraction-v1",),
+        },
+        "domain-quotient": {
+            1: ("analysis-denroot-basic-v1",),
+            2: (QUOTIENT,),
+            3: ("analysis-denroot-advanced-v1",),
+        },
+        "domain-log-ratio": {
+            1: ("analysis-log-fraction-basic-v2",),
+            2: ("analysis-log-fraction-middle-v1",),
+            3: ("analysis-log-fraction-advanced-v2",),
+        },
+    },
+    "exponential-and-logarithmic": {
+        "exp-equations": {
+            1: ("elementary-exponential-linear-v1",),
+            2: ("elementary-exponential-mixed-bases-v1",),
+            3: ("elementary-exponential-substitution-v1",),
+        },
+        "exp-inequalities": {
+            1: ("elementary-exponential-product-inequality-v1",),
+            2: ("elementary-exponential-reciprocal-exponent-v1",),
+            3: (
+                "elementary-exponential-reciprocal-substitution-v1",
+                "elementary-exponential-rational-inequality-v1",
+            ),
+        },
+        "log-values": {
+            1: ("elementary-log-value-product-v1",),
+            2: ("elementary-log-value-change-base-v1", "elementary-log-value-root-v1"),
+            3: ("elementary-log-value-ratio-v1",),
+        },
+        "log-equations": {
+            1: ("elementary-log-equation-power-v1",),
+            2: ("elementary-log-equation-difference-v1",),
+            3: ("elementary-log-equation-quadratic-v1",),
+        },
+        "log-inequalities": {
+            1: ("elementary-log-inequality-linear-v1",),
+            2: ("elementary-log-inequality-difference-v1",),
+            3: ("elementary-log-inequality-opposite-bases-v1",),
+        },
+    },
+    "trigonometric-functions": {
+        "trig-equations": {
+            1: ("analysis-trig-equations-basic-v1",),
+            2: ("elementary-trig-equation-sine-sum-v1",),
+            3: ("elementary-trig-equation-cos-mixed-v1",),
+        },
+        "trig-square": {
+            1: ("elementary-trig-linearization-square-v1",),
+            2: ("elementary-trig-linearization-mixed-square-v1",),
+            3: ("elementary-trig-linearization-product-square-v1",),
+        },
+    },
+}
+
+# Reserved prepared problems per (topic, level, version); see catalogue.exercise_seed.
+PER_VERSION = 16
+
+
+def versions(topic: str, exercise: str, level: int) -> tuple[str, ...]:
+    """The versions an offered (type, level) issues; empty when it is not offered."""
+    return EXERCISES.get(topic, {}).get(exercise, {}).get(level, ())
+
+
+def offered(topic: str) -> list[dict[str, object]]:
+    """The public listing for GET /topics: offered types and their levels, in order."""
+    return [
+        {"slug": exercise, "levels": sorted(levels)}
+        for exercise, levels in EXERCISES.get(topic, {}).items()
+        if levels
+    ]
+
+
+def cell_versions(topic: str, level: int) -> tuple[str, ...]:
+    """Every version any type issues at this topic level, once, in listing order."""
+    seen: dict[str, None] = {}
+    for levels in EXERCISES.get(topic, {}).values():
+        for version in levels.get(level, ()):
+            seen.setdefault(version)
+    return tuple(seen)
+
+
+@cache
+def unique_types() -> dict[str, str]:
+    """Version -> type for versions that exactly one type (at any level) issues."""
+    owners: dict[str, set[str]] = {}
+    for exercises in EXERCISES.values():
+        for exercise, levels in exercises.items():
+            for choices in levels.values():
+                for version in choices:
+                    owners.setdefault(version, set()).add(exercise)
+    return {version: next(iter(types)) for version, types in owners.items() if len(types) == 1}
+
+
+def home(version: str) -> tuple[str, int] | None:
+    """The first (topic, level) issuing this version, in listing order."""
+    for topic, exercises in EXERCISES.items():
+        for levels in exercises.values():
+            for level, choices in sorted(levels.items()):
+                if version in choices:
+                    return topic, level
+    return None
+
+
+@cache
+def all_versions() -> frozenset[str]:
+    """Every version any Topic 01 type issues."""
+    return frozenset(
+        version
+        for exercises in EXERCISES.values()
+        for levels in exercises.values()
+        for choices in levels.values()
+        for version in choices
+    )

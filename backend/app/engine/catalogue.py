@@ -10,6 +10,7 @@ import logging
 from copy import deepcopy
 from dataclasses import replace
 from functools import cache
+from hashlib import sha256
 from pathlib import Path
 from typing import Any, Literal
 
@@ -17,8 +18,10 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.engine.codes import format_code, parse_code
 from app.engine.generators.catalogue import registry
+from app.engine.prng import DeterministicRNG
 from app.engine.registry import Registry
 from app.engine.rendering import Issued, render
+from app.engine.topics import analysis_exercises
 from app.engine.topics.catalogue import Topic, topics
 
 logger = logging.getLogger(__name__)
@@ -115,8 +118,40 @@ class Catalogue(StoredModel):
     format_version: Literal[1] = 1
     pool_size: int = Field(ge=1)
     cells: tuple[StoredCell, ...]
+    # #316: prepared problems for directly selected Topic 01 exercise types. They
+    # stay out of `cells`, so default draws, worksheets and capacities are unchanged.
+    exercise_cells: tuple[StoredCell, ...] = ()
+
+    def validate_exercise_cells(self, entries: dict[str, Topic], generators: Registry) -> None:
+        expected = {
+            (slug, level)
+            for slug in analysis_exercises.EXERCISES
+            if slug in entries
+            for level in entries[slug].levels
+            if exercise_versions(slug, level, generators)
+        }
+        actual = [(cell.topic, cell.level) for cell in self.exercise_cells]
+        if set(actual) != expected or len(actual) != len(expected):
+            raise ValueError("Exercise cells differ from the Analysis exercise types")
+        count = exercise_count(self.pool_size)
+        for cell in self.exercise_cells:
+            versions = exercise_versions(cell.topic, cell.level, generators)
+            present = [problem.generator_version for problem in cell.problems]
+            if len({problem.code for problem in cell.problems}) != len(cell.problems) or sorted(
+                present
+            ) != sorted(v for v in versions for _ in range(count)):
+                raise ValueError(f"Incomplete exercise pool: {cell.topic} level {cell.level}")
+            for problem in cell.problems:
+                code = parse_code(problem.code, generators)
+                if (
+                    format_code(code, generators) != problem.code
+                    or generators.get_code(code.prefix, code.version).version
+                    != problem.generator_version
+                ):
+                    raise ValueError("Exercise code and generator differ")
 
     def validate_cells(self, entries: dict[str, Topic], generators: Registry) -> None:
+        self.validate_exercise_cells(entries, generators)
         expected = {(slug, level) for slug, topic in entries.items() for level in topic.levels}
         actual = [(cell.topic, cell.level) for cell in self.cells]
         if set(actual) != expected or len(actual) != len(expected):
@@ -213,6 +248,60 @@ class Catalogue(StoredModel):
                     or problem.generator_version not in versions
                 ):
                     raise ValueError("Catalogue code and generator differ")
+
+
+def exercise_count(pool_size: int) -> int:
+    """Prepared problems per exercise version in one cell."""
+    return min(analysis_exercises.PER_VERSION, pool_size)
+
+
+def exercise_seeds(version: str, level: int) -> DeterministicRNG:
+    """A reproducible seed stream for one exercise version in one level, distinct per pair."""
+    base = int.from_bytes(sha256(f"exercise|{version}|{level}".encode()).digest()[:8], "big")
+    return DeterministicRNG(base % 10**16)
+
+
+def exercise_versions(slug: str, level: int, generators: Registry) -> tuple[str, ...]:
+    """The exercise versions prepared in one cell; none for a registry without them."""
+    versions = analysis_exercises.cell_versions(slug, level)
+    registered = set(generators.versions())
+    return versions if all(version in registered for version in versions) else ()
+
+
+def build_exercise_cells(
+    entries: dict[str, Topic], generators: Registry, pool_size: int
+) -> tuple[StoredCell, ...]:
+    """Prepared problems for every version a Topic 01 type issues, per topic level."""
+    count = exercise_count(pool_size)
+    cells = []
+    for slug in analysis_exercises.EXERCISES:
+        if slug not in entries:
+            continue
+        for level in sorted(entries[slug].levels):
+            problems: dict[str, StoredProblem] = {}
+            for version in exercise_versions(slug, level, generators):
+                generator = generators.get(version)
+                rng = exercise_seeds(version, level)
+                built = 0
+                for _ in range(count * ATTEMPTS_PER_SLOT):
+                    seed = rng.randbelow(10**16)
+                    try:
+                        task = generator.build(generator.draw(seed))
+                    except ValueError:
+                        logger.warning("Catalogue rejected %s seed %d", version, seed)
+                        continue
+                    problem = StoredProblem.from_issued(render(task, generators))
+                    if problem.code in problems:
+                        continue
+                    problems[problem.code] = problem
+                    built += 1
+                    if built == count:
+                        break
+                if built != count:
+                    raise ValueError(f"Cannot fill exercise pool: {version} level {level}")
+            if problems:
+                cells.append(StoredCell(topic=slug, level=level, problems=tuple(problems.values())))
+    return tuple(cells)
 
 
 def build(
@@ -411,7 +500,11 @@ def build(
                         problem = StoredProblem.from_issued(render(task, generators))
                         problems[problem.code] = problem
             cells.append(StoredCell(topic=slug, level=level, problems=tuple(problems.values())))
-    result = Catalogue(pool_size=pool_size, cells=tuple(cells))
+    result = Catalogue(
+        pool_size=pool_size,
+        cells=tuple(cells),
+        exercise_cells=build_exercise_cells(entries, generators, pool_size),
+    )
     result.validate_cells(entries, generators)
     return result
 
@@ -445,10 +538,40 @@ def pool(slug: str, level: int) -> tuple[StoredProblem, ...]:
     raise ValueError("Unknown catalogue cell")
 
 
+def exercise_pool(slug: str, level: int) -> tuple[StoredProblem, ...]:
+    """Prepared problems of the Topic 01 exercise versions of one topic level (#316)."""
+    if type(level) is not int:
+        raise ValueError("Unknown topic level")
+    for cell in load().exercise_cells:
+        if (cell.topic, cell.level) == (slug, level):
+            return cell.problems
+    return ()
+
+
+_exercise_index: list[tuple[Catalogue, dict[str, tuple[str, int, StoredProblem]]]] = []
+
+
+def exercise_codes() -> dict[str, tuple[str, int, StoredProblem]]:
+    """Prepared exercise code -> its topic, level and problem, for the loaded catalogue."""
+    current = load()
+    if not _exercise_index or _exercise_index[0][0] is not current:
+        _exercise_index[:] = [
+            (
+                current,
+                {
+                    problem.code: (cell.topic, cell.level, problem)
+                    for cell in current.exercise_cells
+                    for problem in cell.problems
+                },
+            )
+        ]
+    return _exercise_index[0][1]
+
+
 def lookup(record: dict[str, object]) -> Issued:
     if set(record) != {"generator_version", "code"}:
         raise ValueError("Invalid new-engine record")
-    for cell in load().cells:
+    for cell in (*load().cells, *load().exercise_cells):
         for problem in cell.problems:
             if (
                 problem.code == record["code"]
@@ -462,5 +585,6 @@ if __name__ == "__main__":
     catalogue = write()
     print(
         f"Verified engine catalogue: {len(catalogue.cells)} cells, "
-        f"{sum(len(cell.problems) for cell in catalogue.cells)} codes"
+        f"{sum(len(cell.problems) for cell in catalogue.cells)} codes, "
+        f"{sum(len(cell.problems) for cell in catalogue.exercise_cells)} exercise codes"
     )

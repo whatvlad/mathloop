@@ -24,6 +24,7 @@ from app.api import practice
 from app.core import database
 from app.core.auth import VerifiedUser, current_user
 from app.engine import practice as engine
+from app.engine.topics import analysis_exercises
 from app.main import app
 from app.services import idempotency, learning_stats
 from app.services import owned_records as records
@@ -175,6 +176,185 @@ def test_geometry_practice_persists_public_and_revealed_diagrams(
     reopened = client.get(f"/problems/{problem_id}").json()
     assert reopened["problem"]["statementVisual"] == problem["statementVisual"]
     assert reopened["solution"]["steps"] == shown.json()["steps"]
+
+
+ANALYSIS_EXERCISES = [
+    (topic, exercise, level)
+    for topic, exercises in analysis_exercises.EXERCISES.items()
+    for exercise, levels in exercises.items()
+    for level in sorted(levels)
+]
+
+
+def stored_record(url: str, problem_id: str) -> dict[str, Any]:
+    return rows(
+        url,
+        "select generator_data from private.problem_solutions where problem_id = %s",
+        problem_id,
+    )[0][0]
+
+
+def test_every_analysis_exercise_type_and_level_generates_its_versions(
+    client: TestClient, url: str
+) -> None:
+    unique = analysis_exercises.unique_types()
+    for topic, exercise, level in ANALYSIS_EXERCISES:
+        practice.generation_limit.reset()
+        response = client.post(
+            "/problems",
+            json={"topic": topic, "difficulty": level, "exerciseMode": exercise},
+            headers=key(),
+        )
+        assert response.status_code == 201, (exercise, level, response.text)
+        problem = response.json()["problem"]
+        assert (problem["topic"], problem["difficulty"]) == (topic, level)
+        assert not {"answerLatex", "steps", "visual"} & problem.keys()
+        record = stored_record(url, problem["id"])
+        version = record["generator_version"]
+        assert version in analysis_exercises.versions(topic, exercise, level)
+        if version in unique:
+            assert problem["exerciseMode"] == exercise
+        else:
+            assert "exerciseMode" not in problem
+        assert problem.get("promptVisual") == engine.problem_projection(record).get("promptVisual")
+        reopened = client.get(f"/problems/{problem['id']}").json()["problem"]
+        assert {k: v for k, v in reopened.items() if k in problem} == problem
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"topic": "functions-and-sequences", "difficulty": 1, "exerciseMode": "trig-square"},
+        {"topic": "trigonometric-functions", "difficulty": 1, "exerciseMode": "log-values"},
+        {"topic": "exponential-and-logarithmic", "difficulty": 1, "exerciseMode": "domain-mixed"},
+        {"topic": "vectors", "difficulty": 1, "exerciseMode": "domain-quartic"},
+        {"topic": "functions-and-sequences", "difficulty": 4, "exerciseMode": "domain-quartic"},
+        {"topic": "trigonometric-functions", "difficulty": 0, "exerciseMode": "trig-square"},
+        {"topic": "mixed", "difficulty": 1, "exerciseMode": "trig-square"},
+        {"topic": "trigonometric-functions", "difficulty": 1, "exerciseMode": "trig-cube"},
+        {
+            "topic": "trigonometric-functions",
+            "difficulty": 1,
+            "exerciseMode": "trig-square",
+            "squareSize": 2,
+        },
+        {
+            "topic": "trigonometric-functions",
+            "difficulty": 1,
+            "exerciseMode": "trig-square",
+            "modulusMode": "geometry",
+        },
+    ],
+)
+def test_invalid_analysis_exercise_selection_is_422(
+    client: TestClient, body: dict[str, Any]
+) -> None:
+    response = client.post("/problems", json=body, headers=key())
+    assert response.status_code == 422, response.text
+
+
+@pytest.mark.parametrize(
+    ("topic", "exercise", "level"),
+    [
+        ("trigonometric-functions", "trig-square", 2),
+        ("functions-and-sequences", "inverse-quadratic", 3),
+        ("functions-and-sequences", "domain-mixed", 1),
+        ("exponential-and-logarithmic", "exp-inequalities", 3),
+    ],
+)
+def test_analysis_exercise_checks_reveals_reopens_and_shares(
+    client: TestClient,
+    users: Users,
+    url: str,
+    monkeypatch: pytest.MonkeyPatch,
+    topic: str,
+    exercise: str,
+    level: int,
+) -> None:
+    from app.math_input import MathInputError, parse_answer_input
+    from app.visuals.spec import solution_payload
+
+    def check_locally(answer: str, record: dict[str, object]) -> AnswerCheck:
+        try:
+            tree = parse_answer_input(
+                answer,
+                engine.input_kind(record),
+                engine.input_variables(record),
+                contract=engine.input_contract(record),
+            )
+        except MathInputError:
+            return AnswerCheck("invalid")
+        result = engine.check(record, tree)
+        assert result in ("correct", "incorrect", "invalid")
+        return AnswerCheck(result)
+
+    if sys.platform != "linux":
+        monkeypatch.setattr(practice, "shared_check", check_locally)
+    created = client.post(
+        "/problems",
+        json={"topic": topic, "difficulty": level, "exerciseMode": exercise},
+        headers=key(),
+    )
+    assert created.status_code == 201, created.text
+    problem = created.json()["problem"]
+    problem_id = problem["id"]
+    record = stored_record(url, problem_id)
+    wrong = attempt(client, problem_id, answer_of(url, problem_id, wrong=True))
+    assert wrong.status_code == 201 and wrong.json()["attempt"]["result"] != "correct"
+    correct = attempt(client, problem_id, answer_of(url, problem_id))
+    assert correct.status_code == 201 and correct.json()["attempt"]["result"] == "correct"
+    answer = client.post(f"/problems/{problem_id}/reveal-answer")
+    assert answer.status_code == 200 and answer.json()["answerLatex"]
+    shown = client.post(f"/problems/{problem_id}/reveal-solution")
+    assert shown.status_code == 200, shown.text
+    issued = engine.pooled(record)
+    assert shown.json() == solution_payload(issued.steps, record)
+    assert any(step.get("visual") for step in shown.json()["steps"])
+    reopened = client.get(f"/problems/{problem_id}").json()
+    assert reopened["solution"] == shown.json()
+    assert reopened["problem"]["lastAttempt"]["result"] == "correct"
+    listed = client.get("/problems").json()["items"]
+    saved = next(item for item in listed if item["id"] == problem_id)
+    assert saved.get("exerciseMode") == problem.get("exerciseMode")
+    assert saved.get("promptVisual") == problem.get("promptVisual")
+    # The permanent code opens in the cell it was issued from, and starts a new copy.
+    looked_up = client.get("/codes", params={"code": record["code"]})
+    assert looked_up.status_code == 200, looked_up.text
+    opened = looked_up.json()["problem"]
+    assert (opened["topic"], opened["difficulty"]) == (topic, level)
+    copied = client.post("/codes/practice", json={"code": record["code"]}, headers=key())
+    assert copied.status_code == 201, copied.text
+    assert copied.json()["problem"].get("exerciseMode") == problem.get("exerciseMode")
+    share = client.post(f"/problems/{problem_id}/share")
+    assert share.status_code == 201, share.text
+    token = share.json()["share"]["token"]
+    users.current = users.bob
+    shared = client.get(f"/shares/{token}")
+    assert shared.status_code == 200
+    assert shared.json()["problem"].get("promptVisual") == problem.get("promptVisual")
+    practised = client.post("/shares/practice", json={"token": token}, headers=key())
+    assert practised.status_code == 201, practised.text
+    assert practised.json()["problem"]["difficulty"] == level
+    assert practised.json()["problem"].get("exerciseMode") == problem.get("exerciseMode")
+    assert client.get(f"/problems/{problem_id}").status_code == 404
+
+
+def test_topics_list_the_analysis_exercise_types(client: TestClient) -> None:
+    items = {item["slug"]: item for item in client.get("/topics").json()["items"]}
+    for slug in analysis_exercises.EXERCISES:
+        assert items[slug]["exercises"] == [
+            {"slug": exercise, "levels": [1, 2, 3]}
+            for exercise in analysis_exercises.EXERCISES[slug]
+        ]
+    assert items["trigonometric-functions"]["exercises"][0] == {
+        "slug": "trig-equations",
+        "levels": [1, 2, 3],
+    }
+    assert all(
+        "exercises" not in item
+        for slug, item in items.items()
+        if slug not in analysis_exercises.EXERCISES
+    )
 
 
 class Users:

@@ -10,6 +10,7 @@ from app.engine import practice
 from app.engine.catalogue import StoredModel, StoredProblem
 from app.engine.codes import format_code, parse_code
 from app.engine.models import Drawn
+from app.engine.topics import analysis_exercises
 from app.engine.topics.catalogue import Choice, Topic, _analysis_level, _polynomial, _rational
 
 
@@ -88,6 +89,11 @@ def _cell(version: str, params: Drawn) -> tuple[str, int]:
         for level, choices in topic.levels.items():
             if any(c.generator == version and c.predicate(params) for c in choices):
                 return topic.slug, level
+    # #316: a Topic 01 exercise version outside the default choices opens where its
+    # first type offers it.
+    home = analysis_exercises.home(version)
+    if home is not None and home[0] in practice.ENGINE_TOPICS:
+        return home
     raise ValueError("No practice view for this problem code")
 
 

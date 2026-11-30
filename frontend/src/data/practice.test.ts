@@ -450,3 +450,47 @@ it('discards a read that finishes after switching accounts and never caches its 
   await expect(pending).rejects.toThrow('expired');
   expect(await practice.listProblems()).toEqual([]);
 });
+
+it('generates a Topic 01 Analysis type only with its own topic and levels 1 to 3 (#316)', async () => {
+  practice.configurePracticeAuth(async () => 'access-token');
+  fetchMock.mockResolvedValueOnce(response({ problem: { ...publicProblem, topic: 'exponential-and-logarithmic', difficulty: 3 } }, 201));
+  const problem = await practice.generateProblem('exponential-and-logarithmic', 3, 'mathematical-analysis', undefined, undefined, undefined, undefined, undefined, 'log-inequalities');
+  expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({ topic: 'exponential-and-logarithmic', difficulty: 3, exerciseMode: 'log-inequalities' });
+  expect(problem.exerciseMode).toBe('log-inequalities');
+  expect(await practice.getLastSelection()).toEqual({ topic: 'exponential-and-logarithmic', difficulty: 3, area: 'mathematical-analysis', exerciseMode: 'log-inequalities' });
+  for (const [topic, mode, level] of [['trigonometric-functions', 'log-inequalities', 1], ['functions-and-sequences', 'trig-square', 1],
+    ['exponential-and-logarithmic', 'domain-mixed', 1], ['basic-integrals', 'function-composition', 1], ['trigonometric-functions', 'trig-square', 4],
+    ['functions-and-sequences', 'not-a-type', 1]] as const) {
+    await expect(practice.generateProblem(topic, level, 'mathematical-analysis', undefined, undefined, undefined, undefined, undefined, mode as never)).rejects.toThrow();
+  }
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+});
+
+it('accepts a reopened Topic 01 type only for its own topic', async () => {
+  practice.configurePracticeAuth(async () => 'access-token');
+  const stored = { ...publicProblem, topic: 'trigonometric-functions', difficulty: 2, answerRevealed: false, solutionRevealed: false, attemptCount: 0, lastAttempt: null };
+  fetchMock.mockResolvedValueOnce(response({ problem: { ...stored, exerciseMode: 'trig-square' } }));
+  expect((await practice.openProblem(publicProblem.id)).problem.exerciseMode).toBe('trig-square');
+  fetchMock.mockResolvedValueOnce(response({ problem: { ...stored, exerciseMode: 'log-values' } }));
+  await expect(practice.openProblem(publicProblem.id)).rejects.toThrow();
+  fetchMock.mockResolvedValueOnce(response({ problem: { ...stored, id: 'unmapped' } }));
+  expect((await practice.openProblem('unmapped')).problem).not.toHaveProperty('exerciseMode');
+});
+
+it('reads the offered Topic 01 types and levels and leaves out unknown or misplaced types', async () => {
+  practice.configurePracticeAuth(async () => 'access-token');
+  const areas = [{ slug: 'mathematical-analysis', name: 'Mathematical Analysis', mixed: null }];
+  const topic = (exercises: unknown) => ({ slug: 'exponential-and-logarithmic', name: 'Exponential and logarithmic equations', area: 'mathematical-analysis', availableDifficulties: [1, 2, 3], ...(exercises === undefined ? {} : { exercises }) });
+  fetchMock.mockResolvedValueOnce(response({ areas, items: [topic([{ slug: 'log-values', levels: [3, 1, 1] }, { slug: 'trig-square', levels: [1] },
+    { slug: 'future-type', levels: [1] }, { slug: 'exp-equations', levels: [] }, { slug: 'log-values', levels: [2] }]),
+    { slug: 'basic-integrals', name: 'Basic integrals', area: 'mathematical-analysis', availableDifficulties: [1], exercises: [] }] }));
+  const catalogue = await practice.getCatalogue();
+  expect(catalogue.topics[0].exercises).toEqual([{ slug: 'log-values', levels: [1, 3] }]);
+  expect(catalogue.topics[1]).not.toHaveProperty('exercises');
+  fetchMock.mockResolvedValueOnce(response({ areas, items: [topic(undefined)] }));
+  expect((await practice.getCatalogue()).topics[0]).not.toHaveProperty('exercises');
+  for (const malformed of ['log-values', [{ slug: 'log-values', levels: [4] }], [{ slug: 'log-values' }], [{ levels: [1] }]]) {
+    fetchMock.mockResolvedValueOnce(response({ areas, items: [topic(malformed)] }));
+    await expect(practice.getCatalogue()).rejects.toThrow();
+  }
+});

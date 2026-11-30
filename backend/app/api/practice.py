@@ -28,6 +28,7 @@ from app.core.auth import VerifiedUser, current_user
 from app.core.database import transaction
 from app.core.errors import ApiError
 from app.engine import practice as engine
+from app.engine.topics import analysis_exercises
 from app.engine.topics.catalogue import Topic as EngineTopic
 from app.geometry_options import GeometryExerciseMode, geometry_modes
 from app.math_input import MathInputTooLong
@@ -155,6 +156,38 @@ class MatrixDimensions(BaseModel):
     colsB: int = Field(ge=1, le=5)
 
 
+# #316: Topic 01 Analysis exercise types; app.engine.topics.analysis_exercises maps them.
+AnalysisExerciseMode = Literal[
+    "trig-square",
+    "trig-equations",
+    "log-values",
+    "log-equations",
+    "log-inequalities",
+    "exp-equations",
+    "exp-inequalities",
+    "function-range",
+    "absolute-range",
+    "composed-range",
+    "function-composition",
+    "inverse-quadratic",
+    "inverse-semicircle",
+    "domain-parabola",
+    "domain-quotient",
+    "domain-log-ratio",
+    "domain-quartic",
+    "domain-root-rational",
+    "domain-rational",
+    "domain-arcsin-affine",
+    "domain-arctan-rational",
+    "domain-arccos-square",
+    "domain-arcsin-square",
+    "domain-arccot-affine",
+    "domain-quadratic-rational",
+    "domain-mixed",
+    "domain-piecewise",
+]
+
+
 class GenerateBody(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     topic: str = Field(min_length=1, max_length=64)
@@ -194,6 +227,7 @@ class GenerateBody(BaseModel):
             "root",
         ]
         | GeometryExerciseMode
+        | AnalysisExerciseMode
         | None
     ) = None
 
@@ -314,6 +348,11 @@ def topics(_user: User) -> dict[str, object]:
                 "area": topic.area,
                 "availableDifficulties": list(topic.levels),
                 "worksheetCapacity": {str(level): capacity(slug, level) for level in topic.levels},
+                **(
+                    {"exercises": analysis_exercises.offered(slug)}
+                    if slug in analysis_exercises.EXERCISES
+                    else {}
+                ),
             }
             for slug, topic in TOPICS.items()
         ],
@@ -506,7 +545,12 @@ def generate(body: GenerateBody, user: User, key: IdempotencyKey = None) -> JSON
             "polynomial-roots": {"roots"},
             "partial-fractions": {"fractions"},
             "complex-polar-form": {"argument", "power", "root"},
+            **{slug: set(types) for slug, types in analysis_exercises.EXERCISES.items()},
         }.get(topic, set())
+        or (
+            topic in analysis_exercises.EXERCISES
+            and not analysis_exercises.versions(topic, body.exerciseMode, body.difficulty)
+        )
         or any(
             value is not None
             for value in (
