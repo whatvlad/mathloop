@@ -652,6 +652,61 @@ def quarter_circle_area(a: int, b: int, c: int) -> dict[str, Any]:
     )
 
 
+def infinity_power_quotient(a: int, b: int, c: int) -> dict[str, Any]:
+    numerator_degree = (a - 1) % 3 + 1
+    denominator_degree = (b - 1) % 3 + 1
+    extent = 12.0
+    curve = path(
+        "Function",
+        2,
+        extent,
+        lambda x: a * x**numerator_degree / (c * x**denominator_degree + b),
+    )
+    paths = [curve]
+    markers = []
+    if numerator_degree == denominator_degree:
+        limit = a / c
+        paths.append(path("Horizontal limit", 2, extent, lambda _: limit))
+        markers.append(point("Limit value", extent, limit, included=False))
+    return plot(
+        "Limit as x approaches positive infinity",
+        "The curve shows how the leading powers control the end behavior.",
+        paths,
+        markers,
+    )
+
+
+def infinity_radical_cancellation(a: int, b: int, c: int) -> dict[str, Any]:
+    extent = 12.0
+    limit = a / 2
+    return plot(
+        "Root difference at positive infinity",
+        "The curve approaches the value exposed by rationalizing the difference.",
+        [
+            path("Function", 2, extent, lambda x: math.sqrt(x * x + a * x + b) - x),
+            path("Limit value", 2, extent, lambda _: limit),
+        ],
+        [point("Limit", extent, limit, included=False)],
+    )
+
+
+def infinity_growth_hierarchy(a: int, b: int, c: int) -> dict[str, Any]:
+    return plot(
+        "Growth comparison at positive infinity",
+        "The ratio tends to zero as the exponential term outgrows the numerator.",
+        [
+            path(
+                "Function",
+                1,
+                12,
+                lambda x: (math.log(x**a + b) + x**c) / (math.exp(x) + x ** (a + b)),
+            ),
+            path("Limit value", 1, 12, lambda _: 0),
+        ],
+        [point("Limit", 12, 0, included=False)],
+    )
+
+
 diagrams: dict[Callable[[int, int, int], Built], Callable[[int, int, int], dict[str, Any]]] = {
     forms.absolute_jump: absolute_jump,
     forms.essential_exponential: essential_exponential,
@@ -686,6 +741,9 @@ diagrams: dict[Callable[[int, int, int], Built], Callable[[int, int, int], dict[
     forms.radical_quotient_right: radical_quotient_right,
     forms.rational_oblique_pole: rational_oblique_pole,
     forms.rational_oblique_pole_left: rational_oblique_pole_left,
+    forms.infinity_power_quotient: infinity_power_quotient,
+    forms.infinity_radical_cancellation: infinity_radical_cancellation,
+    forms.infinity_growth_hierarchy: infinity_growth_hierarchy,
     _lhopital.differentiable_join: differentiable_join,
     definite.riemann_power: partial(right_endpoint_rectangles, definite.riemann_power_function),
     definite.riemann_cosine: partial(right_endpoint_rectangles, definite.riemann_cosine_function),

@@ -462,6 +462,18 @@ def reference_functions(name, a, b, c):  # noqa: PLR0911, PLR0912
         t, big = mpmath.mpf("1e-15"), mpmath.mpf("1e15")
         if name == "rational_substitution":
             return float((c * c - a) / mpmath.mpf(c * c - b * c + b * b))
+        if name == "infinity_power_quotient":
+            numerator_degree = (a - 1) % 3 + 1
+            denominator_degree = (b - 1) % 3 + 1
+            if numerator_degree > denominator_degree:
+                return sp.oo
+            if numerator_degree < denominator_degree:
+                return sp.S.Zero
+            return sp.Rational(a, c)
+        if name == "infinity_radical_cancellation":
+            return sp.Rational(a, 2)
+        if name == "infinity_growth_hierarchy":
+            return sp.S.Zero
         if name == "radical_quotient_zero":
             return float((a * t + b * mpmath.sqrt(t)) / (c * mpmath.sqrt(t)))
         if name == "power_difference_quotient":

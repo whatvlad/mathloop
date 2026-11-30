@@ -171,6 +171,11 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             2: ("analysis1-limits-rational-cancellation-v1",),
             3: ("analysis1-limits-radical-cancellation-v1",),
         },
+        "limit-infinity": {
+            1: ("analysis1-limits-infinity-power-quotient-v1",),
+            2: ("analysis1-limits-infinity-radical-cancellation-v1",),
+            3: ("analysis1-limits-infinity-growth-hierarchy-v1",),
+        },
     },
 }
 

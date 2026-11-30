@@ -182,7 +182,7 @@ TOPICS = (
     "trigonometric-functions",
     "limits-and-continuity",
 )
-LIMIT_EXERCISES = frozenset({"limit-finite-point"})
+LIMIT_EXERCISES = frozenset({"limit-finite-point", "limit-infinity"})
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 _lock = Lock()
 _check_slot = BoundedSemaphore(1)
@@ -231,6 +231,7 @@ class Generate(BaseModel):
             "domain-mixed",
             "domain-piecewise",
             "limit-finite-point",
+            "limit-infinity",
         ]
         | None
     ) = None

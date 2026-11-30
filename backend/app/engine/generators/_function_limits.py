@@ -1154,3 +1154,50 @@ def oblique_pole(expr: sp.Expr, pole: int, line: sp.Expr, remainder: int) -> Bui
         r"\qquad\text{the remainder tends to }0\text{ at both ends and to }\pm\infty"
         rf"\text{{ at }}{pole}.",
     )
+
+
+def infinity_power_quotient(a: int, b: int, c: int) -> Built:
+    numerator_degree = (a - 1) % 3 + 1
+    denominator_degree = (b - 1) % 3 + 1
+    expr = a * X**numerator_degree / (c * X**denominator_degree + b)
+    expected = (
+        sp.oo
+        if numerator_degree > denominator_degree
+        else sp.S.Zero
+        if numerator_degree < denominator_degree
+        else sp.Rational(a, c)
+    )
+    return function_limit(
+        expr,
+        sp.oo,
+        expected,
+        r"\text{Compare the highest powers of }x\text{ in the numerator and denominator.}",
+        rf"\frac{{{a}x^{{{numerator_degree}}}}}{{{c}x^{{{denominator_degree}}}+{b}}}"
+        rf"\sim\frac{{{a}}}{{{c}}}x^{{{numerator_degree - denominator_degree}}}.",
+    )
+
+
+def infinity_radical_cancellation(a: int, b: int, c: int) -> Built:
+    expr = sp.sqrt(X**2 + a * X + b) - X
+    return function_limit(
+        expr,
+        sp.oo,
+        sp.Rational(a, 2),
+        r"\text{Multiply by the conjugate to expose the leading-term cancellation.}",
+        rf"\sqrt{{x^2+{a}x+{b}}}-x"
+        rf"=\frac{{{a}x+{b}}}{{\sqrt{{x^2+{a}x+{b}}}+x}}"
+        rf"\to\frac{{{a}}}{{2}}.",
+    )
+
+
+def infinity_growth_hierarchy(a: int, b: int, c: int) -> Built:
+    expr = (sp.log(X**a + b) + X**c) / (sp.exp(X) + X ** (a + b))
+    return function_limit(
+        expr,
+        sp.oo,
+        0,
+        r"\text{The exponential in the denominator grows faster than the}"
+        r"\text{logarithmic and power terms in the numerator.}",
+        rf"\frac{{\log(x^{a}+{b})+x^{c}}}{{e^x+x^{a + b}}}"
+        rf"=\frac{{\log(x^{a}+{b})/e^x+x^{c}/e^x}}{{1+x^{a + b}/e^x}}\to0.",
+    )

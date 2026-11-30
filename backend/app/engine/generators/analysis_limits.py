@@ -1343,6 +1343,10 @@ SPECS = (
         "LTBC",
         LAPLACE_RESPONSE,
     ),
+    # Section 03.02: level-aligned variants for the exercise-mode route.
+    (functions.infinity_power_quotient, FUNCTIONS, 1, "FLCR", LIMIT),
+    (functions.infinity_radical_cancellation, FUNCTIONS, 2, "FLCS", LIMIT),
+    (functions.infinity_growth_hierarchy, FUNCTIONS, 3, "FLCT", LIMIT),
 )
 
 

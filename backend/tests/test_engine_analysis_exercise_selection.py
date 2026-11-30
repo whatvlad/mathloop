@@ -277,6 +277,21 @@ def test_finite_point_limit_preview_reveals_its_solution(monkeypatch: pytest.Mon
     assert len(solution.json()["steps"]) >= 2
 
 
+def test_limit_at_infinity_type_selects_three_levels() -> None:
+    versions = {
+        level: analysis_exercises.versions("limits-and-continuity", "limit-infinity", level)
+        for level in (1, 2, 3)
+    }
+    assert versions == {
+        1: ("analysis1-limits-infinity-power-quotient-v1",),
+        2: ("analysis1-limits-infinity-radical-cancellation-v1",),
+        3: ("analysis1-limits-infinity-growth-hierarchy-v1",),
+    }
+    for choices in versions.values():
+        generator = practice._registry().get(choices[0])
+        assert generator.solution_visual(generator.draw(123))["kind"] == "plot2d"
+
+
 def _code(version: str) -> str:
     """A permanent code of this version that was never prepared."""
     generator = practice._registry().get(version)
