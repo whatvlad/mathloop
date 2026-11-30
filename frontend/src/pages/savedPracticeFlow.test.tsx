@@ -521,7 +521,7 @@ it('offers only the listed Topic 01 types and sends the chosen type and level (#
   catalogue = TOPIC01;
   await act(async () => root.render(<TopicPage initialArea="mathematical-analysis" initialTopic="functions-and-sequences" />));
   const select = exerciseSelect();
-  expect([...select.querySelectorAll('option')].map(option => option.value)).toEqual(['', 'function-composition', 'domain-parabola']);
+  expect([...select.querySelectorAll('option')].map(option => option.value)).toEqual(['function-composition', 'domain-parabola']);
   expect([...select.querySelectorAll('optgroup')].map(group => group.label)).toEqual(['Function composition, ranges and inverse functions', 'Algebraic and logarithmic domains']);
   await act(async () => { select.value = 'function-composition'; select.dispatchEvent(new Event('change', { bubbles: true })); });
   const levels = [...element.querySelectorAll<HTMLButtonElement>('.pl-seg button')];
@@ -533,15 +533,16 @@ it('offers only the listed Topic 01 types and sends the chosen type and level (#
   expect(new URLSearchParams(window.location.search).get('type')).toBe('function-composition');
 });
 
-it('keeps combined topic practice unchanged and ignores an unlisted type from the URL', async () => {
+it('offers no combined practice and falls back to the first listed type for an unlisted URL type', async () => {
   catalogue = TOPIC01;
   await act(async () => root.render(<TopicPage initialArea="mathematical-analysis" initialTopic="functions-and-sequences" initialExerciseType="domain-mixed" />));
-  expect(exerciseSelect().value).toBe('');
-  expect(element.textContent).toContain('That exercise type is not available yet');
-  expect(element.querySelectorAll('.pl-seg button')).toHaveLength(5);
+  expect(exerciseSelect().value).toBe('function-composition');
+  expect(element.textContent).not.toContain('Combined practice');
+  expect(element.textContent).toContain('That exercise type is not available yet, so the first type is selected.');
+  expect(element.querySelectorAll('.pl-seg button')).toHaveLength(3);
   await act(async () => button('Generate problem').click());
-  expect(calls.filter(call => call.path === '/api/problems').at(-1)?.body).toEqual({ topic: 'functions-and-sequences', difficulty: 1 });
-  expect(new URLSearchParams(window.location.search).has('type')).toBe(false);
+  expect(calls.filter(call => call.path === '/api/problems').at(-1)?.body).toEqual({ topic: 'functions-and-sequences', difficulty: 1, exerciseMode: 'function-composition' });
+  expect(new URLSearchParams(window.location.search).get('type')).toBe('function-composition');
 });
 
 it('starts from the URL type and keeps it for the next problem when the payload has no exerciseMode', async () => {
@@ -573,7 +574,7 @@ it('ignores a URL type of another topic on a reopened problem', async () => {
   expect(calls.filter(call => call.path === '/api/problems').at(-1)?.body).toEqual({ topic: 'trigonometric-functions', difficulty: 2 });
 });
 
-it('shows Topic 01 statements as wrapped text with the prompt graph, as the local preview does', async () => {
+it('shows Analysis statements as wrapped text with the prompt graph, as the local preview does', async () => {
   saved.set('stored', { id: 'stored', topic: 'functions-and-sequences', difficulty: 2, exerciseMode: 'domain-arcsin-square',
     problemLatex: String.raw`\text{Find the complete natural real domain of }f(x)=\arcsin(x^2-3)\text{.}`, createdAt: '2026-10-19T00:00:00Z',
     promptVisual: { kind: 'plot2d', version: 1, title: 'Given graph', description: 'A given curve.', x: [-1, 1], y: [-1, 1], xLabel: 'x', yLabel: 'y',
@@ -584,10 +585,17 @@ it('shows Topic 01 statements as wrapped text with the prompt graph, as the loca
   expect(element.querySelector('.pl-expr')).toBeNull();
   expect(element.textContent).toContain('Given graph');
 
-  // Other Analysis topics keep the single centred formula.
+  // A sentence statement of another Analysis topic wraps too.
   resetPractice();
-  saved.set('integral', { id: 'integral', topic: 'basic-integrals', difficulty: 1, problemLatex: String.raw`\text{Evaluate }\int x\,dx`, createdAt: '2026-10-19T00:00:00Z',
+  saved.set('series', { id: 'series', topic: 'series', difficulty: 1, problemLatex: String.raw`\text{Does }\sum_{n=1}^\infty \frac{1}{n^2}\text{ converge? Enter 1 for yes, 0 for no.}`, createdAt: '2026-10-19T00:00:00Z',
     answerRevealed: false, solutionRevealed: false, lastResult: null, lastAnswer: null });
-  await act(async () => root.render(<PracticePage id="integral" />));
+  await act(async () => root.render(<PracticePage id="series" />));
+  expect(element.querySelector('.pl-geometry-statement')?.textContent).toContain('converge? Enter 1 for yes, 0 for no.');
+
+  // Algebra keeps the single centred formula.
+  resetPractice();
+  saved.set('det', { id: 'det', topic: 'determinants', difficulty: 1, problemLatex: String.raw`\text{Compute }\det\begin{pmatrix}1&2\\3&4\end{pmatrix}`, createdAt: '2026-10-19T00:00:00Z',
+    answerRevealed: false, solutionRevealed: false, lastResult: null, lastAnswer: null });
+  await act(async () => root.render(<PracticePage id="det" />));
   expect(element.querySelector('.pl-geometry-statement')).toBeNull();
 });

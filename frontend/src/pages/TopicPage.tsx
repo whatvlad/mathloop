@@ -21,7 +21,7 @@ export function TopicPage({ initialArea, initialTopic, initialGeometrySection, i
   const [area, setArea] = useState<AreaSlug>(initialArea ?? 'mathematical-analysis');
   const [topic, setTopic] = useState<PracticeTopic>(initialTopic ?? 'basic-integrals');
   const [difficulty, setDifficulty] = useState<Difficulty>(1);
-  // A Topic 01 Analysis exercise type (#316); '' is the topic's combined practice.
+  // A Topic 01 Analysis exercise type (#316); '' means the topic's first offered type.
   const [exerciseType, setExerciseType] = useState<AnalysisExerciseMode | ''>(() => analysisExercise(initialExerciseType)?.slug ?? '');
   const [matrixOptions, setMatrixOptions] = useState(() => initialMatrixOptions(1));
   const [modulusMode, setModulusMode] = useState<ModulusMode>('expression');
@@ -49,9 +49,12 @@ export function TopicPage({ initialArea, initialTopic, initialGeometrySection, i
   const allLevels = topic === 'mixed' ? mixed?.availableDifficulties ?? [] : topics.find(t => t.slug === topic)?.availableDifficulties ?? [];
   // The server lists the offered types and levels; titles and grouping are this build's.
   const offeredExercises = topic === 'mixed' ? [] : topics.find(t => t.slug === topic)?.exercises ?? [];
-  const selectedExercise = offeredExercises.find(exercise => exercise.slug === exerciseType);
   const exerciseGroups = analysisExerciseGroups(topic, offeredExercises.map(exercise => exercise.slug));
-  const requestedTypeMissing = Boolean(initialExerciseType) && catalogue.status === 'ready' && initialTopic === topic && !selectedExercise && !offeredExercises.some(exercise => exercise.slug === initialExerciseType);
+  // Topic 01 topics offer only the local preview's types for now: no combined practice.
+  const firstExercise = exerciseGroups[0]?.exercises[0]?.slug;
+  const selectedExercise = offeredExercises.find(exercise => exercise.slug === exerciseType)
+    ?? offeredExercises.find(exercise => exercise.slug === firstExercise);
+  const requestedTypeMissing = Boolean(initialExerciseType) && catalogue.status === 'ready' && initialTopic === topic && !offeredExercises.some(exercise => exercise.slug === exerciseType) && !offeredExercises.some(exercise => exercise.slug === initialExerciseType);
   const geometryChoices = geometryOptions(topic, initialGeometrySection);
   const selectedGeometryChoice = geometryChoices.find(mode => mode.id === vectorMode) ?? geometryChoices[0];
   const levels = selectedExercise ? selectedExercise.levels : topic === 'complex-polar-form' ? allLevels.filter(level => level === 1) : topic === 'vectors' || topic === 'lines-and-planes' || (topic === 'complex-numbers' && modulusMode) ? allLevels.filter(level => level <= 3) : allLevels;
@@ -118,13 +121,12 @@ export function TopicPage({ initialArea, initialTopic, initialGeometrySection, i
         <h2 id="start-title" className="pl-h-md">New problem</h2>
         <div className="pl-stack pl-gap-3">
           {exerciseGroups.length > 0 && <label className="pl-label">Exercise type<select className="pl-input" value={selectedExercise?.slug ?? ''} onChange={event => setExerciseType(analysisExercise(event.target.value)?.slug ?? '')}>
-            <option value="">Combined practice</option>
             {exerciseGroups.map(group => {
               const options = group.exercises.map(exercise => <option key={exercise.slug} value={exercise.slug}>{exercise.title}</option>);
               return group.title ? <optgroup key={group.title} label={group.title}>{options}</optgroup> : options;
             })}
           </select></label>}
-          {requestedTypeMissing && <p className="pl-small pl-muted" role="status">That exercise type is not available yet, so combined practice is selected.</p>}
+          {requestedTypeMissing && <p className="pl-small pl-muted" role="status">That exercise type is not available yet, so the first type is selected.</p>}
           {topic !== 'complex-polar-form' && <><div id="difficulty-label" className="pl-label">
             {selectedExercise ? 'Level' : 'Difficulty'}
           </div>

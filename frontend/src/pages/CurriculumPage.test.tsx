@@ -35,7 +35,8 @@ it('groups the first Analysis topic like Algebra while preserving existing route
     '/dashboard?area=mathematical-analysis&topic=exponential-and-logarithmic',
     '/dashboard?area=mathematical-analysis&topic=trigonometric-functions',
   ]);
-  expect(group!.textContent).toContain('Combined practice');
+  expect(group!.textContent).toContain('Chosen exercise types');
+  expect(group!.textContent).not.toContain('Combined practice');
   expect(element.querySelectorAll('a[href="/dashboard?area=mathematical-analysis&topic=functions-and-sequences"]')).toHaveLength(1);
   expect(element.textContent).toContain('Analysis I: limits and differential calculus');
   expect(element.textContent).not.toContain('Analysis I: functions, sequences and limits');
