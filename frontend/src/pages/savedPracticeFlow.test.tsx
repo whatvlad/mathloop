@@ -572,3 +572,22 @@ it('ignores a URL type of another topic on a reopened problem', async () => {
   await act(async () => button('Generate next problem').click());
   expect(calls.filter(call => call.path === '/api/problems').at(-1)?.body).toEqual({ topic: 'trigonometric-functions', difficulty: 2 });
 });
+
+it('shows Topic 01 statements as wrapped text with the prompt graph, as the local preview does', async () => {
+  saved.set('stored', { id: 'stored', topic: 'functions-and-sequences', difficulty: 2, exerciseMode: 'domain-arcsin-square',
+    problemLatex: String.raw`\text{Find the complete natural real domain of }f(x)=\arcsin(x^2-3)\text{.}`, createdAt: '2026-10-19T00:00:00Z',
+    promptVisual: { kind: 'plot2d', version: 1, title: 'Given graph', description: 'A given curve.', x: [-1, 1], y: [-1, 1], xLabel: 'x', yLabel: 'y',
+      paths: [{ label: 'Curve', closed: false, arrow: false, points: [[-1, -1], [1, 1]] }], points: [] },
+    answerRevealed: false, solutionRevealed: false, lastResult: null, lastAnswer: null });
+  await act(async () => root.render(<PracticePage id="stored" />));
+  expect(element.querySelector('.pl-geometry-statement')?.textContent).toContain('Find the complete natural real domain of');
+  expect(element.querySelector('.pl-expr')).toBeNull();
+  expect(element.textContent).toContain('Given graph');
+
+  // Other Analysis topics keep the single centred formula.
+  resetPractice();
+  saved.set('integral', { id: 'integral', topic: 'basic-integrals', difficulty: 1, problemLatex: String.raw`\text{Evaluate }\int x\,dx`, createdAt: '2026-10-19T00:00:00Z',
+    answerRevealed: false, solutionRevealed: false, lastResult: null, lastAnswer: null });
+  await act(async () => root.render(<PracticePage id="integral" />));
+  expect(element.querySelector('.pl-geometry-statement')).toBeNull();
+});

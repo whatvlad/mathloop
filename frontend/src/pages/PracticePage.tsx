@@ -40,6 +40,9 @@ function practiceUrl(id: string, random = false, options?: MatrixOptions, modulu
   return `/practice?id=${encodeURIComponent(id)}${random ? '&mode=random' : ''}${options ? matrixOptionsQuery(options) : ''}${modulusMode ? modulusModeQuery(modulusMode) : ''}${exerciseType ? exerciseTypeQuery(exerciseType) : ''}`;
 }
 
+/** Topic 01 Analysis topics show their statement as wrapped text with inline formulas and the prompt graph, as in the local preview. */
+const TOPIC01_TOPICS: ReadonlySet<string> = new Set(['logic-and-propositions', 'functions-and-sequences', 'exponential-and-logarithmic', 'trigonometric-functions']);
+
 function PracticeSession({ opened, randomAccountId, algebraRandomAccountId, matrixOptions, modulusMode, exerciseType }: { opened: OpenedProblem; randomAccountId?: string; algebraRandomAccountId?: string; matrixOptions?: MatrixOptions; modulusMode?: ModulusMode; exerciseType?: AnalysisExerciseMode }) {
   const { problem } = opened;
   // A Topic 01 Analysis type (#316): the payload names it only when the version maps to one
@@ -84,6 +87,7 @@ function PracticeSession({ opened, randomAccountId, algebraRandomAccountId, matr
       difficultyScale={problem.topic === 'complex-polar-form' && problem.exerciseMode ? null : analysisType || problem.modulusMode || (['vectors', 'lines-and-planes'].includes(problem.topic) && problem.exerciseMode) ? 3 : 5}
       problemLatex={problem.problemLatex}
       promptVisual={problem.promptVisual}
+      wrapStatement={TOPIC01_TOPICS.has(problem.topic)}
       selfReview={problem.selfReview}
       statementVisual={problem.statementVisual}
       mixed={problem.mixed === true}
