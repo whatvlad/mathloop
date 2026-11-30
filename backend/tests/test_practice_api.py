@@ -305,8 +305,9 @@ def test_matrix_settings_are_applied_to_saved_problem(client: TestClient, url: s
 
 
 def test_generation_persists_public_problem_and_private_solution_atomically(
-    client: TestClient, users: Users, url: str
+    client: TestClient, users: Users, url: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    pin_generator(monkeypatch, "practice-basic-v1")
     problem = generate(client)
     assert set(problem) == {
         "id",
