@@ -538,7 +538,12 @@ def answer_of(url: str, problem_id: str, *, wrong: bool = False) -> str:
     def scalar(value: Any) -> str:
         return str(value).replace("**", "^").replace("E", "e")
 
-    if str(data["generator_version"]).startswith(("analysis1-limits-", "analysis1-derivatives-")):
+    from app.engine.generators.analysis_limits import generators as limit_generators
+
+    # Every analysis_limits family (limits, derivatives, integrals and the Analysis 2
+    # series, improper, multivariable, ODE and Laplace families) shares one answer
+    # source: `e` for Euler's number, `inf` for infinite limits, limits in tuples.
+    if data["generator_version"] in {g.version for g in limit_generators()}:
         from test_engine_analysis_limits import different_source
         from test_engine_analysis_limits import source as limit_source
 
@@ -638,8 +643,18 @@ def test_algebraic_expressions_practice_saves_checks_and_reveals(
     ],
 )
 def test_linear_algebra_practice_saves_checks_and_reveals(
-    client: TestClient, url: str, topic: str, level: int
+    client: TestClient, url: str, monkeypatch: pytest.MonkeyPatch, topic: str, level: int
 ) -> None:
+    from app.engine.generators.self_review import generators as self_reviews
+
+    # Self-review records are never auto-checked ("inconclusive"), so leave them out here.
+    reviews = {g.version for g in self_reviews()}
+    pinned = engine.pool  # the client fixture's indefinite pin
+
+    def checkable_pool(topic: str, level: int):
+        return tuple(p for p in pinned(topic, level) if p.generator_version not in reviews)
+
+    monkeypatch.setattr(engine, "pool", checkable_pool)
     problem = generate(client, topic, level)
     wrong = attempt(client, problem["id"], answer_of(url, problem["id"], wrong=True))
     assert wrong.json()["attempt"]["result"] == "incorrect"
