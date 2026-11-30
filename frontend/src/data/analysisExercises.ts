@@ -35,6 +35,7 @@ export const ANALYSIS_EXERCISES = [
   { slug: 'trig-square', topic: 'trigonometric-functions', title: 'Sine and cosine squares' },
   { slug: 'limit-finite-point', topic: 'limits-and-continuity', title: 'Limit at a finite point' },
   { slug: 'limit-infinity', topic: 'limits-and-continuity', title: 'Limit at infinity' },
+  { slug: 'limit-standard', topic: 'limits-and-continuity', title: 'Standard special limits' },
 ] as const;
 
 export type AnalysisExercise = (typeof ANALYSIS_EXERCISES)[number];

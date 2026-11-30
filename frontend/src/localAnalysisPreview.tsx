@@ -21,7 +21,7 @@ import type { Plot2dSpec, VisualSpec } from './visual/spec';
 import { startTheme } from './theme';
 
 type PreviewTopic = { slug: string; levels: Difficulty[] };
-type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise' | 'limit-finite-point' | 'limit-infinity'; title: string };
+type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise' | 'limit-finite-point' | 'limit-infinity' | 'limit-standard'; title: string };
 const EXERCISES: ExerciseChoice[] = [
   { topic: 'functions-and-sequences', level: 1, type: 'function-composition', title: 'Function composition' },
   { topic: 'functions-and-sequences', level: 1, type: 'function-range', title: 'Range of a function' },
@@ -52,6 +52,7 @@ const EXERCISES: ExerciseChoice[] = [
   { topic: 'trigonometric-functions', level: 2, type: 'trig-square', title: 'Sine and cosine squares' },
   { topic: 'limits-and-continuity', level: 1, type: 'limit-finite-point', title: 'Limit at a finite point' },
   { topic: 'limits-and-continuity', level: 1, type: 'limit-infinity', title: 'Limit at infinity' },
+  { topic: 'limits-and-continuity', level: 1, type: 'limit-standard', title: 'Standard special limits' },
 ];
 type PreviewProblem = {
   id: string; topic: string; level: Difficulty; statement: string;

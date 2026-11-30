@@ -240,6 +240,8 @@ def test_topics_listing_is_in_preview_order() -> None:
     assert len(analysis_exercises.offered("functions-and-sequences")) == 20
     assert analysis_exercises.offered("limits-and-continuity") == [
         {"slug": "limit-finite-point", "levels": [1, 2, 3]},
+        {"slug": "limit-infinity", "levels": [1, 2, 3]},
+        {"slug": "limit-standard", "levels": [1, 2, 3]},
     ]
     assert analysis_exercises.offered("vectors") == []
 
@@ -290,6 +292,18 @@ def test_limit_at_infinity_type_selects_three_levels() -> None:
     for choices in versions.values():
         generator = practice._registry().get(choices[0])
         assert generator.solution_visual(generator.draw(123))["kind"] == "plot2d"
+
+
+def test_standard_special_limit_type_has_three_registered_levels() -> None:
+    versions = {
+        level: analysis_exercises.versions("limits-and-continuity", "limit-standard", level)
+        for level in (1, 2, 3)
+    }
+    assert versions == {
+        1: ("analysis1-limits-standard-sine-ratio-v1",),
+        2: ("analysis1-limits-tangent-ratio-v1",),
+        3: ("analysis1-limits-standard-variable-power-v1",),
+    }
 
 
 def _code(version: str) -> str:

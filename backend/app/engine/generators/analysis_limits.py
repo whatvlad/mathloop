@@ -1347,6 +1347,9 @@ SPECS = (
     (functions.infinity_power_quotient, FUNCTIONS, 1, "FLCR", LIMIT),
     (functions.infinity_radical_cancellation, FUNCTIONS, 2, "FLCS", LIMIT),
     (functions.infinity_growth_hierarchy, FUNCTIONS, 3, "FLCT", LIMIT),
+    # Section 03.03: standard special limits.
+    (functions.standard_sine_ratio, FUNCTIONS, 1, "FLCU", LIMIT),
+    (functions.standard_variable_power, FUNCTIONS, 3, "FLCW", LIMIT),
 )
 
 

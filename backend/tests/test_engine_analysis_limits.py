@@ -474,6 +474,10 @@ def reference_functions(name, a, b, c):  # noqa: PLR0911, PLR0912
             return sp.Rational(a, 2)
         if name == "infinity_growth_hierarchy":
             return sp.S.Zero
+        if name == "standard_sine_ratio":
+            return sp.Rational(a, b)
+        if name == "standard_variable_power":
+            return sp.exp(a * b)
         if name == "radical_quotient_zero":
             return float((a * t + b * mpmath.sqrt(t)) / (c * mpmath.sqrt(t)))
         if name == "power_difference_quotient":

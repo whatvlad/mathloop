@@ -1201,3 +1201,26 @@ def infinity_growth_hierarchy(a: int, b: int, c: int) -> Built:
         rf"\frac{{\log(x^{a}+{b})+x^{c}}}{{e^x+x^{a + b}}}"
         rf"=\frac{{\log(x^{a}+{b})/e^x+x^{c}/e^x}}{{1+x^{a + b}/e^x}}\to0.",
     )
+
+
+def standard_sine_ratio(a: int, b: int, c: int) -> Built:
+    return function_limit(
+        sp.sin(a * X) / (b * X),
+        0,
+        sp.Rational(a, b),
+        r"\text{Use }\lim_{u\to0}\frac{\sin u}{u}=1\text{ with }u=ax.",
+        rf"\frac{{\sin(ax)}}{{bx}}=\frac{{a}}{{b}}\frac{{\sin(ax)}}{{ax}}"
+        rf"\to\frac{{{a}}}{{{b}}}.",
+    )
+
+
+def standard_variable_power(a: int, b: int, c: int) -> Built:
+    expr = (1 + a * sp.sin(X)) ** (b / X)
+    return function_limit(
+        expr,
+        0,
+        sp.exp(a * b),
+        r"\text{The base is positive near zero. Take the logarithm and use }\sin x\sim x.\text{",
+        rf"\log f(x)=\frac{{b}}{{x}}\log(1+{a}\sin x)"
+        rf"\to {a * b},\qquad f(x)\to e^{{{a * b}}}.",
+    )
