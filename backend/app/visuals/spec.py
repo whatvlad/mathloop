@@ -116,12 +116,19 @@ def _build(canonical: str) -> dict[str, Any] | None:
     return None
 
 
-def solution_payload(steps: Any, record: dict[str, object]) -> dict[str, Any]:
-    """The worked solution as the API returns it: the steps, and the visual if any."""
-    version = record.get("generator_version")
-    from app.engine.analysis_composition_solution import composition_steps
+def staged_solution_version(version: object) -> bool:
+    """Whether this version's reveal draws its graphs only inside the steps.
+
+    Such staged reveals return no top-level solution visual.
+    """
+    if not isinstance(version, str):
+        return False
+    from app.engine.analysis_composition_solution import (
+        ADVANCED_VERSION as COMPOSITION_ADVANCED_VERSION,
+    )
+    from app.engine.analysis_composition_solution import MIDDLE_TEMPLATES as COMPOSITION_MIDDLE
+    from app.engine.analysis_composition_solution import VERSION as COMPOSITION_VERSION
     from app.engine.analysis_domain_solution import VERSIONS as DOMAIN_VERSIONS
-    from app.engine.analysis_domain_solution import domain_steps
     from app.engine.analysis_exponential_equations_solution import VERSIONS as EXP_EQUATION_VERSIONS
     from app.engine.analysis_exponential_inequalities_solution import (
         VERSIONS as EXP_INEQUALITY_VERSIONS,
@@ -131,26 +138,31 @@ def solution_payload(steps: Any, record: dict[str, object]) -> dict[str, Any]:
     from app.engine.analysis_log_values_solution import VERSIONS as LOG_VALUE_VERSIONS
     from app.engine.analysis_range_solution import ALL_RANGE_VERSIONS as RANGE_VERSIONS
 
+    return (
+        version in {COMPOSITION_VERSION, COMPOSITION_ADVANCED_VERSION}
+        or version in COMPOSITION_MIDDLE
+        or version
+        in (
+            DOMAIN_VERSIONS
+            | LOG_VALUE_VERSIONS
+            | LOG_EQUATION_VERSIONS
+            | LOG_INEQUALITY_VERSIONS
+            | EXP_EQUATION_VERSIONS
+            | EXP_INEQUALITY_VERSIONS
+            | RANGE_VERSIONS
+        )
+    )
+
+
+def solution_payload(steps: Any, record: dict[str, object]) -> dict[str, Any]:
+    """The worked solution as the API returns it: the steps, and the visual if any."""
+    version = record.get("generator_version")
+    from app.engine.analysis_composition_solution import composition_steps
+    from app.engine.analysis_domain_solution import domain_steps
+
     composition = composition_steps(record)
 
-    visual = (
-        None
-        if composition is not None
-        or (
-            isinstance(version, str)
-            and version
-            in (
-                DOMAIN_VERSIONS
-                | LOG_VALUE_VERSIONS
-                | LOG_EQUATION_VERSIONS
-                | LOG_INEQUALITY_VERSIONS
-                | EXP_EQUATION_VERSIONS
-                | EXP_INEQUALITY_VERSIONS
-                | RANGE_VERSIONS
-            )
-        )
-        else build_visual(record)
-    )
+    visual = None if staged_solution_version(version) else build_visual(record)
     rendered = composition if composition is not None else list(steps)
     domain = domain_steps(record)
     if composition is None and domain is not None:

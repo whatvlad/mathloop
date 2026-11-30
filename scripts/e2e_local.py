@@ -921,14 +921,30 @@ def computational_code_flow(
             answer.status_code == solution.status_code == 200 and solution.json()["steps"],
             f"structured {name} authorized reveals",
         )
+        from app.visuals.plot2d import validate_plot
+        from app.visuals.spec import staged_solution_version
+
+        revealed = solution.json()
+        if staged_solution_version(generator.version):
+            # Staged reveals draw their graphs inside the steps, with no summary visual.
+            drawn = [step["visual"] for step in revealed["steps"] if step.get("visual")]
+            check(
+                "visual" not in revealed
+                and bool(drawn)
+                and all(
+                    step_visual.get("kind") == "plot2d"
+                    and validate_plot(step_visual) == step_visual
+                    for step_visual in drawn
+                ),
+                f"structured {name} staged step visuals",
+            )
+            continue
         visual_builder = getattr(generator, "solution_visual", None)
         expected_visual = visual_builder(generator.draw(200)) if callable(visual_builder) else None
         if expected_visual is not None:
-            from app.visuals.plot2d import validate_plot
-
             expected_visual = validate_plot(expected_visual)
         check(
-            solution.json().get("visual") == expected_visual,
+            revealed.get("visual") == expected_visual,
             f"structured {name} frozen parameter-derived visual",
         )
 

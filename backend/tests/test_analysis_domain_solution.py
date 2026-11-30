@@ -94,7 +94,8 @@ def test_arcsin_affine_domain_has_exact_closed_endpoints():
         assert task.answer.expected == sp.Interval(left, right)
         steps = explain_arcsin_affine(params)
         linear = "x" if a == 1 else f"{a}x"
-        assert "1x" not in task.statement and "1x" not in task.steps[0].latex
+        # The shipped v1 statement keeps "1x" (immutable); the derived reveal does not.
+        assert all("1x" not in step["latex"] for step in steps)
         assert steps[0]["latex"] == rf"-1\le {linear}-{b}\le 1"
         if a == 1:
             assert len(steps) == 3
@@ -127,7 +128,7 @@ def test_arcsin_affine_reveal_preserves_code_and_stored_steps():
         issued = render(task, engine._registry())
         stored = issued.steps
         payload = spec.solution_payload(stored, issued.record)
-        assert "1x" not in task.statement and "1x" not in task.steps[0].latex
+        assert all("1x" not in step["latex"] for step in payload["steps"])
         assert payload["steps"] == explain_arcsin_affine(params)
         assert len(payload["steps"]) in (3, 4)
         assert payload["steps"][-1]["visual"]["kind"] == "plot2d"

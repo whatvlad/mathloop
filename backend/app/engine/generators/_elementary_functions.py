@@ -59,10 +59,9 @@ def evaluate(template: str, p: ElementaryParams) -> Built:
                 r"\quad \text{numerator and denominator have the same sign.}"
             )
         elif template == "domain-arcsin-affine":
-            linear = "x" if a == 1 else f"{a}x"
-            formula = rf"\arcsin({linear}-{b})"
+            formula = rf"\arcsin({a}x-{b})"
             domain = sp.Interval(sp.Rational(b - 1, a), sp.Rational(b + 1, a))
-            method = rf"-1\le {linear}-{b}\le1."
+            method = rf"-1\le {a}x-{b}\le1."
         elif template == "domain-arccos-square":
             q = sp.Rational(v + 1, 8)
             formula = rf"\arccos\left((x-{a})^2+{tex(q)}\right)"

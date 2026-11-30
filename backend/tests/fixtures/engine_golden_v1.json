@@ -86010,5 +86010,2876 @@
         "template": "inverse-semicircle-scaled-left-branch"
       }
     }
+  ],
+  "analysis-arccot-domain-middle-v1": [
+    {
+      "code": "ANACM-1-0000000000000001-02",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\operatorname{arccot}\\left(\\frac{1}{x-3}\\right)\\).",
+      "steps": [
+        [
+          "inner",
+          "x\\ne 3"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, 3\\right) \\cup \\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, 3\\right) \\cup \\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANACM-1-0000000000000002-19",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\operatorname{arccot}\\left(\\frac{3}{x-3}\\right)\\).",
+      "steps": [
+        [
+          "inner",
+          "x\\ne 3"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, 3\\right) \\cup \\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, 3\\right) \\cup \\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANACM-1-0000000000000003-36",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\operatorname{arccot}\\left(\\frac{4}{x-2}\\right)\\).",
+      "steps": [
+        [
+          "inner",
+          "x\\ne 2"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, 2\\right) \\cup \\left(2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, 2\\right) \\cup \\left(2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-arccot-domain-advanced-v1": [
+    {
+      "code": "ANACA-1-0000000000000001-02",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\operatorname{arccot}\\left(\\sqrt{\\frac{x-3}{x+1}}\\right)\\).",
+      "steps": [
+        [
+          "inner",
+          "\\frac{x-3}{x+1}\\ge0"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -1\\right) \\cup \\left[3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -1\\right) \\cup \\left[3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANACA-1-0000000000000002-19",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\operatorname{arccot}\\left(\\sqrt{\\frac{x-3}{x+3}}\\right)\\).",
+      "steps": [
+        [
+          "inner",
+          "\\frac{x-3}{x+3}\\ge0"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -3\\right) \\cup \\left[3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -3\\right) \\cup \\left[3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANACA-1-0000000000000003-36",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\operatorname{arccot}\\left(\\sqrt{\\frac{x-2}{x+4}}\\right)\\).",
+      "steps": [
+        [
+          "inner",
+          "\\frac{x-2}{x+4}\\ge0"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -4\\right) \\cup \\left[2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -4\\right) \\cup \\left[2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-arcsin-affine-middle-v1": [
+    {
+      "code": "ANASM-1-0000000000000001-68",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arcsin(1-3x)\\).",
+      "steps": [
+        [
+          "arcsin",
+          "-1\\le 1-3x\\le1"
+        ],
+        [
+          "result",
+          "\\left[0, \\frac{2}{3}\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, \\frac{2}{3}\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANASM-1-0000000000000002-85",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arcsin(3-3x)\\).",
+      "steps": [
+        [
+          "arcsin",
+          "-1\\le 3-3x\\le1"
+        ],
+        [
+          "result",
+          "\\left[\\frac{2}{3}, \\frac{4}{3}\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[\\frac{2}{3}, \\frac{4}{3}\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANASM-1-0000000000000003-05",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arcsin(4-2x)\\).",
+      "steps": [
+        [
+          "arcsin",
+          "-1\\le 4-2x\\le1"
+        ],
+        [
+          "result",
+          "\\left[\\frac{3}{2}, \\frac{5}{2}\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[\\frac{3}{2}, \\frac{5}{2}\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-arcsin-affine-advanced-v1": [
+    {
+      "code": "ANASA-1-0000000000000001-51",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arcsin(3x-1)+\\sqrt{3-x}\\).",
+      "steps": [
+        [
+          "arcsin",
+          "-1\\le 3x-1\\le1"
+        ],
+        [
+          "root",
+          "x\\le 3"
+        ],
+        [
+          "result",
+          "\\left[0, \\frac{2}{3}\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, \\frac{2}{3}\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANASA-1-0000000000000002-68",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arcsin(3x-3)+\\sqrt{-x}\\).",
+      "steps": [
+        [
+          "arcsin",
+          "-1\\le 3x-3\\le1"
+        ],
+        [
+          "root",
+          "x\\le 0"
+        ],
+        [
+          "result",
+          "\\emptyset"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\emptyset",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANASA-1-0000000000000003-85",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arcsin(2x-4)+\\sqrt{4-x}\\).",
+      "steps": [
+        [
+          "arcsin",
+          "-1\\le 2x-4\\le1"
+        ],
+        [
+          "root",
+          "x\\le 4"
+        ],
+        [
+          "result",
+          "\\left[\\frac{3}{2}, \\frac{5}{2}\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[\\frac{3}{2}, \\frac{5}{2}\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-arctan-fraction-middle-v1": [
+    {
+      "code": "ANATM-1-0000000000000001-80",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arctan\\left(\\frac{\\sqrt{1-x}}{x-3}\\right)\\).",
+      "steps": [
+        [
+          "inner",
+          "x\\le 1,\\quad x\\ne 3"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, 1\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, 1\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANATM-1-0000000000000002-00",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arctan\\left(\\frac{\\sqrt{3-x}}{x-3}\\right)\\).",
+      "steps": [
+        [
+          "inner",
+          "x\\le 3,\\quad x\\ne 3"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, 3\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, 3\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANATM-1-0000000000000003-17",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arctan\\left(\\frac{\\sqrt{4-x}}{x-2}\\right)\\).",
+      "steps": [
+        [
+          "inner",
+          "x\\le 4,\\quad x\\ne 2"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, 2\\right) \\cup \\left(2, 4\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, 2\\right) \\cup \\left(2, 4\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-arctan-fraction-advanced-v1": [
+    {
+      "code": "ANATA-1-0000000000000001-39",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arctan\\left(\\sqrt{\\frac{x-3}{x+1}}\\right)\\).",
+      "steps": [
+        [
+          "inner",
+          "\\frac{x-3}{x+1}\\ge0"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -1\\right) \\cup \\left[3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -1\\right) \\cup \\left[3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANATA-1-0000000000000002-56",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arctan\\left(\\sqrt{\\frac{x-3}{x+3}}\\right)\\).",
+      "steps": [
+        [
+          "inner",
+          "\\frac{x-3}{x+3}\\ge0"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -3\\right) \\cup \\left[3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -3\\right) \\cup \\left[3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANATA-1-0000000000000003-73",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arctan\\left(\\sqrt{\\frac{x-2}{x+4}}\\right)\\).",
+      "steps": [
+        [
+          "inner",
+          "\\frac{x-2}{x+4}\\ge0"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -4\\right) \\cup \\left[2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -4\\right) \\cup \\left[2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-cancel-domain-middle-v1": [
+    {
+      "code": "ANCAM-1-0000000000000001-70",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{x(x-3)}{(x-3)(x+1)}\\).",
+      "steps": [
+        [
+          "denominator",
+          "x\\ne 3,-1"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -1\\right) \\cup \\left(-1, 3\\right) \\cup \\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -1\\right) \\cup \\left(-1, 3\\right) \\cup \\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANCAM-1-0000000000000002-87",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{x(x-3)}{(x-3)(x+3)}\\).",
+      "steps": [
+        [
+          "denominator",
+          "x\\ne 3,-3"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -3\\right) \\cup \\left(-3, 3\\right) \\cup \\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -3\\right) \\cup \\left(-3, 3\\right) \\cup \\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANCAM-1-0000000000000003-07",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{x(x-2)}{(x-2)(x+4)}\\).",
+      "steps": [
+        [
+          "denominator",
+          "x\\ne 2,-4"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -4\\right) \\cup \\left(-4, 2\\right) \\cup \\left(2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -4\\right) \\cup \\left(-4, 2\\right) \\cup \\left(2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-denroot-basic-v1": [
+    {
+      "code": "ANDRB-1-0000000000000001-74",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{1}{\\sqrt{x-3}}\\).",
+      "steps": [
+        [
+          "condition",
+          "x-3>0"
+        ],
+        [
+          "result",
+          "\\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANDRB-1-0000000000000002-91",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{1}{\\sqrt{x-3}}\\).",
+      "steps": [
+        [
+          "condition",
+          "x-3>0"
+        ],
+        [
+          "result",
+          "\\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANDRB-1-0000000000000003-11",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{1}{\\sqrt{x-2}}\\).",
+      "steps": [
+        [
+          "condition",
+          "x-2>0"
+        ],
+        [
+          "result",
+          "\\left(2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis-denroot-advanced-v1": [
+    {
+      "code": "ANDRA-1-0000000000000001-42",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{1}{\\sqrt{\\frac{x-3}{x+1}}}\\).",
+      "steps": [
+        [
+          "condition",
+          "\\frac{x-3}{x+1}>0"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -1\\right) \\cup \\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -1\\right) \\cup \\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANDRA-1-0000000000000002-59",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{1}{\\sqrt{\\frac{x-3}{x+3}}}\\).",
+      "steps": [
+        [
+          "condition",
+          "\\frac{x-3}{x+3}>0"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -3\\right) \\cup \\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -3\\right) \\cup \\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANDRA-1-0000000000000003-76",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{1}{\\sqrt{\\frac{x-2}{x+4}}}\\).",
+      "steps": [
+        [
+          "condition",
+          "\\frac{x-2}{x+4}>0"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -4\\right) \\cup \\left(2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -4\\right) \\cup \\left(2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-function-range-1-v1": [
+    {
+      "code": "ANRGB-1-0000000000000001-07",
+      "statement": "Find the complete range of \\(f(x)=(x-1)^2+(1),\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left[1, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[1, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANRGB-1-0000000000000002-24",
+      "statement": "Find the complete range of \\(f(x)=(x-1)^2+(-2),\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left[-2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANRGB-1-0000000000000003-41",
+      "statement": "Find the complete range of \\(f(x)=(x-2)^2+(3),\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left[3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis-function-range-2-v1": [
+    {
+      "code": "ANRGM-1-0000000000000001-24",
+      "statement": "Find the complete range of \\(f(x)=(x-1)^2+(1),\\quad x\\in(-2,2]\\).",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left[1, 10\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[1, 10\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRGM-1-0000000000000002-41",
+      "statement": "Find the complete range of \\(f(x)=(x-1)^2+(-2),\\quad x\\in(-1,2]\\).",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left[-2, 2\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, 2\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRGM-1-0000000000000003-58",
+      "statement": "Find the complete range of \\(f(x)=(x-2)^2+(3),\\quad x\\in(-2,3]\\).",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left[3, 19\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[3, 19\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-function-range-3-v1": [
+    {
+      "code": "ANRGA-1-0000000000000001-54",
+      "statement": "Find the complete range of \\(f(x)=\\begin{cases}x-1+(4),&-2\\le x<1,\\\\(x-2)^2+(5),&1<x\\le 3.\\end{cases}\\).",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left[1, 4\\right) \\cup \\left[5, 6\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[1, 4\\right) \\cup \\left[5, 6\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRGA-1-0000000000000002-71",
+      "statement": "Find the complete range of \\(f(x)=\\begin{cases}x-1+(0),&-1\\le x<1,\\\\(x-2)^2+(1),&1<x\\le 3.\\end{cases}\\).",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left[-2, 0\\right) \\cup \\left[1, 2\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, 0\\right) \\cup \\left[1, 2\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRGA-1-0000000000000003-88",
+      "statement": "Find the complete range of \\(f(x)=\\begin{cases}x-2+(7),&-2\\le x<2,\\\\(x-3)^2+(8),&2<x\\le 4.\\end{cases}\\).",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left[3, 7\\right) \\cup \\left[8, 9\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[3, 7\\right) \\cup \\left[8, 9\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-arcsin-square-basic-v1": [
+    {
+      "code": "ANISB-1-0000000000000001-19",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arcsin\\left((x-3)^2\\right)\\).",
+      "steps": [
+        [
+          "inverse",
+          "(x-3)^2\\le 1"
+        ],
+        [
+          "result",
+          "\\left[2, 4\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[2, 4\\right]",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANISB-1-0000000000000002-36",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arcsin\\left((x-3)^2\\right)\\).",
+      "steps": [
+        [
+          "inverse",
+          "(x-3)^2\\le 1"
+        ],
+        [
+          "result",
+          "\\left[2, 4\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[2, 4\\right]",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANISB-1-0000000000000003-53",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arcsin\\left((x-2)^2\\right)\\).",
+      "steps": [
+        [
+          "inverse",
+          "(x-2)^2\\le 1"
+        ],
+        [
+          "result",
+          "\\left[1, 3\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[1, 3\\right]",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis-arcsin-square-advanced-v1": [
+    {
+      "code": "ANISA-1-0000000000000001-79",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arcsin(x^2-3)+\\sqrt{-x}\\).",
+      "steps": [
+        [
+          "inverse",
+          "2\\le x^2\\le 4"
+        ],
+        [
+          "root",
+          "x\\le0"
+        ],
+        [
+          "result",
+          "\\left[-2, - \\sqrt{2}\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, - \\sqrt{2}\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANISA-1-0000000000000002-96",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arcsin(x^2-3)+\\sqrt{-x}\\).",
+      "steps": [
+        [
+          "inverse",
+          "2\\le x^2\\le 4"
+        ],
+        [
+          "root",
+          "x\\le0"
+        ],
+        [
+          "result",
+          "\\left[-2, - \\sqrt{2}\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, - \\sqrt{2}\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANISA-1-0000000000000003-16",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arcsin(x^2-2)+\\sqrt{-x}\\).",
+      "steps": [
+        [
+          "inverse",
+          "1\\le x^2\\le 3"
+        ],
+        [
+          "root",
+          "x\\le0"
+        ],
+        [
+          "result",
+          "\\left[- \\sqrt{3}, -1\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[- \\sqrt{3}, -1\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-arccos-square-basic-v1": [
+    {
+      "code": "ANICB-1-0000000000000001-96",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arccos\\left((x-3)^2\\right)\\).",
+      "steps": [
+        [
+          "inverse",
+          "(x-3)^2\\le 1"
+        ],
+        [
+          "result",
+          "\\left[2, 4\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[2, 4\\right]",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANICB-1-0000000000000002-16",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arccos\\left((x-3)^2\\right)\\).",
+      "steps": [
+        [
+          "inverse",
+          "(x-3)^2\\le 1"
+        ],
+        [
+          "result",
+          "\\left[2, 4\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[2, 4\\right]",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANICB-1-0000000000000003-33",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arccos\\left((x-2)^2\\right)\\).",
+      "steps": [
+        [
+          "inverse",
+          "(x-2)^2\\le 1"
+        ],
+        [
+          "result",
+          "\\left[1, 3\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[1, 3\\right]",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis-arccos-square-advanced-v1": [
+    {
+      "code": "ANICA-1-0000000000000001-49",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arccos\\left((x-3)^2+\\frac{1}{2}\\right)+\\sqrt{3-x}\\).",
+      "steps": [
+        [
+          "inverse",
+          "(x-3)^2\\le \\frac{1}{2}"
+        ],
+        [
+          "root",
+          "x\\le 3"
+        ],
+        [
+          "result",
+          "\\left[3 - \\frac{\\sqrt{2}}{2}, 3\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[3 - \\frac{\\sqrt{2}}{2}, 3\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANICA-1-0000000000000002-66",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arccos\\left((x-3)^2+\\frac{1}{4}\\right)+\\sqrt{3-x}\\).",
+      "steps": [
+        [
+          "inverse",
+          "(x-3)^2\\le \\frac{3}{4}"
+        ],
+        [
+          "root",
+          "x\\le 3"
+        ],
+        [
+          "result",
+          "\\left[3 - \\frac{\\sqrt{3}}{2}, 3\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[3 - \\frac{\\sqrt{3}}{2}, 3\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANICA-1-0000000000000003-83",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\arccos\\left((x-2)^2+\\frac{1}{8}\\right)+\\sqrt{2-x}\\).",
+      "steps": [
+        [
+          "inverse",
+          "(x-2)^2\\le \\frac{7}{8}"
+        ],
+        [
+          "root",
+          "x\\le 2"
+        ],
+        [
+          "result",
+          "\\left[2 - \\frac{\\sqrt{14}}{4}, 2\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[2 - \\frac{\\sqrt{14}}{4}, 2\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-log-fraction-basic-v1": [
+    {
+      "code": "ANLB-1-0000000000000001-34",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\log\\left(\\frac{1}{x-3}\\right)\\).",
+      "steps": [
+        [
+          "log",
+          "x-3>0"
+        ],
+        [
+          "result",
+          "\\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANLB-1-0000000000000002-51",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\log\\left(\\frac{1}{x-3}\\right)\\).",
+      "steps": [
+        [
+          "log",
+          "x-3>0"
+        ],
+        [
+          "result",
+          "\\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANLB-1-0000000000000003-68",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\log\\left(\\frac{1}{x-2}\\right)\\).",
+      "steps": [
+        [
+          "log",
+          "x-2>0"
+        ],
+        [
+          "result",
+          "\\left(2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis-log-fraction-advanced-v1": [
+    {
+      "code": "ANLA-1-0000000000000001-83",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\log\\left(\\frac{x-3}{x+1}\\right)+\\sqrt{5-x}\\).",
+      "steps": [
+        [
+          "log",
+          "x<-1\\ \\text{or}\\ x>3"
+        ],
+        [
+          "root",
+          "x\\le 5"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -1\\right) \\cup \\left(3, 5\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -1\\right) \\cup \\left(3, 5\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANLA-1-0000000000000002-03",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\log\\left(\\frac{x-3}{x+3}\\right)+\\sqrt{5-x}\\).",
+      "steps": [
+        [
+          "log",
+          "x<-3\\ \\text{or}\\ x>3"
+        ],
+        [
+          "root",
+          "x\\le 5"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -3\\right) \\cup \\left(3, 5\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -3\\right) \\cup \\left(3, 5\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANLA-1-0000000000000003-20",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\log\\left(\\frac{x-2}{x+4}\\right)+\\sqrt{5-x}\\).",
+      "steps": [
+        [
+          "log",
+          "x<-4\\ \\text{or}\\ x>2"
+        ],
+        [
+          "root",
+          "x\\le 5"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -4\\right) \\cup \\left(2, 5\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -4\\right) \\cup \\left(2, 5\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-log-fraction-basic-v2": [
+    {
+      "code": "ANLB-2-0000000000000001-35",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\log\\left(\\frac{- x - 1}{x + 3}\\right)\\).",
+      "steps": [
+        [
+          "log",
+          "\\frac{- x - 1}{x + 3}>0"
+        ],
+        [
+          "result",
+          "\\left(-3, -1\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-3, -1\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANLB-2-0000000000000002-52",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\log\\left(\\frac{1 - x}{x + 3}\\right)\\).",
+      "steps": [
+        [
+          "log",
+          "\\frac{1 - x}{x + 3}>0"
+        ],
+        [
+          "result",
+          "\\left(-3, 1\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-3, 1\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANLB-2-0000000000000003-69",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\log\\left(\\frac{x + 2}{x - 3}\\right)\\).",
+      "steps": [
+        [
+          "log",
+          "\\frac{x + 2}{x - 3}>0"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -2\\right) \\cup \\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -2\\right) \\cup \\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis-log-fraction-middle-v1": [
+    {
+      "code": "ANLM-1-0000000000000001-60",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\log\\left(\\frac{- x - 1}{x + 3}\\right)+\\sqrt{x + 2}\\).",
+      "steps": [
+        [
+          "log",
+          "\\frac{- x - 1}{x + 3}>0"
+        ],
+        [
+          "root",
+          "x + 2\\ge0"
+        ],
+        [
+          "result",
+          "\\left[-2, -1\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, -1\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANLM-1-0000000000000002-77",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\log\\left(\\frac{1 - x}{x + 3}\\right)+\\sqrt{- x - 2}\\).",
+      "steps": [
+        [
+          "log",
+          "\\frac{1 - x}{x + 3}>0"
+        ],
+        [
+          "root",
+          "- x - 2\\ge0"
+        ],
+        [
+          "result",
+          "\\left(-3, -2\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-3, -2\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANLM-1-0000000000000003-94",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\log\\left(\\frac{x + 2}{x - 3}\\right)+\\sqrt{5 - x}\\).",
+      "steps": [
+        [
+          "log",
+          "\\frac{x + 2}{x - 3}>0"
+        ],
+        [
+          "root",
+          "5 - x\\ge0"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -2\\right) \\cup \\left(3, 5\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -2\\right) \\cup \\left(3, 5\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-log-fraction-advanced-v2": [
+    {
+      "code": "ANLA-2-0000000000000001-84",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\sqrt{\\log\\left(\\frac{x + 3}{- x - 1}\\right)}\\).",
+      "steps": [
+        [
+          "log",
+          "\\frac{x + 3}{- x - 1}>0"
+        ],
+        [
+          "outer",
+          "\\frac{x + 3}{- x - 1}\\ge1"
+        ],
+        [
+          "result",
+          "\\left[-2, -1\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, -1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANLA-2-0000000000000002-04",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\sqrt{\\log\\left(\\frac{1 - x}{x + 3}\\right)}\\).",
+      "steps": [
+        [
+          "log",
+          "\\frac{1 - x}{x + 3}>0"
+        ],
+        [
+          "outer",
+          "\\frac{1 - x}{x + 3}\\ge1"
+        ],
+        [
+          "result",
+          "\\left(-3, -1\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-3, -1\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANLA-2-0000000000000003-21",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\sqrt{\\log\\left(\\frac{3 - x}{x + 2}\\right)}\\).",
+      "steps": [
+        [
+          "log",
+          "\\frac{3 - x}{x + 2}>0"
+        ],
+        [
+          "outer",
+          "\\frac{3 - x}{x + 2}\\ge1"
+        ],
+        [
+          "result",
+          "\\left(-2, \\frac{1}{2}\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-2, \\frac{1}{2}\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-piecewise-domain-v1": [
+    {
+      "code": "ANPD-1-0000000000000001-72",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\begin{cases}\\sqrt{x-(1)},&x<0,\\\\\\sqrt{(-1)-x},&x\\ge0.\\end{cases}\\).",
+      "steps": [
+        [
+          "left",
+          "\\emptyset"
+        ],
+        [
+          "right",
+          "\\emptyset"
+        ],
+        [
+          "result",
+          "\\emptyset"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\emptyset",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANPD-1-0000000000000002-89",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\begin{cases}\\sqrt{x-(-2)},&x<0,\\\\\\sqrt{(-2)-x},&x\\ge0.\\end{cases}\\).",
+      "steps": [
+        [
+          "left",
+          "\\left[-2, 0\\right)"
+        ],
+        [
+          "right",
+          "\\emptyset"
+        ],
+        [
+          "result",
+          "\\left[-2, 0\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, 0\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANPD-1-0000000000000003-09",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\begin{cases}\\sqrt{x-(3)},&x<0,\\\\\\sqrt{(2)-x},&x\\ge0.\\end{cases}\\).",
+      "steps": [
+        [
+          "left",
+          "\\emptyset"
+        ],
+        [
+          "right",
+          "\\left[0, 2\\right]"
+        ],
+        [
+          "result",
+          "\\left[0, 2\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, 2\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-piecewise-domain-basic-v1": [
+    {
+      "code": "ANPDB-1-0000000000000001-77",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\begin{cases}\\sqrt{x-(1)},&x<0,\\\\x+1,&x\\ge0.\\end{cases}\\).",
+      "steps": [
+        [
+          "left",
+          "x\\ge 1,\\ x<0"
+        ],
+        [
+          "right",
+          "x\\ge0"
+        ],
+        [
+          "result",
+          "\\left[0, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANPDB-1-0000000000000002-94",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\begin{cases}\\sqrt{x-(-2)},&x<0,\\\\x+3,&x\\ge0.\\end{cases}\\).",
+      "steps": [
+        [
+          "left",
+          "x\\ge -2,\\ x<0"
+        ],
+        [
+          "right",
+          "x\\ge0"
+        ],
+        [
+          "result",
+          "\\left[-2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANPDB-1-0000000000000003-14",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\begin{cases}\\sqrt{x-(3)},&x<0,\\\\x+4,&x\\ge0.\\end{cases}\\).",
+      "steps": [
+        [
+          "left",
+          "x\\ge 3,\\ x<0"
+        ],
+        [
+          "right",
+          "x\\ge0"
+        ],
+        [
+          "result",
+          "\\left[0, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis-piecewise-domain-middle-v1": [
+    {
+      "code": "ANPDM-1-0000000000000001-44",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\begin{cases}\\sqrt{x-(1)},&x<0,\\\\\\frac{1}{x-1},&x\\ge0.\\end{cases}\\).",
+      "steps": [
+        [
+          "left",
+          "x\\ge 1,\\ x<0"
+        ],
+        [
+          "right",
+          "x\\ge0,\\ x\\ne 1"
+        ],
+        [
+          "result",
+          "\\left[0, 1\\right) \\cup \\left(1, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, 1\\right) \\cup \\left(1, \\infty\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANPDM-1-0000000000000002-61",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\begin{cases}\\sqrt{x-(-2)},&x<0,\\\\\\frac{1}{x-3},&x\\ge0.\\end{cases}\\).",
+      "steps": [
+        [
+          "left",
+          "x\\ge -2,\\ x<0"
+        ],
+        [
+          "right",
+          "x\\ge0,\\ x\\ne 3"
+        ],
+        [
+          "result",
+          "\\left[-2, 3\\right) \\cup \\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, 3\\right) \\cup \\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANPDM-1-0000000000000003-78",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\begin{cases}\\sqrt{x-(3)},&x<0,\\\\\\frac{1}{x-4},&x\\ge0.\\end{cases}\\).",
+      "steps": [
+        [
+          "left",
+          "x\\ge 3,\\ x<0"
+        ],
+        [
+          "right",
+          "x\\ge0,\\ x\\ne 4"
+        ],
+        [
+          "result",
+          "\\left[0, 4\\right) \\cup \\left(4, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, 4\\right) \\cup \\left(4, \\infty\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-quartic-root-middle-v1": [
+    {
+      "code": "ANQRM-1-0000000000000001-96",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\sqrt{81-(x-1)^4}\\).",
+      "steps": [
+        [
+          "condition",
+          "(x-1)^4\\le 81"
+        ],
+        [
+          "result",
+          "\\left[-2, 4\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, 4\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANQRM-1-0000000000000002-16",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\sqrt{81-(x-3)^4}\\).",
+      "steps": [
+        [
+          "condition",
+          "(x-3)^4\\le 81"
+        ],
+        [
+          "result",
+          "\\left[0, 6\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, 6\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANQRM-1-0000000000000003-33",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\sqrt{16-(x-4)^4}\\).",
+      "steps": [
+        [
+          "condition",
+          "(x-4)^4\\le 16"
+        ],
+        [
+          "result",
+          "\\left[2, 6\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[2, 6\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-quartic-root-advanced-v1": [
+    {
+      "code": "ANQRA-1-0000000000000001-32",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\sqrt{\\frac{81-x^4}{x-1}}\\).",
+      "steps": [
+        [
+          "condition",
+          "\\frac{81-x^4}{x-1}\\ge0,\\quad x\\ne 1"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -3\\right] \\cup \\left(1, 3\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -3\\right] \\cup \\left(1, 3\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANQRA-1-0000000000000002-49",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\sqrt{\\frac{81-x^4}{x-3}}\\).",
+      "steps": [
+        [
+          "condition",
+          "\\frac{81-x^4}{x-3}\\ge0,\\quad x\\ne 3"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -3\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -3\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANQRA-1-0000000000000003-66",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\sqrt{\\frac{16-x^4}{x-4}}\\).",
+      "steps": [
+        [
+          "condition",
+          "\\frac{16-x^4}{x-4}\\ge0,\\quad x\\ne 4"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -2\\right] \\cup \\left[2, 4\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -2\\right] \\cup \\left[2, 4\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-absolute-range-1-v2": [
+    {
+      "code": "ANRAB-2-0000000000000001-01",
+      "statement": "Find the complete range of \\(f(x)=\\left|{x - 1}\\right|,\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x - 1}\\right|"
+        ],
+        [
+          "outer",
+          "u"
+        ],
+        [
+          "result",
+          "\\left[0, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANRAB-2-0000000000000002-18",
+      "statement": "Find the complete range of \\(f(x)=\\left|{x + 2}\\right| + 2,\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x + 2}\\right|"
+        ],
+        [
+          "outer",
+          "u + 2"
+        ],
+        [
+          "result",
+          "\\left[2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANRAB-2-0000000000000003-35",
+      "statement": "Find the complete range of \\(f(x)=2 - \\left|{x - 2}\\right|,\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x - 2}\\right|"
+        ],
+        [
+          "outer",
+          "2 - u"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, 2\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, 2\\right]",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis-absolute-range-2-v2": [
+    {
+      "code": "ANRAM-2-0000000000000001-17",
+      "statement": "Find the complete range of \\(f(x)=\\left|{x - 1}\\right|,\\quad x\\in[0,3]\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x - 1}\\right|"
+        ],
+        [
+          "outer",
+          "u"
+        ],
+        [
+          "result",
+          "\\left[0, 2\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, 2\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRAM-2-0000000000000002-34",
+      "statement": "Find the complete range of \\(f(x)=\\left|{x + 2}\\right| + 2,\\quad x\\in[-5,-3)\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x + 2}\\right|"
+        ],
+        [
+          "outer",
+          "u + 2"
+        ],
+        [
+          "result",
+          "\\left(3, 5\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(3, 5\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRAM-2-0000000000000003-51",
+      "statement": "Find the complete range of \\(f(x)=2 - \\left|{x - 2}\\right|,\\quad x\\in[0,3]\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x - 2}\\right|"
+        ],
+        [
+          "outer",
+          "2 - u"
+        ],
+        [
+          "result",
+          "\\left[0, 2\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, 2\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-absolute-range-3-v2": [
+    {
+      "code": "ANRAA-2-0000000000000001-27",
+      "statement": "Find the complete range of \\(f(x)=\\left|{x - 1}\\right|,\\quad x\\in[0,1)\\cup(1,3]\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x - 1}\\right|"
+        ],
+        [
+          "outer",
+          "u"
+        ],
+        [
+          "result",
+          "\\left(0, 2\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(0, 2\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRAA-2-0000000000000002-44",
+      "statement": "Find the complete range of \\(f(x)=\\left|{x + 2}\\right| + 2,\\quad x\\in(-4,-2)\\cup(-2,0)\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x + 2}\\right|"
+        ],
+        [
+          "outer",
+          "u + 2"
+        ],
+        [
+          "result",
+          "\\left(2, 4\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(2, 4\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRAA-2-0000000000000003-61",
+      "statement": "Find the complete range of \\(f(x)=2 - \\left|{x - 2}\\right|,\\quad x\\in[0,2)\\cup(2,3]\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x - 2}\\right|"
+        ],
+        [
+          "outer",
+          "2 - u"
+        ],
+        [
+          "result",
+          "\\left[0, 2\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, 2\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-function-range-2-v2": [
+    {
+      "code": "ANRGM-2-0000000000000001-25",
+      "statement": "Find the complete range of \\(f(x)=\\left(x - 1\\right)^{2},\\quad x\\in[0,3]\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left(x - 1\\right)^{2}"
+        ],
+        [
+          "outer",
+          "u"
+        ],
+        [
+          "result",
+          "\\left[0, 4\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, 4\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRGM-2-0000000000000002-42",
+      "statement": "Find the complete range of \\(f(x)=\\left(x + 2\\right)^{2} + 2,\\quad x\\in[-5,-3)\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left(x + 2\\right)^{2}"
+        ],
+        [
+          "outer",
+          "u + 2"
+        ],
+        [
+          "result",
+          "\\left(3, 11\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(3, 11\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRGM-2-0000000000000003-59",
+      "statement": "Find the complete range of \\(f(x)=2 - \\left(x - 2\\right)^{2},\\quad x\\in[0,3]\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left(x - 2\\right)^{2}"
+        ],
+        [
+          "outer",
+          "2 - u"
+        ],
+        [
+          "result",
+          "\\left[-2, 2\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, 2\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-composed-range-1-v2": [
+    {
+      "code": "ANRCB-2-0000000000000001-21",
+      "statement": "Find the complete range of \\(f(x)=\\log{\\left(\\left|{x - 1}\\right| + 1 \\right)},\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x - 1}\\right|"
+        ],
+        [
+          "outer",
+          "\\log{\\left(u + 1 \\right)}"
+        ],
+        [
+          "result",
+          "\\left[0, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANRCB-2-0000000000000002-38",
+      "statement": "Find the complete range of \\(f(x)=\\sqrt{\\left|{x + 2}\\right| + 1} + 2,\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x + 2}\\right|"
+        ],
+        [
+          "outer",
+          "\\sqrt{u + 1} + 2"
+        ],
+        [
+          "result",
+          "\\left[3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANRCB-2-0000000000000003-55",
+      "statement": "Find the complete range of \\(f(x)=2 - \\sqrt{\\left(x - 2\\right)^{2} + 1},\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left(x - 2\\right)^{2}"
+        ],
+        [
+          "outer",
+          "2 - \\sqrt{u + 1}"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, 1\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, 1\\right]",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis-composed-range-2-v2": [
+    {
+      "code": "ANRCM-2-0000000000000001-36",
+      "statement": "Find the complete range of \\(f(x)=e^{- \\left|{x - 1}\\right|},\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x - 1}\\right|"
+        ],
+        [
+          "outer",
+          "e^{- u}"
+        ],
+        [
+          "result",
+          "\\left(0, 1\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(0, 1\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRCM-2-0000000000000002-53",
+      "statement": "Find the complete range of \\(f(x)=2 + \\frac{1}{\\left|{x + 2}\\right| + 1},\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x + 2}\\right|"
+        ],
+        [
+          "outer",
+          "2 + \\frac{1}{u + 1}"
+        ],
+        [
+          "result",
+          "\\left(2, 3\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(2, 3\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRCM-2-0000000000000003-70",
+      "statement": "Find the complete range of \\(f(x)=2 - \\frac{1}{\\left(x - 2\\right)^{2} + 1},\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left(x - 2\\right)^{2}"
+        ],
+        [
+          "outer",
+          "2 - \\frac{1}{u + 1}"
+        ],
+        [
+          "result",
+          "\\left[1, 2\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[1, 2\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-composed-range-3-v2": [
+    {
+      "code": "ANRCA-2-0000000000000001-28",
+      "statement": "Find the complete range of \\(f(x)=- \\sqrt{\\left|{x - 1}\\right| + 9},\\quad x\\in[0,3]\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x - 1}\\right|"
+        ],
+        [
+          "outer",
+          "- \\sqrt{u + 9}"
+        ],
+        [
+          "result",
+          "\\left[- \\sqrt{11}, -3\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[- \\sqrt{11}, -3\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRCA-2-0000000000000002-45",
+      "statement": "Find the complete range of \\(f(x)=\\sqrt{\\left|{x + 2}\\right| + 1} + 2,\\quad x\\in[-5,-3)\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left|{x + 2}\\right|"
+        ],
+        [
+          "outer",
+          "\\sqrt{u + 1} + 2"
+        ],
+        [
+          "result",
+          "\\left(\\sqrt{2} + 2, 4\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(\\sqrt{2} + 2, 4\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRCA-2-0000000000000003-62",
+      "statement": "Find the complete range of \\(f(x)=2 - \\frac{1}{\\left(x - 2\\right)^{2} + 1},\\quad x\\in[0,3]\\).",
+      "steps": [
+        [
+          "inner",
+          "\\left(x - 2\\right)^{2}"
+        ],
+        [
+          "outer",
+          "2 - \\frac{1}{u + 1}"
+        ],
+        [
+          "result",
+          "\\left[1, \\frac{9}{5}\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[1, \\frac{9}{5}\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-absolute-range-1-v1": [
+    {
+      "code": "ANRAB-1-0000000000000001-00",
+      "statement": "Find the complete range of \\(f(x)=|x-1|+(1),\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "method",
+          "u=|x-h|"
+        ],
+        [
+          "result",
+          "\\left[1, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[1, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANRAB-1-0000000000000002-17",
+      "statement": "Find the complete range of \\(f(x)=|x-1|+(-2),\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "method",
+          "u=|x-h|"
+        ],
+        [
+          "result",
+          "\\left[-2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANRAB-1-0000000000000003-34",
+      "statement": "Find the complete range of \\(f(x)=|x-2|+(3),\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "method",
+          "u=|x-h|"
+        ],
+        [
+          "result",
+          "\\left[3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis-absolute-range-2-v1": [
+    {
+      "code": "ANRAM-1-0000000000000001-16",
+      "statement": "Find the complete range of \\(f(x)=|x-1|+(1),\\quad x\\in[-2,2]\\).",
+      "steps": [
+        [
+          "method",
+          "u=|x-h|"
+        ],
+        [
+          "result",
+          "\\left[1, 4\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[1, 4\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRAM-1-0000000000000002-33",
+      "statement": "Find the complete range of \\(f(x)=|x-1|+(-2),\\quad x\\in[-1,2]\\).",
+      "steps": [
+        [
+          "method",
+          "u=|x-h|"
+        ],
+        [
+          "result",
+          "\\left[-2, 0\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-2, 0\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRAM-1-0000000000000003-50",
+      "statement": "Find the complete range of \\(f(x)=|x-2|+(3),\\quad x\\in[-2,3]\\).",
+      "steps": [
+        [
+          "method",
+          "u=|x-h|"
+        ],
+        [
+          "result",
+          "\\left[3, 7\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[3, 7\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-absolute-range-3-v1": [
+    {
+      "code": "ANRAA-1-0000000000000001-26",
+      "statement": "Find the complete range of \\(f(x)=|x-1|+(1),\\quad x\\in[-2,1)\\cup(1,4]\\).",
+      "steps": [
+        [
+          "method",
+          "u=|x-h|"
+        ],
+        [
+          "result",
+          "\\left(1, 4\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(1, 4\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRAA-1-0000000000000002-43",
+      "statement": "Find the complete range of \\(f(x)=|x-1|+(-2),\\quad x\\in[-1,1)\\cup(1,3]\\).",
+      "steps": [
+        [
+          "method",
+          "u=|x-h|"
+        ],
+        [
+          "result",
+          "\\left(-2, 0\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-2, 0\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRAA-1-0000000000000003-60",
+      "statement": "Find the complete range of \\(f(x)=|x-2|+(3),\\quad x\\in[-2,2)\\cup(2,6]\\).",
+      "steps": [
+        [
+          "method",
+          "u=|x-h|"
+        ],
+        [
+          "result",
+          "\\left(3, 7\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(3, 7\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-composed-range-1-v1": [
+    {
+      "code": "ANRCB-1-0000000000000001-20",
+      "statement": "Find the complete range of \\(f(x)=(1+|x|)^2+(1),\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "method",
+          "g(x)=|x|,\\quad f=F\\circ g"
+        ],
+        [
+          "result",
+          "\\left[2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANRCB-1-0000000000000002-37",
+      "statement": "Find the complete range of \\(f(x)=(1+|x|)^2+(-2),\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "method",
+          "g(x)=|x|,\\quad f=F\\circ g"
+        ],
+        [
+          "result",
+          "\\left[-1, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-1, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANRCB-1-0000000000000003-54",
+      "statement": "Find the complete range of \\(f(x)=(2+|x|)^2+(3),\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "method",
+          "g(x)=|x|,\\quad f=F\\circ g"
+        ],
+        [
+          "result",
+          "\\left[7, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[7, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis-composed-range-2-v1": [
+    {
+      "code": "ANRCM-1-0000000000000001-35",
+      "statement": "Find the complete range of \\(f(x)=\\sqrt{(1+|x|)^2+10},\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "method",
+          "g(x)=|x|,\\quad f=F\\circ g"
+        ],
+        [
+          "result",
+          "\\left[\\sqrt{11}, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[\\sqrt{11}, \\infty\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRCM-1-0000000000000002-52",
+      "statement": "Find the complete range of \\(f(x)=\\sqrt{(1+|x|)^2+2},\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "method",
+          "g(x)=|x|,\\quad f=F\\circ g"
+        ],
+        [
+          "result",
+          "\\left[\\sqrt{3}, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[\\sqrt{3}, \\infty\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRCM-1-0000000000000003-69",
+      "statement": "Find the complete range of \\(f(x)=\\sqrt{(2+|x|)^2+19},\\quad x\\in\\mathbb{R}\\).",
+      "steps": [
+        [
+          "method",
+          "g(x)=|x|,\\quad f=F\\circ g"
+        ],
+        [
+          "result",
+          "\\left[\\sqrt{23}, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[\\sqrt{23}, \\infty\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-composed-range-3-v1": [
+    {
+      "code": "ANRCA-1-0000000000000001-27",
+      "statement": "Find the complete range of \\(f(x)=\\sqrt{(1+|x|)^2+10},\\quad x\\in[-3,3]\\).",
+      "steps": [
+        [
+          "method",
+          "g(x)=|x|,\\quad f=F\\circ g"
+        ],
+        [
+          "result",
+          "\\left[\\sqrt{11}, \\sqrt{26}\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[\\sqrt{11}, \\sqrt{26}\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRCA-1-0000000000000002-44",
+      "statement": "Find the complete range of \\(f(x)=\\sqrt{(1+|x|)^2+2},\\quad x\\in[-2,2]\\).",
+      "steps": [
+        [
+          "method",
+          "g(x)=|x|,\\quad f=F\\circ g"
+        ],
+        [
+          "result",
+          "\\left[\\sqrt{3}, \\sqrt{11}\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[\\sqrt{3}, \\sqrt{11}\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRCA-1-0000000000000003-61",
+      "statement": "Find the complete range of \\(f(x)=\\sqrt{(2+|x|)^2+19},\\quad x\\in[-4,4]\\).",
+      "steps": [
+        [
+          "method",
+          "g(x)=|x|,\\quad f=F\\circ g"
+        ],
+        [
+          "result",
+          "\\left[\\sqrt{23}, \\sqrt{55}\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[\\sqrt{23}, \\sqrt{55}\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-function-range-1-v2": [
+    {
+      "code": "ANRGB-2-0000000000000001-08",
+      "statement": "Find the complete range of \\(f(x)=\\sqrt{x - 1}\\) on its natural domain.",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left[0, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[0, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANRGB-2-0000000000000002-25",
+      "statement": "Find the complete range of \\(f(x)=e^{x + 2} - 1\\) on its natural domain.",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left(-1, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-1, \\infty\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "ANRGB-2-0000000000000003-42",
+      "statement": "Find the complete range of \\(f(x)=- \\left(x + 2\\right)^{2} - 3\\) on its natural domain.",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -3\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -3\\right]",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis-function-range-3-v2": [
+    {
+      "code": "ANRGA-2-0000000000000001-55",
+      "statement": "Find the complete range of \\(f(x)=\\begin{cases}- x - 1,&x\\in[-1,1),\\\\\\left(x - 2\\right)^{2} - 1,&x\\in[1,3]\\end{cases}\\).",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left(-2, 0\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-2, 0\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRGA-2-0000000000000002-72",
+      "statement": "Find the complete range of \\(f(x)=\\begin{cases}- x - 5,&x\\in[-4,-2),\\\\\\left(x + 1\\right)^{2},&x\\in[-2,0]\\end{cases}\\).",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left(-3, -1\\right] \\cup \\left[0, 1\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-3, -1\\right] \\cup \\left[0, 1\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRGA-2-0000000000000003-89",
+      "statement": "Find the complete range of \\(f(x)=\\begin{cases}x - 1,&x\\in[-4,-2),\\\\\\left(x + 1\\right)^{2} - 3,&x\\in[-2,0]\\end{cases}\\).",
+      "steps": [
+        [
+          "method",
+          "y=f(x)"
+        ],
+        [
+          "result",
+          "\\left[-5, -2\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left[-5, -2\\right]",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-rational-three-v1": [
+    {
+      "code": "ANRT-1-0000000000000001-62",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{x(x-3)}{(x-3)(x+1)(x-5)}\\).",
+      "steps": [
+        [
+          "denominator",
+          "x\\ne -1,3,5"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -1\\right) \\cup \\left(-1, 3\\right) \\cup \\left(3, 5\\right) \\cup \\left(5, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -1\\right) \\cup \\left(-1, 3\\right) \\cup \\left(3, 5\\right) \\cup \\left(5, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRT-1-0000000000000002-79",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{x(x-3)}{(x-3)(x+3)(x-5)}\\).",
+      "steps": [
+        [
+          "denominator",
+          "x\\ne -3,3,5"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -3\\right) \\cup \\left(-3, 3\\right) \\cup \\left(3, 5\\right) \\cup \\left(5, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -3\\right) \\cup \\left(-3, 3\\right) \\cup \\left(3, 5\\right) \\cup \\left(5, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRT-1-0000000000000003-96",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{x(x-2)}{(x-2)(x+4)(x-5)}\\).",
+      "steps": [
+        [
+          "denominator",
+          "x\\ne -4,2,5"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -4\\right) \\cup \\left(-4, 2\\right) \\cup \\left(2, 5\\right) \\cup \\left(5, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -4\\right) \\cup \\left(-4, 2\\right) \\cup \\left(2, 5\\right) \\cup \\left(5, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-root-fraction-v1": [
+    {
+      "code": "ANRF-1-0000000000000001-15",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\sqrt{\\frac{x-3}{x+1}}\\).",
+      "steps": [
+        [
+          "root",
+          "\\frac{x-3}{x+1}\\ge0,\\ x\\ne -1"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -1\\right) \\cup \\left[3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -1\\right) \\cup \\left[3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRF-1-0000000000000002-32",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\sqrt{\\frac{x-3}{x+3}}\\).",
+      "steps": [
+        [
+          "root",
+          "\\frac{x-3}{x+3}\\ge0,\\ x\\ne -3"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -3\\right) \\cup \\left[3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -3\\right) \\cup \\left[3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRF-1-0000000000000003-49",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\sqrt{\\frac{x-2}{x+4}}\\).",
+      "steps": [
+        [
+          "root",
+          "\\frac{x-2}{x+4}\\ge0,\\ x\\ne -4"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -4\\right) \\cup \\left[2, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -4\\right) \\cup \\left[2, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-root-quadratic-middle-v1": [
+    {
+      "code": "ANRQM-1-0000000000000001-61",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{\\sqrt{3-x}}{x^2-1}\\).",
+      "steps": [
+        [
+          "root",
+          "x\\le 3"
+        ],
+        [
+          "denominator",
+          "x\\ne -1,1"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -1\\right) \\cup \\left(-1, 1\\right) \\cup \\left(1, 3\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -1\\right) \\cup \\left(-1, 1\\right) \\cup \\left(1, 3\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRQM-1-0000000000000002-78",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{\\sqrt{3-x}}{x^2-9}\\).",
+      "steps": [
+        [
+          "root",
+          "x\\le 3"
+        ],
+        [
+          "denominator",
+          "x\\ne -3,3"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -3\\right) \\cup \\left(-3, 3\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -3\\right) \\cup \\left(-3, 3\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "ANRQM-1-0000000000000003-95",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{\\sqrt{2-x}}{x^2-16}\\).",
+      "steps": [
+        [
+          "root",
+          "x\\le 2"
+        ],
+        [
+          "denominator",
+          "x\\ne -4,4"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -4\\right) \\cup \\left(-4, 2\\right]"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -4\\right) \\cup \\left(-4, 2\\right]",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-root-quadratic-advanced-v1": [
+    {
+      "code": "ANRQA-1-0000000000000001-47",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{\\sqrt{\\frac{x-3}{x+1}}}{x^2-1}\\).",
+      "steps": [
+        [
+          "root",
+          "\\frac{x-3}{x+1}\\ge0"
+        ],
+        [
+          "denominator",
+          "x\\ne -1,1"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -1\\right) \\cup \\left[3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -1\\right) \\cup \\left[3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRQA-1-0000000000000002-64",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{\\sqrt{\\frac{x-3}{x+3}}}{x^2-9}\\).",
+      "steps": [
+        [
+          "root",
+          "\\frac{x-3}{x+3}\\ge0"
+        ],
+        [
+          "denominator",
+          "x\\ne -3,3"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -3\\right) \\cup \\left(3, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -3\\right) \\cup \\left(3, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "ANRQA-1-0000000000000003-81",
+      "statement": "Find the complete natural real domain of \\(f(x)=\\frac{\\sqrt{\\frac{x-2}{x+4}}}{x^2-16}\\).",
+      "steps": [
+        [
+          "root",
+          "\\frac{x-2}{x+4}\\ge0"
+        ],
+        [
+          "denominator",
+          "x\\ne -4,4"
+        ],
+        [
+          "result",
+          "\\left(-\\infty, -4\\right) \\cup \\left[2, 4\\right) \\cup \\left(4, \\infty\\right)"
+        ]
+      ],
+      "answer_kind": "real_set",
+      "answer_latex": "\\left(-\\infty, -4\\right) \\cup \\left[2, 4\\right) \\cup \\left(4, \\infty\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
   ]
 }
