@@ -3,6 +3,12 @@
 Branch: `codex/analysis-03-limits`
 Base: `0e2e258fa988c7412564c10ff0ccf008322c5138`
 
+## Parallel orchestration
+
+- Claude delegation `e0bee403be7d` for section 02 timed out after 10 minutes; log showed partial work beginning in `analysis_sequence_solution.py`. Restarted as a focused 02.01 task `8a76a6cb7052` in the same Claude clone, preserving partial work. Check its log/result after each following section 03 commit.
+- Issue claim drafts only (not posted): section 03 — “I am implementing Mathematical Analysis section 03, Function limits (03.01–03.05), in `codex/analysis-03-limits` from `0e2e258`.” Section 02 — “Claude is implementing Mathematical Analysis section 02, Numeric sequences (02.01–02.04), in `claude/analysis-02-sequences`.”
+- Source-sheet check: the supplied `analysis1.txt` and `analysis2.txt` are course cards/syllabi, not exercise lists. Analysis 1 confirms sequences (boundedness, monotonicity, proper/improper limits, limit theorems, indeterminate forms, e) and function limits (point/infinity, theorems, indeterminate forms, asymptotes, continuity); it gives no worked exercise examples. Analysis 2 covers the later course. Use this evidence for topic coverage, with the handoff matrix remaining the source for exercise examples.
+
 ## Existing generator map
 
 | Target | Existing coverage to reuse | Coverage gap for the three-level target |
@@ -28,6 +34,10 @@ Base: `0e2e258fa988c7412564c10ff0ccf008322c5138`
 - 03.03: independent-oracle and selection checks pass; tangent rescaling reuses its existing registered family.
 - 03.04: independent-oracle, selection, and plot checks pass; each branch/result is explicit.
 - 03.05: independent-oracle generation checks and full four-set answer contract pass; level 2 plot test passes.
+- Final review: preview menu displays all five types in matrix order. At 390 px and desktop, the exercise card and its plot stay within the page; long solution math uses the existing horizontal scroll area. Exact answer checks for all 103 prepared Analysis exercises pass.
+- Final checks: Vitest 977/977; ESLint; `tsc -b`; production build; content lint (95 templates); changed-file Ruff/format; all pass. Section exercise selection/production-preview parity: 344/344. Prepared exact-answer cases: 103/103. Golden/replay code snapshots: 5,045 pass with 11 added version groups. Code-opening/immutability: 3,664 pass, 1,165 Linux-resource tests skipped on Windows. Local preview catalogue check: 1/1 pass.
+- Full Windows backend pytest: 14,966 passed, 2,561 skipped, 16 failed. Two failures were missing new-version goldens and the stale preview catalogue expectation; both are fixed and their targeted suites pass. The remaining 14 failures are the existing resource-limited worker tests that require Linux. Two WSL runs on the authorized `.local` venv also exceeded the unchanged 3-second worker wall limit while executing from `/mnt/c`; no worker limit was changed. Thus those 14 worker checks remain unverified in this mounted-folder environment.
+- Local preview was inspected at 390 px and 1,280 px: the exercise card, controls and plot fit; long solution math stays in the renderer's horizontal scroll region. PDF text review confirms topic coverage but contains no worked exercises to match individual examples.
 
 ## Decision log
 
@@ -35,3 +45,9 @@ Base: `0e2e258fa988c7412564c10ff0ccf008322c5138`
 - 2026-11-30: Reuse production's registered generators and answer/reveal contracts. The local preview resolves the same selected versions directly; its standard private catalogue is still required for the existing problem projection/reveal flow.
 - 2026-11-30: Add section-specific versioned providers where legacy difficulty 1–5 does not fit the required three-level structure. Keep prior versions and permanent codes unchanged.
 - 2026-11-30: Return one ordered four-set classification for type 03.05 level 3, so equivalent interval unions can be checked exactly and all parameter cases are represented in one answer.
+- 2026-11-30: Route prepared answers for the limits topic through the limit answer oracle, including nested ordered answers; the general elementary oracle intentionally does not serialize `LimitAnswer`.
+- 2026-11-30: Add level-aligned plots for all 03.01 providers and extend the growth plot domain so asymptotic behavior is visible in the solution reveal.
+- 2026-12-01: Keep historical generator versions and difficulty values frozen; append three deterministic golden records for each of the 11 new versions without changing existing records.
+- 2026-12-01: Keep the old 1–5 topic-wide level list for mixed practice; the five selected exercise modes each expose only their matrix-aligned levels 1–3.
+- 2026-12-01: The supplied course-card PDFs list subject coverage but no individual exercises; did not invent a worksheet-example match.
+- 2026-12-01: Do not raise the worker timeout to accommodate WSL's mounted NTFS startup; preserve the repository's hard 3-second resource limit and report the 14 worker tests as unverified here.

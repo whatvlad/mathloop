@@ -1,4 +1,4 @@
-"""Topic 01 preview for localhost/Tailscale only. Never mount in the real app."""
+"""Local Analysis preview for localhost/Tailscale only. Never mount in the real app."""
 
 import json
 import os
@@ -534,7 +534,7 @@ def generate(body: Generate) -> dict[str, object]:
             if not versions:
                 raise HTTPException(422, "unavailable_exercise_type")
             topic_slug, level = body.topic, body.level
-            version = versions[secrets.randbelow(len(versions))]
+            version = secrets.choice(versions)
         else:
             raise HTTPException(422, "unavailable_exercise_type")
         if (body.topic, body.level) != (topic_slug, level):

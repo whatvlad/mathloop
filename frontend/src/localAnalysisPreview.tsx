@@ -161,7 +161,7 @@ export function LocalAnalysisPreview() {
   };
   return <div className="pl-page">
     <header className="pl-nav pl-nav--bare"><Logo to="/practice" /><ThemeToggle /></header>
-    <div className="pl-wrap pl-api-notice"><p className="pl-small pl-muted">Local preview · No account required · Topic 01 only</p></div>
+    <div className="pl-wrap pl-api-notice"><p className="pl-small pl-muted">Local preview · No account required · Topics 01 and 03</p></div>
     <button type="button" className="pl-btn pl-btn--secondary pl-local-menu-toggle" aria-expanded={menuOpen} aria-controls="local-analysis-topics" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close topics' : 'Choose topic'}</button>
     <div className="pl-workspace"><div id="local-analysis-topics" className={`pl-local-topic-panel${menuOpen ? ' is-open' : ''}`}>
       <aside className="pl-practice-sidebar is-open" aria-label="Practice topics"><div className="pl-sidebar-tree">

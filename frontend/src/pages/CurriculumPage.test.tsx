@@ -38,9 +38,11 @@ it('groups the first Analysis topic like Algebra while preserving existing route
   expect(group!.textContent).toContain('Chosen exercise types');
   expect(group!.textContent).not.toContain('Combined practice');
   expect(element.querySelectorAll('a[href="/dashboard?area=mathematical-analysis&topic=functions-and-sequences"]')).toHaveLength(1);
-  // Only the reworked Topic 01 is listed for now; the later Analysis sections are hidden.
+  // Topic 01 and the reworked limit types are listed; later Analysis sections stay hidden.
   expect(element.textContent).not.toContain('Analysis I: limits and differential calculus');
-  for (const topic of ['limits-and-continuity', 'basic-integrals', 'triple-integrals']) {
+  expect(element.querySelector('a[href="/dashboard?area=mathematical-analysis&topic=limits-and-continuity"]')?.textContent)
+    .toBe('Function limits');
+  for (const topic of ['basic-integrals', 'triple-integrals']) {
     expect(element.querySelector(`a[href="/dashboard?area=mathematical-analysis&topic=${topic}"]`)).toBeNull();
   }
   await act(async () => root.unmount());
@@ -94,7 +96,7 @@ it('shows both areas, descriptions, subtypes and an inactive placeholder', async
   element.remove();
 });
 
-it('lists the 27 Topic 01 exercise types under their topics with dashboard links and honest availability (#316)', async () => {
+it('lists Topic 01 and section 03 exercise types under their topics (#316)', async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   const element = document.createElement('div');
   document.body.append(element);
@@ -105,11 +107,17 @@ it('lists the 27 Topic 01 exercise types under their topics with dashboard links
   const group = [...element.querySelectorAll('details')].find(item =>
     item.querySelector(':scope > summary')?.textContent === 'Functions, logic and elementary transformations')!;
   const typeLinks = [...group.querySelectorAll<HTMLAnchorElement>('a[href*="&type="]')];
-  expect(ANALYSIS_EXERCISES).toHaveLength(27);
-  expect(new Set(ANALYSIS_EXERCISES.map(exercise => exercise.slug)).size).toBe(27);
+  expect(ANALYSIS_EXERCISES).toHaveLength(32);
+  expect(new Set(ANALYSIS_EXERCISES.map(exercise => exercise.slug)).size).toBe(32);
   expect(typeLinks).toHaveLength(27);
+  const limits = [...element.querySelectorAll('details')].find(item =>
+    item.querySelector(':scope > summary')?.textContent === 'Limits and continuity',
+  )!;
+  const limitTypeLinks = [...limits.querySelectorAll<HTMLAnchorElement>('a[href*="&type="]')];
+  expect(limitTypeLinks).toHaveLength(5);
   for (const exercise of ANALYSIS_EXERCISES) {
-    const link = group.querySelector<HTMLAnchorElement>(`a[href="/dashboard?area=mathematical-analysis&topic=${exercise.topic}&type=${exercise.slug}"]`);
+    const owner = exercise.topic === 'limits-and-continuity' ? limits : group;
+    const link = owner.querySelector<HTMLAnchorElement>(`a[href="/dashboard?area=mathematical-analysis&topic=${exercise.topic}&type=${exercise.slug}"]`);
     expect(link?.textContent).toBe(exercise.title);
     // Each type sits under its own parent topic's entry.
     const parent = link!.closest('details > ul > li')!;
@@ -120,8 +128,13 @@ it('lists the 27 Topic 01 exercise types under their topics with dashboard links
   expect([...functions.querySelectorAll(':scope > ul > li')].map(item => item.firstChild?.textContent)).toEqual([
     'Algebraic and logarithmic domains', 'Inverse trigonometric domains', 'Piecewise and mixed-domain practice', 'Ranges, composition and inverse functions',
   ]);
-  for (const [topic, count] of [['functions-and-sequences', 20], ['exponential-and-logarithmic', 5], ['trigonometric-functions', 2]] as const) {
-    const item = group.querySelector(`a[href="/dashboard?area=mathematical-analysis&topic=${topic}"]`)!.closest('li')!;
+  for (const [topic, count, owner] of [
+    ['functions-and-sequences', 20, group],
+    ['exponential-and-logarithmic', 5, group],
+    ['trigonometric-functions', 2, group],
+    ['limits-and-continuity', 5, limits],
+  ] as const) {
+    const item = owner.querySelector(`a[href="/dashboard?area=mathematical-analysis&topic=${topic}"]`)!.closest('li')!;
     expect(item.textContent).toContain(`${count} exercise types, each at Basic, Middle and Advanced`);
     expect(item.textContent).not.toContain('Coming soon');
     expect(item.textContent).not.toContain('Selected problems');

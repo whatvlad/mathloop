@@ -698,12 +698,62 @@ def infinity_growth_hierarchy(a: int, b: int, c: int) -> dict[str, Any]:
             path(
                 "Function",
                 1,
-                12,
+                30,
                 lambda x: (math.log(x**a + b) + x**c) / (math.exp(x) + x ** (a + b)),
             ),
-            path("Limit value", 1, 12, lambda _: 0),
+            path("Limit value", 1, 30, lambda _: 0),
         ],
-        [point("Limit", 12, 0, included=False)],
+        [point("Limit", 30, 0, included=False)],
+    )
+
+
+def finite_heine_limit(a: int, b: int, c: int) -> dict[str, Any]:
+    location = b + c
+    value = a + c**3
+    return plot(
+        "Function near the limit point",
+        "The curve approaches its included value as x approaches the marked point.",
+        [path("Function", location - 1, location + 1, lambda x: (x - b) ** 3 + a)],
+        [point("Limit and function value", location, value, included=True)],
+    )
+
+
+def rational_cancellation(a: int, b: int, c: int) -> dict[str, Any]:
+    gap = 0.03
+    limit = 2 * a * c / (b + c)
+    return plot(
+        "Removable hole at the limit point",
+        "The function is undefined at the open marker but approaches its height from both sides.",
+        [
+            path("Left branch", c - 0.8, c - gap, lambda x: a * (x + c) / (x + b)),
+            path("Right branch", c + gap, c + 0.8, lambda x: a * (x + c) / (x + b)),
+        ],
+        [point("Limit value", c, limit, included=False)],
+    )
+
+
+def radical_cancellation(a: int, b: int, c: int) -> dict[str, Any]:
+    gap = 0.03
+    left = min(0.8, b * b / (2 * a))
+    limit = a / (2 * b)
+    return plot(
+        "Conjugate cancellation near the limit point",
+        "Both branches approach the open limit marker after rationalizing the difference.",
+        [
+            path(
+                "Left branch",
+                c - left,
+                c - gap,
+                lambda x: (math.sqrt(a * (x - c) + b * b) - b) / (x - c),
+            ),
+            path(
+                "Right branch",
+                c + gap,
+                c + 0.8,
+                lambda x: (math.sqrt(a * (x - c) + b * b) - b) / (x - c),
+            ),
+        ],
+        [point("Limit value", c, limit, included=False)],
     )
 
 
@@ -770,6 +820,9 @@ def parameter_match_branches(a: int, b: int, c: int) -> dict[str, Any]:
 
 
 diagrams: dict[Callable[[int, int, int], Built], Callable[[int, int, int], dict[str, Any]]] = {
+    forms.finite_heine_limit: finite_heine_limit,
+    forms.rational_cancellation: rational_cancellation,
+    forms.radical_cancellation: radical_cancellation,
     forms.absolute_jump: absolute_jump,
     forms.essential_exponential: essential_exponential,
     forms.asymptote_rational: asymptote_rational,

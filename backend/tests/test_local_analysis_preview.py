@@ -484,7 +484,7 @@ def test_advanced_composition_can_be_selected_and_checked_at_level_three(monkeyp
     assert missing_poles.json() == {"result": "incorrect"}
 
 
-def test_catalogue_is_limited_to_first_analysis_group():
+def test_catalogue_includes_the_reworked_function_limits_group():
     response = client.get("/analysis-preview/topics")
     assert response.status_code == 200
     items = response.json()["items"]
@@ -493,11 +493,13 @@ def test_catalogue_is_limited_to_first_analysis_group():
         "functions-and-sequences",
         "exponential-and-logarithmic",
         "trigonometric-functions",
+        "limits-and-continuity",
     ]
     assert [item["levels"] for item in items] == [
         [1, 2, 3, 4],
         [1, 2, 3, 4, 5],
         [1, 2, 3, 4],
+        [1, 2, 3, 4, 5],
         [1, 2, 3, 4, 5],
     ]
 

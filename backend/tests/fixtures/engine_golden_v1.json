@@ -88881,5 +88881,786 @@
         "difficulty": 3
       }
     }
+  ],
+  "analysis1-limits-infinity-growth-hierarchy-v1": [
+    {
+      "code": "FLCT-1-0000000000000000-69",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}\\frac{x^{3} + \\log{\\left(x^{3} + 2 \\right)}}{x^{5} + e^{x}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The exponential in the denominator grows faster than the}\\text{logarithmic and power terms in the numerator.}"
+        ],
+        [
+          "calculation",
+          "\\frac{\\log(x^3+2)+x^3}{e^x+x^5}=\\frac{\\log(x^3+2)/e^x+x^3/e^x}{1+x^5/e^x}\\to0."
+        ],
+        [
+          "result",
+          "0"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "0",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLCT-1-0000000000000001-86",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}\\frac{x^{4} + \\log{\\left(x^{3} + 4 \\right)}}{x^{7} + e^{x}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The exponential in the denominator grows faster than the}\\text{logarithmic and power terms in the numerator.}"
+        ],
+        [
+          "calculation",
+          "\\frac{\\log(x^3+4)+x^4}{e^x+x^7}=\\frac{\\log(x^3+4)/e^x+x^4/e^x}{1+x^7/e^x}\\to0."
+        ],
+        [
+          "result",
+          "0"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "0",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLCT-1-0000000000000002-06",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}\\frac{x + \\log{\\left(x^{4} + 1 \\right)}}{x^{5} + e^{x}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The exponential in the denominator grows faster than the}\\text{logarithmic and power terms in the numerator.}"
+        ],
+        [
+          "calculation",
+          "\\frac{\\log(x^4+1)+x^1}{e^x+x^5}=\\frac{\\log(x^4+1)/e^x+x^1/e^x}{1+x^5/e^x}\\to0."
+        ],
+        [
+          "result",
+          "0"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "0",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-infinity-power-quotient-v1": [
+    {
+      "code": "FLCR-1-0000000000000000-38",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}\\frac{3 x^{3}}{3 x^{2} + 2}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Compare the highest powers of }x\\text{ in the numerator and denominator.}"
+        ],
+        [
+          "calculation",
+          "\\frac{3x^{3}}{3x^{2}+2}\\sim\\frac{3}{3}x^{1}."
+        ],
+        [
+          "result",
+          "\\infty"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\infty",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLCR-1-0000000000000001-55",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}\\frac{3 x^{3}}{4 x + 4}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Compare the highest powers of }x\\text{ in the numerator and denominator.}"
+        ],
+        [
+          "calculation",
+          "\\frac{3x^{3}}{4x^{1}+4}\\sim\\frac{3}{4}x^{2}."
+        ],
+        [
+          "result",
+          "\\infty"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\infty",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLCR-1-0000000000000002-72",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}\\frac{4 x}{x + 1}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Compare the highest powers of }x\\text{ in the numerator and denominator.}"
+        ],
+        [
+          "calculation",
+          "\\frac{4x^{1}}{1x^{1}+1}\\sim\\frac{4}{1}x^{0}."
+        ],
+        [
+          "result",
+          "4"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "4",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-limits-infinity-radical-cancellation-v1": [
+    {
+      "code": "FLCS-1-0000000000000000-85",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}- x + \\sqrt{x^{2} + 3 x + 2}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply by the conjugate to expose the leading-term cancellation.}"
+        ],
+        [
+          "calculation",
+          "\\sqrt{x^2+3x+2}-x=\\frac{3x+2}{\\sqrt{x^2+3x+2}+x}\\to\\frac{3}{2}."
+        ],
+        [
+          "result",
+          "\\frac{3}{2}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{3}{2}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLCS-1-0000000000000001-05",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}- x + \\sqrt{x^{2} + 3 x + 4}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply by the conjugate to expose the leading-term cancellation.}"
+        ],
+        [
+          "calculation",
+          "\\sqrt{x^2+3x+4}-x=\\frac{3x+4}{\\sqrt{x^2+3x+4}+x}\\to\\frac{3}{2}."
+        ],
+        [
+          "result",
+          "\\frac{3}{2}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{3}{2}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLCS-1-0000000000000002-22",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}- x + \\sqrt{x^{2} + 4 x + 1}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply by the conjugate to expose the leading-term cancellation.}"
+        ],
+        [
+          "calculation",
+          "\\sqrt{x^2+4x+1}-x=\\frac{4x+1}{\\sqrt{x^2+4x+1}+x}\\to\\frac{4}{2}."
+        ],
+        [
+          "result",
+          "2"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "2",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-limits-one-sided-absolute-sign-v1": [
+    {
+      "code": "FLCX-1-0000000000000000-17",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=3:\\quad f(x)=\\frac{3 x - 9}{\\left|{x - 3}\\right|} + 2.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{For }x\\ne c,\\ (x-c)/|x-c|\\text{ is }-1\\text{ on the left and}\\text{ }1\\text{ on the right.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to3^-}f(x)=-1,\\qquad\\lim_{x\\to3^+}f(x)=5.\\quad\\text{They differ, so the two-sided limit does not exist.}"
+        ],
+        [
+          "result",
+          "\\left(-1,\\;5,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-1,\\;5,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLCX-1-0000000000000001-34",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=4:\\quad f(x)=\\frac{3 x - 12}{\\left|{x - 4}\\right|} + 4.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{For }x\\ne c,\\ (x-c)/|x-c|\\text{ is }-1\\text{ on the left and}\\text{ }1\\text{ on the right.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to4^-}f(x)=1,\\qquad\\lim_{x\\to4^+}f(x)=7.\\quad\\text{They differ, so the two-sided limit does not exist.}"
+        ],
+        [
+          "result",
+          "\\left(1,\\;7,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(1,\\;7,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLCX-1-0000000000000002-51",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=1:\\quad f(x)=\\frac{4 x - 4}{\\left|{x - 1}\\right|} + 1.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{For }x\\ne c,\\ (x-c)/|x-c|\\text{ is }-1\\text{ on the left and}\\text{ }1\\text{ on the right.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to1^-}f(x)=-3,\\qquad\\lim_{x\\to1^+}f(x)=5.\\quad\\text{They differ, so the two-sided limit does not exist.}"
+        ],
+        [
+          "result",
+          "\\left(-3,\\;5,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-3,\\;5,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-limits-one-sided-limit-classification-v1": [
+    {
+      "code": "FLCZ-1-0000000000000000-94",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=3:\\quad f(x)=\\sin{\\left(\\frac{1}{x - 3} \\right)} + 2.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The sine keeps taking values }-1\\text{ and }1\\text{ arbitrarily}\\text{ close to }x=c."
+        ],
+        [
+          "calculation",
+          "x_k^\\pm=c\\pm\\frac{1}{\\pi/2+2k\\pi}\\Rightarrow f(x_k^\\pm)=3,\\quady_k^\\pm=c\\pm\\frac{1}{3\\pi/2+2k\\pi}\\Rightarrow f(y_k^\\pm)=1."
+        ],
+        [
+          "result",
+          "\\left(\\text{does not exist},\\;\\text{does not exist},\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{does not exist},\\;\\text{does not exist},\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLCZ-1-0000000000000001-14",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=4:\\quad f(x)=\\sin{\\left(\\frac{1}{x - 4} \\right)} + 4.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The sine keeps taking values }-1\\text{ and }1\\text{ arbitrarily}\\text{ close to }x=c."
+        ],
+        [
+          "calculation",
+          "x_k^\\pm=c\\pm\\frac{1}{\\pi/2+2k\\pi}\\Rightarrow f(x_k^\\pm)=5,\\quady_k^\\pm=c\\pm\\frac{1}{3\\pi/2+2k\\pi}\\Rightarrow f(y_k^\\pm)=3."
+        ],
+        [
+          "result",
+          "\\left(\\text{does not exist},\\;\\text{does not exist},\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{does not exist},\\;\\text{does not exist},\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLCZ-1-0000000000000002-31",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=1:\\quad f(x)=1 + \\frac{1}{x - 1}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The reciprocal has opposite infinite signs on the two sides of }x=c."
+        ],
+        [
+          "calculation",
+          "x\\to1^-:\\ 1+\\frac{1}{x-1}\\to-\\infty,\\qquadx\\to1^+:\\ 1+\\frac{1}{x-1}\\to+\\infty."
+        ],
+        [
+          "result",
+          "\\left(-\\infty,\\;\\infty,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-\\infty,\\;\\infty,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-one-sided-piecewise-branches-v1": [
+    {
+      "code": "FLCY-1-0000000000000000-14",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=0:\\quad f(x)=\\begin{cases} 3 x + 2 & \\text{for}\\: x < 0 \\\\3 x + 5 & \\text{otherwise} \\end{cases}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Approach zero in each branch. The branch formulas apply on opposite sides.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to0^-}( 3x+2)=2,\\qquad\\lim_{x\\to0^+}( 3x+5)=5.\\quad\\text{They differ, so the two-sided limit does not exist.}"
+        ],
+        [
+          "result",
+          "\\left(2,\\;5,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(2,\\;5,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLCY-1-0000000000000001-31",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=0:\\quad f(x)=\\begin{cases} 3 x + 4 & \\text{for}\\: x < 0 \\\\4 x + 4 & \\text{otherwise} \\end{cases}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Approach zero in each branch. The branch formulas apply on opposite sides.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to0^-}( 3x+4)=4,\\qquad\\lim_{x\\to0^+}( 4x+4)=4.\\quad\\text{They agree, so }\\lim_{x\\to0}f(x)=4."
+        ],
+        [
+          "result",
+          "\\left(4,\\;4,\\;4\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(4,\\;4,\\;4\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLCY-1-0000000000000002-48",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=0:\\quad f(x)=\\begin{cases} 4 x + 1 & \\text{for}\\: x < 0 \\\\x + 5 & \\text{otherwise} \\end{cases}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Approach zero in each branch. The branch formulas apply on opposite sides.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to0^-}( 4x+1)=1,\\qquad\\lim_{x\\to0^+}( 1x+5)=5.\\quad\\text{They differ, so the two-sided limit does not exist.}"
+        ],
+        [
+          "result",
+          "\\left(1,\\;5,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(1,\\;5,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-limits-parameter-classification-v1": [
+    {
+      "code": "FLDC-1-0000000000000000-05",
+      "statement": "\\(\\text{For }m\\in\\mathbb{R},\\text{ classify the right-hand limit of}\\quad f_m(x)=\\frac{m \\left(m - 1\\right)}{x - 3} + \\left(1 - m\\right) \\sin{\\left(\\frac{1}{x - 3} \\right)} + 1\\quad\\text{as }x\\to3^+.\\text{Give the parameter set for each result: finite, }+\\infty,-\\infty,\\text{ or no limit.}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The sine term is bounded. A nonzero pole coefficient determines}\\text{ the infinite limit.}"
+        ],
+        [
+          "calculation",
+          "m=1:\\ f_m(x)=1\\to1.\\quad m=0:\\ f_m(x)=1+\\sin\\frac1{x-c},\\text{which has no limit.}\\quad m(m-1)>0\\text{ for }m<0\\text{ or }m>1,\\text{ so the limit is }+\\infty.\\quad m(m-1)<0\\text{ for }0<m<1,\\text{ so the limit is }-\\infty."
+        ],
+        [
+          "result",
+          "\\left(\\left\\{1\\right\\},\\;\\left(-\\infty, 0\\right) \\cup \\left(1, \\infty\\right),\\;\\left(0, 1\\right),\\;\\left\\{0\\right\\}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\left\\{1\\right\\},\\;\\left(-\\infty, 0\\right) \\cup \\left(1, \\infty\\right),\\;\\left(0, 1\\right),\\;\\left\\{0\\right\\}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLDC-1-0000000000000001-22",
+      "statement": "\\(\\text{For }m\\in\\mathbb{R},\\text{ classify the right-hand limit of}\\quad f_m(x)=\\frac{m \\left(m - 1\\right)}{x - 4} + \\left(1 - m\\right) \\sin{\\left(\\frac{1}{x - 4} \\right)} + 1\\quad\\text{as }x\\to4^+.\\text{Give the parameter set for each result: finite, }+\\infty,-\\infty,\\text{ or no limit.}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The sine term is bounded. A nonzero pole coefficient determines}\\text{ the infinite limit.}"
+        ],
+        [
+          "calculation",
+          "m=1:\\ f_m(x)=1\\to1.\\quad m=0:\\ f_m(x)=1+\\sin\\frac1{x-c},\\text{which has no limit.}\\quad m(m-1)>0\\text{ for }m<0\\text{ or }m>1,\\text{ so the limit is }+\\infty.\\quad m(m-1)<0\\text{ for }0<m<1,\\text{ so the limit is }-\\infty."
+        ],
+        [
+          "result",
+          "\\left(\\left\\{1\\right\\},\\;\\left(-\\infty, 0\\right) \\cup \\left(1, \\infty\\right),\\;\\left(0, 1\\right),\\;\\left\\{0\\right\\}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\left\\{1\\right\\},\\;\\left(-\\infty, 0\\right) \\cup \\left(1, \\infty\\right),\\;\\left(0, 1\\right),\\;\\left\\{0\\right\\}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLDC-1-0000000000000002-39",
+      "statement": "\\(\\text{For }m\\in\\mathbb{R},\\text{ classify the right-hand limit of}\\quad f_m(x)=\\frac{m \\left(m - 1\\right)}{x - 1} + \\left(1 - m\\right) \\sin{\\left(\\frac{1}{x - 1} \\right)} + 1\\quad\\text{as }x\\to1^+.\\text{Give the parameter set for each result: finite, }+\\infty,-\\infty,\\text{ or no limit.}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The sine term is bounded. A nonzero pole coefficient determines}\\text{ the infinite limit.}"
+        ],
+        [
+          "calculation",
+          "m=1:\\ f_m(x)=1\\to1.\\quad m=0:\\ f_m(x)=1+\\sin\\frac1{x-c},\\text{which has no limit.}\\quad m(m-1)>0\\text{ for }m<0\\text{ or }m>1,\\text{ so the limit is }+\\infty.\\quad m(m-1)<0\\text{ for }0<m<1,\\text{ so the limit is }-\\infty."
+        ],
+        [
+          "result",
+          "\\left(\\left\\{1\\right\\},\\;\\left(-\\infty, 0\\right) \\cup \\left(1, \\infty\\right),\\;\\left(0, 1\\right),\\;\\left\\{0\\right\\}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\left\\{1\\right\\},\\;\\left(-\\infty, 0\\right) \\cup \\left(1, \\infty\\right),\\;\\left(0, 1\\right),\\;\\left\\{0\\right\\}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-parameter-match-branches-v1": [
+    {
+      "code": "FLDB-1-0000000000000000-41",
+      "statement": "\\(\\text{Find the real value of }m\\text{ that makes the two-sided limit at }x=0\\text{ exist for }f(x)=\\begin{cases} 3 x + 2 & \\text{for}\\: x < 0 \\\\m + 3 x & \\text{otherwise} \\end{cases}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{A two-sided limit exists when the left and right branch limits agree.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to0^-}f(x)=2,\\qquad\\lim_{x\\to0^+}f(x)=m.\\quad\\text{Set }m=2\\text{ to match the branches.}"
+        ],
+        [
+          "result",
+          "2"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "2",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLDB-1-0000000000000001-58",
+      "statement": "\\(\\text{Find the real value of }m\\text{ that makes the two-sided limit at }x=0\\text{ exist for }f(x)=\\begin{cases} 3 x + 4 & \\text{for}\\: x < 0 \\\\m + 4 x & \\text{otherwise} \\end{cases}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{A two-sided limit exists when the left and right branch limits agree.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to0^-}f(x)=4,\\qquad\\lim_{x\\to0^+}f(x)=m.\\quad\\text{Set }m=4\\text{ to match the branches.}"
+        ],
+        [
+          "result",
+          "4"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "4",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLDB-1-0000000000000002-75",
+      "statement": "\\(\\text{Find the real value of }m\\text{ that makes the two-sided limit at }x=0\\text{ exist for }f(x)=\\begin{cases} 4 x + 1 & \\text{for}\\: x < 0 \\\\m + x & \\text{otherwise} \\end{cases}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{A two-sided limit exists when the left and right branch limits agree.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to0^-}f(x)=1,\\qquad\\lim_{x\\to0^+}f(x)=m.\\quad\\text{Set }m=1\\text{ to match the branches.}"
+        ],
+        [
+          "result",
+          "1"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "1",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-limits-parameter-remove-pole-v1": [
+    {
+      "code": "FLDA-1-0000000000000000-17",
+      "statement": "\\(\\text{Find the real value of }m\\text{ that makes }\\lim_{x\\to3}f(x)\\text{ finite, where }f(x)=\\frac{m - 3}{x - 3} + 2.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{A finite limit requires the coefficient of }1/(x-c)\\text{ to be zero.}"
+        ],
+        [
+          "calculation",
+          "m-3=0\\quad\\Rightarrow\\quad m=3.\\quad\\text{Then }f(x)=2\\text{ for }x\\ne3,\\text{ so the limit is }2."
+        ],
+        [
+          "result",
+          "3"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "3",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLDA-1-0000000000000001-34",
+      "statement": "\\(\\text{Find the real value of }m\\text{ that makes }\\lim_{x\\to4}f(x)\\text{ finite, where }f(x)=\\frac{m - 3}{x - 4} + 4.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{A finite limit requires the coefficient of }1/(x-c)\\text{ to be zero.}"
+        ],
+        [
+          "calculation",
+          "m-3=0\\quad\\Rightarrow\\quad m=3.\\quad\\text{Then }f(x)=4\\text{ for }x\\ne4,\\text{ so the limit is }4."
+        ],
+        [
+          "result",
+          "3"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "3",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLDA-1-0000000000000002-51",
+      "statement": "\\(\\text{Find the real value of }m\\text{ that makes }\\lim_{x\\to1}f(x)\\text{ finite, where }f(x)=\\frac{m - 4}{x - 1} + 1.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{A finite limit requires the coefficient of }1/(x-c)\\text{ to be zero.}"
+        ],
+        [
+          "calculation",
+          "m-4=0\\quad\\Rightarrow\\quad m=4.\\quad\\text{Then }f(x)=1\\text{ for }x\\ne1,\\text{ so the limit is }1."
+        ],
+        [
+          "result",
+          "4"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "4",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-limits-standard-sine-ratio-v1": [
+    {
+      "code": "FLCU-1-0000000000000000-41",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to 0}\\frac{\\sin{\\left(3 x \\right)}}{2 x}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\lim_{u\\to0}\\frac{\\sin u}{u}=1\\text{ with }u=ax."
+        ],
+        [
+          "calculation",
+          "\\frac{\\sin(ax)}{bx}=\\frac{a}{b}\\frac{\\sin(ax)}{ax}\\to\\frac{3}{2}."
+        ],
+        [
+          "result",
+          "\\frac{3}{2}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{3}{2}",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLCU-1-0000000000000001-58",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to 0}\\frac{\\sin{\\left(3 x \\right)}}{4 x}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\lim_{u\\to0}\\frac{\\sin u}{u}=1\\text{ with }u=ax."
+        ],
+        [
+          "calculation",
+          "\\frac{\\sin(ax)}{bx}=\\frac{a}{b}\\frac{\\sin(ax)}{ax}\\to\\frac{3}{4}."
+        ],
+        [
+          "result",
+          "\\frac{3}{4}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{3}{4}",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLCU-1-0000000000000002-75",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to 0}\\frac{\\sin{\\left(4 x \\right)}}{x}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\lim_{u\\to0}\\frac{\\sin u}{u}=1\\text{ with }u=ax."
+        ],
+        [
+          "calculation",
+          "\\frac{\\sin(ax)}{bx}=\\frac{a}{b}\\frac{\\sin(ax)}{ax}\\to\\frac{4}{1}."
+        ],
+        [
+          "result",
+          "4"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "4",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-limits-standard-variable-power-v1": [
+    {
+      "code": "FLCW-1-0000000000000000-73",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to 0}\\left(3 \\sin{\\left(x \\right)} + 1\\right)^{\\frac{2}{x}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The base is positive near zero. Take the logarithm and use }\\sin x\\sim x.\\text{"
+        ],
+        [
+          "calculation",
+          "\\log f(x)=\\frac{b}{x}\\log(1+3\\sin x)\\to 6,\\qquad f(x)\\to e^{6}."
+        ],
+        [
+          "result",
+          "e^{6}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{6}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLCW-1-0000000000000001-90",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to 0}\\left(3 \\sin{\\left(x \\right)} + 1\\right)^{\\frac{4}{x}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The base is positive near zero. Take the logarithm and use }\\sin x\\sim x.\\text{"
+        ],
+        [
+          "calculation",
+          "\\log f(x)=\\frac{b}{x}\\log(1+3\\sin x)\\to 12,\\qquad f(x)\\to e^{12}."
+        ],
+        [
+          "result",
+          "e^{12}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{12}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLCW-1-0000000000000002-10",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to 0}\\left(4 \\sin{\\left(x \\right)} + 1\\right)^{\\frac{1}{x}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The base is positive near zero. Take the logarithm and use }\\sin x\\sim x.\\text{"
+        ],
+        [
+          "calculation",
+          "\\log f(x)=\\frac{b}{x}\\log(1+4\\sin x)\\to 4,\\qquad f(x)\\to e^{4}."
+        ],
+        [
+          "result",
+          "e^{4}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{4}",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
   ]
 }

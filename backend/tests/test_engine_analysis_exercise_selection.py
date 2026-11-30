@@ -264,6 +264,7 @@ def test_finite_point_limit_type_has_three_registered_levels() -> None:
         task = generator.build(generator.draw(0))
         assert task.generator_version == choices[0]
         assert task.steps
+        assert generator.solution_visual(generator.draw(0))["kind"] == "plot2d"
 
 
 def test_finite_point_limit_preview_reveals_its_solution(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -431,6 +432,8 @@ def test_catalogue_validates_exercise_cells() -> None:
 def test_prepared_answers_check_exactly(
     topic: str, exercise: str, level: int, version: str
 ) -> None:
+    from test_engine_analysis_limits import different_source
+    from test_engine_analysis_limits import source as limit_source
     from test_engine_elementary import source
     from test_engine_elementary_api import wrong
 
@@ -455,6 +458,8 @@ def test_prepared_answers_check_exactly(
     if answer.kind == "expression":
         text = str(answer.expected).replace("**", "^").replace("E", "e")
         right, incorrect = text, f"({text})+1"
+    elif topic == "limits-and-continuity":
+        right, incorrect = limit_source(answer), different_source(answer)
     else:
         right, incorrect = source(answer), wrong(answer)
     assert check(right) == "correct"
