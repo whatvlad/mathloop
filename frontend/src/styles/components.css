@@ -109,7 +109,7 @@ body{--keyboard-background:var(--surface);--keyboard-border:var(--line);--keyboa
 .pl-card--lg{padding:var(--space-6)}
 .pl-problem{background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-lift);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-5)}
 .pl-problem-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
-.pl-problem-head .meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);min-width:0}
+.pl-problem-head .meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);min-width:0;flex:1 1 auto}
 .pl-tag{display:inline-flex;align-items:center;gap:var(--space-2);min-height:28px;max-width:100%;padding:2px var(--space-3);overflow-wrap:anywhere;border-radius:var(--radius-sm);border:1px solid var(--control-border);font-size:14px;font-weight:500}
 .pl-expr{position:relative;background:var(--surface-raised);border-radius:var(--radius-lg);padding:var(--space-6) var(--space-5);text-align:center;font-family:var(--font-math);font-size:44px;line-height:1.3;overflow-x:auto;overflow-y:hidden}
 .pl-expr .katex{font-size:1em}

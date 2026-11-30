@@ -44,6 +44,8 @@ html,body,#root{min-height:100%}
 .pl-nav--bare{border-bottom:0}
 .pl-chip svg{width:16px;height:16px;flex:none}
 .pl-tag{white-space:nowrap}
+/* A long problem tag wraps inside the card instead of widening the page. */
+.pl-problem-head .pl-tag{display:inline-block;white-space:normal;line-height:1.4;padding-block:3px}
 .pl-avatar--lg{width:56px;height:56px;font-size:20px;flex:none}
 .pl-problem--flat{box-shadow:var(--shadow-card)}
 .pl-problem--compact{padding:var(--space-5)}
