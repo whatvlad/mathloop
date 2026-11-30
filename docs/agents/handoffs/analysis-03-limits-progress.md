@@ -5,7 +5,7 @@ Base: `0e2e258fa988c7412564c10ff0ccf008322c5138`
 
 ## Parallel orchestration
 
-- Claude delegation `e0bee403be7d` for section 02 timed out after 10 minutes; log showed partial work beginning in `analysis_sequence_solution.py`. Restarted as a focused 02.01 task `8a76a6cb7052` in the same Claude clone, preserving partial work. Check its log/result after each following section 03 commit.
+- Claude delegation `e0bee403be7d` timed out after 10 minutes; log showed partial work beginning in `analysis_sequence_solution.py`. Focused 02.01 task `8a76a6cb7052` ran its targeted test successfully (11 passed), then timed out during broad tests. A bounded review/commit task `5095f206d615` is now active in the same clone, preserving partial work. No section 03 commits remain; continue checking its log/result while section 02 is in progress.
 - Issue claim drafts only (not posted): section 03 — “I am implementing Mathematical Analysis section 03, Function limits (03.01–03.05), in `codex/analysis-03-limits` from `0e2e258`.” Section 02 — “Claude is implementing Mathematical Analysis section 02, Numeric sequences (02.01–02.04), in `claude/analysis-02-sequences`.”
 - Source-sheet check: the supplied `analysis1.txt` and `analysis2.txt` are course cards/syllabi, not exercise lists. Analysis 1 confirms sequences (boundedness, monotonicity, proper/improper limits, limit theorems, indeterminate forms, e) and function limits (point/infinity, theorems, indeterminate forms, asymptotes, continuity); it gives no worked exercise examples. Analysis 2 covers the later course. Use this evidence for topic coverage, with the handoff matrix remaining the source for exercise examples.
 
@@ -51,3 +51,25 @@ Base: `0e2e258fa988c7412564c10ff0ccf008322c5138`
 - 2026-12-01: Keep the old 1–5 topic-wide level list for mixed practice; the five selected exercise modes each expose only their matrix-aligned levels 1–3.
 - 2026-12-01: The supplied course-card PDFs list subject coverage but no individual exercises; did not invent a worksheet-example match.
 - 2026-12-01: Do not raise the worker timeout to accommodate WSL's mounted NTFS startup; preserve the repository's hard 3-second resource limit and report the 14 worker tests as unverified here.
+
+## Draft PR description (not opened)
+
+### Summary
+
+Adds section 03 Function limits as five selectable exercise types with exactly three matrix-aligned levels, exact answer checking, worked solutions, and plots where they clarify behavior. Reuses compatible finite-point and tangent generators, and registers new versioned providers where the historic level schemes do not fit. Updates the local and signed-in exercise catalogues and adds immutable golden records for the new versions.
+
+### Why this approach
+
+Reusing the existing registered finite-point generators and tangent family preserves established codes and avoids duplicate implementations. New versions are limited to types whose old 1–5 difficulty families cannot represent the required level progression. Existing mixed practice and its historic level range remain intact.
+
+### Independent corroboration
+
+The independent limit-answer oracles and generator reference checks in `test_engine_analysis_limits.py`, prepared exact-answer checks, preview/production parity tests, and version-pinned code snapshots corroborate the behavior. No separate human mathematical review has been performed.
+
+### Local test evidence
+
+Vitest: 977 passed across 73 files. Section selection and preview/production parity: 344 passed. Exact prepared answers: 103 passed. Golden/replay: 5,045 passed. Code-opening/immutability: 3,664 passed (1,165 Linux-resource cases skipped on Windows). ESLint, `tsc -b`, production build, content lint (95 templates), Ruff and format checks passed. Full Windows backend run: 14,966 passed, 2,561 skipped; two section-related test expectations were fixed and retested.
+
+### Not verified
+
+Fourteen resource-limited worker checks require Linux; two WSL runs on the mounted repository exceeded the unchanged 3-second worker startup limit. The supplied course-card PDFs contain syllabus topics, not exercise examples. No hosted CI or production/live check has run.
