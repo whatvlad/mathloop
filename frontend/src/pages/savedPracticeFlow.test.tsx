@@ -510,3 +510,65 @@ it('sends Mathematical Analysis as the mixed-practice area', async () => {
   await act(async () => button('Generate problem').click());
   expect(calls.find(call => call.path === '/api/problems')?.body).toEqual({ topic: 'mixed', area: 'mathematical-analysis', difficulty: 1 });
 });
+
+const TOPIC01 = { areas: [{ slug: 'mathematical-analysis', name: 'Mathematical Analysis', mixed: null }], items: [
+  { slug: 'functions-and-sequences', name: 'Functions and sequences', area: 'mathematical-analysis', availableDifficulties: [1, 2, 3, 4, 5],
+    exercises: [{ slug: 'domain-parabola', levels: [1, 2, 3] }, { slug: 'function-composition', levels: [1, 3] }, { slug: 'not-a-type', levels: [1] }, { slug: 'log-values', levels: [1] }] },
+] };
+const exerciseSelect = () => [...element.querySelectorAll('label')].find(label => label.textContent?.startsWith('Exercise type'))!.querySelector('select')!;
+
+it('offers only the listed Topic 01 types and sends the chosen type and level (#316)', async () => {
+  catalogue = TOPIC01;
+  await act(async () => root.render(<TopicPage initialArea="mathematical-analysis" initialTopic="functions-and-sequences" />));
+  const select = exerciseSelect();
+  expect([...select.querySelectorAll('option')].map(option => option.value)).toEqual(['', 'function-composition', 'domain-parabola']);
+  expect([...select.querySelectorAll('optgroup')].map(group => group.label)).toEqual(['Function composition, ranges and inverse functions', 'Algebraic and logarithmic domains']);
+  await act(async () => { select.value = 'function-composition'; select.dispatchEvent(new Event('change', { bubbles: true })); });
+  const levels = [...element.querySelectorAll<HTMLButtonElement>('.pl-seg button')];
+  expect(levels.map(level => level.textContent)).toEqual(['1Basic', '2Middle', '3Advanced']);
+  expect(levels.map(level => level.disabled)).toEqual([false, true, false]);
+  await act(async () => levels[2].click());
+  await act(async () => button('Generate problem').click());
+  expect(calls.filter(call => call.path === '/api/problems').at(-1)?.body).toEqual({ topic: 'functions-and-sequences', difficulty: 3, exerciseMode: 'function-composition' });
+  expect(new URLSearchParams(window.location.search).get('type')).toBe('function-composition');
+});
+
+it('keeps combined topic practice unchanged and ignores an unlisted type from the URL', async () => {
+  catalogue = TOPIC01;
+  await act(async () => root.render(<TopicPage initialArea="mathematical-analysis" initialTopic="functions-and-sequences" initialExerciseType="domain-mixed" />));
+  expect(exerciseSelect().value).toBe('');
+  expect(element.textContent).toContain('That exercise type is not available yet');
+  expect(element.querySelectorAll('.pl-seg button')).toHaveLength(5);
+  await act(async () => button('Generate problem').click());
+  expect(calls.filter(call => call.path === '/api/problems').at(-1)?.body).toEqual({ topic: 'functions-and-sequences', difficulty: 1 });
+  expect(new URLSearchParams(window.location.search).has('type')).toBe(false);
+});
+
+it('starts from the URL type and keeps it for the next problem when the payload has no exerciseMode', async () => {
+  catalogue = TOPIC01;
+  await act(async () => root.render(<TopicPage initialArea="mathematical-analysis" initialTopic="functions-and-sequences" initialExerciseType="domain-parabola" />));
+  expect(exerciseSelect().value).toBe('domain-parabola');
+  await act(async () => element.querySelectorAll<HTMLButtonElement>('.pl-seg button')[1].click());
+  await act(async () => button('Generate problem').click());
+  expect(calls.filter(call => call.path === '/api/problems').at(-1)?.body).toEqual({ topic: 'functions-and-sequences', difficulty: 2, exerciseMode: 'domain-parabola' });
+
+  // A reopened problem whose version maps to several types carries no exerciseMode.
+  resetPractice();
+  saved.set('stored', { id: 'stored', topic: 'exponential-and-logarithmic', difficulty: 2, problemLatex: '\\log_2 x = 3', createdAt: '2026-10-19T00:00:00Z',
+    answerRevealed: false, solutionRevealed: false, lastResult: null, lastAnswer: null });
+  await act(async () => root.render(<PracticePage id="stored" exerciseType="log-equations" />));
+  expect(element.querySelector('[aria-label="Difficulty 2 of 3"]')).not.toBeNull();
+  expect(element.querySelector('.pl-tag')?.textContent).toContain('Logarithmic equations');
+  await act(async () => button('Generate next problem').click());
+  expect(calls.filter(call => call.path === '/api/problems').at(-1)?.body).toEqual({ topic: 'exponential-and-logarithmic', difficulty: 2, exerciseMode: 'log-equations' });
+  expect(new URLSearchParams(window.location.search).get('type')).toBe('log-equations');
+});
+
+it('ignores a URL type of another topic on a reopened problem', async () => {
+  saved.set('stored', { id: 'stored', topic: 'trigonometric-functions', difficulty: 2, problemLatex: '\\sin x = 0', createdAt: '2026-10-19T00:00:00Z',
+    answerRevealed: false, solutionRevealed: false, lastResult: null, lastAnswer: null });
+  await act(async () => root.render(<PracticePage id="stored" exerciseType="log-equations" />));
+  expect(element.querySelector('[aria-label="Difficulty 2 of 5"]')).not.toBeNull();
+  await act(async () => button('Generate next problem').click());
+  expect(calls.filter(call => call.path === '/api/problems').at(-1)?.body).toEqual({ topic: 'trigonometric-functions', difficulty: 2 });
+});

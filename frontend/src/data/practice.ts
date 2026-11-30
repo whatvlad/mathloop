@@ -4,6 +4,7 @@ import { normalizeCode } from './shares';
 import { normalizeProblemCode } from './problemCodes';
 import { parsePromptVisual, parseVisual } from '../visual/spec';
 import { geometryModesForTopic } from './geometryModes';
+import { analysisExerciseModes, isAnalysisExerciseMode } from './analysisExercises';
 import { AREAS, areaOf, isTopicSlug, listedArea, rememberTopics } from './topics';
 import { FEEDBACK_CODES } from './types';
 import { parseAnswerInput } from './answerInput';
@@ -163,9 +164,35 @@ function verdict(data: Record<string, unknown>): CheckOutcome {
   return { result: data.result, feedback };
 }
 
+/** The exercise modes a topic accepts; Topic 01 Analysis types belong to their own topic only. */
+function exerciseModesFor(topic: unknown): readonly string[] {
+  if (typeof topic !== 'string') return [];
+  if (topic === 'vectors' || topic === 'lines-and-planes') return geometryModesForTopic(topic);
+  const modes: Record<string, readonly string[] | undefined> = { 'complex-arithmetic': ['multiply', 'divide'], 'polynomial-division': ['division', 'remainder', 'divisibility'],
+    'complex-conversion': ['alg-trig', 'alg-exp', 'trig-alg', 'exp-alg'], 'polynomial-roots': ['roots'], 'partial-fractions': ['fractions'],
+    'complex-polar-form': ['argument', 'power', 'root'] };
+  return modes[topic] ?? analysisExerciseModes(topic);
+}
+
+/** The offered (type, level) pairs; a type this build does not know, or of another topic, is left out. */
+function analysisExercises(value: unknown, topic: string): NonNullable<AvailableTopic['exercises']> {
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value)) throw new Error(text.service_error);
+  const exercises: NonNullable<AvailableTopic['exercises']> = [];
+  for (const entry of value) {
+    const item = object(entry);
+    if (typeof item.slug !== 'string' || !Array.isArray(item.levels)
+      || item.levels.some(level => ![1, 2, 3].includes(level))) throw new Error(text.service_error);
+    if (!isAnalysisExerciseMode(topic, item.slug) || exercises.some(known => known.slug === item.slug)) continue;
+    const levels = [...new Set(item.levels as Difficulty[])].sort((a, b) => a - b);
+    if (levels.length) exercises.push({ slug: item.slug, levels });
+  }
+  return exercises;
+}
+
 function publicProblem(value: unknown): PublicProblem {
   const data = object(value);
-  if (data.exerciseMode !== undefined && !((data.topic === 'vectors' || data.topic === 'lines-and-planes') ? geometryModesForTopic(data.topic as string) : data.topic === 'complex-arithmetic' ? ['multiply', 'divide'] : data.topic === 'polynomial-division' ? ['division', 'remainder', 'divisibility'] : data.topic === 'complex-conversion' ? ['alg-trig', 'alg-exp', 'trig-alg', 'exp-alg'] : data.topic === 'polynomial-roots' ? ['roots'] : data.topic === 'partial-fractions' ? ['fractions'] : data.topic === 'complex-polar-form' ? ['argument', 'power', 'root'] : []).includes(data.exerciseMode as string)) throw new Error(text.service_error);
+  if (data.exerciseMode !== undefined && !exerciseModesFor(data.topic).includes(data.exerciseMode as string)) throw new Error(text.service_error);
   if (data.squareSize !== undefined && (!['determinants', 'inverse-matrices', 'linear-systems'].includes(data.topic as string) || ![2, 3, 4, 5].includes(data.squareSize as number))) throw new Error(text.service_error);
   const matrixDimensions = data.matrixDimensions === undefined ? undefined : object(data.matrixDimensions);
   if (matrixDimensions && (data.topic !== 'matrix-operations' || !['add', 'subtract', 'multiply', 'divide'].includes(matrixDimensions.operation as string) || !['rowsA', 'colsA', 'rowsB', 'colsB'].every(k => [1, 2, 3, 4, 5].includes(matrixDimensions[k] as number)))) throw new Error(text.service_error);
@@ -459,7 +486,8 @@ export async function getCatalogue(): Promise<Catalogue> {
     seen.add(item.slug);
     const availableDifficulties = [...new Set(item.availableDifficulties)] as Difficulty[];
     const worksheetCapacity = capacity(item.worksheetCapacity, availableDifficulties);
-    return { slug: item.slug, name: item.name, area: area.slug, availableDifficulties, ...(worksheetCapacity ? { worksheetCapacity } : {}) };
+    const exercises = analysisExercises(item.exercises, item.slug);
+    return { slug: item.slug, name: item.name, area: area.slug, availableDifficulties, ...(worksheetCapacity ? { worksheetCapacity } : {}), ...(exercises.length ? { exercises } : {}) };
   });
   const areas = data.areas.map((value: unknown) => {
     const item = object(value);
@@ -482,7 +510,7 @@ export function generateProblem(topic: PracticeTopic, difficulty: Difficulty, ar
     || (rankDimensions && (topic !== 'matrix-rank' || difficulty > 3 || ![2, 3, 4, 5].includes(rankDimensions.rows) || ![2, 3, 4, 5].includes(rankDimensions.columns)))
     || (matrixDimensions && (topic !== 'matrix-operations' || difficulty > 3 || !!matrixOptions))
     || (squareSize !== undefined && (!['determinants', 'inverse-matrices', 'linear-systems'].includes(topic) || difficulty > 3 || ![2, 3, 4, 5].includes(squareSize)))
-    || (exerciseMode && (difficulty > 3 || !((topic === 'vectors' || topic === 'lines-and-planes') ? geometryModesForTopic(topic) : topic === 'complex-arithmetic' ? ['multiply', 'divide'] : topic === 'polynomial-division' ? ['division', 'remainder', 'divisibility'] : topic === 'complex-conversion' ? ['alg-trig', 'alg-exp', 'trig-alg', 'exp-alg'] : topic === 'polynomial-roots' ? ['roots'] : topic === 'partial-fractions' ? ['fractions'] : topic === 'complex-polar-form' ? ['argument', 'power', 'root'] : []).includes(exerciseMode)))) return Promise.reject(new Error(text.unsupported));
+    || (exerciseMode && (difficulty > 3 || !exerciseModesFor(topic).includes(exerciseMode)))) return Promise.reject(new Error(text.unsupported));
   const drawFrom = mixed ? area : areaOf(topic);
   if (generating) return generating;
   const started = epoch;

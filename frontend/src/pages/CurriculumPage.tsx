@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { analysisSections, probabilitySections } from '../data/curriculum';
 import { algebraGroups } from '../data/algebraGroups';
 import { analysisGroups } from '../data/analysisGroups';
+import { analysisExerciseGroups, analysisExerciseModes } from '../data/analysisExercises';
 import { Link } from '../router';
 
 const PRACTICE: Record<string, { topic: string; scope: string }> = {
@@ -69,6 +70,17 @@ const PRACTICE: Record<string, { topic: string; scope: string }> = {
   'Differential equations': { topic: 'differential-equations', scope: 'Separable, first-order linear, second-order linear and Laplace initial-value problems' },
 };
 
+/** The Topic 01 Analysis exercise types under their topic, each linking to its dashboard selection. */
+function ExerciseTypes({ topic, area }: { topic: string; area: string }) {
+  const groups = analysisExerciseGroups(topic);
+  if (groups.length === 0) return null;
+  const links = (exercises: (typeof groups)[number]['exercises']) => <ul>{exercises.map(exercise => <li key={exercise.slug}>
+    <Link to={`/dashboard?area=${area}&topic=${topic}&type=${exercise.slug}`}>{exercise.title}</Link>
+  </li>)}</ul>;
+  return groups.length === 1 && !groups[0].title ? links(groups[0].exercises)
+    : <ul>{groups.map(group => <li key={group.title}>{group.title}{links(group.exercises)}</li>)}</ul>;
+}
+
 export function CurriculumPage({ guest = false }: { guest?: boolean }) {
   const [area, setArea] = useState<'algebra' | 'analysis' | 'probability'>('algebra');
   const sections = area === 'analysis' ? analysisSections : probabilitySections;
@@ -92,7 +104,8 @@ export function CurriculumPage({ guest = false }: { guest?: boolean }) {
             <ul>
               {group.items.map(item => <li key={item.title}>
                 {item.topic ? <Link to={`/dashboard?area=${practiceArea}&topic=${item.topic}${item.section ? `&section=${item.section}` : ''}`}>{item.title}</Link> : item.title}
-                <span className="pl-small pl-muted"> — {item.topic ? item.note ?? 'Available' : 'Coming soon'}</span>
+                <span className="pl-small pl-muted"> — {item.topic ? item.note ?? 'Available' : 'Coming soon'}{item.topic && area === 'analysis' && analysisExerciseModes(item.topic).length > 0 && ` · ${analysisExerciseModes(item.topic).length} exercise types, each at Basic, Middle and Advanced`}</span>
+                {item.topic && area === 'analysis' && <ExerciseTypes topic={item.topic} area={practiceArea} />}
               </li>)}
             </ul>
           </details>

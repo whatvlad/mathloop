@@ -7,19 +7,22 @@ import { modulusModeQuery, type ModulusMode } from '../components/ModulusSetting
 import { generateProblem, getCatalogue, getLastSelection } from '../data/api';
 import { mixedShares } from '../data/topics';
 import type { VectorMode } from '../data/vectorModes';
+import { analysisExercise, analysisExerciseGroups, EXERCISE_LEVEL_NAMES, EXERCISE_LEVELS, exerciseTypeQuery, isAnalysisExerciseMode, type AnalysisExerciseMode } from '../data/analysisExercises';
 import { geometryOptions, geometrySection, isGeometryMode, type GeometryMode } from '../data/geometryModes';
 import type { AreaSlug, Difficulty, PracticeTopic } from '../data/types';
 import type { MatrixDimensions } from '../data/types';
 import { navigate } from '../router';
 import { useLoad } from '../useLoad';
 
-export function TopicPage({ initialArea, initialTopic, initialGeometrySection }: { initialArea?: AreaSlug; initialTopic?: PracticeTopic; initialGeometrySection?: string } = {}) {
+export function TopicPage({ initialArea, initialTopic, initialGeometrySection, initialExerciseType }: { initialArea?: AreaSlug; initialTopic?: PracticeTopic; initialGeometrySection?: string; initialExerciseType?: string } = {}) {
   const [catalogueRevision, setCatalogueRevision] = useState(0);
   const catalogue = useLoad(getCatalogue, String(catalogueRevision));
   const last = useLoad(getLastSelection);
   const [area, setArea] = useState<AreaSlug>(initialArea ?? 'mathematical-analysis');
   const [topic, setTopic] = useState<PracticeTopic>(initialTopic ?? 'basic-integrals');
   const [difficulty, setDifficulty] = useState<Difficulty>(1);
+  // A Topic 01 Analysis exercise type (#316); '' is the topic's combined practice.
+  const [exerciseType, setExerciseType] = useState<AnalysisExerciseMode | ''>(() => analysisExercise(initialExerciseType)?.slug ?? '');
   const [matrixOptions, setMatrixOptions] = useState(() => initialMatrixOptions(1));
   const [modulusMode, setModulusMode] = useState<ModulusMode>('expression');
   const [rankDimensions, setRankDimensions] = useState({ rows: 2, columns: 2 });
@@ -44,9 +47,14 @@ export function TopicPage({ initialArea, initialTopic, initialGeometrySection }:
   // workspace random selector draws only the learner's explicit choices.
   const mixed = area === 'algebra' ? null : areas.find(a => a.slug === area)?.mixed ?? null;
   const allLevels = topic === 'mixed' ? mixed?.availableDifficulties ?? [] : topics.find(t => t.slug === topic)?.availableDifficulties ?? [];
+  // The server lists the offered types and levels; titles and grouping are this build's.
+  const offeredExercises = topic === 'mixed' ? [] : topics.find(t => t.slug === topic)?.exercises ?? [];
+  const selectedExercise = offeredExercises.find(exercise => exercise.slug === exerciseType);
+  const exerciseGroups = analysisExerciseGroups(topic, offeredExercises.map(exercise => exercise.slug));
+  const requestedTypeMissing = Boolean(initialExerciseType) && catalogue.status === 'ready' && initialTopic === topic && !selectedExercise && !offeredExercises.some(exercise => exercise.slug === initialExerciseType);
   const geometryChoices = geometryOptions(topic, initialGeometrySection);
   const selectedGeometryChoice = geometryChoices.find(mode => mode.id === vectorMode) ?? geometryChoices[0];
-  const levels = topic === 'complex-polar-form' ? allLevels.filter(level => level === 1) : topic === 'vectors' || topic === 'lines-and-planes' || (topic === 'complex-numbers' && modulusMode) ? allLevels.filter(level => level <= 3) : allLevels;
+  const levels = selectedExercise ? selectedExercise.levels : topic === 'complex-polar-form' ? allLevels.filter(level => level === 1) : topic === 'vectors' || topic === 'lines-and-planes' || (topic === 'complex-numbers' && modulusMode) ? allLevels.filter(level => level <= 3) : allLevels;
   const offered: PracticeTopic[] = [...topics.filter(t => t.availableDifficulties.length > 0).map(t => t.slug), ...(mixed ? ['mixed' as const] : [])];
   const available = levels.includes(difficulty) && (topic !== 'matrix-operations' || !customMatrix || compatibleMatrix);
   const selectedMatrixOptions = matrixOptionsValid(difficulty, matrixOptions) ? matrixOptions : initialMatrixOptions(difficulty);
@@ -60,6 +68,7 @@ export function TopicPage({ initialArea, initialTopic, initialGeometrySection }:
     setTopic(last.data.topic);
     setDifficulty(last.data.difficulty);
     if (isGeometryMode(last.data.topic, last.data.exerciseMode)) setVectorMode(last.data.exerciseMode);
+    if (isAnalysisExerciseMode(last.data.topic, last.data.exerciseMode)) setExerciseType(last.data.exerciseMode);
   }, [last, initialTopic, catalogue]);
 
   // An area the catalogue does not offer falls back to the first one it does.
@@ -88,11 +97,12 @@ export function TopicPage({ initialArea, initialTopic, initialGeometrySection }:
     try {
       const options = topic === 'matrix-operations' && !customMatrix ? selectedMatrixOptions : undefined;
       const mode = topic === 'complex-numbers' ? modulusMode : undefined;
-      const exerciseMode = difficulty <= 3 ? selectedGeometryChoice ? selectedGeometryChoice.id : topic === 'complex-arithmetic' ? complexMode : topic === 'polynomial-division' ? polynomialMode : topic === 'complex-conversion' ? conversionMode : topic === 'polynomial-roots' ? 'roots' : topic === 'partial-fractions' ? 'fractions' : topic === 'complex-polar-form' ? polarMode : undefined : undefined;
+      const analysisMode = selectedExercise?.slug;
+      const exerciseMode = analysisMode ?? (difficulty <= 3 ? selectedGeometryChoice ? selectedGeometryChoice.id : topic === 'complex-arithmetic' ? complexMode : topic === 'polynomial-division' ? polynomialMode : topic === 'complex-conversion' ? conversionMode : topic === 'polynomial-roots' ? 'roots' : topic === 'partial-fractions' ? 'fractions' : topic === 'complex-polar-form' ? polarMode : undefined : undefined);
       const requestTopic = selectedGeometryChoice?.topic ?? topic;
       const chosenDifficulty = topic === 'complex-polar-form' ? ({ argument: 1, power: 2, root: 3 } as const)[polarMode] : difficulty;
       const problem = await generateProblem(requestTopic, chosenDifficulty, area, options, mode, topic === 'matrix-rank' ? rankDimensions : undefined, topic === 'matrix-operations' && customMatrix ? matrixDimensions : undefined, ['determinants', 'inverse-matrices', 'linear-systems'].includes(topic) && difficulty <= 3 ? squareSize : undefined, exerciseMode);
-      if (active.current) navigate(`/practice?id=${encodeURIComponent(problem.id)}${options ? matrixOptionsQuery(options) : ''}${mode ? modulusModeQuery(mode) : ''}`);
+      if (active.current) navigate(`/practice?id=${encodeURIComponent(problem.id)}${options ? matrixOptionsQuery(options) : ''}${mode ? modulusModeQuery(mode) : ''}${analysisMode ? exerciseTypeQuery(analysisMode) : ''}`);
     } catch (failure) {
       if (active.current) setError(failure instanceof Error ? failure.message : text.service_error);
     } finally {
@@ -107,10 +117,18 @@ export function TopicPage({ initialArea, initialTopic, initialGeometrySection }:
       <section className="pl-problem pl-problem--flat pl-mb-6" aria-labelledby="start-title">
         <h2 id="start-title" className="pl-h-md">New problem</h2>
         <div className="pl-stack pl-gap-3">
+          {exerciseGroups.length > 0 && <label className="pl-label">Exercise type<select className="pl-input" value={selectedExercise?.slug ?? ''} onChange={event => setExerciseType(analysisExercise(event.target.value)?.slug ?? '')}>
+            <option value="">Combined practice</option>
+            {exerciseGroups.map(group => {
+              const options = group.exercises.map(exercise => <option key={exercise.slug} value={exercise.slug}>{exercise.title}</option>);
+              return group.title ? <optgroup key={group.title} label={group.title}>{options}</optgroup> : options;
+            })}
+          </select></label>}
+          {requestedTypeMissing && <p className="pl-small pl-muted" role="status">That exercise type is not available yet, so combined practice is selected.</p>}
           {topic !== 'complex-polar-form' && <><div id="difficulty-label" className="pl-label">
-            Difficulty
+            {selectedExercise ? 'Level' : 'Difficulty'}
           </div>
-          <DifficultyScale selected={difficulty} onSelect={setDifficulty} labelledBy="difficulty-label" available={busy ? [] : levels} shown={levels} topic={topic} /></>}
+          <DifficultyScale selected={difficulty} onSelect={setDifficulty} labelledBy="difficulty-label" available={busy ? [] : levels} shown={selectedExercise ? EXERCISE_LEVELS.map(entry => entry.level) : levels} topic={topic} labels={selectedExercise ? EXERCISE_LEVEL_NAMES : undefined} /></>}
           {topic === 'matrix-operations' && <><label className="pl-label"><input type="checkbox" checked={customMatrix} onChange={event => setCustomMatrix(event.target.checked)} /> Custom dimensions</label>
             {!customMatrix ? <MatrixSettings level={difficulty} value={selectedMatrixOptions} onChange={setMatrixOptions} /> : <div className="pl-stack pl-gap-3">
               <label className="pl-label">Operation<select className="pl-input" value={matrixDimensions.operation} onChange={event => setMatrixDimensions(current => ({ ...current, operation: event.target.value as MatrixDimensions['operation'] }))}>

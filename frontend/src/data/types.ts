@@ -3,6 +3,7 @@
 import type { Plot2dSpec, VisualSpec } from '../visual/spec';
 import type { VectorMode } from './vectorModes';
 import type { GeometryMode } from './geometryModes';
+import type { AnalysisExerciseMode } from './analysisExercises';
 
 /** ADR-005: practice has two areas, and every topic belongs to exactly one. */
 export type AreaSlug = 'algebra' | 'mathematical-analysis' | 'probability-statistics';
@@ -65,6 +66,8 @@ export interface Topic {
 export interface AvailableTopic extends Topic {
   availableDifficulties: Difficulty[];
   worksheetCapacity?: WorksheetCapacity;
+  /** Topic 01 Analysis exercise types the server offers, each with its levels (#316). */
+  exercises?: { slug: AnalysisExerciseMode; levels: Difficulty[] }[];
 }
 
 export type Difficulty = 1 | 2 | 3 | 4 | 5;
@@ -97,7 +100,7 @@ export type AttemptResult = CheckResult | null;
 
 export interface PublicProblem {
   statementVisual?: VisualSpec;
-  exerciseMode?: 'multiply' | 'divide' | 'division' | 'remainder' | 'divisibility' | 'alg-trig' | 'alg-exp' | 'trig-alg' | 'exp-alg' | 'roots' | 'fractions' | 'argument' | 'power' | 'root' | VectorMode | GeometryMode;
+  exerciseMode?: 'multiply' | 'divide' | 'division' | 'remainder' | 'divisibility' | 'alg-trig' | 'alg-exp' | 'trig-alg' | 'exp-alg' | 'roots' | 'fractions' | 'argument' | 'power' | 'root' | VectorMode | GeometryMode | AnalysisExerciseMode;
   squareSize?: number;
   matrixDimensions?: MatrixDimensions;
   rankDimensions?: { rows: number; columns: number };

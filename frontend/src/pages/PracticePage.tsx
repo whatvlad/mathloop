@@ -20,6 +20,7 @@ import {
   submitAttempt,
 } from '../data/api';
 import { areaOf } from '../data/topics';
+import { analysisExercise, exerciseTypeQuery, isAnalysisExerciseMode, type AnalysisExerciseMode } from '../data/analysisExercises';
 import { eligibleRandomChoices, loadRandomMatrixOptions, loadRandomSelection, pickRandomChoice } from '../data/randomPractice';
 import { generateAlgebraRandom, loadAlgebraRandom } from '../data/algebraRandom';
 import type { CheckResult, FeedbackCode, MatrixOptions, OpenedProblem, RevealedSolution } from '../data/types';
@@ -35,12 +36,16 @@ async function latestOrNewId(): Promise<string> {
   return (await generateProblem(topic, difficulty, area)).id;
 }
 
-function practiceUrl(id: string, random = false, options?: MatrixOptions, modulusMode?: ModulusMode): string {
-  return `/practice?id=${encodeURIComponent(id)}${random ? '&mode=random' : ''}${options ? matrixOptionsQuery(options) : ''}${modulusMode ? modulusModeQuery(modulusMode) : ''}`;
+function practiceUrl(id: string, random = false, options?: MatrixOptions, modulusMode?: ModulusMode, exerciseType?: AnalysisExerciseMode): string {
+  return `/practice?id=${encodeURIComponent(id)}${random ? '&mode=random' : ''}${options ? matrixOptionsQuery(options) : ''}${modulusMode ? modulusModeQuery(modulusMode) : ''}${exerciseType ? exerciseTypeQuery(exerciseType) : ''}`;
 }
 
-function PracticeSession({ opened, randomAccountId, algebraRandomAccountId, matrixOptions, modulusMode }: { opened: OpenedProblem; randomAccountId?: string; algebraRandomAccountId?: string; matrixOptions?: MatrixOptions; modulusMode?: ModulusMode }) {
+function PracticeSession({ opened, randomAccountId, algebraRandomAccountId, matrixOptions, modulusMode, exerciseType }: { opened: OpenedProblem; randomAccountId?: string; algebraRandomAccountId?: string; matrixOptions?: MatrixOptions; modulusMode?: ModulusMode; exerciseType?: AnalysisExerciseMode }) {
   const { problem } = opened;
+  // A Topic 01 Analysis type (#316): the payload names it only when the version maps to one
+  // type, so the URL's type is used when it belongs to this problem's topic and level range.
+  const analysisType = isAnalysisExerciseMode(problem.topic, problem.exerciseMode) ? problem.exerciseMode
+    : !problem.mixed && problem.difficulty <= 3 && exerciseType && isAnalysisExerciseMode(problem.topic, exerciseType) ? exerciseType : undefined;
   const [answer, setAnswer] = useState(problem.lastAnswer ?? '');
   const answerRevision = useRef(0);
   const [result, setResult] = useState<CheckResult | null>(problem.lastResult);
@@ -76,12 +81,13 @@ function PracticeSession({ opened, randomAccountId, algebraRandomAccountId, matr
       answerInput={problem.answerInput}
       topic={problem.topic}
       difficulty={problem.difficulty}
-      difficultyScale={problem.topic === 'complex-polar-form' && problem.exerciseMode ? null : problem.modulusMode || (['vectors', 'lines-and-planes'].includes(problem.topic) && problem.exerciseMode) ? 3 : 5}
+      difficultyScale={problem.topic === 'complex-polar-form' && problem.exerciseMode ? null : analysisType || problem.modulusMode || (['vectors', 'lines-and-planes'].includes(problem.topic) && problem.exerciseMode) ? 3 : 5}
       problemLatex={problem.problemLatex}
       promptVisual={problem.promptVisual}
       selfReview={problem.selfReview}
       statementVisual={problem.statementVisual}
       mixed={problem.mixed === true}
+      exerciseTitle={analysisType ? analysisExercise(analysisType)?.title : undefined}
       headLabel={problem.saved ? 'Saved to your account' : 'Temporary practice'}
       answer={answer}
       onAnswerChange={(value) => { answerRevision.current += 1; setAnswer(value); setResult(null); }}
@@ -121,8 +127,8 @@ function PracticeSession({ opened, randomAccountId, algebraRandomAccountId, matr
           const options = problem.topic === 'matrix-operations' && !problem.matrixDimensions ? matrixOptions : undefined;
           const selectedTopic = problem.mixed ? 'mixed' : problem.topic;
           const mode = problem.topic === 'complex-numbers' && !problem.mixed ? problem.modulusMode ?? modulusMode : undefined;
-          const next = await generateProblem(selectedTopic, problem.difficulty, areaOf(problem.topic), options, mode, problem.rankDimensions, problem.matrixDimensions, problem.squareSize, problem.exerciseMode);
-          if (active.current) navigate(practiceUrl(next.id, false, options, mode));
+          const next = await generateProblem(selectedTopic, problem.difficulty, areaOf(problem.topic), options, mode, problem.rankDimensions, problem.matrixDimensions, problem.squareSize, analysisType ?? problem.exerciseMode);
+          if (active.current) navigate(practiceUrl(next.id, false, options, mode, analysisType));
         })
       }
       nextLabel={problem.saved === false ? 'Sign in for more practice' : 'Generate next problem'}
@@ -137,7 +143,7 @@ function PracticeSession({ opened, randomAccountId, algebraRandomAccountId, matr
   );
 }
 
-export function PracticePage({ id, demo = false, randomAccountId, algebraRandomAccountId, matrixOptions, modulusMode }: { id: string | null; demo?: boolean; randomAccountId?: string; algebraRandomAccountId?: string; matrixOptions?: MatrixOptions; modulusMode?: ModulusMode }) {
+export function PracticePage({ id, demo = false, randomAccountId, algebraRandomAccountId, matrixOptions, modulusMode, exerciseType }: { id: string | null; demo?: boolean; randomAccountId?: string; algebraRandomAccountId?: string; matrixOptions?: MatrixOptions; modulusMode?: ModulusMode; exerciseType?: AnalysisExerciseMode }) {
   const [revision, setRevision] = useState(0);
   const [startError, setStartError] = useState(false);
   useEffect(() => {
@@ -152,7 +158,7 @@ export function PracticePage({ id, demo = false, randomAccountId, algebraRandomA
     <main id="main" tabIndex={-1} className="pl-wrap pl-wrap--narrow pl-practice-main">
       {!(startError || problem.status === 'error') && <h1 className="pl-sr-only">Practice problem</h1>}
       {demo && problem.status === 'ready' && <p className="pl-small pl-muted">This is a demo problem, and nothing is saved. Sign in with Google to practise every topic and keep your history. Questions or ideas? <Link to={FEEDBACK_PATH}>Send us feedback</Link>.</p>}
-      {problem.status === 'ready' && <PracticeSession key={problem.data.problem.id} opened={problem.data} randomAccountId={randomAccountId} algebraRandomAccountId={algebraRandomAccountId} matrixOptions={matrixOptions} modulusMode={modulusMode} />}
+      {problem.status === 'ready' && <PracticeSession key={problem.data.problem.id} opened={problem.data} randomAccountId={randomAccountId} algebraRandomAccountId={algebraRandomAccountId} matrixOptions={matrixOptions} modulusMode={modulusMode} exerciseType={exerciseType} />}
       {!startError && problem.status === 'loading' && <p role="status">Loading problem…</p>}
       {(startError || problem.status === 'error') && (
         <section className="pl-card pl-card--lg pl-stack pl-gap-4">

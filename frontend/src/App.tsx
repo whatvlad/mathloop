@@ -5,6 +5,7 @@ import { PracticeSidebar } from './components/PracticeSidebar';
 import { LocalRandomPractice } from './components/LocalRandomPractice';
 import { matrixOptionsFromSearch } from './components/MatrixSettings';
 import { modulusModeFromSearch } from './components/ModulusSettings';
+import { exerciseTypeFromSearch } from './data/analysisExercises';
 import { ButtonLink } from './components/Button';
 import { SiteFooter } from './components/SiteFooter';
 import { SkipLink } from './components/SkipLink';
@@ -42,8 +43,8 @@ const TOPIC_RETURN = 'practiceloop:topic-return';
 
 function topicReturn(value: string | null): string | null {
   if (!value) return null;
-  const match = /^\/dashboard\?area=(algebra|mathematical-analysis|probability-statistics)&topic=([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(value);
-  return match && match[2].length <= 64 ? value : null;
+  const match = /^\/dashboard\?area=(algebra|mathematical-analysis|probability-statistics)&topic=([a-z0-9]+(?:-[a-z0-9]+)*)(?:&type=([a-z0-9]+(?:-[a-z0-9]+)*))?$/.exec(value);
+  return match && match[2].length <= 64 && (match[3]?.length ?? 0) <= 64 ? value : null;
 }
 
 function NotFoundPage() {
@@ -95,7 +96,8 @@ export function App() {
     if (auth.status === 'loading') return;
     if (!account && (needsAccount || pathname === '/auth/callback')) {
       if (pathname === '/dashboard') {
-        const desired = topicReturn(`/dashboard?area=${params.get('area')}&topic=${params.get('topic')}`);
+        const type = exerciseTypeFromSearch(params);
+        const desired = topicReturn(`/dashboard?area=${params.get('area')}&topic=${params.get('topic')}${type ? `&type=${type}` : ''}`);
         if (desired) sessionStorage.setItem(TOPIC_RETURN, desired);
       }
       navigate('/login', { replace: true });
@@ -171,9 +173,9 @@ export function App() {
         <PracticeSidebar />
         <div className="pl-workspace-content">
         {pathname === '/dashboard' && (params.has('topic')
-          ? <TopicPage key={`${params.get('area')}:${params.get('topic')}:${params.get('section')}`} initialArea={params.get('area') === 'algebra' ? 'algebra' : params.get('area') === 'probability-statistics' ? 'probability-statistics' : 'mathematical-analysis'} initialTopic={params.get('topic') ?? undefined} initialGeometrySection={params.get('section') ?? undefined} />
+          ? <TopicPage key={`${params.get('area')}:${params.get('topic')}:${params.get('section')}:${params.get('type')}`} initialArea={params.get('area') === 'algebra' ? 'algebra' : params.get('area') === 'probability-statistics' ? 'probability-statistics' : 'mathematical-analysis'} initialTopic={params.get('topic') ?? undefined} initialGeometrySection={params.get('section') ?? undefined} initialExerciseType={params.get('type') ?? undefined} />
           : <HomePage name={account.name} />)}
-        {pathname === '/practice' && params.has('id') && <PracticePage key={params.get('id')} id={params.get('id')} randomAccountId={params.get('mode') === 'random' ? account.id : undefined} algebraRandomAccountId={params.get('mode') === 'algebra-random' ? account.id : undefined} matrixOptions={matrixOptionsFromSearch(params)} modulusMode={modulusModeFromSearch(params)} />}
+        {pathname === '/practice' && params.has('id') && <PracticePage key={params.get('id')} id={params.get('id')} randomAccountId={params.get('mode') === 'random' ? account.id : undefined} algebraRandomAccountId={params.get('mode') === 'algebra-random' ? account.id : undefined} matrixOptions={matrixOptionsFromSearch(params)} modulusMode={modulusModeFromSearch(params)} exerciseType={exerciseTypeFromSearch(params)} />}
         {pathname === '/random' && <RandomPracticePage accountId={account.id} />}
         {pathname === '/algebra-random' && <LocalRandomPractice accountId={account.id} />}
         </div></div>}

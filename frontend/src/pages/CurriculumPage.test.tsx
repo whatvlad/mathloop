@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { expect, it } from 'vitest';
 import { CurriculumPage } from './CurriculumPage';
 import { algebraSections, probabilitySections } from '../data/curriculum';
+import { ANALYSIS_EXERCISES } from '../data/analysisExercises';
 
 it('includes every numbered PDF exercise exactly once and keeps inverse methods together', () => {
   const types = algebraSections.flatMap(section => section.types);
@@ -27,7 +28,7 @@ it('groups the first Analysis topic like Algebra while preserving existing route
     item.querySelector(':scope > summary')?.textContent === 'Functions, logic and elementary transformations',
   );
   expect(group).toBeDefined();
-  const links = [...group!.querySelectorAll('a')].map(link => link.getAttribute('href'));
+  const links = [...group!.querySelectorAll('a')].map(link => link.getAttribute('href')).filter(href => !href?.includes('&type='));
   expect(links).toEqual([
     '/dashboard?area=mathematical-analysis&topic=logic-and-propositions',
     '/dashboard?area=mathematical-analysis&topic=functions-and-sequences',
@@ -93,6 +94,44 @@ it('shows both areas, descriptions, subtypes and an inactive placeholder', async
     'continuous-distributions', 'moments-joint-distributions', 'descriptive-statistics', 'confidence-intervals', 'hypothesis-tests']) {
     expect(ready.querySelector(`a[href="/dashboard?area=probability-statistics&topic=${topic}"]`)).not.toBeNull();
   }
+  await act(async () => root.unmount());
+  element.remove();
+});
+
+it('lists the 27 Topic 01 exercise types under their topics with dashboard links and honest availability (#316)', async () => {
+  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  const element = document.createElement('div');
+  document.body.append(element);
+  const root = createRoot(element);
+  await act(async () => root.render(<CurriculumPage guest />));
+  const analysis = [...element.querySelectorAll('button')].find(button => button.textContent === 'Mathematical Analysis')!;
+  await act(async () => analysis.click());
+  const group = [...element.querySelectorAll('details')].find(item =>
+    item.querySelector(':scope > summary')?.textContent === 'Functions, logic and elementary transformations')!;
+  const typeLinks = [...group.querySelectorAll<HTMLAnchorElement>('a[href*="&type="]')];
+  expect(ANALYSIS_EXERCISES).toHaveLength(27);
+  expect(new Set(ANALYSIS_EXERCISES.map(exercise => exercise.slug)).size).toBe(27);
+  expect(typeLinks).toHaveLength(27);
+  for (const exercise of ANALYSIS_EXERCISES) {
+    const link = group.querySelector<HTMLAnchorElement>(`a[href="/dashboard?area=mathematical-analysis&topic=${exercise.topic}&type=${exercise.slug}"]`);
+    expect(link?.textContent).toBe(exercise.title);
+    // Each type sits under its own parent topic's entry.
+    const parent = link!.closest('details > ul > li')!;
+    expect(parent.querySelector(':scope > a')?.getAttribute('href')).toBe(`/dashboard?area=mathematical-analysis&topic=${exercise.topic}`);
+  }
+  const functions = group.querySelector('a[href="/dashboard?area=mathematical-analysis&topic=functions-and-sequences"]')!.closest('li')!;
+  for (const title of ['Function composition, ranges and inverse functions', 'Algebraic and logarithmic domains', 'Inverse trigonometric domains', 'Piecewise and mixed-domain practice']) {
+    expect(functions.textContent).toContain(title);
+  }
+  for (const [topic, count] of [['functions-and-sequences', 20], ['exponential-and-logarithmic', 5], ['trigonometric-functions', 2]] as const) {
+    const item = group.querySelector(`a[href="/dashboard?area=mathematical-analysis&topic=${topic}"]`)!.closest('li')!;
+    expect(item.textContent).toContain(`${count} exercise types, each at Basic, Middle and Advanced`);
+    expect(item.textContent).not.toContain('Coming soon');
+    expect(item.textContent).not.toContain('Selected problems');
+  }
+  const logic = group.querySelector('a[href="/dashboard?area=mathematical-analysis&topic=logic-and-propositions"]')!.closest('li')!;
+  expect(logic.textContent).toContain('Selected problems');
+  expect(logic.querySelector('ul')).toBeNull();
   await act(async () => root.unmount());
   element.remove();
 });

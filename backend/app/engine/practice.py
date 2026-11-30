@@ -7,11 +7,13 @@ API except the statement, and, after a reveal, the answer and solution steps.
 """
 
 import secrets
-from functools import cache
+from copy import deepcopy
+from functools import cache, lru_cache
 from typing import Any
 
 from app.engine.algebra_practice.modulus import LocalModulusCircle, LocalModulusPractice
-from app.engine.catalogue import lookup
+from app.engine.catalogue import exercise_codes as exercise_codes
+from app.engine.catalogue import exercise_pool, lookup
 from app.engine.catalogue import pool as pool
 from app.engine.codes import parse_code
 from app.engine.generators.catalogue import registry
@@ -19,6 +21,7 @@ from app.engine.models import Outcome, Task
 from app.engine.registry import Registry
 from app.engine.rendering import Issued, render
 from app.engine.rendering import statement_latex as statement_latex
+from app.engine.topics import analysis_exercises
 from app.engine.topics.catalogue import Topic, topics
 from app.geometry_options import geometry_modes
 from app.math_input import MathNode, VariableDomain, declared_variables
@@ -88,6 +91,8 @@ def issue(
     topic = ENGINE_TOPICS[slug]
     if type(level) is not int or level not in topic.levels:
         raise ValueError("Unknown topic level")
+    if exercise_mode is not None and slug in analysis_exercises.EXERCISES:
+        return _issue_analysis_exercise(slug, level, exercise_mode, seed, recent)
     complete = pool(slug, level)
     if exercise_mode is not None:
         supported = {
@@ -243,6 +248,53 @@ def issue(
             seed //= len(grouped)
     chosen = secrets.randbelow(len(candidates)) if seed is None else seed % len(candidates)
     return candidates[chosen].issued()
+
+
+def _issue_analysis_exercise(
+    slug: str,
+    level: int,
+    exercise: str,
+    seed: int | None,
+    recent: tuple[dict[str, object], ...],
+) -> Issued:
+    """#316: one of the type's versions uniformly, then a prepared problem of that version."""
+    versions = analysis_exercises.versions(slug, exercise, level)
+    if not versions:
+        raise ValueError("Invalid exercise mode")
+    if seed is None:
+        version = versions[secrets.randbelow(len(versions))]
+    else:
+        version = versions[seed % len(versions)]
+        seed //= len(versions)
+    complete = tuple(p for p in exercise_pool(slug, level) if p.generator_version == version)
+    if not complete:
+        raise ValueError("No problems match this exercise mode")
+    candidates = tuple(p for p in complete if p.issued().record not in recent) or complete
+    chosen = secrets.randbelow(len(candidates)) if seed is None else seed % len(candidates)
+    return candidates[chosen].issued()
+
+
+def prepared_exercise(record: Any) -> bool:
+    """Whether this record is a prepared Topic 01 exercise problem (#316).
+
+    Only these get the preview's prompt graph, staged steps and `exerciseMode`;
+    default draws of a shared version keep today's payloads.
+    """
+    if not is_engine_record(record) or not isinstance(record, dict):
+        return False
+    version = record.get("generator_version")
+    if version not in analysis_exercises.all_versions():
+        return False
+    prepared = exercise_codes().get(str(record.get("code")))
+    return prepared is not None and prepared[2].generator_version == version
+
+
+def analysis_exercise_mode(record: Any) -> str | None:
+    """The Topic 01 type of a prepared exercise problem, when its version has only one."""
+    if not is_engine_record(record):
+        return None
+    exercise = analysis_exercises.unique_types().get(str(record.get("generator_version")))
+    return exercise if exercise is not None and prepared_exercise(record) else None
 
 
 def matrix_classification(record: dict[str, object]) -> tuple[str, str]:
@@ -441,6 +493,9 @@ def public_settings(record: Any) -> dict[str, Any]:
         if _registry().get_code(parsed.prefix, parsed.version).version != "local-rank-v1":
             raise ValueError("Record version differs from its code")
         return {"rankDimensions": _rank_dimensions(record["code"])}
+    exercise = analysis_exercise_mode(record)
+    if exercise is not None:
+        return {"exerciseMode": exercise}
     if not is_engine_record(record) or record.get("generator_version") not in {
         LocalModulusPractice.version,
         LocalModulusCircle.version,
@@ -556,6 +611,60 @@ def prompt_visual(record: object) -> dict[str, Any] | None:
     return validate_plot(diagram)
 
 
+def analysis_prompt_visual(record: object) -> dict[str, Any] | None:
+    """The given graph of a prepared Topic 01 exercise, as the local preview shows it."""
+    if not prepared_exercise(record) or not isinstance(record, dict):
+        return None
+    return deepcopy(_analysis_prompt_visual(str(record["generator_version"]), str(record["code"])))
+
+
+@lru_cache(maxsize=1024)
+def _analysis_prompt_visual(version: str, code: str) -> dict[str, Any] | None:
+    from app.engine.analysis_composition_solution import composition_prompt_visual
+    from app.engine.analysis_inverse_quadratic_solution import (
+        prompt_visual as inverse_quadratic_prompt_visual,
+    )
+    from app.engine.analysis_inverse_semicircle_solution import (
+        prompt_visual as inverse_semicircle_prompt_visual,
+    )
+    from app.engine.analysis_range_compose_solution import compose_prompt
+    from app.engine.analysis_range_levels_solution import leveled_range_prompt
+    from app.engine.analysis_range_solution import (
+        family_graph,
+        family_params,
+        range_graph,
+        range_params,
+    )
+    from app.engine.analysis_trig_equation_solution import (
+        prompt_visual as trig_equation_prompt_visual,
+    )
+    from app.engine.analysis_trig_square_solution import prompt_visual as trig_square_prompt_visual
+
+    record: dict[str, object] = {"generator_version": version, "code": code}
+    # The preview's order: a later graph replaces an earlier one.
+    diagram: dict[str, Any] | None = None
+    for build in (
+        inverse_quadratic_prompt_visual,
+        inverse_semicircle_prompt_visual,
+        composition_prompt_visual,
+        trig_equation_prompt_visual,
+        trig_square_prompt_visual,
+    ):
+        built = build(record)
+        if built is not None:
+            diagram = dict(built)
+    range_data = range_params(record)
+    if range_data is not None:
+        diagram = range_graph(*range_data)
+    family_data = family_params(record)
+    if family_data is not None:
+        diagram = family_graph(*family_data)
+    leveled = leveled_range_prompt(record) or compose_prompt(record)
+    if leveled is not None:
+        diagram = leveled
+    return diagram
+
+
 def problem_projection(record: object) -> dict[str, object]:
     """Optional public input and prompt data shared by practice, history and code lookup."""
     fields = input_projection(record)
@@ -566,6 +675,8 @@ def problem_projection(record: object) -> dict[str, object]:
     ):
         fields["selfReview"] = True
     diagram = prompt_visual(record)
+    if diagram is None:
+        diagram = analysis_prompt_visual(record)
     if diagram is not None:
         fields["promptVisual"] = diagram
     return fields

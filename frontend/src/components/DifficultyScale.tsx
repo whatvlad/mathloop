@@ -10,17 +10,19 @@ interface DifficultyScaleProps {
   /** The levels the chosen topic has; the others are hidden rather than disabled. */
   shown?: readonly Difficulty[];
   topic?: string;
+  /** Level names by level, e.g. Basic/Middle/Advanced for a Topic 01 exercise type. */
+  labels?: readonly string[];
 }
 
 /** Segmented level picker (up to five), used where the learner chooses. */
-export function DifficultyScale({ selected, onSelect, labelledBy, available, shown, topic = '' }: DifficultyScaleProps) {
+export function DifficultyScale({ selected, onSelect, labelledBy, available, shown, topic = '', labels }: DifficultyScaleProps) {
   const levels = shown?.length ? DIFFICULTIES.filter(({ level }) => shown.includes(level)) : DIFFICULTIES;
   return (
     <div className="pl-seg" role="group" aria-label={labelledBy ? undefined : 'Difficulty'} aria-labelledby={labelledBy}>
       {levels.map(({ level, name }) => (
         <button key={level} type="button" aria-pressed={level === selected} disabled={available !== undefined && !available.includes(level)} title={available !== undefined && !available.includes(level) ? 'Not available yet' : undefined} onClick={() => onSelect(level)}>
           {topic !== 'matrix-operations' && <span className="n">{level}</span>}
-          <span className="t">{topic ? difficultyLabel(topic, level) : name}</span>
+          <span className="t">{labels?.[level - 1] ?? (topic ? difficultyLabel(topic, level) : name)}</span>
         </button>
       ))}
     </div>
