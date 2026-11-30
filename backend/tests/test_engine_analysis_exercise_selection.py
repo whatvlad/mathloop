@@ -242,6 +242,7 @@ def test_topics_listing_is_in_preview_order() -> None:
         {"slug": "limit-finite-point", "levels": [1, 2, 3]},
         {"slug": "limit-infinity", "levels": [1, 2, 3]},
         {"slug": "limit-standard", "levels": [1, 2, 3]},
+        {"slug": "limit-one-sided", "levels": [1, 2, 3]},
     ]
     assert analysis_exercises.offered("vectors") == []
 
@@ -304,6 +305,21 @@ def test_standard_special_limit_type_has_three_registered_levels() -> None:
         2: ("analysis1-limits-tangent-ratio-v1",),
         3: ("analysis1-limits-standard-variable-power-v1",),
     }
+
+
+def test_one_sided_limit_type_has_three_registered_levels() -> None:
+    versions = {
+        level: analysis_exercises.versions("limits-and-continuity", "limit-one-sided", level)
+        for level in (1, 2, 3)
+    }
+    assert versions == {
+        1: ("analysis1-limits-one-sided-absolute-sign-v1",),
+        2: ("analysis1-limits-one-sided-piecewise-branches-v1",),
+        3: ("analysis1-limits-one-sided-limit-classification-v1",),
+    }
+    for choices in versions.values():
+        generator = practice._registry().get(choices[0])
+        assert generator.solution_visual(generator.draw(123))["kind"] == "plot2d"
 
 
 def _code(version: str) -> str:

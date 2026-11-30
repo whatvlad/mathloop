@@ -707,6 +707,53 @@ def infinity_growth_hierarchy(a: int, b: int, c: int) -> dict[str, Any]:
     )
 
 
+def one_sided_piecewise_branches(a: int, b: int, c: int) -> dict[str, Any]:
+    right_value = b + (c % 2) * a
+    return plot(
+        "Piecewise limits at the join",
+        "Open markers show branch limits. The filled marker shows the value assigned "
+        "by the right branch.",
+        [
+            path("Left branch", -3, 0, lambda x: a * x + b),
+            path("Right branch", 0, 3, lambda x: c * x + right_value),
+        ],
+        [
+            point("Left limit", 0, b, included=False),
+            point("Right limit and function value", 0, right_value, included=True),
+        ],
+    )
+
+
+def one_sided_limit_classification(a: int, b: int, c: int) -> dict[str, Any]:
+    points = []
+    if a % 2:
+        for side in (-1, 1):
+            for k in range(1, 8):
+                x = c + side / ((k + 0.5) * math.pi)
+                y = b + (-1) ** k * side
+                points.append(point("Oscillating values", x, y, included=True))
+        return plot(
+            "Oscillation on both sides",
+            "Subsequences on each side approach different heights, so neither "
+            "one-sided limit exists.",
+            [],
+            points,
+        )
+    for k in range(1, 9):
+        points.extend(
+            (
+                point("Left branch", c - 1 / k, b - k, included=True),
+                point("Right branch", c + 1 / k, b + k, included=True),
+            )
+        )
+    return plot(
+        "Opposite infinite limits",
+        "The left branch decreases without bound and the right branch increases without bound.",
+        [],
+        points,
+    )
+
+
 diagrams: dict[Callable[[int, int, int], Built], Callable[[int, int, int], dict[str, Any]]] = {
     forms.absolute_jump: absolute_jump,
     forms.essential_exponential: essential_exponential,
@@ -744,6 +791,9 @@ diagrams: dict[Callable[[int, int, int], Built], Callable[[int, int, int], dict[
     forms.infinity_power_quotient: infinity_power_quotient,
     forms.infinity_radical_cancellation: infinity_radical_cancellation,
     forms.infinity_growth_hierarchy: infinity_growth_hierarchy,
+    forms.one_sided_absolute_sign: absolute_jump,
+    forms.one_sided_piecewise_branches: one_sided_piecewise_branches,
+    forms.one_sided_limit_classification: one_sided_limit_classification,
     _lhopital.differentiable_join: differentiable_join,
     definite.riemann_power: partial(right_endpoint_rectangles, definite.riemann_power_function),
     definite.riemann_cosine: partial(right_endpoint_rectangles, definite.riemann_cosine_function),

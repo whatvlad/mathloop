@@ -36,6 +36,7 @@ export const ANALYSIS_EXERCISES = [
   { slug: 'limit-finite-point', topic: 'limits-and-continuity', title: 'Limit at a finite point' },
   { slug: 'limit-infinity', topic: 'limits-and-continuity', title: 'Limit at infinity' },
   { slug: 'limit-standard', topic: 'limits-and-continuity', title: 'Standard special limits' },
+  { slug: 'limit-one-sided', topic: 'limits-and-continuity', title: 'One-sided and two-sided limits' },
 ] as const;
 
 export type AnalysisExercise = (typeof ANALYSIS_EXERCISES)[number];

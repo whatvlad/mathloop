@@ -478,6 +478,24 @@ def reference_functions(name, a, b, c):  # noqa: PLR0911, PLR0912
             return sp.Rational(a, b)
         if name == "standard_variable_power":
             return sp.exp(a * b)
+        if name == "one_sided_absolute_sign":
+            return b - a, b + a, "does_not_exist"
+        if name == "one_sided_piecewise_branches":
+            right_value = b + (c % 2) * a
+            return b, right_value, b if right_value == b else "does_not_exist"
+        if name == "one_sided_limit_classification":
+            if a % 2:
+                return "does_not_exist", "does_not_exist", "does_not_exist"
+            return -sp.oo, sp.oo, "does_not_exist"
+        if name == "one_sided_absolute_sign":
+            return b - a, b + a, "does_not_exist"
+        if name == "one_sided_piecewise_branches":
+            right_value = b + (c % 2) * a
+            return b, right_value, b if right_value == b else "does_not_exist"
+        if name == "one_sided_limit_classification":
+            if a % 2:
+                return "does_not_exist", "does_not_exist", "does_not_exist"
+            return -sp.oo, sp.oo, "does_not_exist"
         if name == "radical_quotient_zero":
             return float((a * t + b * mpmath.sqrt(t)) / (c * mpmath.sqrt(t)))
         if name == "power_difference_quotient":

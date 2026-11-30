@@ -1224,3 +1224,63 @@ def standard_variable_power(a: int, b: int, c: int) -> Built:
         rf"\log f(x)=\frac{{b}}{{x}}\log(1+{a}\sin x)"
         rf"\to {a * b},\qquad f(x)\to e^{{{a * b}}}.",
     )
+
+
+def one_sided_absolute_sign(a: int, b: int, c: int) -> Built:
+    expr = a * (X - c) / sp.Abs(X - c) + b
+    return finish(
+        rf"\text{{Give the left, right, and two-sided limits at }}x={c}:\quad f(x)={tex(expr)}.",
+        OrderedAnswer((LimitAnswer(b - a), LimitAnswer(b + a), LimitAnswer(DNE)), SIDES),
+        r"\text{For }x\ne c,\ (x-c)/|x-c|\text{ is }-1\text{ on the left and}"
+        r"\text{ }1\text{ on the right.}",
+        rf"\lim_{{x\to{c}^-}}f(x)={b - a},\qquad"
+        rf"\lim_{{x\to{c}^+}}f(x)={b + a}.\quad"
+        r"\text{They differ, so the two-sided limit does not exist.}",
+    )
+
+
+def one_sided_piecewise_branches(a: int, b: int, c: int) -> Built:
+    right_value = b + (c % 2) * a
+    expr = sp.Piecewise((a * X + b, X < 0), (c * X + right_value, True))
+    two_sided = b if right_value == b else DNE
+    return finish(
+        r"\text{Give the left, right, and two-sided limits at }x=0:\quad f(x)=" + tex(expr),
+        OrderedAnswer((LimitAnswer(b), LimitAnswer(right_value), LimitAnswer(two_sided)), SIDES),
+        r"\text{Approach zero in each branch. The branch formulas apply on opposite sides.}",
+        rf"\lim_{{x\to0^-}}( {a}x+{b})={b},\qquad"
+        rf"\lim_{{x\to0^+}}( {c}x+{right_value})={right_value}."
+        + (
+            rf"\quad\text{{They agree, so }}\lim_{{x\to0}}f(x)={b}."
+            if right_value == b
+            else r"\quad\text{They differ, so the two-sided limit does not exist.}"
+        ),
+    )
+
+
+def one_sided_limit_classification(a: int, b: int, c: int) -> Built:
+    t = X - c
+    if a % 2:
+        expr = b + sp.sin(1 / t)
+        left = right = both = DNE
+        method = (
+            r"\text{The sine keeps taking values }-1\text{ and }1\text{ arbitrarily}"
+            r"\text{ close to }x=c."
+        )
+        derivation = (
+            rf"x_k^\pm=c\pm\frac{{1}}{{\pi/2+2k\pi}}\Rightarrow f(x_k^\pm)={b + 1},\quad"
+            rf"y_k^\pm=c\pm\frac{{1}}{{3\pi/2+2k\pi}}\Rightarrow f(y_k^\pm)={b - 1}."
+        )
+    else:
+        expr = b + 1 / t
+        left, right, both = -sp.oo, sp.oo, DNE
+        method = r"\text{The reciprocal has opposite infinite signs on the two sides of }x=c."
+        derivation = (
+            rf"x\to{c}^-:\ {b}+\frac{{1}}{{x-{c}}}\to-\infty,\qquad"
+            rf"x\to{c}^+:\ {b}+\frac{{1}}{{x-{c}}}\to+\infty."
+        )
+    return finish(
+        rf"\text{{Give the left, right, and two-sided limits at }}x={c}:\quad f(x)={tex(expr)}.",
+        OrderedAnswer((LimitAnswer(left), LimitAnswer(right), LimitAnswer(both)), SIDES),
+        method,
+        derivation,
+    )

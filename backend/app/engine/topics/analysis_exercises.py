@@ -181,6 +181,11 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             2: ("analysis1-limits-tangent-ratio-v1",),
             3: ("analysis1-limits-standard-variable-power-v1",),
         },
+        "limit-one-sided": {
+            1: ("analysis1-limits-one-sided-absolute-sign-v1",),
+            2: ("analysis1-limits-one-sided-piecewise-branches-v1",),
+            3: ("analysis1-limits-one-sided-limit-classification-v1",),
+        },
     },
 }
 

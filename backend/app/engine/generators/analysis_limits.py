@@ -1350,6 +1350,10 @@ SPECS = (
     # Section 03.03: standard special limits.
     (functions.standard_sine_ratio, FUNCTIONS, 1, "FLCU", LIMIT),
     (functions.standard_variable_power, FUNCTIONS, 3, "FLCW", LIMIT),
+    # Section 03.04: matching one-sided/two-sided result contract.
+    (functions.one_sided_absolute_sign, FUNCTIONS, 1, "FLCX", SIDES),
+    (functions.one_sided_piecewise_branches, FUNCTIONS, 2, "FLCY", SIDES),
+    (functions.one_sided_limit_classification, FUNCTIONS, 3, "FLCZ", SIDES),
 )
 
 

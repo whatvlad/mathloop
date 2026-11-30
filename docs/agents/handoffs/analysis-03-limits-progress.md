@@ -10,7 +10,7 @@ Base: `0e2e258fa988c7412564c10ff0ccf008322c5138`
 | 03.01 Finite-point limit | `finite_heine_limit` (FLBD), `rational_cancellation` (FLAB), `radical_cancellation` (FLAC) | Implemented as 3-level exercise mode on `limits-and-continuity`. The registered versions live at levels 1, 2, 3 respectively and form direct substitution → cancellation → conjugate rationalization. |
 | 03.02 Limit at infinity | Existing versions `leading_power_quotient` (FLBN), `conjugate_at_infinity` (FLBA), `exponential_dominance` (FLAD) informed the classification, but their legacy levels did not align to the new 1–3 selector. New bounded variants `infinity_power_quotient` (FLCR), `infinity_radical_cancellation` (FLCS), `infinity_growth_hierarchy` (FLCT) are implemented. | 3-level exercise mode; positive coefficients, degrees 1–3, root conjugation, and a logarithmic/power numerator over exponential/polynomial growth. A plot is revealed with the solution at each level. |
 | 03.03 Standard special limits | Reuse `tangent_ratio` (FLBP) at level 2. Add `standard_sine_ratio` (FLCU) and `standard_variable_power` (FLCW) at levels 1 and 3. | Familiar sine quotient → scaled tangent quotient → logarithm of a composed variable power. Symbolic formulas fully show the substitution; a plot would not add useful evidence, so this type has no visual. |
-| 03.04 One-sided and two-sided limits | `absolute_jump` (FLAE), `two_sided_absolute` (FLAR), `essential_exponential` (FLAF), `bounded_inverse_trig` (FLBS), `discontinuity_oscillatory` (FLAP), `discontinuity_infinite` (FLAW) | Provide a coherent complete answer contract for left, right and two-sided limits at each level, with explicit piecewise branches for level 2. |
+| 03.04 One-sided and two-sided limits | New aligned variants: `one_sided_absolute_sign` (FLCX), `one_sided_piecewise_branches` (FLCY), and `one_sided_limit_classification` (FLCZ). Existing absolute-jump, piecewise and discontinuity families informed the formulas. | Every card requests the same ordered triple: left limit, right limit, and two-sided limit. Level 3 varies between oscillation and opposite infinite branches. Each level reveals a labelled plot with the solution. |
 | 03.05 Parameter conditions | `continuity_sine` (FLAM), `continuity_reciprocal` (FLAN), `continuity_free_parameter` (FLBF), `exp_join` (FLCL), plus oscillatory and pole families for classification | Curate all-parameter finite, infinite and nonexistent cases at level 3, with lower levels for one obstruction and matching two branches. |
 
 ## Decisions
@@ -26,7 +26,8 @@ Base: `0e2e258fa988c7412564c10ff0ccf008322c5138`
 - 03.01: focused exercise-selection and local-preview solution-reveal tests pass; complete local topic and UI verification remains for the end of the section.
 - 03.02: independent-oracle generation checks and plot checks pass; Linux worker checks are skipped on Windows and will be run in the final available environment/check set.
 - 03.03: independent-oracle and selection checks pass; tangent rescaling reuses its existing registered family.
-- 03.04–03.05: not implemented.
+- 03.04: independent-oracle, selection, and plot checks pass; each branch/result is explicit.
+- 03.05: not implemented.
 
 ## Decision log
 
