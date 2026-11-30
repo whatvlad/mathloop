@@ -357,6 +357,11 @@ def test_copy_preserves_exact_trusted_content_for_every_topic(
         public["answerInput"] = instructions
     if "statementVisual" in source:
         public["statementVisual"] = source["statementVisual"]
+    # #312: a statement given by a graph (e.g. a Laplace transform) shares that graph.
+    if "promptVisual" in source:
+        public["promptVisual"] = source["promptVisual"]
+    if "selfReview" in source:
+        public["selfReview"] = source["selfReview"]
     assert client.get(f"/shares/{created['token']}").json() == {"problem": public}
     users.current = users.bob
     response = start_copy(client, {"token": created["token"]})
@@ -384,6 +389,12 @@ def test_copy_preserves_exact_trusted_content_for_every_topic(
     if "statementVisual" in source:
         expected_fields.add("statementVisual")
         assert copied["statementVisual"] == source["statementVisual"]
+    if "promptVisual" in source:
+        expected_fields.add("promptVisual")
+        assert copied["promptVisual"] == source["promptVisual"]
+    if "selfReview" in source:
+        expected_fields.add("selfReview")
+        assert copied["selfReview"] is source["selfReview"] is True
     expected_fields.update(settings)
     for field, value in settings.items():
         assert copied[field] == source[field] == value
