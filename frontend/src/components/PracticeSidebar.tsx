@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { getCatalogue } from '../data/api';
 import { algebraGroups } from '../data/algebraGroups';
+import { analysisExerciseGroups, type AnalysisExercise } from '../data/analysisExercises';
+import { ANALYSIS_AREA, analysisGroups } from '../data/analysisGroups';
 import type { AvailableTopic, Catalogue } from '../data/types';
 import { Link, useLocation } from '../router';
 import { useLoad } from '../useLoad';
@@ -59,6 +61,37 @@ export function PracticeSidebar({ preview, onLocalRandom, onPreviewTopic }: { pr
         </details>
         {catalogue.data.areas.filter(area => area.slug !== 'algebra').map(area => {
           const available = topics.filter(topic => topic.area === area.slug && topic.availableDifficulties.length > 0);
+          // Analysis shows the local preview's tree: reworked topics and their exercise types only.
+          if (area.slug === ANALYSIS_AREA && !preview) {
+            const currentType = params.get('type');
+            const typeRow = (topic: AvailableTopic) => (exercise: AnalysisExercise) => <li key={exercise.slug}>
+              <Link to={`/dashboard?area=${topic.area}&topic=${topic.slug}&type=${exercise.slug}`} aria-current={current === topic.slug && currentType === exercise.slug ? 'page' : undefined}>{exercise.title}</Link>
+            </li>;
+            const shown = analysisGroups.map(group => ({ group, items: group.items.flatMap(item => {
+              const topic = available.find(entry => entry.slug === item.topic);
+              return topic ? [{ title: item.title, topic }] : [];
+            }) })).filter(entry => entry.items.length > 0);
+            if (shown.length === 0) return null;
+            return <details key={area.slug} open={shown.some(entry => entry.items.some(item => item.topic.slug === current)) || undefined}>
+              <summary>{area.name}</summary>
+              {shown.map(({ group, items }) => <details className="pl-practice-sidebar-group" key={group.title} open={items.some(item => item.topic.slug === current) || undefined}>
+                <summary>{group.title}</summary>
+                <ul>{items.map(({ title, topic }) => {
+                  const groups = analysisExerciseGroups(topic.slug, (topic.exercises ?? []).map(exercise => exercise.slug));
+                  if (groups.length === 0) return topicRow(topic, title);
+                  const rows = typeRow(topic);
+                  return <li key={topic.slug}><details className="pl-local-topic-group" open={current === topic.slug || undefined}>
+                    <summary>{title}</summary>
+                    <ul>{groups.length === 1 && !groups[0].title ? groups[0].exercises.map(rows)
+                      : groups.map(entry => <li key={entry.title}><details className="pl-local-exercise-group" open={(current === topic.slug && entry.exercises.some(exercise => exercise.slug === currentType)) || undefined}>
+                        <summary>{entry.title}</summary>
+                        <ul>{entry.exercises.map(rows)}</ul>
+                      </details></li>)}</ul>
+                  </details></li>;
+                })}</ul>
+              </details>)}
+            </details>;
+          }
           return <details key={area.slug} open={available.some(topic => topic.slug === current) || undefined}>
             <summary>{area.name}</summary>
             <ul>{available.map(topic => topicRow(topic))}</ul>

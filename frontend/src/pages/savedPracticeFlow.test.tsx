@@ -521,8 +521,9 @@ it('offers only the listed Topic 01 types and sends the chosen type and level (#
   catalogue = TOPIC01;
   await act(async () => root.render(<TopicPage initialArea="mathematical-analysis" initialTopic="functions-and-sequences" />));
   const select = exerciseSelect();
-  expect([...select.querySelectorAll('option')].map(option => option.value)).toEqual(['function-composition', 'domain-parabola']);
-  expect([...select.querySelectorAll('optgroup')].map(group => group.label)).toEqual(['Function composition, ranges and inverse functions', 'Algebraic and logarithmic domains']);
+  expect([...select.querySelectorAll('option')].map(option => option.value)).toEqual(['domain-parabola', 'function-composition']);
+  // Domains (01.02) come before composition (01.04), as in the Analysis type list.
+  expect([...select.querySelectorAll('optgroup')].map(group => group.label)).toEqual(['Algebraic and logarithmic domains', 'Ranges, composition and inverse functions']);
   await act(async () => { select.value = 'function-composition'; select.dispatchEvent(new Event('change', { bubbles: true })); });
   const levels = [...element.querySelectorAll<HTMLButtonElement>('.pl-seg button')];
   expect(levels.map(level => level.textContent)).toEqual(['1Basic', '2Middle', '3Advanced']);
@@ -536,13 +537,13 @@ it('offers only the listed Topic 01 types and sends the chosen type and level (#
 it('offers no combined practice and falls back to the first listed type for an unlisted URL type', async () => {
   catalogue = TOPIC01;
   await act(async () => root.render(<TopicPage initialArea="mathematical-analysis" initialTopic="functions-and-sequences" initialExerciseType="domain-mixed" />));
-  expect(exerciseSelect().value).toBe('function-composition');
+  expect(exerciseSelect().value).toBe('domain-parabola');
   expect(element.textContent).not.toContain('Combined practice');
   expect(element.textContent).toContain('That exercise type is not available yet, so the first type is selected.');
   expect(element.querySelectorAll('.pl-seg button')).toHaveLength(3);
   await act(async () => button('Generate problem').click());
-  expect(calls.filter(call => call.path === '/api/problems').at(-1)?.body).toEqual({ topic: 'functions-and-sequences', difficulty: 1, exerciseMode: 'function-composition' });
-  expect(new URLSearchParams(window.location.search).get('type')).toBe('function-composition');
+  expect(calls.filter(call => call.path === '/api/problems').at(-1)?.body).toEqual({ topic: 'functions-and-sequences', difficulty: 1, exerciseMode: 'domain-parabola' });
+  expect(new URLSearchParams(window.location.search).get('type')).toBe('domain-parabola');
 });
 
 it('starts from the URL type and keeps it for the next problem when the payload has no exerciseMode', async () => {

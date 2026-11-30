@@ -12,6 +12,7 @@ import './localAnalysisTree.css';
 import { Logo } from './components/AppNav';
 import { ProblemCard } from './components/ProblemCard';
 import { ThemeToggle } from './components/ThemeToggle';
+import { analysisExerciseGroups } from './data/analysisExercises';
 import { analysisGroups } from './data/analysisGroups';
 import { parseAnswerInput } from './data/answerInput';
 import { difficultyLabel } from './data/difficultyLabels';
@@ -49,12 +50,6 @@ const EXERCISES: ExerciseChoice[] = [
   { topic: 'functions-and-sequences', level: 1, type: 'domain-log-ratio', title: 'Logarithm of a fraction' },
   { topic: 'trigonometric-functions', level: 1, type: 'trig-equations', title: 'Trigonometric equations' },
   { topic: 'trigonometric-functions', level: 2, type: 'trig-square', title: 'Sine and cosine squares' },
-];
-const FUNCTIONS_EXERCISE_GROUPS: { title: string; types: ExerciseChoice['type'][] }[] = [
-  { title: 'Function composition, ranges and inverse functions', types: ['function-composition', 'function-range', 'absolute-range', 'composed-range', 'inverse-quadratic', 'inverse-semicircle'] },
-  { title: 'Algebraic and logarithmic domains', types: ['domain-parabola', 'domain-quartic', 'domain-root-rational', 'domain-quotient', 'domain-rational', 'domain-quadratic-rational', 'domain-log-ratio'] },
-  { title: 'Inverse trigonometric domains', types: ['domain-arcsin-square', 'domain-arccos-square', 'domain-arctan-rational', 'domain-arccot-affine', 'domain-arcsin-affine'] },
-  { title: 'Piecewise and mixed-domain practice', types: ['domain-piecewise', 'domain-mixed'] },
 ];
 type PreviewProblem = {
   id: string; topic: string; level: Difficulty; statement: string;
@@ -175,8 +170,8 @@ export function LocalAnalysisPreview() {
                 <summary>{item.title}</summary>
                 <ul><li><button type="button" className="pl-sidebar-topic" aria-current={selected === available.slug && !choice ? 'page' : undefined} onClick={() => selectTopic(available.slug)}>Mixed practice</button></li>
                   {available.slug === 'functions-and-sequences'
-                    ? FUNCTIONS_EXERCISE_GROUPS.map(group => {
-                      const groupExercises = exercises.filter(exercise => group.types.includes(exercise.type));
+                    ? analysisExerciseGroups(available.slug).map(group => {
+                      const groupExercises = group.exercises.flatMap(entry => exercises.filter(exercise => exercise.type === entry.slug));
                       return groupExercises.length ? <li key={group.title}><details className="pl-local-exercise-group">
                         <summary>{group.title}</summary>
                         <ul>{groupExercises.map(exercise => <li key={exercise.type}><button type="button" className="pl-sidebar-topic" aria-current={choice?.type === exercise.type ? 'page' : undefined} onClick={() => selectTopic(available.slug, exercise)}>{exercise.title}</button></li>)}</ul>

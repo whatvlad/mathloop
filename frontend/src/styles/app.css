@@ -216,6 +216,25 @@ main[tabindex="-1"]:focus{outline:none}
 .pl-practice-sidebar li>a[aria-current="page"]{color:var(--accent);background:var(--surface-raised);font-weight:600}
 .pl-practice-sidebar li span,.pl-practice-sidebar small{color:var(--ink-subtle)}
 .pl-practice-sidebar small{font-size:13px}
+/* Analysis topic and exercise-type folders, shared by the site and the local preview. */
+.pl-local-topic-group > summary,
+.pl-local-exercise-group > summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-weight: 500;
+  list-style: none;
+}
+.pl-local-topic-group > summary::-webkit-details-marker,
+.pl-local-exercise-group > summary::-webkit-details-marker { display: none; }
+.pl-local-topic-group > summary::before { content: '›'; display: inline-block; color: var(--ink-muted); }
+.pl-local-topic-group[open] > summary::before { transform: rotate(90deg); }
+.pl-local-topic-group > ul { margin-left: var(--space-3); border-left: 1px solid var(--line); }
+.pl-local-exercise-group > summary::before { content: '›'; display: inline-block; color: var(--ink-muted); }
+.pl-local-exercise-group[open] > summary::before { transform: rotate(90deg); }
+.pl-local-exercise-group > ul { margin-left: var(--space-3); border-left: 1px solid var(--line); }
+.pl-local-topic-group > summary:focus-visible,
+.pl-local-exercise-group > summary:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
 .pl-random-toggle{width:100%;justify-content:center}
 .pl-random-toggle[aria-current="page"]{color:var(--accent);border-color:var(--action);background:var(--surface-raised)}
 @media(max-width:760px){

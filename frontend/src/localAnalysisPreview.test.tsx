@@ -68,10 +68,10 @@ it('groups every Functions and sequences exercise by mathematical objective', as
 
   const groups = [...host.querySelectorAll('details.pl-local-exercise-group')];
   expect(groups.map(group => group.querySelector(':scope > summary')?.textContent)).toEqual([
-    'Function composition, ranges and inverse functions',
     'Algebraic and logarithmic domains',
     'Inverse trigonometric domains',
     'Piecewise and mixed-domain practice',
+    'Ranges, composition and inverse functions',
   ]);
   const exerciseButtons = groups.flatMap(group => [...group.querySelectorAll(':scope > ul > li > button')]);
   expect(exerciseButtons).toHaveLength(20);
@@ -83,13 +83,13 @@ it('groups every Functions and sequences exercise by mathematical objective', as
     'Square-root domain',
   ].sort());
 
-  const algebraicDomains = groups[1] as HTMLDetailsElement;
+  const algebraicDomains = groups[0] as HTMLDetailsElement;
   await act(async () => (algebraicDomains.querySelector(':scope > summary') as HTMLElement).click());
   await act(async () => [...algebraicDomains.querySelectorAll('button')].find(button => button.textContent === 'Logarithm of a fraction')!.click());
   expect([...host.querySelector<HTMLSelectElement>('select')!.options].map(option => option.text))
     .toEqual(['Basic', 'Middle', 'Advanced']);
 
-  const rangesAndInverses = groups[0] as HTMLDetailsElement;
+  const rangesAndInverses = groups[3] as HTMLDetailsElement;
   await act(async () => (rangesAndInverses.querySelector(':scope > summary') as HTMLElement).click());
   await act(async () => [...rangesAndInverses.querySelectorAll('button')]
     .find(button => button.textContent === 'Inverse of a shifted quadratic')!.click());
@@ -223,7 +223,7 @@ it('opens the Analysis tree and practices without an account', async () => {
     await act(async () => button('Generate problem').click());
     expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({ topic: 'exponential-and-logarithmic', level: Number(level), exerciseType: 'log-inequalities' });
   }
-  await chooseExercise('Range of a function', 'Function composition, ranges and inverse functions');
+  await chooseExercise('Range of a function', 'Ranges, composition and inverse functions');
   const rangeLevel = host.querySelector<HTMLSelectElement>('select')!;
   expect([...rangeLevel.options].map(option => option.text)).toEqual(['Basic', 'Middle', 'Advanced']);
   for (const level of ['1', '2', '3']) {
@@ -232,7 +232,7 @@ it('opens the Analysis tree and practices without an account', async () => {
     expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({ topic: 'functions-and-sequences', level: Number(level), exerciseType: 'function-range' });
   }
   for (const [name, type] of [['Range with absolute value', 'absolute-range'], ['Range of a composition', 'composed-range']]) {
-    await chooseExercise(name, 'Function composition, ranges and inverse functions');
+    await chooseExercise(name, 'Ranges, composition and inverse functions');
     const select = host.querySelector<HTMLSelectElement>('select')!;
     expect([...select.options].map(option => option.text)).toEqual(['Basic', 'Middle', 'Advanced']);
     for (const level of ['1', '2', '3']) {
@@ -241,7 +241,7 @@ it('opens the Analysis tree and practices without an account', async () => {
       expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({ topic: 'functions-and-sequences', level: Number(level), exerciseType: type });
     }
   }
-  await chooseExercise('Inverse of a shifted quadratic', 'Function composition, ranges and inverse functions');
+  await chooseExercise('Inverse of a shifted quadratic', 'Ranges, composition and inverse functions');
   const quadraticLevel = host.querySelector<HTMLSelectElement>('select')!;
   expect([...quadraticLevel.options].map(option => option.text)).toEqual(['Basic', 'Middle', 'Advanced']);
   for (const level of ['1', '2', '3']) {
@@ -296,7 +296,7 @@ it('offers function composition at Basic, Middle and Advanced levels', async () 
     .find(item => item.querySelector(':scope > summary')?.textContent === 'Functions and sequences')! as HTMLDetailsElement;
   await act(async () => (topic.querySelector(':scope > summary') as HTMLElement).click());
   const group = [...host.querySelectorAll('details.pl-local-exercise-group')]
-    .find(item => item.querySelector(':scope > summary')?.textContent === 'Function composition, ranges and inverse functions')! as HTMLDetailsElement;
+    .find(item => item.querySelector(':scope > summary')?.textContent === 'Ranges, composition and inverse functions')! as HTMLDetailsElement;
   await act(async () => (group.querySelector(':scope > summary') as HTMLElement).click());
   await act(async () => [...group.querySelectorAll('button')]
     .find(button => button.textContent === 'Function composition')!.click());
