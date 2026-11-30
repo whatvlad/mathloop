@@ -142,6 +142,11 @@ only the guest preview's cells.
 worksheet group can take from that cell (ADR-007 decision 4); for `mixed` it is
 the sum over the area's topics offered at that level.
 
+Only `functions-and-sequences`, `exponential-and-logarithmic` and
+`trigonometric-functions` carry `exercises`: the Topic 01 exercise types offered
+for that topic, in display order, each as `{"slug":"<type>","levels":[1,2,3]}`.
+Other topics have no `exercises` key.
+
 ### `POST /api/problems`
 
 Requires `Idempotency-Key: <UUIDv4>`.
@@ -186,8 +191,14 @@ difficulty 1–3; incompatible settings return 422:
 - `exerciseMode`: `multiply` or `divide` for `complex-arithmetic`; `alg-trig`,
   `alg-exp`, `trig-alg` or `exp-alg` for `complex-conversion`; `argument`, `power`
   or `root` for `complex-polar-form`; `division`, `remainder` or `divisibility`
-  for `polynomial-division`; `roots` for `polynomial-roots`; and `fractions` for
-  `partial-fractions`.
+  for `polynomial-division`; `roots` for `polynomial-roots`; `fractions` for
+  `partial-fractions`; and one of the Topic 01 types listed in that topic's
+  `exercises` (`trig-*` for `trigonometric-functions`, `exp-*` and `log-*` for
+  `exponential-and-logarithmic`, the rest for `functions-and-sequences`), with
+  `difficulty` 1–3 as the type level and no other setting. A Topic 01 exercise
+  draws one of the type's versions with equal chance from prepared problems;
+  its payload carries `exerciseMode` only when the version belongs to that one
+  type, and it includes the type's `promptVisual`.
 
 The selected settings are returned with saved problems so a later request can
 generate another problem with the same settings. The local algebra random
