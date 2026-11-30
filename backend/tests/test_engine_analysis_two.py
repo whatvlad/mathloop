@@ -12,6 +12,7 @@ from app.engine.blocks.multiple.setup import R, integrand_with_jacobian, integra
 from app.engine.blocks.real_constants import canonical_arctangents
 from app.engine.generators import _analysis_improper, _analysis_multivariable, _analysis_ode
 from app.engine.generators import _analysis_series as series
+from app.engine.generators.analysis_limits import generators as limit_generators
 from app.engine.generators.analysis_two import SPECS, generators
 from app.engine.generators.differentiation import PartialDerivatives
 from app.engine.generators.multiple import DoubleIntegrals, TripleIntegrals
@@ -66,15 +67,20 @@ def test_matrix_is_complete_and_reuses_existing_partial_and_multiple_integrals()
             assert {f"analysis2-{kind}-v1" for kind in kinds} <= {
                 c.generator for c in topics()[slug].levels[level]
             }
+    # #312 appends source-family versions after the retained generator of each level.
+    appended: dict[tuple[str, int], set[str]] = {}
+    for g in limit_generators():
+        appended.setdefault((g.topic, g.difficulty), set()).add(g.version)
     for slug, generator in (
         ("partial-derivatives", PartialDerivatives()),
         ("double-integrals", DoubleIntegrals()),
         ("triple-integrals", TripleIntegrals()),
     ):
-        assert all(
-            {c.generator for c in choices} == {generator.version}
-            for choices in topics()[slug].levels.values()
-        )
+        for level, choices in topics()[slug].levels.items():
+            assert choices[0].generator == generator.version
+            assert {c.generator for c in choices} == {generator.version} | appended.get(
+                (slug, level), set()
+            )
 
 
 @pytest.mark.parametrize(

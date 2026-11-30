@@ -8,7 +8,9 @@ import sympy as sp
 from pydantic import ValidationError
 
 from app.engine.blocks.analysis_one import AnalysisOneForm, bisect_exp, evaluate, exp_bounds
+from app.engine.generators.analysis_limits import generators as limit_generators
 from app.engine.generators.analysis_one import MATRIX, generators
+from app.engine.generators.self_review import generators as review_generators
 from app.engine.opening import rebuild
 from app.engine.practice import input_variables, replay
 from app.engine.topics.catalogue import topics
@@ -40,6 +42,12 @@ def test_every_template_is_offered_replays_and_checks_equivalent_answers(g) -> N
 
 def test_matrix_covers_each_method_and_retains_existing_integral_and_derivative_versions() -> None:
     assert sum(len(k) for levels in MATRIX.values() for k in levels.values()) == 33
+    # Source-family limits/derivatives (#296, #312) and self-review exercises (#312)
+    # are appended to the same topic levels after the #145 matrix.
+    appended = [*limit_generators(), *review_generators()]
+    for g in appended:
+        assert g.version in {c.generator for c in topics()[g.topic].levels[g.difficulty]}
+    appended_versions = {g.version for g in appended}
     for slug, levels in MATRIX.items():
         assert topics()[slug].mixed_weight == 1
         assert set(levels) == set(range(1, 6))
@@ -47,8 +55,7 @@ def test_matrix_covers_each_method_and_retains_existing_integral_and_derivative_
             assert {
                 c.generator
                 for c in topics()[slug].levels[level]
-                if c.generator.startswith("analysis1-")
-                and not c.generator.startswith(("analysis1-limits-", "analysis1-derivatives-"))
+                if c.generator.startswith("analysis1-") and c.generator not in appended_versions
             } == {f"analysis1-{k}-v1" for k in kinds}
     assert topics()["derivatives"].levels[1][0].generator == "practice-derivative-v1"
 
