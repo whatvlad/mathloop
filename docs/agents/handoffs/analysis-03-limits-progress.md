@@ -82,3 +82,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: Follow-up task_id "6b2fbb8e24c8" assigned concrete Ruff E501 and formatting findings for 02.01; asked Claude to rerun scoped tests and commit only if all checks pass.
 
+## Claude commit-stage delegation
+
+- 2026-12-01: Follow-up task_id "260aaa379479" reported all checks clean, but Claude's A2A approval gate blocked git add; the six-file scope was verified and commit remains pending.
+
