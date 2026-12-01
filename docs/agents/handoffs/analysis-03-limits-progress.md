@@ -110,3 +110,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: 02.02 committed in Claude's authorized clone as "4bb10e6" after independent Ruff/format checks passed. Tests: monotonicity + 02.01: 23 passed; final monotonicity-only run: 11 passed; golden/replay: 81 passed, 4932 deselected; catalogue/codes: 25 passed, 1 Linux-only skip; visuals/practice/selection: 398 passed, 1 Linux-worker failure on Windows. Final Ruff: All checks passed; format: 4 files already formatted. No push/PR/merge. Claude fix task "785518eb28a2" applied the last formatter finding. Sections 02.03, 02.04 and menu integration remain.
 
+## Claude 02.03 delegation attempt
+
+- 2026-12-01: Assigned 02.03 task_id "a613e080821f", but A2A immediately failed because Claude reached its 5-hour limit; the tool reports reset at 02:20 Europe/Warsaw. Section 02.03 has not started. Waiting for Claude's availability rather than editing its section/branch concurrently.
+
