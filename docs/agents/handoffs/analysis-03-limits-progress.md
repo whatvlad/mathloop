@@ -118,3 +118,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: After the reported Claude quota reset, retried 02.03 task_id "6186a7c34fa5" on the clean section-02 branch. Scope: exact bounds/supremum/infimum, three matrix levels, tests/golden and one commit. No local merge or publication.
 
+## Claude 02.03 formatting follow-up
+
+- 2026-12-01: Initial 02.03 task "6186a7c34fa5" timed out at 10 minutes with partial code (bounds unit tests passed 8; combined sequence tests 31). Fix task "eff42195cb4b" applied Ruff's requested one-line formatting. The orchestrator is completing golden, lint and focused regressions locally; no section merge.
+
