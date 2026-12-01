@@ -130,3 +130,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: Assigned 02.04 task_id "8d8476089b82" on the clean section-02 branch. Scope: exponential limits/e, three matrix levels, tests/golden and one commit; no menu integration or merge yet.
 
+## Claude 02.04 LaTeX review fix
+
+- 2026-12-01: Independent golden review found an invalid "\\toe" macro when "\\to" was interpolated directly before "e". Fix task "55748e2d577f" assigned to add a delimiter in new 02.04 solutions and regression assertions before verification/commit.
+
