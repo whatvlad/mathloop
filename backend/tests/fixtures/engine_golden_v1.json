@@ -89875,5 +89875,218 @@
         "difficulty": 3
       }
     }
+  ],
+  "analysis-sequence-bounds-standard-v1": [
+    {
+      "code": "SEQBA-1-0000000000000000-79",
+      "statement": "Let \\(a_n=\\frac{3n+11}{n+3}\\) for integers \\(n\\ge1\\). Write \\(a_n\\) as its limit plus a monotone remainder. Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\).",
+      "steps": [
+        [
+          "method",
+          "a_n=3+\\frac{2}{n+3}\\searrow3"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=3,\\qquad\\sup a_n=\\frac{7}{2}"
+        ],
+        [
+          "result",
+          "\\left(3,\\;\\frac{7}{2}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(3,\\;\\frac{7}{2}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SEQBA-1-0000000000000001-96",
+      "statement": "Let \\(a_n=\\frac{3n+8}{n+4}\\) for integers \\(n\\ge1\\). Write \\(a_n\\) as its limit plus a monotone remainder. Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\).",
+      "steps": [
+        [
+          "method",
+          "a_n=3-\\frac{4}{n+4}\\nearrow3"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=\\frac{11}{5},\\qquad\\sup a_n=3"
+        ],
+        [
+          "result",
+          "\\left(\\frac{11}{5},\\;3\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{11}{5},\\;3\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SEQBA-1-0000000000000200-12",
+      "statement": "Let \\(a_n=4-\\frac{5}{2^n}\\) for integers \\(n\\ge1\\). Write \\(a_n\\) as its limit plus a monotone remainder. Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\).",
+      "steps": [
+        [
+          "method",
+          "a_n=4-\\frac{5}{2^n}\\nearrow4"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=\\frac{3}{2},\\qquad\\sup a_n=4"
+        ],
+        [
+          "result",
+          "\\left(\\frac{3}{2},\\;4\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{3}{2},\\;4\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-sequence-bounds-parity-v1": [
+    {
+      "code": "SEQBB-1-0000000000000000-81",
+      "statement": "Let \\(a_n=2+(-1)^n\\frac{2}{4^n}\\) for integers \\(n\\ge1\\). Treat even and odd indices \\(n\\) separately. Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\).",
+      "steps": [
+        [
+          "method",
+          "n\\text{ even}:\\ a_n=2+\\frac{2}{4^n}\\searrow2,\\qquad n\\text{ odd}:\\ a_n=2-\\frac{2}{4^n}\\nearrow2"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=\\frac{3}{2},\\qquad\\sup a_n=\\frac{17}{8}"
+        ],
+        [
+          "result",
+          "\\left(\\frac{3}{2},\\;\\frac{17}{8}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{3}{2},\\;\\frac{17}{8}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SEQBB-1-0000000000000001-01",
+      "statement": "Let \\(a_n=2+(-1)^n\\frac{4}{n}\\) for integers \\(n\\ge1\\). Treat even and odd indices \\(n\\) separately. Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\).",
+      "steps": [
+        [
+          "method",
+          "n\\text{ even}:\\ a_n=2+\\frac{4}{n}\\searrow2,\\qquad n\\text{ odd}:\\ a_n=2-\\frac{4}{n}\\nearrow2"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=-2,\\qquad\\sup a_n=4"
+        ],
+        [
+          "result",
+          "\\left(-2,\\;4\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-2,\\;4\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SEQBB-1-0000000000000200-14",
+      "statement": "Let \\(a_n=4+(-1)^n\\frac{5n}{n+1}\\) for integers \\(n\\ge1\\). Treat even and odd indices \\(n\\) separately. Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\).",
+      "steps": [
+        [
+          "method",
+          "n\\text{ even}:\\ a_n=4+\\frac{5n}{n+1}\\nearrow9,\\qquad n\\text{ odd}:\\ a_n=4-\\frac{5n}{n+1}\\searrow-1"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=-1,\\qquad\\sup a_n=9"
+        ],
+        [
+          "result",
+          "\\left(-1,\\;9\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-1,\\;9\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-sequence-bounds-attainment-v1": [
+    {
+      "code": "SEQBC-1-0000000000000000-52",
+      "statement": "Let \\(a_n=3(-1)^n+\\frac{5}{n}\\) for integers \\(n\\ge1\\). Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\), and state for each whether it is attained (equal to some term \\(a_n\\)) or not attained.",
+      "steps": [
+        [
+          "method",
+          "n\\text{ even}:\\ a_n=3+\\frac{5}{n}\\searrow3,\\qquad n\\text{ odd}:\\ a_n=-3+\\frac{5}{n}\\searrow-3"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=-3,\\qquad\\sup a_n=\\frac{11}{2}"
+        ],
+        [
+          "result",
+          "\\left(-3,\\;\\text{not attained},\\;\\frac{11}{2},\\;\\text{attained}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-3,\\;\\text{not attained},\\;\\frac{11}{2},\\;\\text{attained}\\right)",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SEQBC-1-0000000000000001-69",
+      "statement": "Let \\(a_n=(-1)^n\\left(4-\\frac{12}{n}\\right)\\) for integers \\(n\\ge1\\). Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\), and state for each whether it is attained (equal to some term \\(a_n\\)) or not attained.",
+      "steps": [
+        [
+          "method",
+          "n\\text{ even}:\\ a_n=4-\\frac{12}{n}\\nearrow4,\\qquad n\\text{ odd}:\\ a_n=-4+\\frac{12}{n}\\searrow-4"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=-4,\\qquad\\sup a_n=8"
+        ],
+        [
+          "result",
+          "\\left(-4,\\;\\text{not attained},\\;8,\\;\\text{attained}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-4,\\;\\text{not attained},\\;8,\\;\\text{attained}\\right)",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SEQBC-1-0000000000000200-82",
+      "statement": "Let \\(a_n=\\cos\\frac{2\\pi n}{3}+\\frac{5}{n}\\) for integers \\(n\\ge1\\). Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\), and state for each whether it is attained (equal to some term \\(a_n\\)) or not attained.",
+      "steps": [
+        [
+          "method",
+          "n=3k-2:\\ a_n=-\\frac{1}{2}+\\frac{5}{n}\\searrow-\\frac{1}{2},\\qquad n=3k-1:\\ a_n=-\\frac{1}{2}+\\frac{5}{n}\\searrow-\\frac{1}{2},\\qquad n=3k:\\ a_n=1+\\frac{5}{n}\\searrow1"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=-\\frac{1}{2},\\qquad\\sup a_n=\\frac{9}{2}"
+        ],
+        [
+          "result",
+          "\\left(- \\frac{1}{2},\\;\\text{not attained},\\;\\frac{9}{2},\\;\\text{attained}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(- \\frac{1}{2},\\;\\text{not attained},\\;\\frac{9}{2},\\;\\text{attained}\\right)",
+      "metadata": {
+        "difficulty": 4
+      }
+    }
   ]
 }

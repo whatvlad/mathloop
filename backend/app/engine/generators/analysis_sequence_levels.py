@@ -9,14 +9,21 @@ one fraction, or a ratio of positive terms) are new; they ask for the direction
 and the least index of the strict tail, like the frozen `analysis1-limits-monotone-*`
 families that fill the rest of L2 and all of L3. The legacy
 `analysis1-sequence-increment-v1` checks one numerical increment only, so it is
-not a 02.02 cell. Reveal-time staged steps live in
-`app.engine.analysis_sequence_solution`.
+not a 02.02 cell.
+
+02.03 (exact infimum and supremum) has three new versions, one per level. The
+frozen `analysis1-limits-bound-*` families ask for a boundedness class and valid
+(not always exact) bounds, never attainment, and rely on trigonometric, radical
+or series estimates; none is a standard geometric/rational form, a parity split
+or an attainment question, so they are not 02.03 cells. Reveal-time staged
+steps live in `app.engine.analysis_sequence_solution`.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
+from itertools import pairwise
 from typing import Any, ClassVar
 
 import sympy as sp
@@ -398,9 +405,295 @@ class MonotoneExercise:
             raise ValueError("Monotonicity threshold does not match the terms")
 
 
+# --- 02.03: exact infimum and supremum, and their attainment -------------------------
+
+
+BOUND_STANDARD_VERSION = "analysis-sequence-bounds-standard-v1"
+BOUND_PARITY_VERSION = "analysis-sequence-bounds-parity-v1"
+BOUND_ATTAINMENT_VERSION = "analysis-sequence-bounds-attainment-v1"
+BOUND_VERSIONS = (BOUND_STANDARD_VERSION, BOUND_PARITY_VERSION, BOUND_ATTAINMENT_VERSION)
+BOUND_LEVEL_VARIANTS = {1: 4, 2: 3, 3: 4}
+EXTREMUM_LABELS = ("Infimum", "Supremum")
+ATTAINMENT = ("attained", "not_attained")
+ATTAINMENT_LABELS = ("Infimum", "Infimum attained", "Supremum", "Supremum attained")
+ARROW = {"decreasing": r"\searrow", "increasing": r"\nearrow"}
+
+
+class BoundParams(Drawn):
+    p: int = Field(ge=0, le=4)
+    q: int = Field(ge=1, le=5)
+    r: int = Field(ge=1, le=5)
+    variant: int = Field(ge=0, le=3)
+
+
+@dataclass(frozen=True, slots=True)
+class Branch:
+    """The terms a_n with n = first, first + step, ...; strictly monotone towards `limit`."""
+
+    condition: str
+    formula: str
+    first: int
+    step: int
+    direction: str
+    limit: Fraction
+
+
+def _sign_power(n: int) -> int:
+    return 1 if n % 2 == 0 else -1
+
+
+def bound_data(level: int, params: BoundParams) -> dict[str, Any]:
+    """Formula, exact terms, monotone branches, and the exact infimum and supremum.
+
+    `inf_at` and `sup_at` are the least index of a term equal to the bound, or
+    None when no term reaches it.
+    """
+    p, q, r, variant = params.p, params.q, params.r, params.variant
+    extra: dict[str, Any] = {}
+    if level == 1:
+        if variant in (0, 1):  # (k n + m)/(n + r) = k +- q/(n + r)
+            k, sign = p + 1, 1 if variant == 0 else -1
+            m = k * r + sign * q
+            latex = rf"\frac{{{term(k, 'n')}{signed_constant(m)}}}{{n+{r}}}"
+            value = lambda n: Fraction(k * n + m, n + r)  # noqa: E731
+            formula = rf"{k}{'+' if sign > 0 else '-'}\frac{{{q}}}{{n+{r}}}"
+            limit = Fraction(k)
+            extra = {"k": k, "m": m}
+        else:  # p +- q/b^n
+            b, sign = r + 1, 1 if variant == 2 else -1
+            head = shift(p) if sign > 0 else (f"{p}-" if p else "-")
+            latex = formula = rf"{head}\frac{{{q}}}{{{b}^n}}"
+            value = lambda n: p + sign * Fraction(q, b**n)  # noqa: E731
+            limit = Fraction(p)
+            extra = {"b": b}
+        direction = "decreasing" if sign > 0 else "increasing"
+        branches = (Branch("", formula, 1, 1, direction, limit),)
+    elif level == 2:
+        even_head, odd_head = shift(p), (f"{p}-" if p else "-")
+        if variant == 0:  # p + (-1)^n q/n
+            latex = rf"{shift(p)}(-1)^n\frac{{{q}}}{{n}}"
+            value = lambda n: p + _sign_power(n) * Fraction(q, n)  # noqa: E731
+            body, even_dir, odd_dir, even_lim, odd_lim = rf"\frac{{{q}}}{{n}}", 0, 1, p, p
+        elif variant == 1:  # p + (-1)^n q n/(n + r)
+            latex = rf"{shift(p)}(-1)^n\frac{{{term(q, 'n')}}}{{n+{r}}}"
+            value = lambda n: p + _sign_power(n) * Fraction(q * n, n + r)  # noqa: E731
+            body, even_dir, odd_dir = rf"\frac{{{term(q, 'n')}}}{{n+{r}}}", 1, 0
+            even_lim, odd_lim = p + q, p - q
+        else:  # p + (-1)^n q/b^n
+            b = r + 1
+            latex = rf"{shift(p)}(-1)^n\frac{{{q}}}{{{b}^n}}"
+            value = lambda n: p + _sign_power(n) * Fraction(q, b**n)  # noqa: E731
+            body, even_dir, odd_dir, even_lim, odd_lim = rf"\frac{{{q}}}{{{b}^n}}", 0, 1, p, p
+            extra = {"b": b}
+        directions = ("decreasing", "increasing")
+        branches = (
+            Branch(
+                r"n\text{ even}",
+                even_head + body,
+                2,
+                2,
+                directions[even_dir],
+                Fraction(even_lim),
+            ),
+            Branch(r"n\text{ odd}", odd_head + body, 1, 2, directions[odd_dir], Fraction(odd_lim)),
+        )
+    elif variant == 0:  # s(-1)^n + c/n
+        s, c = p % 3 + 1, q + r
+        latex = rf"{s if s > 1 else ''}(-1)^n+\frac{{{c}}}{{n}}"
+        value = lambda n: s * _sign_power(n) + Fraction(c, n)  # noqa: E731
+        branches = (
+            Branch(r"n\text{ even}", rf"{s}+\frac{{{c}}}{{n}}", 2, 2, "decreasing", Fraction(s)),
+            Branch(r"n\text{ odd}", rf"-{s}+\frac{{{c}}}{{n}}", 1, 2, "decreasing", Fraction(-s)),
+        )
+        extra = {"s": s, "c": c}
+    elif variant in (1, 2):  # +-(-1)^n (q - c/n)
+        c = r * (p + 1)
+        up = (rf"{q}-\frac{{{c}}}{{n}}", "increasing", Fraction(q))
+        down = (rf"-{q}+\frac{{{c}}}{{n}}", "decreasing", Fraction(-q))
+        sign = 1 if variant == 1 else -1
+        power = "n" if variant == 1 else "{n+1}"
+        latex = rf"(-1)^{power}\left({q}-\frac{{{c}}}{{n}}\right)"
+        value = lambda n: sign * _sign_power(n) * (q - Fraction(c, n))  # noqa: E731
+        even, odd = (up, down) if variant == 1 else (down, up)
+        branches = (
+            Branch(r"n\text{ even}", even[0], 2, 2, even[1], even[2]),
+            Branch(r"n\text{ odd}", odd[0], 1, 2, odd[1], odd[2]),
+        )
+        extra = {"c": c}
+    else:  # cos(2 pi n/3) + c/n
+        c = q + r - 1
+        latex = rf"\cos\frac{{2\pi n}}{{3}}+\frac{{{c}}}{{n}}"
+        value = lambda n: (1 if n % 3 == 0 else Fraction(-1, 2)) + Fraction(c, n)  # noqa: E731
+        half = rf"-\frac{{1}}{{2}}+\frac{{{c}}}{{n}}"
+        branches = (
+            Branch(r"n=3k-2", half, 1, 3, "decreasing", Fraction(-1, 2)),
+            Branch(r"n=3k-1", half, 2, 3, "decreasing", Fraction(-1, 2)),
+            Branch(r"n=3k", rf"1+\frac{{{c}}}{{n}}", 3, 3, "decreasing", Fraction(1)),
+        )
+        extra = {"c": c}
+    lowers = [
+        (value(b.first), b.first) if b.direction == "increasing" else (b.limit, None)
+        for b in branches
+    ]
+    uppers = [
+        (value(b.first), b.first) if b.direction == "decreasing" else (b.limit, None)
+        for b in branches
+    ]
+    inf, sup = min(v for v, _ in lowers), max(v for v, _ in uppers)
+    inf_at = min((i for v, i in lowers if v == inf and i is not None), default=None)
+    sup_at = min((i for v, i in uppers if v == sup and i is not None), default=None)
+    return {
+        "latex": latex,
+        "value": value,
+        "branches": branches,
+        "lowers": lowers,
+        "uppers": uppers,
+        "inf": inf,
+        "sup": sup,
+        "inf_at": inf_at,
+        "sup_at": sup_at,
+        **extra,
+    }
+
+
+@dataclass(frozen=True, slots=True)
+class BoundExercise:
+    version: str
+    prefix: str
+    difficulty: int
+    level: int
+    code_version: ClassVar[int] = 1
+    params: ClassVar[type[BoundParams]] = BoundParams
+    requires: tuple[str, ...] = ()
+
+    @property
+    def family(self) -> str:
+        return self.version.removesuffix("-v1")
+
+    @property
+    def answer(self) -> type[Answer]:
+        return OrderedAnswer
+
+    @property
+    def step_text(self) -> dict[str, str]:
+        if self.level == 1:
+            return {
+                "method": "Write the term as its limit plus a monotone remainder.",
+                "calculation": "Take the first term and the limit as the two bounds.",
+                "result": "Read off the infimum and the supremum.",
+            }
+        if self.level == 2:
+            return {
+                "method": "Split the terms into even and odd indices.",
+                "calculation": "Find the first term and the limit of each monotone branch.",
+                "result": "Take the smallest and the largest branch bound.",
+            }
+        return {
+            "method": "Split the terms into monotone branches.",
+            "calculation": "Compare the branch bounds and check which are terms.",
+            "result": "Give each bound and whether a term equals it.",
+        }
+
+    def draw(self, seed: int) -> BoundParams:
+        rng = DeterministicRNG(seed)
+        return BoundParams(
+            seed=seed,
+            p=rng.randbelow(5),
+            q=1 + rng.randbelow(5),
+            r=1 + rng.randbelow(5),
+            variant=rng.randbelow(BOUND_LEVEL_VARIANTS[self.level]),
+        )
+
+    def _answer(self, params: BoundParams) -> OrderedAnswer:
+        data = bound_data(self.level, params)
+        inf, sup = FormulaAnswer(_q(data["inf"])), FormulaAnswer(_q(data["sup"]))
+        if self.level < 3:
+            return OrderedAnswer((inf, sup), EXTREMUM_LABELS)
+        return OrderedAnswer(
+            (
+                inf,
+                CategoryAnswer(ATTAINMENT[data["inf_at"] is None], ATTAINMENT),
+                sup,
+                CategoryAnswer(ATTAINMENT[data["sup_at"] is None], ATTAINMENT),
+            ),
+            ATTAINMENT_LABELS,
+        )
+
+    def input_contract(self, params: BoundParams) -> InputContract:
+        return self._answer(params).contract
+
+    def statement(self, params: BoundParams) -> str:
+        data = bound_data(self.level, params)
+        hint = {
+            1: r"Write \(a_n\) as its limit plus a monotone remainder. ",
+            2: r"Treat even and odd indices \(n\) separately. ",
+            3: "",
+        }[self.level]
+        ask = (
+            r"Find the exact infimum and supremum of \(\{a_n:n\ge1\}\)."
+            if self.level < 3
+            else r"Find the exact infimum and supremum of \(\{a_n:n\ge1\}\), and state "
+            r"for each whether it is attained (equal to some term \(a_n\)) or not attained."
+        )
+        return rf"Let \(a_n={data['latex']}\) for integers \(n\ge1\). {hint}{ask}"
+
+    def build(self, params: BoundParams) -> Task:
+        answer = self._answer(params)
+        self._verify(params)
+        data = bound_data(self.level, params)
+        pieces = [
+            (rf"{b.condition}:\ " if b.condition else "")
+            + rf"a_n={b.formula}{ARROW[b.direction]}{frac(b.limit)}"
+            for b in data["branches"]
+        ]
+        return Task(
+            self.statement(params),
+            (
+                Step("method", r",\qquad ".join(pieces)),
+                Step(
+                    "calculation",
+                    rf"\inf a_n={frac(data['inf'])},\qquad\sup a_n={frac(data['sup'])}",
+                ),
+                Step("result", answer.latex()),
+            ),
+            answer,
+            {"difficulty": self.difficulty},
+            encode(self.prefix, self.code_version, params.seed),
+            self.version,
+        )
+
+    def _verify(self, params: BoundParams, horizon: int = 400) -> None:
+        """Exact self-check of the branches and both bounds against the first terms."""
+        data = bound_data(self.level, params)
+        value = data["value"]
+        for branch in data["branches"]:
+            sign = 1 if branch.direction == "increasing" else -1
+            indices = range(branch.first, horizon, branch.step)
+            terms = [value(n) for n in indices]
+            if any(sign * (later - earlier) <= 0 for earlier, later in pairwise(terms)):
+                raise ValueError("A bound branch is not strictly monotone")
+            if abs(terms[-1] - branch.limit) > Fraction(1, 10):
+                raise ValueError("A bound branch does not approach its limit")
+        terms = [value(n) for n in range(1, horizon)]
+        for bound, at, below in (
+            (data["inf"], data["inf_at"], True),
+            (data["sup"], data["sup_at"], False),
+        ):
+            if any((t < bound) if below else (t > bound) for t in terms):
+                raise ValueError("A term lies beyond the stated bound")
+            hits = [n for n, t in enumerate(terms, 1) if t == bound]
+            if (hits[0] if hits else None) != at:
+                raise ValueError("Attainment does not match the terms")
+            if at is None and min(abs(t - bound) for t in terms) > Fraction(1, 10):
+                raise ValueError("The terms do not approach the stated bound")
+
+
 def generators() -> tuple[TaskGenerator[Any], ...]:
     return (
         SequenceExercise(SUBSEQUENCE_VERSION, "SEQLA", 3),
         MonotoneExercise(MONOTONE_DIFFERENCE_VERSION, "SEQMA", 2, 1),
         MonotoneExercise(MONOTONE_TRANSFORM_VERSION, "SEQMB", 3, 2),
+        BoundExercise(BOUND_STANDARD_VERSION, "SEQBA", 2, 1),
+        BoundExercise(BOUND_PARITY_VERSION, "SEQBB", 3, 2),
+        BoundExercise(BOUND_ATTAINMENT_VERSION, "SEQBC", 4, 3),
     )

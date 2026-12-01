@@ -152,3 +152,19 @@ Later:
    the shared catalogue and preview, so it is a separate unit.
 
 Verification follow-up (2026-12-01): the orchestrator ran Ruff locally after the fixes: "ruff check" passed and "ruff format --check" reported 4 files already formatted. Claude's monotonicity test after the final formatting change: 11 passed. The earlier combined regression counts remain as recorded above; its single Linux-only worker failure is still unverified on this Windows machine. The A2A approval gate blocked staging/commit, so the orchestrator will commit this verified 02.02 block on the authorized section branch.
+
+## 02.03 format follow-up (2026-12-01)
+
+- The orchestrator's `ruff format --check` flagged
+  `app/engine/generators/analysis_sequence_levels.py:498`: the odd `Branch(...)`
+  is now on one line, as in Ruff's output. Layout only.
+- Not run here: Ruff, pytest, git (the orchestrator runs the full local lint and tests).
+
+02.03 verification follow-up (2026-12-01; orchestrator completed after the A2A 10-minute timeout):
+- Reviewed `.local/seqgold_add_0203.py`: it verifies canonical fixture serialization and absent version keys, then adds exactly three deterministic records per new version. It succeeded (ok); existing entries were not changed.
+- Ruff check: all checks passed. Ruff format --check: four Python files already formatted.
+- `tests/test_analysis_sequence_bounds.py`: 8 passed.
+- Golden registry/replay, `tests/test_engine_golden.py -k has_golden_problems`: 13 passed, 5012 deselected.
+- Golden immutability/opening, `tests/test_engine_code_opening.py -k SEQB`: 9 passed, 4800 deselected.
+- Worker replay, `tests/test_engine_code_opening.py -k bounds`: 3 skipped due Linux resource limits on Windows.
+- `git diff --check`: clean. No menu integration or local merge; 02.04 is still outstanding. Commit staged by the orchestrator after Claude's A2A timeout; no push/PR/merge.

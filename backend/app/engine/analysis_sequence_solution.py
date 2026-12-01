@@ -1,4 +1,4 @@
-"""Section 02 numeric sequences: reveal-time staged steps for types 02.01 and 02.02.
+"""Section 02 numeric sequences: reveal-time staged steps for types 02.01 to 02.03.
 
 02.01 (limit of a rational or root sequence) reuses frozen `analysis1-limits-*`
 versions at L1 and L2; 02.02 (monotonicity and the relevant index range) reuses
@@ -45,9 +45,31 @@ MONOTONE_L3 = (
     "analysis1-limits-monotone-rational-v1",
     "analysis1-limits-monotone-factorial-v1",
 )
+BOUND_L1 = (levels.BOUND_STANDARD_VERSION,)
+BOUND_L2 = (levels.BOUND_PARITY_VERSION,)
+BOUND_L3 = (levels.BOUND_ATTAINMENT_VERSION,)
 # New versions reveal their staged steps by default; frozen ones keep their stored reveal.
-STAGED = (*LIMIT_L3, *MONOTONE_L1, levels.MONOTONE_TRANSFORM_VERSION)
-VERSIONS = frozenset((*LIMIT_L1, *LIMIT_L2, *LIMIT_L3, *MONOTONE_L1, *MONOTONE_L2, *MONOTONE_L3))
+STAGED = (
+    *LIMIT_L3,
+    *MONOTONE_L1,
+    levels.MONOTONE_TRANSFORM_VERSION,
+    *BOUND_L1,
+    *BOUND_L2,
+    *BOUND_L3,
+)
+VERSIONS = frozenset(
+    (
+        *LIMIT_L1,
+        *LIMIT_L2,
+        *LIMIT_L3,
+        *MONOTONE_L1,
+        *MONOTONE_L2,
+        *MONOTONE_L3,
+        *BOUND_L1,
+        *BOUND_L2,
+        *BOUND_L3,
+    )
+)
 TERMS = 20
 
 POWER_RULE = {
@@ -828,6 +850,166 @@ def _monotone_factorial(a: int, b: int, c: int) -> list[Step]:
     ]
 
 
+# --- 02.03: exact infimum and supremum ---------------------------------------------------
+
+BOUND_RULE = {
+    "title": "Supremum and infimum",
+    "latex": r"M=\sup_n a_n\iff a_n\le M\ \text{for all }n"
+    r"\ \text{and}\ \forall\varepsilon>0\ \exists n:\ a_n>M-\varepsilon",
+    "explanation": (
+        "The supremum is the least upper bound: it bounds every term, and terms come "
+        "arbitrarily close to it. The infimum is the greatest lower bound. A bound is "
+        "attained when some term equals it."
+    ),
+}
+MONOTONE_BOUND_RULE = {
+    "title": "Bounds of a monotone sequence",
+    "latex": r"a_n\searrow L\ \Longrightarrow\ \sup a_n=a_1,\ \inf a_n=L<a_n",
+    "explanation": (
+        "A strictly decreasing sequence starts at its largest term and stays strictly "
+        "above its limit, so the limit is the infimum and is not attained. An "
+        "increasing sequence is the mirror image."
+    ),
+}
+BRANCH_RULE = {
+    "title": "Bounds over branches",
+    "latex": r"\sup_n a_n=\max_j\,\sup_{n\in B_j}a_n,\qquad\inf_n a_n=\min_j\,\inf_{n\in B_j}a_n",
+    "explanation": (
+        "The branches together contain every index, so the bound of the whole sequence "
+        "is the largest (smallest) branch bound. It is attained only if a branch "
+        "reaches that value with a term."
+    ),
+}
+ARROW = levels.ARROW
+BRANCH_NAMES = {
+    r"n\text{ even}": "even indices",
+    r"n\text{ odd}": "odd indices",
+    "n=3k-2": "indices n = 3k-2",
+    "n=3k-1": "indices n = 3k-1",
+    "n=3k": "indices n = 3k",
+}
+
+
+def _bound_text(value: Fraction, at: int | None) -> str:
+    """A bound with its attainment, e.g. `-2\\ (=a_1)` or `3\\ (\\text{not attained})`."""
+    note = rf"=a_{{{at}}}" if at is not None else r"\text{not attained}"
+    return rf"{frac(value)}\ ({note})"
+
+
+def bounds_plot(data: dict[str, Any], count: int) -> dict[str, object]:
+    inf, sup = data["inf"], data["sup"]
+    return terms_plot(
+        _values(lambda n: float(data["value"](n)), count),
+        [(f"Supremum {_plain(sup)}", float(sup)), (f"Infimum {_plain(inf)}", float(inf))],
+        "Terms between their bounds",
+        "Every term lies between the two lines; a bound is attained when a point lies on it.",
+    )
+
+
+def _bound_branch_step(branch: levels.Branch, value: Callable[[int], Fraction]) -> Step:
+    start = value(branch.first)
+    largest = branch.direction == "decreasing"
+    where = f"On {BRANCH_NAMES[branch.condition]}, the" if branch.condition else "The"
+    say = (
+        f"{where} terms are strictly {branch.direction}. The "
+        f"{'largest' if largest else 'smallest'} is the first, a({branch.first}), and the "
+        f"terms tend to {_plain(branch.limit)} without reaching it."
+    )
+    condition = rf"{branch.condition}:\ " if branch.condition else ""
+    return {
+        "say": say,
+        "latex": rf"{condition}a_n={branch.formula}{ARROW[branch.direction]}{frac(branch.limit)},"
+        rf"\quad a_{{{branch.first}}}={frac(start)}",
+        "rules": [MONOTONE_BOUND_RULE],
+    }
+
+
+def _bounds(params: levels.BoundParams, level: int) -> list[Step]:
+    data = levels.bound_data(level, params)
+    q, r, variant = params.q, params.r, params.variant
+    branches: tuple[levels.Branch, ...] = data["branches"]
+    steps: list[Step] = [{"say": "Write the sequence.", "latex": rf"a_n={data['latex']}"}]
+    if level == 1 and variant in (0, 1):
+        k, m = data["k"], data["m"]
+        sign = "+" if variant == 0 else "-"
+        steps.append(
+            {
+                "say": "Divide the numerator by the denominator: a constant and a remainder.",
+                "latex": rf"a_n=\frac{{{term(k, f'(n+{r})')}{levels.signed_constant(m - k * r)}}}"
+                rf"{{n+{r}}}"
+                rf"={k}{sign}\frac{{{q}}}{{n+{r}}}",
+            }
+        )
+    if level == 1:
+        denominator = rf"n+{r}" if variant in (0, 1) else rf"{data['b']}^n"
+        steps.append(
+            {
+                "say": "The denominator grows with n, so the remainder shrinks to 0.",
+                "latex": rf"\frac{{{q}}}{{{denominator}}}\searrow0",
+            }
+        )
+    elif level == 3 and variant == 3:
+        steps.append(
+            {
+                "say": "The cosine repeats with period 3. Split the indices by remainder.",
+                "latex": r"\cos\frac{2\pi n}{3}=\begin{cases}-\tfrac12,&n=3k-2\text{ or }"
+                r"n=3k-1\\1,&n=3k\end{cases}",
+            }
+        )
+    else:
+        sign_power = "(-1)^n" if not (level == 3 and variant == 2) else "(-1)^{n+1}"
+        steps.append(
+            {
+                "say": "The sign factor alternates. Split the indices into even and odd.",
+                "latex": rf"{sign_power}="
+                + (
+                    r"\begin{cases}1,&n\text{ even}\\-1,&n\text{ odd}\end{cases}"
+                    if sign_power == "(-1)^n"
+                    else r"\begin{cases}-1,&n\text{ even}\\1,&n\text{ odd}\end{cases}"
+                ),
+            }
+        )
+    steps.extend(_bound_branch_step(branch, data["value"]) for branch in branches)
+    inf, sup, inf_at, sup_at = data["inf"], data["sup"], data["inf_at"], data["sup_at"]
+    if len(branches) > 1:
+        uppers = ",".join(frac(v) for v, _ in data["uppers"])
+        lowers = ",".join(frac(v) for v, _ in data["lowers"])
+        steps.append(
+            {
+                "say": "Take the largest upper branch bound and the smallest lower one.",
+                "latex": rf"\sup a_n=\max\left({uppers}\right)={frac(sup)},\qquad"
+                rf"\inf a_n=\min\left({lowers}\right)={frac(inf)}",
+                "rules": [BRANCH_RULE],
+            }
+        )
+    attained = [
+        f"the {word} equals a({at})" if at is not None else f"no term equals the {word}"
+        for word, at in (("infimum", inf_at), ("supremum", sup_at))
+    ]
+    steps.append(
+        {
+            "say": f"Check attainment: {attained[0]}, and {attained[1]}.",
+            "latex": rf"\inf a_n={_bound_text(inf, inf_at)},\qquad"
+            rf"\sup a_n={_bound_text(sup, sup_at)}",
+            "rules": [BOUND_RULE],
+            "visual": bounds_plot(data, 12 if level == 1 and variant >= 2 else TERMS),
+        }
+    )
+    return steps
+
+
+def _bounds_standard(params: levels.BoundParams) -> list[Step]:
+    return _bounds(params, 1)
+
+
+def _bounds_parity(params: levels.BoundParams) -> list[Step]:
+    return _bounds(params, 2)
+
+
+def _bounds_attainment(params: levels.BoundParams) -> list[Step]:
+    return _bounds(params, 3)
+
+
 # --- Dispatch ---------------------------------------------------------------------------
 
 REUSED: dict[str, Callable[[int, int, int], list[Step]]] = {
@@ -846,6 +1028,9 @@ NEW: dict[str, Callable[[levels.SequenceParams], list[Step]]] = {
     levels.SUBSEQUENCE_VERSION: _subsequences,
     levels.MONOTONE_DIFFERENCE_VERSION: _monotone_difference,
     levels.MONOTONE_TRANSFORM_VERSION: _monotone_transform,
+    levels.BOUND_STANDARD_VERSION: _bounds_standard,
+    levels.BOUND_PARITY_VERSION: _bounds_parity,
+    levels.BOUND_ATTAINMENT_VERSION: _bounds_attainment,
 }
 
 
@@ -864,7 +1049,7 @@ def _resolve(record: dict[str, object]) -> tuple[str, Any] | None:
 
 
 def sequence_steps(record: dict[str, object]) -> list[Step] | None:
-    """02.01 and 02.02 staged steps for a reveal; None for every other version."""
+    """02.01 to 02.03 staged steps for a reveal; None for every other version."""
     resolved = _resolve(record)
     if resolved is None:
         return None
