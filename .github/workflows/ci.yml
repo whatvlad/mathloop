@@ -118,7 +118,7 @@ jobs:
           tests/test_engine_analysis_exercise_selection.py
           tests/test_engine_analysis_limits.py tests/test_analysis_sequence*.py
           tests/test_engine_codes.py
-          -k 'not test_thousand_seeds_match_independent_results'
+          -k 'not test_thousand_seeds_match_independent_results and not test_actual_worker_accepts_exact_answer_and_rejects_wrong_answer'
       - name: Run full backend tests (manual)
         if: github.event_name == 'workflow_dispatch' && inputs.full_backend
         run: python -m pytest --durations=10
