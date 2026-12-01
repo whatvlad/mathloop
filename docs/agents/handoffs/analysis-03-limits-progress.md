@@ -102,3 +102,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: A2A recovery task "8c4e923e770e" timed out at 10 minutes with partial 02.02 edits (golden subset 81 passed). New task "4ae5075f94b6" is assigned to review/finish those edits and verify or report the remaining blockers; no local merge performed.
 
+## Claude 02.02 review-fix delegation
+
+- 2026-12-01: Independent Ruff audit found F841 (unused "p"), B023 (test lambda captures loop "formula"), and two format diffs. Fix task "812ccaa87118" delegated with exact findings and retest/commit instructions.
+
