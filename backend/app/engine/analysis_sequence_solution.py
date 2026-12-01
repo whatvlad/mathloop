@@ -227,8 +227,8 @@ def _rational_zero(a: int, b: int, c: int) -> list[Step]:
             "latex": rf"a_n=\frac{{{term(a, 'n')}+{b}}}{{{term(c, 'n^2')}+1}}",
         },
         {
-            "say": "Compare the highest powers of n. The denominator has the higher degree.",
-            "latex": r"\deg(\text{numerator})=1<2=\deg(\text{denominator})",
+            "say": "The denominator has higher degree: it is 2, while the numerator is 1.",
+            "latex": "2>1",
         },
         {
             "say": "Divide the numerator and the denominator by n squared.",
@@ -256,8 +256,8 @@ def _rational_growth(a: int, b: int, c: int) -> list[Step]:
     return [
         {"say": "Write the sequence.", "latex": rf"a_n=\frac{{{lead}+{b}}}{{{term(c, 'n')}+1}}"},
         {
-            "say": "Compare the highest powers of n. The numerator has the higher degree.",
-            "latex": r"\deg(\text{numerator})=2>1=\deg(\text{denominator})",
+            "say": "The numerator has higher degree: it is 2, while the denominator is 1.",
+            "latex": "2>1",
         },
         {
             "say": "Divide the numerator and the denominator by n.",

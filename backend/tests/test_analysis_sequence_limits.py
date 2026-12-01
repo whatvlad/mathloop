@@ -104,6 +104,16 @@ def test_reused_versions_replay_unchanged_and_reveal_staged_steps():
         assert steps is not None and len(steps) >= 4
 
 
+@pytest.mark.parametrize(
+    ("version", "higher_degree"),
+    [(LIMIT_L1[1], "denominator"), (LIMIT_L1[2], "numerator")],
+)
+def test_rational_degree_comparison_fits_a_mobile_card(version, higher_degree):
+    step = REUSED[version](2, 3, 4)[1]
+    assert step["latex"] == "2>1"
+    assert higher_degree in step["say"]
+
+
 SUBSEQUENCE_FORMS = {
     0: lambda p, q, r, n: p + (-1) ** n * (sp.sqrt(n**2 + 2 * q * n) - n),
     1: lambda p, q, r, n: p + (-1) ** n * (sp.sqrt(n**2 + q) - n),
