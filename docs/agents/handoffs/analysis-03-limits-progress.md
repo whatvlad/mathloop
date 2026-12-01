@@ -78,3 +78,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: Active completion task delegated through A2A Link; task_id: ec1f84d7f528. Claude is to finish the 02.01 implementation on claude/analysis-02-sequences, run scoped format/tests/golden checks, update its progress note, and commit the type. No push or PR actions are authorized.
 
+## Claude lint-fix delegation
+
+- 2026-12-01: Follow-up task_id "6b2fbb8e24c8" assigned concrete Ruff E501 and formatting findings for 02.01; asked Claude to rerun scoped tests and commit only if all checks pass.
+
