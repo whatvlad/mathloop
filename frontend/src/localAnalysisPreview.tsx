@@ -173,7 +173,7 @@ export function LocalAnalysisPreview() {
               const exercises = EXERCISES.filter(exercise => exercise.topic === available.slug);
               return <li key={available.slug}>{exercises.length ? <details className="pl-local-topic-group">
                 <summary>{item.title}</summary>
-                <ul><li><button type="button" className="pl-sidebar-topic" aria-current={selected === available.slug && !choice ? 'page' : undefined} onClick={() => selectTopic(available.slug)}>Mixed practice</button></li>
+                <ul>
                   {available.slug === 'functions-and-sequences'
                     ? analysisExerciseGroups(available.slug).map(group => {
                       const groupExercises = group.exercises.flatMap(entry => exercises.filter(exercise => exercise.type === entry.slug));

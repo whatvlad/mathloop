@@ -20,7 +20,7 @@ it('shows three named Analysis levels and maps them to supported topic levels', 
   const chooseTopic = (name: string) => [...host.querySelectorAll('details.pl-local-topic-group')]
     .find(item => item.querySelector(':scope > summary')?.textContent === name)! as HTMLDetailsElement;
   const levels = () => host.querySelector<HTMLSelectElement>('select')!;
-  const generate = async (label: string, expectedLevel: number) => {
+  const generate = async (label: string, expectedLevel: number, exerciseType?: string) => {
     await act(async () => {
       levels().value = label;
       levels().dispatchEvent(new Event('change', { bubbles: true }));
@@ -28,7 +28,7 @@ it('shows three named Analysis levels and maps them to supported topic levels', 
     expect(host.querySelector('.pl-problem')).toBeNull();
     await act(async () => [...host.querySelectorAll('button')]
       .find(button => button.textContent?.includes('Generate problem'))!.click());
-    expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({ level: expectedLevel });
+    expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({ level: expectedLevel, ...(exerciseType ? { exerciseType } : {}) });
     expect(host.querySelector('.pl-dots')?.getAttribute('aria-label')).toBe(`Difficulty ${Number(label)} of 3`);
   };
 
@@ -41,12 +41,34 @@ it('shows three named Analysis levels and maps them to supported topic levels', 
 
   const functions = chooseTopic('Functions and sequences');
   await act(async () => (functions.querySelector(':scope > summary') as HTMLElement).click());
+  const ranges = [...host.querySelectorAll('details.pl-local-exercise-group')]
+    .find(item => item.querySelector(':scope > summary')?.textContent === 'Ranges, composition and inverse functions')! as HTMLDetailsElement;
+  await act(async () => (ranges.querySelector(':scope > summary') as HTMLElement).click());
   await act(async () => [...host.querySelectorAll('button')]
-    .find(button => button.textContent === 'Mixed practice')!.click());
+    .find(button => button.textContent === 'Function composition')!.click());
   expect([...levels().options].map(option => option.text)).toEqual(['Basic', 'Middle', 'Advanced']);
-  await generate('1', 1);
-  await generate('2', 3);
-  await generate('3', 5);
+  await generate('1', 1, 'function-composition');
+  await generate('2', 2, 'function-composition');
+  await generate('3', 3, 'function-composition');
+
+  await act(async () => root.unmount());
+  vi.unstubAllGlobals();
+  host.remove();
+});
+
+it('keeps Mixed practice out of every Analysis topic submenu until it is added at the end', async () => {
+  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ items: [
+    { slug: 'logic-and-propositions', levels: [1, 2, 3, 4] },
+    { slug: 'functions-and-sequences', levels: [1, 2, 3, 4, 5] },
+    { slug: 'limits-and-continuity', levels: [1, 2, 3, 4, 5] },
+  ] }), { status: 200 })));
+  await act(async () => root.render(<LocalAnalysisPreview />));
+
+  expect([...host.querySelectorAll('button')].filter(button => button.textContent === 'Mixed practice')).toHaveLength(0);
 
   await act(async () => root.unmount());
   vi.unstubAllGlobals();
@@ -270,12 +292,7 @@ it('opens the Analysis tree and practices without an account', async () => {
     await act(async () => button('Generate problem').click());
     expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({ topic: 'trigonometric-functions', level: Number(level), exerciseType: 'trig-square' });
   }
-  const trigonometry = topicGroup('Trigonometric functions and equations');
-  await act(async () => trigonometry.querySelector('summary')!.click());
-  await act(async () => (trigonometry.querySelector('button') as HTMLButtonElement).click());
-  expect([...host.querySelectorAll('label')].some(label => label.textContent?.startsWith('Exercise type'))).toBe(false);
-  await act(async () => button('Generate problem').click());
-  expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).not.toHaveProperty('exerciseType');
+  expect([...host.querySelectorAll('button')].filter(candidate => candidate.textContent === 'Mixed practice')).toHaveLength(0);
   await act(async () => root.unmount());
   vi.unstubAllGlobals();
   host.remove();
