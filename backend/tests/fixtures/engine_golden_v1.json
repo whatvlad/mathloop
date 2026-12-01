@@ -90088,5 +90088,76 @@
         "difficulty": 4
       }
     }
+  ],
+  "analysis-sequence-e-standard-v1": [
+    {
+      "code": "SEQEA-1-0000000000000000-62",
+      "statement": "Let \\(a_n=\\left(1+\\frac{4}{n}\\right)^{4n}\\) for integers \\(n\\ge1\\). Use \\(\\lim_{n\\to\\infty}\\left(1+\\frac{x}{n}\\right)^n=e^x\\) to find \\(\\lim_{n\\to\\infty}a_n\\) exactly.",
+      "steps": [
+        [
+          "method",
+          "a_n=\\left(\\left(1+\\frac{4}{n}\\right)^n\\right)^{4},\\qquad x=4"
+        ],
+        [
+          "calculation",
+          "\\left(1+\\frac{4}{n}\\right)^n\\to e^{4}\\ \\Longrightarrow\\ a_n\\to \\left(e^{4}\\right)^{4}"
+        ],
+        [
+          "result",
+          "e^{16}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{16}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SEQEA-1-0000000000000001-79",
+      "statement": "Let \\(a_n=\\left(1-\\frac{3}{n}\\right)^{n}\\) for integers \\(n\\ge4\\). Use \\(\\lim_{n\\to\\infty}\\left(1+\\frac{x}{n}\\right)^n=e^x\\) to find \\(\\lim_{n\\to\\infty}a_n\\) exactly.",
+      "steps": [
+        [
+          "method",
+          "a_n=\\left(1-\\frac{3}{n}\\right)^n,\\qquad x=-3"
+        ],
+        [
+          "calculation",
+          "\\left(1-\\frac{3}{n}\\right)^n\\to e^{-3}\\ \\Longrightarrow\\ a_n\\to e^{-3}"
+        ],
+        [
+          "result",
+          "e^{-3}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{-3}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SEQEA-1-0000000000000200-92",
+      "statement": "Let \\(a_n=\\left(1+\\frac{1}{n}\\right)^{n}\\) for integers \\(n\\ge1\\). Use \\(\\lim_{n\\to\\infty}\\left(1+\\frac{x}{n}\\right)^n=e^x\\) to find \\(\\lim_{n\\to\\infty}a_n\\) exactly.",
+      "steps": [
+        [
+          "method",
+          "a_n=\\left(1+\\frac{1}{n}\\right)^n,\\qquad x=1"
+        ],
+        [
+          "calculation",
+          "\\left(1+\\frac{1}{n}\\right)^n\\to e^{1}\\ \\Longrightarrow\\ a_n\\to e^{1}"
+        ],
+        [
+          "result",
+          "e"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
   ]
 }

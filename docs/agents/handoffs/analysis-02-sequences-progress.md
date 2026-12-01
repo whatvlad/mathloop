@@ -168,3 +168,38 @@ Verification follow-up (2026-12-01): the orchestrator ran Ruff locally after the
 - Golden immutability/opening, `tests/test_engine_code_opening.py -k SEQB`: 9 passed, 4800 deselected.
 - Worker replay, `tests/test_engine_code_opening.py -k bounds`: 3 skipped due Linux resource limits on Windows.
 - `git diff --check`: clean. No menu integration or local merge; 02.04 is still outstanding. Commit staged by the orchestrator after Claude's A2A timeout; no push/PR/merge.
+
+## 02.04 LaTeX fix: glued `\toe` (2026-12-01, uncommitted)
+
+- Review finding: `\to{e-power}` interpolation produced the control word `\toe`
+  (`a_n\toe^{-3}`, `a_n\toe^{1}`) instead of an arrow and e. Rendering only; the maths
+  is unchanged.
+- Fixed with an explicit space `\to {...}` in `EStandardExercise.build`
+  (`analysis_sequence_levels.py`, `a_n\to {limit}`) and in `_e_standard` step 3
+  (`analysis_sequence_solution.py`, `{inner}\to {_e_power(x)}`).
+- Checked every other `_e_power` use: all follow `=` or `\left(`, so no other gluing.
+  The other `\to{...}` sites in the file interpolate numbers or `\frac`, which are safe.
+- Golden fixture: the three uncommitted `analysis-sequence-e-standard-v1` entries
+  updated (`a_n\to e^{-3}`, `a_n\to e^{1}`, `a_n\to \left(e^{4}\right)^{4}`).
+- Tests: `_check_no_glued_macro` (rejects `\to` followed by a letter) on all staged
+  steps, on the L1 task's statement and steps for every parameter tuple, and on the
+  golden entries of every 02.04 version (`test_golden_e_limit_steps_have_no_glued_macros`).
+- `python -m pytest -q -o pythonpath=<checkout>/backend backend/tests/test_analysis_sequence_e_limits.py`:
+  76 passed. With the golden `e-standard`/`has_golden` tests: 89 passed.
+  `git diff --check`: clean. Ruff not run. Not committed.
+
+## 02.04 format follow-up (2026-12-01, uncommitted)
+
+- The orchestrator's Ruff audit flagged `E501` and `ruff format --check` at
+  `app/engine/generators/analysis_sequence_levels.py:810`: the calculation
+  `Step(...)` in `EStandardExercise.build` is now wrapped over three lines, as in
+  Ruff's output. Layout only.
+- Not run here: Ruff, pytest, git (the orchestrator reruns the checks).
+
+02.04 verification follow-up (2026-12-01; orchestrator completed after A2A timeout):
+- Ruff check: all checks passed. Ruff format --check: three Python files already formatted.
+- Combined sequence tests for 02.01–02.04: 107 passed.
+- Golden registry/replay for the four types: 97 passed, 4932 deselected.
+- Golden code opening/immutability across all new 02 versions: 21 passed, 4792 deselected.
+- Worker replay: 7 skipped due Linux resource limits on Windows.
+- `git diff --check`: clean. The 02.04 generator adds one new L1 version; L2/L3 reuse frozen versions. The incorrect `\\toe` rendering was fixed and regression-tested. No menu integration/local merge/push/PR yet. Claude's original 02.04 task timed out at 10 minutes; the orchestrator completed the golden fixture/checks and will commit this verified type block.

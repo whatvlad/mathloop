@@ -15,12 +15,19 @@ not a 02.02 cell.
 frozen `analysis1-limits-bound-*` families ask for a boundedness class and valid
 (not always exact) bounds, never attainment, and rely on trigonometric, radical
 or series estimates; none is a standard geometric/rational form, a parity split
-or an attainment question, so they are not 02.03 cells. Reveal-time staged
-steps live in `app.engine.analysis_sequence_solution`.
+or an attainment question, so they are not 02.03 cells.
+
+02.04 (exponential limits and e) adds only the L1 standard form
+`((1 + x/n)^n)^k`. The frozen `analysis1-limits-*` e-families cover L2
+(`reciprocal-power`, `exponential-power`, `negative-growing-power`: one
+rewrite to the standard form) and L3 (`logarithmic-power`, `product-of-powers`,
+`exponential-difference`: logarithms or several standard limits combined).
+Reveal-time staged steps live in `app.engine.analysis_sequence_solution`.
 """
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import pairwise
@@ -688,6 +695,138 @@ class BoundExercise:
                 raise ValueError("The terms do not approach the stated bound")
 
 
+# --- 02.04 L1: the standard e form -----------------------------------------------------
+
+
+E_STANDARD_VERSION = "analysis-sequence-e-standard-v1"
+E_STANDARD_VARIANTS = 4
+
+
+class EParams(Drawn):
+    p: int = Field(ge=1, le=4)
+    q: int = Field(ge=1, le=4)
+    variant: int = Field(ge=0, le=3)
+
+
+def e_standard_data(params: EParams) -> dict[str, Any]:
+    """Formula, first index, the standard-form `x` and power `k`, and the exact exponent.
+
+    Every draw is `((1 + x/n)^n)^k` with rational x and positive integer k, so the
+    limit is `e^(x k)`; `first` is the least index with a positive base.
+    """
+    p, q, variant = params.p, params.q, params.variant
+    power = "n" if q == 1 else f"{q}n"
+    if variant == 0:  # (1 + p/n)^(q n) -> e^(p q)
+        latex = rf"\left(1+\frac{{{p}}}{{n}}\right)^{{{power}}}"
+        x, k, first = Fraction(p), q, 1
+    elif variant == 1:  # (1 - p/n)^(q n), n > p -> e^(-p q)
+        latex = rf"\left(1-\frac{{{p}}}{{n}}\right)^{{{power}}}"
+        x, k, first = Fraction(-p), q, p + 1
+    else:  # (1 +- 1/(q n))^(p n) -> e^(+-p/q)
+        sign = 1 if variant == 2 else -1
+        bottom = "n" if q == 1 else f"{q}n"
+        latex = (
+            rf"\left(1{'+' if sign > 0 else '-'}\frac{{1}}{{{bottom}}}\right)"
+            rf"^{{{'n' if p == 1 else f'{p}n'}}}"
+        )
+        x, k = Fraction(sign, q), p
+        first = 2 if sign < 0 and q == 1 else 1
+    return {"latex": latex, "x": x, "k": k, "first": first, "exponent": x * k}
+
+
+def e_inner(x: Fraction) -> str:
+    """`(1 + x/n)^n` with the sign of x written once, e.g. `(1-\\frac{1}{2n})^n` for x = -1/2."""
+    sign = "+" if x > 0 else "-"
+    return rf"\left(1{sign}\frac{{{abs(x.numerator)}}}{{{term(x.denominator, 'n')}}}\right)^n"
+
+
+def e_standard_value(params: EParams, n: int) -> float:
+    """The logarithm of a_n, computed stably as k n log(1 + x/n)."""
+    data = e_standard_data(params)
+    x = float(data["x"])
+    return data["k"] * n * math.log1p(x / n)
+
+
+@dataclass(frozen=True, slots=True)
+class EStandardExercise:
+    version: str
+    prefix: str
+    difficulty: int
+    code_version: ClassVar[int] = 1
+    params: ClassVar[type[EParams]] = EParams
+    requires: tuple[str, ...] = ()
+
+    @property
+    def family(self) -> str:
+        return self.version.removesuffix("-v1")
+
+    @property
+    def answer(self) -> type[Answer]:
+        return LimitAnswer
+
+    @property
+    def step_text(self) -> dict[str, str]:
+        return {
+            "method": "Match the base and the exponent with the standard form.",
+            "calculation": "Apply the standard limit and the power rule.",
+            "result": "Write the limit as a power of e.",
+        }
+
+    def draw(self, seed: int) -> EParams:
+        rng = DeterministicRNG(seed)
+        return EParams(
+            seed=seed,
+            p=1 + rng.randbelow(4),
+            q=1 + rng.randbelow(4),
+            variant=rng.randbelow(E_STANDARD_VARIANTS),
+        )
+
+    def _answer(self, params: EParams) -> LimitAnswer:
+        return LimitAnswer(sp.exp(_q(e_standard_data(params)["exponent"])))
+
+    def input_contract(self, params: EParams) -> InputContract:
+        return self._answer(params).contract
+
+    def statement(self, params: EParams) -> str:
+        data = e_standard_data(params)
+        return (
+            rf"Let \(a_n={data['latex']}\) for integers \(n\ge{data['first']}\). "
+            r"Use \(\lim_{n\to\infty}\left(1+\frac{x}{n}\right)^n=e^x\) to find "
+            r"\(\lim_{n\to\infty}a_n\) exactly."
+        )
+
+    def build(self, params: EParams) -> Task:
+        answer = self._answer(params)
+        self._verify(params)
+        data = e_standard_data(params)
+        x, k = data["x"], data["k"]
+        inner = e_inner(x)
+        outer = inner if k == 1 else rf"\left({inner}\right)^{{{k}}}"
+        limit = rf"e^{{{frac(x)}}}" if k == 1 else rf"\left(e^{{{frac(x)}}}\right)^{{{k}}}"
+        return Task(
+            self.statement(params),
+            (
+                Step("method", rf"a_n={outer},\qquad x={frac(x)}"),
+                Step(
+                    "calculation", rf"{inner}\to e^{{{frac(x)}}}\ \Longrightarrow\ a_n\to {limit}"
+                ),
+                Step("result", answer.latex()),
+            ),
+            answer,
+            {"difficulty": self.difficulty},
+            encode(self.prefix, self.code_version, params.seed),
+            self.version,
+        )
+
+    def _verify(self, params: EParams) -> None:
+        """Numerical self-check of the exponent, and positivity from the first index."""
+        data = e_standard_data(params)
+        if 1 + data["x"] / data["first"] <= 0:
+            raise ValueError("The base is not positive from the first index")
+        if abs(e_standard_value(params, 10**7) - float(data["exponent"])) > 1e-4:
+            raise ValueError("The e-limit does not match the terms")
+
+
 def generators() -> tuple[TaskGenerator[Any], ...]:
     return (
         SequenceExercise(SUBSEQUENCE_VERSION, "SEQLA", 3),
@@ -696,4 +835,5 @@ def generators() -> tuple[TaskGenerator[Any], ...]:
         BoundExercise(BOUND_STANDARD_VERSION, "SEQBA", 2, 1),
         BoundExercise(BOUND_PARITY_VERSION, "SEQBB", 3, 2),
         BoundExercise(BOUND_ATTAINMENT_VERSION, "SEQBC", 4, 3),
+        EStandardExercise(E_STANDARD_VERSION, "SEQEA", 2),
     )
