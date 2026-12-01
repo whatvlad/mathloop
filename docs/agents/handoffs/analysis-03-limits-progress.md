@@ -142,3 +142,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: 02.04 committed on Claude's branch as "167855d". Combined 02.01–02.04 unit tests: 107 passed; golden/replay: 97 passed, 4932 deselected; new-version golden code opening: 21 passed; 7 limited worker tests skipped on Windows. Ruff check and format check passed. The \\toe LaTeX rendering issue found in review is fixed. Original A2A 02.04 task timed out; Codex completed the fixture, independent checks and commit. All four types are committed, but chapter 02 is not ready until catalogue/menu/preview integration and full local suite; no local merge has been done.
 
+## Claude section-02 catalogue/preview integration
+
+- 2026-12-01: Assigned final section-02 integration task_id "08dd8ae4aa78" after per-type commits. Scope: menu/catalogue, generate/solution routes, preview parity, signed-in API path, UI checks at mobile/desktop and full local suite; no merge or publication. This is the remaining work before section 02 can be presented as complete.
+
