@@ -94,3 +94,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: Assigned 02.02 (monotonicity and relevant index range) task_id "4d0f006fb27a" on Claude's clean branch after 02.01 commit. Task is scoped to the type and requires its own tests/golden/version-immutability commit; menu registration waits until 02.01–02.04 are complete.
 
+## Claude 02.02 recovery delegation
+
+- 2026-12-01: Initial 02.02 task "4d0f006fb27a" stayed in_progress with no new log output or worktree changes for over 15 minutes. Recovery task "8c4e923e770e" started after confirming the clone was still clean; it is instructed to resume only if the previous task left no 02.02 edits.
+
