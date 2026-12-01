@@ -104,3 +104,37 @@ it('shows Analysis as the local preview tree: reworked topics and their types in
   await act(async () => root.unmount()); element.remove();
   window.history.replaceState(null, '', '/');
 });
+
+it('lists the section 02 sequence types under their own entry in matrix order and opens only that entry', async () => {
+  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  mocked.catalogue = {
+    areas: [{ slug: 'algebra', name: 'Algebra', mixed: null }, { slug: 'mathematical-analysis', name: 'Mathematical Analysis', mixed: null }],
+    topics: [
+      { slug: 'functions-and-sequences', name: 'Functions and sequences', area: 'mathematical-analysis', availableDifficulties: [1, 2, 3],
+        exercises: ['sequence-e-limits', 'function-range', 'sequence-bounds', 'sequence-monotonicity', 'sequence-limits']
+          .map(slug => ({ slug, levels: [1, 2, 3] })) },
+    ],
+  };
+  window.history.replaceState(null, '', '/dashboard?area=mathematical-analysis&topic=functions-and-sequences&type=sequence-bounds');
+  const element = document.createElement('div'); document.body.append(element);
+  const root = createRoot(element);
+  await act(async () => root.render(<PracticeSidebar />));
+  const analysis = [...element.querySelectorAll('details')].find(item => item.querySelector(':scope > summary')?.textContent === 'Mathematical Analysis')!;
+  expect([...analysis.querySelectorAll('summary')].map(summary => summary.textContent)).toEqual([
+    'Mathematical Analysis', 'Functions, logic and elementary transformations',
+    'Functions and sequences', 'Ranges, composition and inverse functions',
+    'Numeric sequences', 'Limits, monotonicity and bounds',
+  ]);
+  const links = [...analysis.querySelectorAll<HTMLAnchorElement>('a')];
+  expect(links.map(link => link.getAttribute('href'))).toEqual([
+    'function-range', 'sequence-limits', 'sequence-monotonicity', 'sequence-bounds', 'sequence-e-limits',
+  ].map(slug => `/dashboard?area=mathematical-analysis&topic=functions-and-sequences&type=${slug}`));
+  expect(links.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.textContent)).toEqual(['Exact infimum and supremum']);
+  // Only the sequences entry holds the current type, so only it opens.
+  const sequences = [...analysis.querySelectorAll<HTMLDetailsElement>('details.pl-local-topic-group')];
+  expect(sequences.map(item => [item.querySelector(':scope > summary')?.textContent, item.open])).toEqual([
+    ['Functions and sequences', false], ['Limits, monotonicity and bounds', true],
+  ]);
+  await act(async () => root.unmount()); element.remove();
+  window.history.replaceState(null, '', '/');
+});

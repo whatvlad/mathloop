@@ -260,6 +260,11 @@ def test_invalid_analysis_exercise_selection_is_422(
         ("functions-and-sequences", "inverse-quadratic", 3),
         ("functions-and-sequences", "domain-mixed", 1),
         ("exponential-and-logarithmic", "exp-inequalities", 3),
+        # Section 02: every type, with reused frozen and new versions.
+        ("functions-and-sequences", "sequence-limits", 1),
+        ("functions-and-sequences", "sequence-monotonicity", 3),
+        ("functions-and-sequences", "sequence-bounds", 2),
+        ("functions-and-sequences", "sequence-e-limits", 2),
     ],
 )
 def test_analysis_exercise_checks_reveals_reopens_and_shares(
@@ -350,6 +355,13 @@ def test_topics_list_the_analysis_exercise_types(client: TestClient) -> None:
         "slug": "trig-equations",
         "levels": [1, 2, 3],
     }
+    # Section 02 (02.01-02.04) follows Topic 01 in the same topic, in matrix order.
+    assert [entry["slug"] for entry in items["functions-and-sequences"]["exercises"][-4:]] == [
+        "sequence-limits",
+        "sequence-monotonicity",
+        "sequence-bounds",
+        "sequence-e-limits",
+    ]
     assert all(
         "exercises" not in item
         for slug, item in items.items()

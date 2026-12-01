@@ -9,11 +9,13 @@ import types
 from collections import Counter
 
 import pytest
+import sympy as sp
 from fastapi.testclient import TestClient
 
 import local_analysis_preview as preview
 from app.api import codes as code_api
 from app.engine import catalogue, opening, practice
+from app.engine.answers.computational import LimitAnswer, OrderedAnswer
 from app.engine.codes import parse_code
 from app.engine.topics import analysis_exercises
 from app.engine.topics.analysis_exercises import EXERCISES, PER_VERSION
@@ -35,7 +37,7 @@ client = TestClient(preview.app)
 
 
 def test_every_preview_type_and_level_is_offered_in_order() -> None:
-    assert len(OFFERED) == 27 * 3
+    assert len(OFFERED) == (27 + 4 + 5) * 3
     assert sorted(exercise for exercises in EXERCISES.values() for exercise in exercises) == sorted(
         preview.Generate.model_fields["exerciseType"].annotation.__args__[0].__args__
     )
@@ -237,8 +239,121 @@ def test_topics_listing_is_in_preview_order() -> None:
         {"slug": "trig-equations", "levels": [1, 2, 3]},
         {"slug": "trig-square", "levels": [1, 2, 3]},
     ]
-    assert len(analysis_exercises.offered("functions-and-sequences")) == 20
+    sequences = analysis_exercises.offered("functions-and-sequences")
+    assert len(sequences) == 20 + 4
+    assert [exercise["slug"] for exercise in sequences[-4:]] == [
+        "sequence-limits",
+        "sequence-monotonicity",
+        "sequence-bounds",
+        "sequence-e-limits",
+    ]
+    assert analysis_exercises.offered("limits-and-continuity") == [
+        {"slug": "limit-finite-point", "levels": [1, 2, 3]},
+        {"slug": "limit-infinity", "levels": [1, 2, 3]},
+        {"slug": "limit-standard", "levels": [1, 2, 3]},
+        {"slug": "limit-one-sided", "levels": [1, 2, 3]},
+        {"slug": "limit-parameters", "levels": [1, 2, 3]},
+    ]
     assert analysis_exercises.offered("vectors") == []
+
+
+def test_finite_point_limit_type_has_three_registered_levels() -> None:
+    versions = {
+        level: analysis_exercises.versions("limits-and-continuity", "limit-finite-point", level)
+        for level in (1, 2, 3)
+    }
+    assert versions == {
+        1: ("analysis1-limits-finite-heine-limit-v1",),
+        2: ("analysis1-limits-rational-cancellation-v1",),
+        3: ("analysis1-limits-radical-cancellation-v1",),
+    }
+    for _level, choices in versions.items():
+        assert len(choices) == 1
+        generator = practice._registry().get(choices[0])
+        task = generator.build(generator.draw(0))
+        assert task.generator_version == choices[0]
+        assert task.steps
+        assert generator.solution_visual(generator.draw(0))["kind"] == "plot2d"
+
+
+def test_finite_point_limit_preview_reveals_its_solution(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(preview.engine, "problem_projection", lambda record: {})
+    response = client.post(
+        "/analysis-preview/problems",
+        json={"topic": "limits-and-continuity", "level": 2, "exerciseType": "limit-finite-point"},
+    )
+    assert response.status_code == 200
+    problem = response.json()
+    assert problem["topic"] == "limits-and-continuity"
+    assert problem["level"] == 2
+    solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution", json={})
+    assert solution.status_code == 200
+    assert len(solution.json()["steps"]) >= 2
+
+
+def test_limit_at_infinity_type_selects_three_levels() -> None:
+    versions = {
+        level: analysis_exercises.versions("limits-and-continuity", "limit-infinity", level)
+        for level in (1, 2, 3)
+    }
+    assert versions == {
+        1: ("analysis1-limits-infinity-power-quotient-v1",),
+        2: ("analysis1-limits-infinity-radical-cancellation-v1",),
+        3: ("analysis1-limits-infinity-growth-hierarchy-v1",),
+    }
+    for choices in versions.values():
+        generator = practice._registry().get(choices[0])
+        assert generator.solution_visual(generator.draw(123))["kind"] == "plot2d"
+
+
+def test_standard_special_limit_type_has_three_registered_levels() -> None:
+    versions = {
+        level: analysis_exercises.versions("limits-and-continuity", "limit-standard", level)
+        for level in (1, 2, 3)
+    }
+    assert versions == {
+        1: ("analysis1-limits-standard-sine-ratio-v1",),
+        2: ("analysis1-limits-tangent-ratio-v1",),
+        3: ("analysis1-limits-standard-variable-power-v1",),
+    }
+
+
+def test_one_sided_limit_type_has_three_registered_levels() -> None:
+    versions = {
+        level: analysis_exercises.versions("limits-and-continuity", "limit-one-sided", level)
+        for level in (1, 2, 3)
+    }
+    assert versions == {
+        1: ("analysis1-limits-one-sided-absolute-sign-v1",),
+        2: ("analysis1-limits-one-sided-piecewise-branches-v1",),
+        3: ("analysis1-limits-one-sided-limit-classification-v1",),
+    }
+    for choices in versions.values():
+        generator = practice._registry().get(choices[0])
+        assert generator.solution_visual(generator.draw(123))["kind"] == "plot2d"
+
+
+def test_parameter_limit_type_has_three_registered_levels() -> None:
+    versions = {
+        level: analysis_exercises.versions("limits-and-continuity", "limit-parameters", level)
+        for level in (1, 2, 3)
+    }
+    assert versions == {
+        1: ("analysis1-limits-parameter-remove-pole-v1",),
+        2: ("analysis1-limits-parameter-match-branches-v1",),
+        3: ("analysis1-limits-parameter-classification-v1",),
+    }
+    generator = practice._registry().get(versions[3][0])
+    task = generator.build(generator.draw(123))
+    assert task.answer.contract.labels == (
+        "Values of m with a finite limit",
+        "Values of m with limit positive infinity",
+        "Values of m with limit negative infinity",
+        "Values of m with no limit",
+    )
+    assert len(task.answer.components) == 4
+    branch_generator = practice._registry().get(versions[2][0])
+    assert branch_generator.solution_visual(branch_generator.draw(123))["kind"] == "plot2d"
 
 
 def _code(version: str) -> str:
@@ -326,6 +441,7 @@ def test_catalogue_validates_exercise_cells() -> None:
 def test_prepared_answers_check_exactly(
     topic: str, exercise: str, level: int, version: str
 ) -> None:
+    from test_engine_analysis_limits import different_source
     from test_engine_elementary import source
     from test_engine_elementary_api import wrong
 
@@ -346,11 +462,41 @@ def test_prepared_answers_check_exactly(
         )
         return practice.check(record, tree)
 
+    # Section 02 limits: an infinite or missing limit is typed as its state, a
+    # finite one as an exact expression; limits may sit inside ordered answers.
+    states = {sp.oo: "inf", -sp.oo: "-inf", "does_not_exist": "does_not_exist"}
+
+    def limit_source(answer) -> str:
+        if isinstance(answer, LimitAnswer):
+            if answer.expected in states:
+                return states[answer.expected]
+            return str(answer.expected).replace("**", "^").replace("E", "e")
+        if isinstance(answer, OrderedAnswer):
+            return "(" + ";".join(map(limit_source, answer.components)) + ")"
+        return source(answer)
+
+    def limit_wrong(answer) -> str:
+        if isinstance(answer, LimitAnswer):
+            right = limit_source(answer)
+            return "0" if answer.expected in states else f"({right})+1"
+        if isinstance(answer, OrderedAnswer):
+            first, *rest = answer.components
+            return "(" + ";".join([limit_wrong(first), *map(limit_source, rest)]) + ")"
+        return wrong(answer)
+
     answer = practice.replay(record).answer
+    if isinstance(answer, LimitAnswer):
+        # A finite limit rejects every state; an infinite one rejects the others.
+        for state in set(states.values()) - {limit_source(answer)}:
+            assert check(state) == "incorrect"
     if answer.kind == "expression":
         text = str(answer.expected).replace("**", "^").replace("E", "e")
         right, incorrect = text, f"({text})+1"
+    elif topic == "limits-and-continuity":
+        right, incorrect = limit_source(answer), different_source(answer)
     else:
-        right, incorrect = source(answer), wrong(answer)
+        right, incorrect = limit_source(answer), limit_wrong(answer)
     assert check(right) == "correct"
     assert check(incorrect) != "correct"
+    if isinstance(answer, (LimitAnswer, OrderedAnswer)):
+        assert check(incorrect) == "incorrect"

@@ -1,12 +1,20 @@
 import type { AlgebraGroup } from './algebraGroups';
+import { SEQUENCES_SECTION } from './analysisExercises';
 
-/** Topic 01 uses existing practice topics, whose exercise types are in analysisExercises. */
+/** Topic 01 and section 02 use existing practice topics, whose exercise types are in analysisExercises. */
 export const analysisGroups: AlgebraGroup[] = [
   { title: 'Functions, logic and elementary transformations', items: [
     { title: 'Logic and propositions', topic: 'logic-and-propositions', note: 'Selected problems' },
     { title: 'Functions and sequences', topic: 'functions-and-sequences', note: 'Chosen exercise types' },
     { title: 'Exponential and logarithmic equations', topic: 'exponential-and-logarithmic', note: 'Chosen exercise types' },
     { title: 'Trigonometric functions and equations', topic: 'trigonometric-functions', note: 'Chosen exercise types' },
+  ] },
+  // Section 02 types live in the Functions and sequences topic; `section` keeps them apart in the menus.
+  { title: 'Numeric sequences', items: [
+    { title: 'Limits, monotonicity and bounds', topic: 'functions-and-sequences', section: SEQUENCES_SECTION, note: 'Chosen exercise types' },
+  ] },
+  { title: 'Limits and continuity', items: [
+    { title: 'Function limits', topic: 'limits-and-continuity', note: 'Chosen exercise types' },
   ] },
 ];
 

@@ -24459,6 +24459,77 @@
       }
     }
   ],
+  "analysis-sequence-subsequence-limits-v1": [
+    {
+      "code": "SEQLA-1-0000000000000000-58",
+      "statement": "Let \\(a_n=2+(-1)^n\\left(\\sqrt{n^2+4n}-n\\right)\\) for integers \\(n\\ge1\\). Find the limits of the even-indexed terms \\(a_{2k}\\) and of the odd-indexed terms \\(a_{2k-1}\\) as \\(k\\to\\infty\\). Then find \\(\\lim_{n\\to\\infty}a_n\\), or state that it does not exist.",
+      "steps": [
+        [
+          "method",
+          "a_n=2+(-1)^n\\left(\\sqrt{n^2+4n}-n\\right),\\quad(-1)^{2k}=1,\\ (-1)^{2k-1}=-1"
+        ],
+        [
+          "calculation",
+          "a_{2k}\\to4,\\qquad a_{2k-1}\\to0"
+        ],
+        [
+          "result",
+          "\\left(4,\\;0,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(4,\\;0,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SEQLA-1-0000000000000001-75",
+      "statement": "Let \\(a_n=2+(-1)^n\\left(\\sqrt{n^2+4}-n\\right)\\) for integers \\(n\\ge1\\). Find the limits of the even-indexed terms \\(a_{2k}\\) and of the odd-indexed terms \\(a_{2k-1}\\) as \\(k\\to\\infty\\). Then find \\(\\lim_{n\\to\\infty}a_n\\), or state that it does not exist.",
+      "steps": [
+        [
+          "method",
+          "a_n=2+(-1)^n\\left(\\sqrt{n^2+4}-n\\right),\\quad(-1)^{2k}=1,\\ (-1)^{2k-1}=-1"
+        ],
+        [
+          "calculation",
+          "a_{2k}\\to2,\\qquad a_{2k-1}\\to2"
+        ],
+        [
+          "result",
+          "\\left(2,\\;2,\\;2\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(2,\\;2,\\;2\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SEQLA-1-0000000000000200-88",
+      "statement": "Let \\(a_n=\\frac{5n+(-1)^n\\sqrt{n+1}}{n+1}\\) for integers \\(n\\ge1\\). Find the limits of the even-indexed terms \\(a_{2k}\\) and of the odd-indexed terms \\(a_{2k-1}\\) as \\(k\\to\\infty\\). Then find \\(\\lim_{n\\to\\infty}a_n\\), or state that it does not exist.",
+      "steps": [
+        [
+          "method",
+          "a_n=\\frac{5n+(-1)^n\\sqrt{n+1}}{n+1},\\quad(-1)^{2k}=1,\\ (-1)^{2k-1}=-1"
+        ],
+        [
+          "calculation",
+          "a_{2k}\\to5,\\qquad a_{2k-1}\\to5"
+        ],
+        [
+          "result",
+          "\\left(5,\\;5,\\;5\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(5,\\;5,\\;5\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
   "analysis1-limits-bound-trigonometric-v1": [
     {
       "code": "SLAA-1-0000000000000003-11",
@@ -88879,6 +88950,2349 @@
       "answer_latex": "\\left(-\\infty, -4\\right) \\cup \\left[2, 4\\right) \\cup \\left(4, \\infty\\right)",
       "metadata": {
         "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-infinity-growth-hierarchy-v1": [
+    {
+      "code": "FLCT-1-0000000000000000-69",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}\\frac{x^{3} + \\log{\\left(x^{3} + 2 \\right)}}{x^{5} + e^{x}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The exponential in the denominator grows faster than the}\\text{logarithmic and power terms in the numerator.}"
+        ],
+        [
+          "calculation",
+          "\\frac{\\log(x^3+2)+x^3}{e^x+x^5}=\\frac{\\log(x^3+2)/e^x+x^3/e^x}{1+x^5/e^x}\\to0."
+        ],
+        [
+          "result",
+          "0"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "0",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLCT-1-0000000000000001-86",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}\\frac{x^{4} + \\log{\\left(x^{3} + 4 \\right)}}{x^{7} + e^{x}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The exponential in the denominator grows faster than the}\\text{logarithmic and power terms in the numerator.}"
+        ],
+        [
+          "calculation",
+          "\\frac{\\log(x^3+4)+x^4}{e^x+x^7}=\\frac{\\log(x^3+4)/e^x+x^4/e^x}{1+x^7/e^x}\\to0."
+        ],
+        [
+          "result",
+          "0"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "0",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLCT-1-0000000000000002-06",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}\\frac{x + \\log{\\left(x^{4} + 1 \\right)}}{x^{5} + e^{x}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The exponential in the denominator grows faster than the}\\text{logarithmic and power terms in the numerator.}"
+        ],
+        [
+          "calculation",
+          "\\frac{\\log(x^4+1)+x^1}{e^x+x^5}=\\frac{\\log(x^4+1)/e^x+x^1/e^x}{1+x^5/e^x}\\to0."
+        ],
+        [
+          "result",
+          "0"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "0",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-infinity-power-quotient-v1": [
+    {
+      "code": "FLCR-1-0000000000000000-38",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}\\frac{3 x^{3}}{3 x^{2} + 2}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Compare the highest powers of }x\\text{ in the numerator and denominator.}"
+        ],
+        [
+          "calculation",
+          "\\frac{3x^{3}}{3x^{2}+2}\\sim\\frac{3}{3}x^{1}."
+        ],
+        [
+          "result",
+          "\\infty"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\infty",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLCR-1-0000000000000001-55",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}\\frac{3 x^{3}}{4 x + 4}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Compare the highest powers of }x\\text{ in the numerator and denominator.}"
+        ],
+        [
+          "calculation",
+          "\\frac{3x^{3}}{4x^{1}+4}\\sim\\frac{3}{4}x^{2}."
+        ],
+        [
+          "result",
+          "\\infty"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\infty",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLCR-1-0000000000000002-72",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}\\frac{4 x}{x + 1}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Compare the highest powers of }x\\text{ in the numerator and denominator.}"
+        ],
+        [
+          "calculation",
+          "\\frac{4x^{1}}{1x^{1}+1}\\sim\\frac{4}{1}x^{0}."
+        ],
+        [
+          "result",
+          "4"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "4",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-limits-infinity-radical-cancellation-v1": [
+    {
+      "code": "FLCS-1-0000000000000000-85",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}- x + \\sqrt{x^{2} + 3 x + 2}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply by the conjugate to expose the leading-term cancellation.}"
+        ],
+        [
+          "calculation",
+          "\\sqrt{x^2+3x+2}-x=\\frac{3x+2}{\\sqrt{x^2+3x+2}+x}\\to\\frac{3}{2}."
+        ],
+        [
+          "result",
+          "\\frac{3}{2}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{3}{2}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLCS-1-0000000000000001-05",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}- x + \\sqrt{x^{2} + 3 x + 4}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply by the conjugate to expose the leading-term cancellation.}"
+        ],
+        [
+          "calculation",
+          "\\sqrt{x^2+3x+4}-x=\\frac{3x+4}{\\sqrt{x^2+3x+4}+x}\\to\\frac{3}{2}."
+        ],
+        [
+          "result",
+          "\\frac{3}{2}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{3}{2}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLCS-1-0000000000000002-22",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to \\infty}- x + \\sqrt{x^{2} + 4 x + 1}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply by the conjugate to expose the leading-term cancellation.}"
+        ],
+        [
+          "calculation",
+          "\\sqrt{x^2+4x+1}-x=\\frac{4x+1}{\\sqrt{x^2+4x+1}+x}\\to\\frac{4}{2}."
+        ],
+        [
+          "result",
+          "2"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "2",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-limits-one-sided-absolute-sign-v1": [
+    {
+      "code": "FLCX-1-0000000000000000-17",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=3:\\quad f(x)=\\frac{3 x - 9}{\\left|{x - 3}\\right|} + 2.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{For }x\\ne c,\\ (x-c)/|x-c|\\text{ is }-1\\text{ on the left and}\\text{ }1\\text{ on the right.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to3^-}f(x)=-1,\\qquad\\lim_{x\\to3^+}f(x)=5.\\quad\\text{They differ, so the two-sided limit does not exist.}"
+        ],
+        [
+          "result",
+          "\\left(-1,\\;5,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-1,\\;5,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLCX-1-0000000000000001-34",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=4:\\quad f(x)=\\frac{3 x - 12}{\\left|{x - 4}\\right|} + 4.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{For }x\\ne c,\\ (x-c)/|x-c|\\text{ is }-1\\text{ on the left and}\\text{ }1\\text{ on the right.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to4^-}f(x)=1,\\qquad\\lim_{x\\to4^+}f(x)=7.\\quad\\text{They differ, so the two-sided limit does not exist.}"
+        ],
+        [
+          "result",
+          "\\left(1,\\;7,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(1,\\;7,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLCX-1-0000000000000002-51",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=1:\\quad f(x)=\\frac{4 x - 4}{\\left|{x - 1}\\right|} + 1.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{For }x\\ne c,\\ (x-c)/|x-c|\\text{ is }-1\\text{ on the left and}\\text{ }1\\text{ on the right.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to1^-}f(x)=-3,\\qquad\\lim_{x\\to1^+}f(x)=5.\\quad\\text{They differ, so the two-sided limit does not exist.}"
+        ],
+        [
+          "result",
+          "\\left(-3,\\;5,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-3,\\;5,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-limits-one-sided-limit-classification-v1": [
+    {
+      "code": "FLCZ-1-0000000000000000-94",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=3:\\quad f(x)=\\sin{\\left(\\frac{1}{x - 3} \\right)} + 2.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The sine keeps taking values }-1\\text{ and }1\\text{ arbitrarily}\\text{ close to }x=c."
+        ],
+        [
+          "calculation",
+          "x_k^\\pm=c\\pm\\frac{1}{\\pi/2+2k\\pi}\\Rightarrow f(x_k^\\pm)=3,\\quady_k^\\pm=c\\pm\\frac{1}{3\\pi/2+2k\\pi}\\Rightarrow f(y_k^\\pm)=1."
+        ],
+        [
+          "result",
+          "\\left(\\text{does not exist},\\;\\text{does not exist},\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{does not exist},\\;\\text{does not exist},\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLCZ-1-0000000000000001-14",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=4:\\quad f(x)=\\sin{\\left(\\frac{1}{x - 4} \\right)} + 4.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The sine keeps taking values }-1\\text{ and }1\\text{ arbitrarily}\\text{ close to }x=c."
+        ],
+        [
+          "calculation",
+          "x_k^\\pm=c\\pm\\frac{1}{\\pi/2+2k\\pi}\\Rightarrow f(x_k^\\pm)=5,\\quady_k^\\pm=c\\pm\\frac{1}{3\\pi/2+2k\\pi}\\Rightarrow f(y_k^\\pm)=3."
+        ],
+        [
+          "result",
+          "\\left(\\text{does not exist},\\;\\text{does not exist},\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{does not exist},\\;\\text{does not exist},\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLCZ-1-0000000000000002-31",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=1:\\quad f(x)=1 + \\frac{1}{x - 1}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The reciprocal has opposite infinite signs on the two sides of }x=c."
+        ],
+        [
+          "calculation",
+          "x\\to1^-:\\ 1+\\frac{1}{x-1}\\to-\\infty,\\qquadx\\to1^+:\\ 1+\\frac{1}{x-1}\\to+\\infty."
+        ],
+        [
+          "result",
+          "\\left(-\\infty,\\;\\infty,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-\\infty,\\;\\infty,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-one-sided-piecewise-branches-v1": [
+    {
+      "code": "FLCY-1-0000000000000000-14",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=0:\\quad f(x)=\\begin{cases} 3 x + 2 & \\text{for}\\: x < 0 \\\\3 x + 5 & \\text{otherwise} \\end{cases}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Approach zero in each branch. The branch formulas apply on opposite sides.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to0^-}( 3x+2)=2,\\qquad\\lim_{x\\to0^+}( 3x+5)=5.\\quad\\text{They differ, so the two-sided limit does not exist.}"
+        ],
+        [
+          "result",
+          "\\left(2,\\;5,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(2,\\;5,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLCY-1-0000000000000001-31",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=0:\\quad f(x)=\\begin{cases} 3 x + 4 & \\text{for}\\: x < 0 \\\\4 x + 4 & \\text{otherwise} \\end{cases}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Approach zero in each branch. The branch formulas apply on opposite sides.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to0^-}( 3x+4)=4,\\qquad\\lim_{x\\to0^+}( 4x+4)=4.\\quad\\text{They agree, so }\\lim_{x\\to0}f(x)=4."
+        ],
+        [
+          "result",
+          "\\left(4,\\;4,\\;4\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(4,\\;4,\\;4\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLCY-1-0000000000000002-48",
+      "statement": "\\(\\text{Give the left, right, and two-sided limits at }x=0:\\quad f(x)=\\begin{cases} 4 x + 1 & \\text{for}\\: x < 0 \\\\x + 5 & \\text{otherwise} \\end{cases}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Approach zero in each branch. The branch formulas apply on opposite sides.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to0^-}( 4x+1)=1,\\qquad\\lim_{x\\to0^+}( 1x+5)=5.\\quad\\text{They differ, so the two-sided limit does not exist.}"
+        ],
+        [
+          "result",
+          "\\left(1,\\;5,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(1,\\;5,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-limits-parameter-classification-v1": [
+    {
+      "code": "FLDC-1-0000000000000000-05",
+      "statement": "\\(\\text{For }m\\in\\mathbb{R},\\text{ classify the right-hand limit of}\\quad f_m(x)=\\frac{m \\left(m - 1\\right)}{x - 3} + \\left(1 - m\\right) \\sin{\\left(\\frac{1}{x - 3} \\right)} + 1\\quad\\text{as }x\\to3^+.\\text{Give the parameter set for each result: finite, }+\\infty,-\\infty,\\text{ or no limit.}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The sine term is bounded. A nonzero pole coefficient determines}\\text{ the infinite limit.}"
+        ],
+        [
+          "calculation",
+          "m=1:\\ f_m(x)=1\\to1.\\quad m=0:\\ f_m(x)=1+\\sin\\frac1{x-c},\\text{which has no limit.}\\quad m(m-1)>0\\text{ for }m<0\\text{ or }m>1,\\text{ so the limit is }+\\infty.\\quad m(m-1)<0\\text{ for }0<m<1,\\text{ so the limit is }-\\infty."
+        ],
+        [
+          "result",
+          "\\left(\\left\\{1\\right\\},\\;\\left(-\\infty, 0\\right) \\cup \\left(1, \\infty\\right),\\;\\left(0, 1\\right),\\;\\left\\{0\\right\\}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\left\\{1\\right\\},\\;\\left(-\\infty, 0\\right) \\cup \\left(1, \\infty\\right),\\;\\left(0, 1\\right),\\;\\left\\{0\\right\\}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLDC-1-0000000000000001-22",
+      "statement": "\\(\\text{For }m\\in\\mathbb{R},\\text{ classify the right-hand limit of}\\quad f_m(x)=\\frac{m \\left(m - 1\\right)}{x - 4} + \\left(1 - m\\right) \\sin{\\left(\\frac{1}{x - 4} \\right)} + 1\\quad\\text{as }x\\to4^+.\\text{Give the parameter set for each result: finite, }+\\infty,-\\infty,\\text{ or no limit.}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The sine term is bounded. A nonzero pole coefficient determines}\\text{ the infinite limit.}"
+        ],
+        [
+          "calculation",
+          "m=1:\\ f_m(x)=1\\to1.\\quad m=0:\\ f_m(x)=1+\\sin\\frac1{x-c},\\text{which has no limit.}\\quad m(m-1)>0\\text{ for }m<0\\text{ or }m>1,\\text{ so the limit is }+\\infty.\\quad m(m-1)<0\\text{ for }0<m<1,\\text{ so the limit is }-\\infty."
+        ],
+        [
+          "result",
+          "\\left(\\left\\{1\\right\\},\\;\\left(-\\infty, 0\\right) \\cup \\left(1, \\infty\\right),\\;\\left(0, 1\\right),\\;\\left\\{0\\right\\}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\left\\{1\\right\\},\\;\\left(-\\infty, 0\\right) \\cup \\left(1, \\infty\\right),\\;\\left(0, 1\\right),\\;\\left\\{0\\right\\}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLDC-1-0000000000000002-39",
+      "statement": "\\(\\text{For }m\\in\\mathbb{R},\\text{ classify the right-hand limit of}\\quad f_m(x)=\\frac{m \\left(m - 1\\right)}{x - 1} + \\left(1 - m\\right) \\sin{\\left(\\frac{1}{x - 1} \\right)} + 1\\quad\\text{as }x\\to1^+.\\text{Give the parameter set for each result: finite, }+\\infty,-\\infty,\\text{ or no limit.}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The sine term is bounded. A nonzero pole coefficient determines}\\text{ the infinite limit.}"
+        ],
+        [
+          "calculation",
+          "m=1:\\ f_m(x)=1\\to1.\\quad m=0:\\ f_m(x)=1+\\sin\\frac1{x-c},\\text{which has no limit.}\\quad m(m-1)>0\\text{ for }m<0\\text{ or }m>1,\\text{ so the limit is }+\\infty.\\quad m(m-1)<0\\text{ for }0<m<1,\\text{ so the limit is }-\\infty."
+        ],
+        [
+          "result",
+          "\\left(\\left\\{1\\right\\},\\;\\left(-\\infty, 0\\right) \\cup \\left(1, \\infty\\right),\\;\\left(0, 1\\right),\\;\\left\\{0\\right\\}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\left\\{1\\right\\},\\;\\left(-\\infty, 0\\right) \\cup \\left(1, \\infty\\right),\\;\\left(0, 1\\right),\\;\\left\\{0\\right\\}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-parameter-match-branches-v1": [
+    {
+      "code": "FLDB-1-0000000000000000-41",
+      "statement": "\\(\\text{Find the real value of }m\\text{ that makes the two-sided limit at }x=0\\text{ exist for }f(x)=\\begin{cases} 3 x + 2 & \\text{for}\\: x < 0 \\\\m + 3 x & \\text{otherwise} \\end{cases}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{A two-sided limit exists when the left and right branch limits agree.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to0^-}f(x)=2,\\qquad\\lim_{x\\to0^+}f(x)=m.\\quad\\text{Set }m=2\\text{ to match the branches.}"
+        ],
+        [
+          "result",
+          "2"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "2",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLDB-1-0000000000000001-58",
+      "statement": "\\(\\text{Find the real value of }m\\text{ that makes the two-sided limit at }x=0\\text{ exist for }f(x)=\\begin{cases} 3 x + 4 & \\text{for}\\: x < 0 \\\\m + 4 x & \\text{otherwise} \\end{cases}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{A two-sided limit exists when the left and right branch limits agree.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to0^-}f(x)=4,\\qquad\\lim_{x\\to0^+}f(x)=m.\\quad\\text{Set }m=4\\text{ to match the branches.}"
+        ],
+        [
+          "result",
+          "4"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "4",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLDB-1-0000000000000002-75",
+      "statement": "\\(\\text{Find the real value of }m\\text{ that makes the two-sided limit at }x=0\\text{ exist for }f(x)=\\begin{cases} 4 x + 1 & \\text{for}\\: x < 0 \\\\m + x & \\text{otherwise} \\end{cases}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{A two-sided limit exists when the left and right branch limits agree.}"
+        ],
+        [
+          "calculation",
+          "\\lim_{x\\to0^-}f(x)=1,\\qquad\\lim_{x\\to0^+}f(x)=m.\\quad\\text{Set }m=1\\text{ to match the branches.}"
+        ],
+        [
+          "result",
+          "1"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "1",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-limits-parameter-remove-pole-v1": [
+    {
+      "code": "FLDA-1-0000000000000000-17",
+      "statement": "\\(\\text{Find the real value of }m\\text{ that makes }\\lim_{x\\to3}f(x)\\text{ finite, where }f(x)=\\frac{m - 3}{x - 3} + 2.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{A finite limit requires the coefficient of }1/(x-c)\\text{ to be zero.}"
+        ],
+        [
+          "calculation",
+          "m-3=0\\quad\\Rightarrow\\quad m=3.\\quad\\text{Then }f(x)=2\\text{ for }x\\ne3,\\text{ so the limit is }2."
+        ],
+        [
+          "result",
+          "3"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "3",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLDA-1-0000000000000001-34",
+      "statement": "\\(\\text{Find the real value of }m\\text{ that makes }\\lim_{x\\to4}f(x)\\text{ finite, where }f(x)=\\frac{m - 3}{x - 4} + 4.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{A finite limit requires the coefficient of }1/(x-c)\\text{ to be zero.}"
+        ],
+        [
+          "calculation",
+          "m-3=0\\quad\\Rightarrow\\quad m=3.\\quad\\text{Then }f(x)=4\\text{ for }x\\ne4,\\text{ so the limit is }4."
+        ],
+        [
+          "result",
+          "3"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "3",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLDA-1-0000000000000002-51",
+      "statement": "\\(\\text{Find the real value of }m\\text{ that makes }\\lim_{x\\to1}f(x)\\text{ finite, where }f(x)=\\frac{m - 4}{x - 1} + 1.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{A finite limit requires the coefficient of }1/(x-c)\\text{ to be zero.}"
+        ],
+        [
+          "calculation",
+          "m-4=0\\quad\\Rightarrow\\quad m=4.\\quad\\text{Then }f(x)=1\\text{ for }x\\ne1,\\text{ so the limit is }1."
+        ],
+        [
+          "result",
+          "4"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "4",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-limits-standard-sine-ratio-v1": [
+    {
+      "code": "FLCU-1-0000000000000000-41",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to 0}\\frac{\\sin{\\left(3 x \\right)}}{2 x}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\lim_{u\\to0}\\frac{\\sin u}{u}=1\\text{ with }u=ax."
+        ],
+        [
+          "calculation",
+          "\\frac{\\sin(ax)}{bx}=\\frac{a}{b}\\frac{\\sin(ax)}{ax}\\to\\frac{3}{2}."
+        ],
+        [
+          "result",
+          "\\frac{3}{2}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{3}{2}",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLCU-1-0000000000000001-58",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to 0}\\frac{\\sin{\\left(3 x \\right)}}{4 x}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\lim_{u\\to0}\\frac{\\sin u}{u}=1\\text{ with }u=ax."
+        ],
+        [
+          "calculation",
+          "\\frac{\\sin(ax)}{bx}=\\frac{a}{b}\\frac{\\sin(ax)}{ax}\\to\\frac{3}{4}."
+        ],
+        [
+          "result",
+          "\\frac{3}{4}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{3}{4}",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "FLCU-1-0000000000000002-75",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to 0}\\frac{\\sin{\\left(4 x \\right)}}{x}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\lim_{u\\to0}\\frac{\\sin u}{u}=1\\text{ with }u=ax."
+        ],
+        [
+          "calculation",
+          "\\frac{\\sin(ax)}{bx}=\\frac{a}{b}\\frac{\\sin(ax)}{ax}\\to\\frac{4}{1}."
+        ],
+        [
+          "result",
+          "4"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "4",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-limits-standard-variable-power-v1": [
+    {
+      "code": "FLCW-1-0000000000000000-73",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to 0}\\left(3 \\sin{\\left(x \\right)} + 1\\right)^{\\frac{2}{x}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The base is positive near zero. Take the logarithm and use }\\sin x\\sim x.\\text{"
+        ],
+        [
+          "calculation",
+          "\\log f(x)=\\frac{b}{x}\\log(1+3\\sin x)\\to 6,\\qquad f(x)\\to e^{6}."
+        ],
+        [
+          "result",
+          "e^{6}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{6}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLCW-1-0000000000000001-90",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to 0}\\left(3 \\sin{\\left(x \\right)} + 1\\right)^{\\frac{4}{x}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The base is positive near zero. Take the logarithm and use }\\sin x\\sim x.\\text{"
+        ],
+        [
+          "calculation",
+          "\\log f(x)=\\frac{b}{x}\\log(1+3\\sin x)\\to 12,\\qquad f(x)\\to e^{12}."
+        ],
+        [
+          "result",
+          "e^{12}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{12}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "FLCW-1-0000000000000002-10",
+      "statement": "\\(\\text{Evaluate:}\\quad \\lim_{x\\to 0}\\left(4 \\sin{\\left(x \\right)} + 1\\right)^{\\frac{1}{x}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The base is positive near zero. Take the logarithm and use }\\sin x\\sim x.\\text{"
+        ],
+        [
+          "calculation",
+          "\\log f(x)=\\frac{b}{x}\\log(1+4\\sin x)\\to 4,\\qquad f(x)\\to e^{4}."
+        ],
+        [
+          "result",
+          "e^{4}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{4}",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-sequence-monotone-difference-v1": [
+    {
+      "code": "SEQMA-1-0000000000000000-34",
+      "statement": "Let \\(a_n=2-\\frac{2}{n+3}\\) for integers \\(n\\ge1\\). Use the sign of \\(a_{n+1}-a_n\\). Give the direction (increasing or decreasing) in which the sequence is eventually strictly monotone, and the least \\(N\\ge1\\) such that every step from \\(a_n\\) to \\(a_{n+1}\\) with \\(n\\ge N\\) goes in that direction.",
+      "steps": [
+        [
+          "method",
+          "a_{n+1}-a_n=\\frac{2}{(n+3)(n+4)}"
+        ],
+        [
+          "calculation",
+          "a_{n+1}-a_n>0\\iff n\\ge1"
+        ],
+        [
+          "result",
+          "\\left(\\text{increasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{increasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SEQMA-1-0000000000000001-51",
+      "statement": "Let \\(a_n=2+\\frac{4}{n+4}\\) for integers \\(n\\ge1\\). Use the sign of \\(a_{n+1}-a_n\\). Give the direction (increasing or decreasing) in which the sequence is eventually strictly monotone, and the least \\(N\\ge1\\) such that every step from \\(a_n\\) to \\(a_{n+1}\\) with \\(n\\ge N\\) goes in that direction.",
+      "steps": [
+        [
+          "method",
+          "a_{n+1}-a_n=-\\frac{4}{(n+4)(n+5)}"
+        ],
+        [
+          "calculation",
+          "a_{n+1}-a_n<0\\iff n\\ge1"
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SEQMA-1-0000000000000200-64",
+      "statement": "Let \\(a_n=4+6n-n^2\\) for integers \\(n\\ge1\\). Use the sign of \\(a_{n+1}-a_n\\). Give the direction (increasing or decreasing) in which the sequence is eventually strictly monotone, and the least \\(N\\ge1\\) such that every step from \\(a_n\\) to \\(a_{n+1}\\) with \\(n\\ge N\\) goes in that direction.",
+      "steps": [
+        [
+          "method",
+          "a_{n+1}-a_n=5-2n"
+        ],
+        [
+          "calculation",
+          "a_{n+1}-a_n<0\\iff n\\ge3"
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;3\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;3\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-sequence-monotone-transform-v1": [
+    {
+      "code": "SEQMB-1-0000000000000000-58",
+      "statement": "Let \\(a_n=\\frac{n+3}{4^n}\\) for integers \\(n\\ge1\\). Transform \\(a_{n+1}-a_n\\) or, for positive terms, \\(a_{n+1}/a_n\\). Give the direction (increasing or decreasing) in which the sequence is eventually strictly monotone, and the least \\(N\\ge1\\) such that every step from \\(a_n\\) to \\(a_{n+1}\\) with \\(n\\ge N\\) goes in that direction.",
+      "steps": [
+        [
+          "method",
+          "a_n>0,\\quad\\frac{a_{n+1}}{a_n}=\\frac{n+4}{4(n+3)}"
+        ],
+        [
+          "calculation",
+          "\\frac{a_{n+1}}{a_n}<1\\iff n\\ge1"
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SEQMB-1-0000000000000001-75",
+      "statement": "Let \\(a_n=\\frac{4n+19}{n+4}\\) for integers \\(n\\ge1\\). Transform \\(a_{n+1}-a_n\\) or, for positive terms, \\(a_{n+1}/a_n\\). Give the direction (increasing or decreasing) in which the sequence is eventually strictly monotone, and the least \\(N\\ge1\\) such that every step from \\(a_n\\) to \\(a_{n+1}\\) with \\(n\\ge N\\) goes in that direction.",
+      "steps": [
+        [
+          "method",
+          "a_{n+1}-a_n=-\\frac{3}{(n+4)(n+5)}"
+        ],
+        [
+          "calculation",
+          "a_{n+1}-a_n<0\\iff n\\ge1"
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SEQMB-1-0000000000000200-88",
+      "statement": "Let \\(a_n=\\frac{3^n}{n+1}\\) for integers \\(n\\ge1\\). Transform \\(a_{n+1}-a_n\\) or, for positive terms, \\(a_{n+1}/a_n\\). Give the direction (increasing or decreasing) in which the sequence is eventually strictly monotone, and the least \\(N\\ge1\\) such that every step from \\(a_n\\) to \\(a_{n+1}\\) with \\(n\\ge N\\) goes in that direction.",
+      "steps": [
+        [
+          "method",
+          "a_n>0,\\quad\\frac{a_{n+1}}{a_n}=\\frac{3(n+1)}{n+2}"
+        ],
+        [
+          "calculation",
+          "\\frac{a_{n+1}}{a_n}>1\\iff n\\ge1"
+        ],
+        [
+          "result",
+          "\\left(\\text{increasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{increasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-sequence-bounds-standard-v1": [
+    {
+      "code": "SEQBA-1-0000000000000000-79",
+      "statement": "Let \\(a_n=\\frac{3n+11}{n+3}\\) for integers \\(n\\ge1\\). Write \\(a_n\\) as its limit plus a monotone remainder. Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\).",
+      "steps": [
+        [
+          "method",
+          "a_n=3+\\frac{2}{n+3}\\searrow3"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=3,\\qquad\\sup a_n=\\frac{7}{2}"
+        ],
+        [
+          "result",
+          "\\left(3,\\;\\frac{7}{2}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(3,\\;\\frac{7}{2}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SEQBA-1-0000000000000001-96",
+      "statement": "Let \\(a_n=\\frac{3n+8}{n+4}\\) for integers \\(n\\ge1\\). Write \\(a_n\\) as its limit plus a monotone remainder. Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\).",
+      "steps": [
+        [
+          "method",
+          "a_n=3-\\frac{4}{n+4}\\nearrow3"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=\\frac{11}{5},\\qquad\\sup a_n=3"
+        ],
+        [
+          "result",
+          "\\left(\\frac{11}{5},\\;3\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{11}{5},\\;3\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SEQBA-1-0000000000000200-12",
+      "statement": "Let \\(a_n=4-\\frac{5}{2^n}\\) for integers \\(n\\ge1\\). Write \\(a_n\\) as its limit plus a monotone remainder. Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\).",
+      "steps": [
+        [
+          "method",
+          "a_n=4-\\frac{5}{2^n}\\nearrow4"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=\\frac{3}{2},\\qquad\\sup a_n=4"
+        ],
+        [
+          "result",
+          "\\left(\\frac{3}{2},\\;4\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{3}{2},\\;4\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-sequence-bounds-parity-v1": [
+    {
+      "code": "SEQBB-1-0000000000000000-81",
+      "statement": "Let \\(a_n=2+(-1)^n\\frac{2}{4^n}\\) for integers \\(n\\ge1\\). Treat even and odd indices \\(n\\) separately. Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\).",
+      "steps": [
+        [
+          "method",
+          "n\\text{ even}:\\ a_n=2+\\frac{2}{4^n}\\searrow2,\\qquad n\\text{ odd}:\\ a_n=2-\\frac{2}{4^n}\\nearrow2"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=\\frac{3}{2},\\qquad\\sup a_n=\\frac{17}{8}"
+        ],
+        [
+          "result",
+          "\\left(\\frac{3}{2},\\;\\frac{17}{8}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{3}{2},\\;\\frac{17}{8}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SEQBB-1-0000000000000001-01",
+      "statement": "Let \\(a_n=2+(-1)^n\\frac{4}{n}\\) for integers \\(n\\ge1\\). Treat even and odd indices \\(n\\) separately. Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\).",
+      "steps": [
+        [
+          "method",
+          "n\\text{ even}:\\ a_n=2+\\frac{4}{n}\\searrow2,\\qquad n\\text{ odd}:\\ a_n=2-\\frac{4}{n}\\nearrow2"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=-2,\\qquad\\sup a_n=4"
+        ],
+        [
+          "result",
+          "\\left(-2,\\;4\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-2,\\;4\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SEQBB-1-0000000000000200-14",
+      "statement": "Let \\(a_n=4+(-1)^n\\frac{5n}{n+1}\\) for integers \\(n\\ge1\\). Treat even and odd indices \\(n\\) separately. Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\).",
+      "steps": [
+        [
+          "method",
+          "n\\text{ even}:\\ a_n=4+\\frac{5n}{n+1}\\nearrow9,\\qquad n\\text{ odd}:\\ a_n=4-\\frac{5n}{n+1}\\searrow-1"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=-1,\\qquad\\sup a_n=9"
+        ],
+        [
+          "result",
+          "\\left(-1,\\;9\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-1,\\;9\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis-sequence-bounds-attainment-v1": [
+    {
+      "code": "SEQBC-1-0000000000000000-52",
+      "statement": "Let \\(a_n=3(-1)^n+\\frac{5}{n}\\) for integers \\(n\\ge1\\). Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\), and state for each whether it is attained (equal to some term \\(a_n\\)) or not attained.",
+      "steps": [
+        [
+          "method",
+          "n\\text{ even}:\\ a_n=3+\\frac{5}{n}\\searrow3,\\qquad n\\text{ odd}:\\ a_n=-3+\\frac{5}{n}\\searrow-3"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=-3,\\qquad\\sup a_n=\\frac{11}{2}"
+        ],
+        [
+          "result",
+          "\\left(-3,\\;\\text{not attained},\\;\\frac{11}{2},\\;\\text{attained}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-3,\\;\\text{not attained},\\;\\frac{11}{2},\\;\\text{attained}\\right)",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SEQBC-1-0000000000000001-69",
+      "statement": "Let \\(a_n=(-1)^n\\left(4-\\frac{12}{n}\\right)\\) for integers \\(n\\ge1\\). Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\), and state for each whether it is attained (equal to some term \\(a_n\\)) or not attained.",
+      "steps": [
+        [
+          "method",
+          "n\\text{ even}:\\ a_n=4-\\frac{12}{n}\\nearrow4,\\qquad n\\text{ odd}:\\ a_n=-4+\\frac{12}{n}\\searrow-4"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=-4,\\qquad\\sup a_n=8"
+        ],
+        [
+          "result",
+          "\\left(-4,\\;\\text{not attained},\\;8,\\;\\text{attained}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-4,\\;\\text{not attained},\\;8,\\;\\text{attained}\\right)",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SEQBC-1-0000000000000200-82",
+      "statement": "Let \\(a_n=\\cos\\frac{2\\pi n}{3}+\\frac{5}{n}\\) for integers \\(n\\ge1\\). Find the exact infimum and supremum of \\(\\{a_n:n\\ge1\\}\\), and state for each whether it is attained (equal to some term \\(a_n\\)) or not attained.",
+      "steps": [
+        [
+          "method",
+          "n=3k-2:\\ a_n=-\\frac{1}{2}+\\frac{5}{n}\\searrow-\\frac{1}{2},\\qquad n=3k-1:\\ a_n=-\\frac{1}{2}+\\frac{5}{n}\\searrow-\\frac{1}{2},\\qquad n=3k:\\ a_n=1+\\frac{5}{n}\\searrow1"
+        ],
+        [
+          "calculation",
+          "\\inf a_n=-\\frac{1}{2},\\qquad\\sup a_n=\\frac{9}{2}"
+        ],
+        [
+          "result",
+          "\\left(- \\frac{1}{2},\\;\\text{not attained},\\;\\frac{9}{2},\\;\\text{attained}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(- \\frac{1}{2},\\;\\text{not attained},\\;\\frac{9}{2},\\;\\text{attained}\\right)",
+      "metadata": {
+        "difficulty": 4
+      }
+    }
+  ],
+  "analysis-sequence-e-standard-v1": [
+    {
+      "code": "SEQEA-1-0000000000000000-62",
+      "statement": "Let \\(a_n=\\left(1+\\frac{4}{n}\\right)^{4n}\\) for integers \\(n\\ge1\\). Use \\(\\lim_{n\\to\\infty}\\left(1+\\frac{x}{n}\\right)^n=e^x\\) to find \\(\\lim_{n\\to\\infty}a_n\\) exactly.",
+      "steps": [
+        [
+          "method",
+          "a_n=\\left(\\left(1+\\frac{4}{n}\\right)^n\\right)^{4},\\qquad x=4"
+        ],
+        [
+          "calculation",
+          "\\left(1+\\frac{4}{n}\\right)^n\\to e^{4}\\ \\Longrightarrow\\ a_n\\to \\left(e^{4}\\right)^{4}"
+        ],
+        [
+          "result",
+          "e^{16}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{16}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SEQEA-1-0000000000000001-79",
+      "statement": "Let \\(a_n=\\left(1-\\frac{3}{n}\\right)^{n}\\) for integers \\(n\\ge4\\). Use \\(\\lim_{n\\to\\infty}\\left(1+\\frac{x}{n}\\right)^n=e^x\\) to find \\(\\lim_{n\\to\\infty}a_n\\) exactly.",
+      "steps": [
+        [
+          "method",
+          "a_n=\\left(1-\\frac{3}{n}\\right)^n,\\qquad x=-3"
+        ],
+        [
+          "calculation",
+          "\\left(1-\\frac{3}{n}\\right)^n\\to e^{-3}\\ \\Longrightarrow\\ a_n\\to e^{-3}"
+        ],
+        [
+          "result",
+          "e^{-3}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{-3}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SEQEA-1-0000000000000200-92",
+      "statement": "Let \\(a_n=\\left(1+\\frac{1}{n}\\right)^{n}\\) for integers \\(n\\ge1\\). Use \\(\\lim_{n\\to\\infty}\\left(1+\\frac{x}{n}\\right)^n=e^x\\) to find \\(\\lim_{n\\to\\infty}a_n\\) exactly.",
+      "steps": [
+        [
+          "method",
+          "a_n=\\left(1+\\frac{1}{n}\\right)^n,\\qquad x=1"
+        ],
+        [
+          "calculation",
+          "\\left(1+\\frac{1}{n}\\right)^n\\to e^{1}\\ \\Longrightarrow\\ a_n\\to e^{1}"
+        ],
+        [
+          "result",
+          "e"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-limits-rational-leading-v2": [
+    {
+      "code": "SLAG-2-0000000000000003-74",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\frac{2 n^{3} + n + 5}{- 6 n^{3} + n}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide the numerator and denominator by }n^3."
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{2+1/n^2+5/n^3}{1/n^2-6}\\to\\frac{2}{-6}."
+        ],
+        [
+          "result",
+          "- \\frac{1}{3}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "- \\frac{1}{3}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SLAG-2-0000000000000200-53",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\frac{5 n^{3} + 5 n + 1}{- 2 n^{3} + n}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide the numerator and denominator by }n^3."
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{5+5/n^2+1/n^3}{1/n^2-2}\\to\\frac{5}{-2}."
+        ],
+        [
+          "result",
+          "- \\frac{5}{2}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "- \\frac{5}{2}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SLAG-2-0000000000000999-67",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\frac{2 n^{3} + 3 n + 5}{- 6 n^{3} + n}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide the numerator and denominator by }n^3."
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{2+3/n^2+5/n^3}{1/n^2-6}\\to\\frac{2}{-6}."
+        ],
+        [
+          "result",
+          "- \\frac{1}{3}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "- \\frac{1}{3}",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-rational-zero-v2": [
+    {
+      "code": "SLAS-2-0000000000000003-93",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\frac{2 n + 1}{5 n^{2} + 1}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The denominator has the higher degree. Divide by }n^2."
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{2/n+1/n^2}{5+1/n^2}\\to 0."
+        ],
+        [
+          "result",
+          "0"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "0",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SLAS-2-0000000000000200-72",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\frac{5 n + 5}{n^{2} + 1}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The denominator has the higher degree. Divide by }n^2."
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{5/n+5/n^2}{1+1/n^2}\\to 0."
+        ],
+        [
+          "result",
+          "0"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "0",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SLAS-2-0000000000000999-86",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\frac{2 n + 3}{5 n^{2} + 1}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The denominator has the higher degree. Divide by }n^2."
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{2/n+3/n^2}{5+1/n^2}\\to 0."
+        ],
+        [
+          "result",
+          "0"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "0",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-limits-rational-growth-v2": [
+    {
+      "code": "SLBN-2-0000000000000003-14",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\frac{2 n^{2} + 1}{5 n + 1}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The numerator has the higher degree. Divide by }n."
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{2 n+1/n}{5+1/n},\\quad\\text{the numerator tends to }+\\infty\\text{ and the denominator to }5."
+        ],
+        [
+          "result",
+          "\\infty"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\infty",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SLBN-2-0000000000000200-90",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\frac{5 - 5 n^{2}}{n + 1}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The numerator has the higher degree. Divide by }n."
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{- 5 n+5/n}{1+1/n},\\quad\\text{the numerator tends to }-\\infty\\text{ and the denominator to }1."
+        ],
+        [
+          "result",
+          "-\\infty"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "-\\infty",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SLBN-2-0000000000000999-07",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\frac{2 n^{2} + 3}{5 n + 1}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The numerator has the higher degree. Divide by }n."
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{2 n+3/n}{5+1/n},\\quad\\text{the numerator tends to }+\\infty\\text{ and the denominator to }5."
+        ],
+        [
+          "result",
+          "\\infty"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\infty",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-limits-conjugate-sequence-v2": [
+    {
+      "code": "SLAI-2-0000000000000003-75",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}- \\sqrt{n^{2} + 2 n} + \\sqrt{n^{2} + 6 n + 5}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply and divide by the sum of the radicals.}"
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{4n+5}{\\sqrt{n^{2} + 2 n} + \\sqrt{n^{2} + 6 n + 5}}\\to\\frac{4}{2}\\quad\\text{after division by }n."
+        ],
+        [
+          "result",
+          "2"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "2",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SLAI-2-0000000000000200-54",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}- \\sqrt{n^{2} + 10 n} + \\sqrt{n^{2} + 20 n + 1}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply and divide by the sum of the radicals.}"
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{10n+1}{\\sqrt{n^{2} + 10 n} + \\sqrt{n^{2} + 20 n + 1}}\\to\\frac{10}{2}\\quad\\text{after division by }n."
+        ],
+        [
+          "result",
+          "5"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "5",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SLAI-2-0000000000000999-68",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}- \\sqrt{n^{2} + 6 n} + \\sqrt{n^{2} + 10 n + 5}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply and divide by the sum of the radicals.}"
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{4n+5}{\\sqrt{n^{2} + 6 n} + \\sqrt{n^{2} + 10 n + 5}}\\to\\frac{4}{2}\\quad\\text{after division by }n."
+        ],
+        [
+          "result",
+          "2"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "2",
+      "metadata": {
+        "difficulty": 4
+      }
+    }
+  ],
+  "analysis1-limits-product-radical-v2": [
+    {
+      "code": "SLBX-2-0000000000000003-25",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}5\\left(\\sqrt{(n+2)(n+1)}-n\\right)\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply and divide by the sum, then divide by }n."
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{5(3n+2)}{\\sqrt{(n+2)(n+1)}+n}=\\frac{5(3+2/n)}{\\sqrt{(1+2/n)(1+1/n)}+1}\\to\\frac{15}{2}."
+        ],
+        [
+          "result",
+          "\\frac{15}{2}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{15}{2}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SLBX-2-0000000000000200-04",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\sqrt{(n+5)(n+5)}-n\\right)\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply and divide by the sum, then divide by }n."
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{(10n+25)}{\\sqrt{(n+5)(n+5)}+n}=\\frac{(10+25/n)}{\\sqrt{(1+5/n)(1+5/n)}+1}\\to5."
+        ],
+        [
+          "result",
+          "5"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "5",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SLBX-2-0000000000000999-18",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}5\\left(\\sqrt{(n+2)(n+3)}-n\\right)\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply and divide by the sum, then divide by }n."
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{5(5n+6)}{\\sqrt{(n+2)(n+3)}+n}=\\frac{5(5+6/n)}{\\sqrt{(1+2/n)(1+3/n)}+1}\\to\\frac{25}{2}."
+        ],
+        [
+          "result",
+          "\\frac{25}{2}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{25}{2}",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-radical-difference-growth-v2": [
+    {
+      "code": "SLBO-2-0000000000000003-04",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\sqrt{35 n^{2} + 1}-6 n\\right)\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply and divide by the sum of the radical and }6 n\\text{, then compare degrees.}"
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{1 - n^{2}}{\\sqrt{35n^2+1}+6n}=\\frac{- n + \\frac{1}{n}}{\\sqrt{35+1/n^2}+6}\\to-\\infty."
+        ],
+        [
+          "result",
+          "-\\infty"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "-\\infty",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SLBO-2-0000000000000200-80",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\sqrt{6 n^{2} + 5}-2 n\\right)\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply and divide by the sum of the radical and }2 n\\text{, then compare degrees.}"
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{2 n^{2} + 5}{\\sqrt{6n^2+5}+2n}=\\frac{2 n + \\frac{5}{n}}{\\sqrt{6+5/n^2}+2}\\to\\infty."
+        ],
+        [
+          "result",
+          "\\infty"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\infty",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SLBO-2-0000000000000999-94",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\sqrt{35 n^{2} + 3}-6 n\\right)\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Multiply and divide by the sum of the radical and }6 n\\text{, then compare degrees.}"
+        ],
+        [
+          "calculation",
+          "a_n=\\frac{3 - n^{2}}{\\sqrt{35n^2+3}+6n}=\\frac{- n + \\frac{3}{n}}{\\sqrt{35+3/n^2}+6}\\to-\\infty."
+        ],
+        [
+          "result",
+          "-\\infty"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "-\\infty",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-monotone-conjugate-v2": [
+    {
+      "code": "SLBD-2-0000000000000003-80",
+      "statement": "\\(\\text{Give the eventual strict direction and the least }N\\ge1\\text{ for which it holds at every step }n\\ge N:\\quad a_n=5\\left(\\sqrt{n^{2} + 2 n + 3}-n\\right)\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Write the radicand as }(n+1)^2+2\\text{ and rationalize.}"
+        ],
+        [
+          "calculation",
+          "a_n=5+\\frac{10}{\\sqrt{(n+1)^2+2}+n+1}.\\quad\\text{The positive denominator strictly increases, so }N=1."
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SLBD-2-0000000000000200-59",
+      "statement": "\\(\\text{Give the eventual strict direction and the least }N\\ge1\\text{ for which it holds at every step }n\\ge N:\\quad a_n=\\left(\\sqrt{n^{2} + 10 n + 30}-n\\right)\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Write the radicand as }(n+5)^2+5\\text{ and rationalize.}"
+        ],
+        [
+          "calculation",
+          "a_n=5+\\frac{5}{\\sqrt{(n+5)^2+5}+n+5}.\\quad\\text{The positive denominator strictly increases, so }N=1."
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SLBD-2-0000000000000999-73",
+      "statement": "\\(\\text{Give the eventual strict direction and the least }N\\ge1\\text{ for which it holds at every step }n\\ge N:\\quad a_n=5\\left(\\sqrt{n^{2} + 6 n + 11}-n\\right)\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Write the radicand as }(n+3)^2+2\\text{ and rationalize.}"
+        ],
+        [
+          "calculation",
+          "a_n=15+\\frac{10}{\\sqrt{(n+3)^2+2}+n+3}.\\quad\\text{The positive denominator strictly increases, so }N=1."
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-monotone-ratio-v2": [
+    {
+      "code": "SLAR-2-0000000000000003-82",
+      "statement": "\\(\\text{Give the eventual strict direction and the least }N\\ge1\\text{ for which it holds at every step }n\\ge N:\\quad a_n=\\frac{5^{n}}{3^{n} + 5 \\cdot 4^{n}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide numerator and denominator by the numerator.}"
+        ],
+        [
+          "calculation",
+          "a_n=\\frac1{(3/5)^n+5(4/5)^n}.\\quad\\text{Both ratios lie in }(0,1)\\text{, so the positive denominator decreases.}"
+        ],
+        [
+          "result",
+          "\\left(\\text{increasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{increasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SLAR-2-0000000000000200-61",
+      "statement": "\\(\\text{Give the eventual strict direction and the least }N\\ge1\\text{ for which it holds at every step }n\\ge N:\\quad a_n=\\frac{12^{n}}{11^{n} + 6^{n}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide numerator and denominator by the numerator.}"
+        ],
+        [
+          "calculation",
+          "a_n=\\frac1{(6/12)^n+1(11/12)^n}.\\quad\\text{Both ratios lie in }(0,1)\\text{, so the positive denominator decreases.}"
+        ],
+        [
+          "result",
+          "\\left(\\text{increasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{increasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SLAR-2-0000000000000999-75",
+      "statement": "\\(\\text{Give the eventual strict direction and the least }N\\ge1\\text{ for which it holds at every step }n\\ge N:\\quad a_n=\\frac{7^{n}}{3^{n} + 5 \\cdot 6^{n}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide numerator and denominator by the numerator.}"
+        ],
+        [
+          "calculation",
+          "a_n=\\frac1{(3/7)^n+5(6/7)^n}.\\quad\\text{Both ratios lie in }(0,1)\\text{, so the positive denominator decreases.}"
+        ],
+        [
+          "result",
+          "\\left(\\text{increasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{increasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 4
+      }
+    }
+  ],
+  "analysis1-limits-monotone-rational-v2": [
+    {
+      "code": "SLBC-2-0000000000000003-43",
+      "statement": "\\(\\text{Give the eventual strict direction and the least }N\\ge1\\text{ for which it holds at every step }n\\ge N:\\quad a_n=\\frac{n}{n^{2} + 70}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Bring the difference of consecutive terms to a common denominator.}"
+        ],
+        [
+          "calculation",
+          "a_{n+1}-a_n=\\frac{1\\left(70-n(n+1)\\right)}{(n^2+70)((n+1)^2+70)}<0\\iff n(n+1)>70,\\qquad N=8."
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;8\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;8\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SLBC-2-0000000000000200-22",
+      "statement": "\\(\\text{Give the eventual strict direction and the least }N\\ge1\\text{ for which it holds at every step }n\\ge N:\\quad a_n=\\frac{5 n}{n^{2} + 30}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Bring the difference of consecutive terms to a common denominator.}"
+        ],
+        [
+          "calculation",
+          "a_{n+1}-a_n=\\frac{5\\left(30-n(n+1)\\right)}{(n^2+30)((n+1)^2+30)}<0\\iff n(n+1)>30,\\qquad N=6."
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;6\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;6\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SLBC-2-0000000000000999-36",
+      "statement": "\\(\\text{Give the eventual strict direction and the least }N\\ge1\\text{ for which it holds at every step }n\\ge N:\\quad a_n=\\frac{3 n}{n^{2} + 70}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Bring the difference of consecutive terms to a common denominator.}"
+        ],
+        [
+          "calculation",
+          "a_{n+1}-a_n=\\frac{3\\left(70-n(n+1)\\right)}{(n^2+70)((n+1)^2+70)}<0\\iff n(n+1)>70,\\qquad N=8."
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;8\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;8\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-monotone-factorial-v2": [
+    {
+      "code": "SLAC-2-0000000000000003-00",
+      "statement": "\\(\\text{Give the eventual strict direction and the least }N\\ge1\\text{ for which it holds at every step }n\\ge N:\\quad a_n=\\frac{4^{n}}{\\left(n + 5\\right)!}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The terms are positive, so compare their consecutive ratio with }1."
+        ],
+        [
+          "calculation",
+          "\\frac{a_{n+1}}{a_n}=\\frac{4}{n+6}<1\\iff n>-2,\\qquad N=1."
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SLAC-2-0000000000000200-76",
+      "statement": "\\(\\text{Give the eventual strict direction and the least }N\\ge1\\text{ for which it holds at every step }n\\ge N:\\quad a_n=\\frac{5 \\cdot 7^{n}}{\\left(n + 1\\right)!}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The terms are positive, so compare their consecutive ratio with }1."
+        ],
+        [
+          "calculation",
+          "\\frac{a_{n+1}}{a_n}=\\frac{7}{n+2}<1\\iff n>5,\\qquad N=6."
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;6\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;6\\right)",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SLAC-2-0000000000000999-90",
+      "statement": "\\(\\text{Give the eventual strict direction and the least }N\\ge1\\text{ for which it holds at every step }n\\ge N:\\quad a_n=\\frac{3 \\cdot 4^{n}}{\\left(n + 5\\right)!}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{The terms are positive, so compare their consecutive ratio with }1."
+        ],
+        [
+          "calculation",
+          "\\frac{a_{n+1}}{a_n}=\\frac{4}{n+6}<1\\iff n>-2,\\qquad N=1."
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 4
+      }
+    }
+  ],
+  "analysis1-limits-reciprocal-power-v2": [
+    {
+      "code": "SLBM-2-0000000000000003-91",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\frac{2 n}{2 n + 1}\\right)^{5 n}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Invert the base and use }(1+1/m)^m\\to e."
+        ],
+        [
+          "calculation",
+          "a_n=\\left(1+\\frac{1}{2n}\\right)^{-5n}=\\left(1+\\frac{1}{2n}\\right)^{2n/1}^{-5/2},\\qquad\\left(1+\\frac{1}{2n}\\right)^{2n/1}\\to e."
+        ],
+        [
+          "result",
+          "e^{- \\frac{5}{2}}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{- \\frac{5}{2}}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SLBM-2-0000000000000200-70",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\frac{5 n}{5 n + 5}\\right)^{n}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Invert the base and use }(1+1/m)^m\\to e."
+        ],
+        [
+          "calculation",
+          "a_n=\\left(1+\\frac{5}{5n}\\right)^{-1n}=\\left(1+\\frac{5}{5n}\\right)^{5n/5}^{-5/5},\\qquad\\left(1+\\frac{5}{5n}\\right)^{5n/5}\\to e."
+        ],
+        [
+          "result",
+          "e^{-1}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{-1}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SLBM-2-0000000000000999-84",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\frac{2 n}{2 n + 3}\\right)^{5 n}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Invert the base and use }(1+1/m)^m\\to e."
+        ],
+        [
+          "calculation",
+          "a_n=\\left(1+\\frac{3}{2n}\\right)^{-5n}=\\left(1+\\frac{3}{2n}\\right)^{2n/3}^{-15/2},\\qquad\\left(1+\\frac{3}{2n}\\right)^{2n/3}\\to e."
+        ],
+        [
+          "result",
+          "e^{- \\frac{15}{2}}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{- \\frac{15}{2}}",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-limits-exponential-power-v2": [
+    {
+      "code": "SLAN-2-0000000000000003-11",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(1 + \\frac{2}{n + 1}\\right)^{5 n - 2}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Take logarithms. The base is positive and tends to }1."
+        ],
+        [
+          "calculation",
+          "\\log a_n=\\frac{\\log(1+u_n)}{u_n}\\,( 5n-2)u_n,\\qquad u_n=\\frac{2}{n+1},\\quad (5n-2)u_n\\to 10."
+        ],
+        [
+          "result",
+          "e^{10}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{10}",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SLAN-2-0000000000000200-87",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(1 + \\frac{5}{n + 5}\\right)^{n - 5}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Take logarithms. The base is positive and tends to }1."
+        ],
+        [
+          "calculation",
+          "\\log a_n=\\frac{\\log(1+u_n)}{u_n}\\,( 1n-5)u_n,\\qquad u_n=\\frac{5}{n+5},\\quad (1n-5)u_n\\to 5."
+        ],
+        [
+          "result",
+          "e^{5}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{5}",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SLAN-2-0000000000000999-04",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(1 + \\frac{2}{n + 3}\\right)^{5 n - 2}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Take logarithms. The base is positive and tends to }1."
+        ],
+        [
+          "calculation",
+          "\\log a_n=\\frac{\\log(1+u_n)}{u_n}\\,( 5n-2)u_n,\\qquad u_n=\\frac{2}{n+3},\\quad (5n-2)u_n\\to 10."
+        ],
+        [
+          "result",
+          "e^{10}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{10}",
+      "metadata": {
+        "difficulty": 4
+      }
+    }
+  ],
+  "analysis1-limits-negative-growing-power-v2": [
+    {
+      "code": "SLBK-2-0000000000000003-51",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\frac{n + 3}{n + 2}\\right)^{2 - 5 n}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Take logarithms. The base is }1+u_n\\text{ with }u_n\\to0."
+        ],
+        [
+          "calculation",
+          "\\log a_n=(2-5n)\\log(1+u_n),\\quad u_n=\\frac{1}{n+2},\\quad (2-5n)u_n\\to-5,\\quad\\frac{\\log(1+u_n)}{u_n}\\to1."
+        ],
+        [
+          "result",
+          "e^{-5}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{-5}",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SLBK-2-0000000000000200-30",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\frac{n + 10}{n + 5}\\right)^{5 - n}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Take logarithms. The base is }1+u_n\\text{ with }u_n\\to0."
+        ],
+        [
+          "calculation",
+          "\\log a_n=(5-1n)\\log(1+u_n),\\quad u_n=\\frac{5}{n+5},\\quad (5-1n)u_n\\to-5,\\quad\\frac{\\log(1+u_n)}{u_n}\\to1."
+        ],
+        [
+          "result",
+          "e^{-5}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{-5}",
+      "metadata": {
+        "difficulty": 4
+      }
+    },
+    {
+      "code": "SLBK-2-0000000000000999-44",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\frac{n + 5}{n + 2}\\right)^{2 - 5 n}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Take logarithms. The base is }1+u_n\\text{ with }u_n\\to0."
+        ],
+        [
+          "calculation",
+          "\\log a_n=(2-5n)\\log(1+u_n),\\quad u_n=\\frac{3}{n+2},\\quad (2-5n)u_n\\to-15,\\quad\\frac{\\log(1+u_n)}{u_n}\\to1."
+        ],
+        [
+          "result",
+          "e^{-15}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{-15}",
+      "metadata": {
+        "difficulty": 4
+      }
+    }
+  ],
+  "analysis1-limits-logarithmic-power-v2": [
+    {
+      "code": "SLAV-2-0000000000000003-53",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(1 + \\frac{2}{\\log{\\left(n + 5 \\right)}}\\right)^{\\log{\\left(n + 5 \\right)}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Take logarithms and use }\\log(1+u)/u\\to1."
+        ],
+        [
+          "calculation",
+          "\\log a_n=2\\frac{\\log(1+u_n)}{u_n}\\to 2,\\qquad u_n=2/\\log(n+5)\\to0."
+        ],
+        [
+          "result",
+          "e^{2}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{2}",
+      "metadata": {
+        "difficulty": 5
+      }
+    },
+    {
+      "code": "SLAV-2-0000000000000200-32",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(1 + \\frac{5}{\\log{\\left(n + 1 \\right)}}\\right)^{5 \\log{\\left(n + 1 \\right)}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Take logarithms and use }\\log(1+u)/u\\to1."
+        ],
+        [
+          "calculation",
+          "\\log a_n=25\\frac{\\log(1+u_n)}{u_n}\\to 25,\\qquad u_n=5/\\log(n+1)\\to0."
+        ],
+        [
+          "result",
+          "e^{25}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{25}",
+      "metadata": {
+        "difficulty": 5
+      }
+    },
+    {
+      "code": "SLAV-2-0000000000000999-46",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(1 + \\frac{2}{\\log{\\left(n + 5 \\right)}}\\right)^{3 \\log{\\left(n + 5 \\right)}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Take logarithms and use }\\log(1+u)/u\\to1."
+        ],
+        [
+          "calculation",
+          "\\log a_n=6\\frac{\\log(1+u_n)}{u_n}\\to 6,\\qquad u_n=2/\\log(n+5)\\to0."
+        ],
+        [
+          "result",
+          "e^{6}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{6}",
+      "metadata": {
+        "difficulty": 5
+      }
+    }
+  ],
+  "analysis1-limits-product-of-powers-v2": [
+    {
+      "code": "SLBL-2-0000000000000003-74",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\frac{2 n + 1}{3 n}\\right)^{n} \\left(\\frac{3 n + 5}{2 n}\\right)^{n}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Separately the factors tend to }0\\text{ and }\\infty.\\text{ Multiply the bases first.}"
+        ],
+        [
+          "calculation",
+          "a_n=\\left(1+\\frac{1}{2n}\\right)^n\\left(1+\\frac{5}{3n}\\right)^n\\to e^{1/2}e^{5/3}."
+        ],
+        [
+          "result",
+          "e^{\\frac{13}{6}}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{\\frac{13}{6}}",
+      "metadata": {
+        "difficulty": 5
+      }
+    },
+    {
+      "code": "SLBL-2-0000000000000200-53",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\frac{5 n + 1}{10 n}\\right)^{n} \\left(\\frac{10 n + 1}{5 n}\\right)^{n}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Separately the factors tend to }0\\text{ and }\\infty.\\text{ Multiply the bases first.}"
+        ],
+        [
+          "calculation",
+          "a_n=\\left(1+\\frac{1}{5n}\\right)^n\\left(1+\\frac{1}{10n}\\right)^n\\to e^{1/5}e^{1/10}."
+        ],
+        [
+          "result",
+          "e^{\\frac{3}{10}}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{\\frac{3}{10}}",
+      "metadata": {
+        "difficulty": 5
+      }
+    },
+    {
+      "code": "SLBL-2-0000000000000999-67",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\left(\\frac{2 n + 1}{5 n}\\right)^{n} \\left(\\frac{5 n + 5}{2 n}\\right)^{n}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Separately the factors tend to }0\\text{ and }\\infty.\\text{ Multiply the bases first.}"
+        ],
+        [
+          "calculation",
+          "a_n=\\left(1+\\frac{1}{2n}\\right)^n\\left(1+\\frac{5}{5n}\\right)^n\\to e^{1/2}e^{5/5}."
+        ],
+        [
+          "result",
+          "e^{\\frac{3}{2}}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "e^{\\frac{3}{2}}",
+      "metadata": {
+        "difficulty": 5
+      }
+    }
+  ],
+  "analysis1-limits-exponential-difference-v2": [
+    {
+      "code": "SLAO-2-0000000000000003-04",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\frac{\\left(n + 2\\right)^{n} - \\left(n + 3\\right)^{n}}{\\left(n + 3\\right)^{n} - \\left(n + 8\\right)^{n}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide each power by }(n+a)^n\\text{ and use }(1+d/(n+a))^n\\to e^d."
+        ],
+        [
+          "calculation",
+          "\\frac{1-(1+1/(n+2))^n}{(1+1/(n+2))^n-(1+6/(n+2))^n}\\to\\frac{1-e^{1}}{e^{1}-e^{6}}."
+        ],
+        [
+          "result",
+          "\\frac{1 - e}{e - e^{6}}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{1 - e}{e - e^{6}}",
+      "metadata": {
+        "difficulty": 5
+      }
+    },
+    {
+      "code": "SLAO-2-0000000000000200-80",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\frac{\\left(n + 5\\right)^{n} - \\left(n + 10\\right)^{n}}{\\left(n + 10\\right)^{n} - \\left(n + 11\\right)^{n}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide each power by }(n+a)^n\\text{ and use }(1+d/(n+a))^n\\to e^d."
+        ],
+        [
+          "calculation",
+          "\\frac{1-(1+5/(n+5))^n}{(1+5/(n+5))^n-(1+6/(n+5))^n}\\to\\frac{1-e^{5}}{e^{5}-e^{6}}."
+        ],
+        [
+          "result",
+          "\\frac{1 - e^{5}}{- e^{6} + e^{5}}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{1 - e^{5}}{- e^{6} + e^{5}}",
+      "metadata": {
+        "difficulty": 5
+      }
+    },
+    {
+      "code": "SLAO-2-0000000000000999-94",
+      "statement": "\\(\\text{Evaluate for positive integer }n:\\quad \\lim_{n\\to\\infty}\\frac{\\left(n + 2\\right)^{n} - \\left(n + 5\\right)^{n}}{\\left(n + 5\\right)^{n} - \\left(n + 10\\right)^{n}}\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide each power by }(n+a)^n\\text{ and use }(1+d/(n+a))^n\\to e^d."
+        ],
+        [
+          "calculation",
+          "\\frac{1-(1+3/(n+2))^n}{(1+3/(n+2))^n-(1+8/(n+2))^n}\\to\\frac{1-e^{3}}{e^{3}-e^{8}}."
+        ],
+        [
+          "result",
+          "\\frac{1 - e^{3}}{- e^{8} + e^{3}}"
+        ]
+      ],
+      "answer_kind": "limit_result",
+      "answer_latex": "\\frac{1 - e^{3}}{- e^{8} + e^{3}}",
+      "metadata": {
+        "difficulty": 5
       }
     }
   ]

@@ -652,7 +652,177 @@ def quarter_circle_area(a: int, b: int, c: int) -> dict[str, Any]:
     )
 
 
+def infinity_power_quotient(a: int, b: int, c: int) -> dict[str, Any]:
+    numerator_degree = (a - 1) % 3 + 1
+    denominator_degree = (b - 1) % 3 + 1
+    extent = 12.0
+    curve = path(
+        "Function",
+        2,
+        extent,
+        lambda x: a * x**numerator_degree / (c * x**denominator_degree + b),
+    )
+    paths = [curve]
+    markers = []
+    if numerator_degree == denominator_degree:
+        limit = a / c
+        paths.append(path("Horizontal limit", 2, extent, lambda _: limit))
+        markers.append(point("Limit value", extent, limit, included=False))
+    return plot(
+        "Limit as x approaches positive infinity",
+        "The curve shows how the leading powers control the end behavior.",
+        paths,
+        markers,
+    )
+
+
+def infinity_radical_cancellation(a: int, b: int, c: int) -> dict[str, Any]:
+    extent = 12.0
+    limit = a / 2
+    return plot(
+        "Root difference at positive infinity",
+        "The curve approaches the value exposed by rationalizing the difference.",
+        [
+            path("Function", 2, extent, lambda x: math.sqrt(x * x + a * x + b) - x),
+            path("Limit value", 2, extent, lambda _: limit),
+        ],
+        [point("Limit", extent, limit, included=False)],
+    )
+
+
+def infinity_growth_hierarchy(a: int, b: int, c: int) -> dict[str, Any]:
+    return plot(
+        "Growth comparison at positive infinity",
+        "The ratio tends to zero as the exponential term outgrows the numerator.",
+        [
+            path(
+                "Function",
+                1,
+                30,
+                lambda x: (math.log(x**a + b) + x**c) / (math.exp(x) + x ** (a + b)),
+            ),
+            path("Limit value", 1, 30, lambda _: 0),
+        ],
+        [point("Limit", 30, 0, included=False)],
+    )
+
+
+def finite_heine_limit(a: int, b: int, c: int) -> dict[str, Any]:
+    location = b + c
+    value = a + c**3
+    return plot(
+        "Function near the limit point",
+        "The curve approaches its included value as x approaches the marked point.",
+        [path("Function", location - 1, location + 1, lambda x: (x - b) ** 3 + a)],
+        [point("Limit and function value", location, value, included=True)],
+    )
+
+
+def rational_cancellation(a: int, b: int, c: int) -> dict[str, Any]:
+    gap = 0.03
+    limit = 2 * a * c / (b + c)
+    return plot(
+        "Removable hole at the limit point",
+        "The function is undefined at the open marker but approaches its height from both sides.",
+        [
+            path("Left branch", c - 0.8, c - gap, lambda x: a * (x + c) / (x + b)),
+            path("Right branch", c + gap, c + 0.8, lambda x: a * (x + c) / (x + b)),
+        ],
+        [point("Limit value", c, limit, included=False)],
+    )
+
+
+def radical_cancellation(a: int, b: int, c: int) -> dict[str, Any]:
+    gap = 0.03
+    left = min(0.8, b * b / (2 * a))
+    limit = a / (2 * b)
+    return plot(
+        "Conjugate cancellation near the limit point",
+        "Both branches approach the open limit marker after rationalizing the difference.",
+        [
+            path(
+                "Left branch",
+                c - left,
+                c - gap,
+                lambda x: (math.sqrt(a * (x - c) + b * b) - b) / (x - c),
+            ),
+            path(
+                "Right branch",
+                c + gap,
+                c + 0.8,
+                lambda x: (math.sqrt(a * (x - c) + b * b) - b) / (x - c),
+            ),
+        ],
+        [point("Limit value", c, limit, included=False)],
+    )
+
+
+def one_sided_piecewise_branches(a: int, b: int, c: int) -> dict[str, Any]:
+    right_value = b + (c % 2) * a
+    return plot(
+        "Piecewise limits at the join",
+        "Open markers show branch limits. The filled marker shows the value assigned "
+        "by the right branch.",
+        [
+            path("Left branch", -3, 0, lambda x: a * x + b),
+            path("Right branch", 0, 3, lambda x: c * x + right_value),
+        ],
+        [
+            point("Left limit", 0, b, included=False),
+            point("Right limit and function value", 0, right_value, included=True),
+        ],
+    )
+
+
+def one_sided_limit_classification(a: int, b: int, c: int) -> dict[str, Any]:
+    points = []
+    if a % 2:
+        for side in (-1, 1):
+            for k in range(1, 8):
+                x = c + side / ((k + 0.5) * math.pi)
+                y = b + (-1) ** k * side
+                points.append(point("Oscillating values", x, y, included=True))
+        return plot(
+            "Oscillation on both sides",
+            "Subsequences on each side approach different heights, so neither "
+            "one-sided limit exists.",
+            [],
+            points,
+        )
+    for k in range(1, 9):
+        points.extend(
+            (
+                point("Left branch", c - 1 / k, b - k, included=True),
+                point("Right branch", c + 1 / k, b + k, included=True),
+            )
+        )
+    return plot(
+        "Opposite infinite limits",
+        "The left branch decreases without bound and the right branch increases without bound.",
+        [],
+        points,
+    )
+
+
+def parameter_match_branches(a: int, b: int, c: int) -> dict[str, Any]:
+    return plot(
+        "Matched piecewise limits",
+        "After choosing the matching parameter, both branches approach the same open point.",
+        [
+            path("Left branch", -3, 0, lambda x: a * x + b),
+            path("Right branch", 0, 3, lambda x: c * x + b),
+        ],
+        [
+            point("Left limit", 0, b, included=False),
+            point("Right limit", 0, b, included=False),
+        ],
+    )
+
+
 diagrams: dict[Callable[[int, int, int], Built], Callable[[int, int, int], dict[str, Any]]] = {
+    forms.finite_heine_limit: finite_heine_limit,
+    forms.rational_cancellation: rational_cancellation,
+    forms.radical_cancellation: radical_cancellation,
     forms.absolute_jump: absolute_jump,
     forms.essential_exponential: essential_exponential,
     forms.asymptote_rational: asymptote_rational,
@@ -686,6 +856,13 @@ diagrams: dict[Callable[[int, int, int], Built], Callable[[int, int, int], dict[
     forms.radical_quotient_right: radical_quotient_right,
     forms.rational_oblique_pole: rational_oblique_pole,
     forms.rational_oblique_pole_left: rational_oblique_pole_left,
+    forms.infinity_power_quotient: infinity_power_quotient,
+    forms.infinity_radical_cancellation: infinity_radical_cancellation,
+    forms.infinity_growth_hierarchy: infinity_growth_hierarchy,
+    forms.one_sided_absolute_sign: absolute_jump,
+    forms.one_sided_piecewise_branches: one_sided_piecewise_branches,
+    forms.one_sided_limit_classification: one_sided_limit_classification,
+    forms.parameter_match_branches: parameter_match_branches,
     _lhopital.differentiable_join: differentiable_join,
     definite.riemann_power: partial(right_endpoint_rectangles, definite.riemann_power_function),
     definite.riemann_cosine: partial(right_endpoint_rectangles, definite.riemann_cosine_function),

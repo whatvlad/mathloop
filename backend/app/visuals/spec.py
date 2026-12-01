@@ -137,9 +137,11 @@ def staged_solution_version(version: object) -> bool:
     from app.engine.analysis_log_inequalities_solution import VERSIONS as LOG_INEQUALITY_VERSIONS
     from app.engine.analysis_log_values_solution import VERSIONS as LOG_VALUE_VERSIONS
     from app.engine.analysis_range_solution import ALL_RANGE_VERSIONS as RANGE_VERSIONS
+    from app.engine.analysis_sequence_solution import STAGED as SEQUENCE_STAGED
 
     return (
         version in {COMPOSITION_VERSION, COMPOSITION_ADVANCED_VERSION}
+        or version in SEQUENCE_STAGED
         or version in COMPOSITION_MIDDLE
         or version
         in (
@@ -166,6 +168,7 @@ def exercise_staged_version(version: object, exercise: bool) -> bool:
     from app.engine.analysis_inverse_semicircle_solution import (
         VERSIONS as INVERSE_SEMICIRCLE_VERSIONS,
     )
+    from app.engine.analysis_sequence_solution import VERSIONS as SEQUENCE_VERSIONS
     from app.engine.generators.analysis_trig_equation_levels import (
         ADVANCED_VERSION as TRIG_EQUATION_ADVANCED,
     )
@@ -177,6 +180,7 @@ def exercise_staged_version(version: object, exercise: bool) -> bool:
         INVERSE_QUADRATIC_VERSIONS
         | INVERSE_SEMICIRCLE_VERSIONS
         | {TRIG_EQUATION_MIDDLE, TRIG_EQUATION_ADVANCED}
+        | SEQUENCE_VERSIONS
     )
 
 
@@ -186,12 +190,15 @@ def _exercise_steps(record: dict[str, object], rendered: list[Any]) -> list[Any]
     from app.engine.analysis_inverse_semicircle_solution import inverse_semicircle_steps
     from app.engine.analysis_range_compose_solution import compose_steps
     from app.engine.analysis_range_levels_solution import leveled_range_steps
+    from app.engine.analysis_sequence_solution import sequence_steps
 
     for build in (
         inverse_quadratic_steps,
         inverse_semicircle_steps,
         leveled_range_steps,
         compose_steps,
+        # Section 02: the staged steps of reused and new sequence versions.
+        sequence_steps,
     ):
         staged = build(record)
         if staged is not None:
@@ -262,6 +269,13 @@ def solution_payload(steps: Any, record: dict[str, object]) -> dict[str, Any]:
     range_reveal = range_steps(record)
     if range_reveal is not None:
         rendered = range_reveal
+    from app.engine.analysis_sequence_solution import STAGED as SEQUENCE_STAGED
+    from app.engine.analysis_sequence_solution import sequence_steps
+
+    if version in SEQUENCE_STAGED:
+        sequence_reveal = sequence_steps(record)
+        if sequence_reveal is not None:
+            rendered = sequence_reveal
     if exercise:
         rendered = _exercise_steps(record, rendered)
     from app.visuals.geometry import _VERSIONS

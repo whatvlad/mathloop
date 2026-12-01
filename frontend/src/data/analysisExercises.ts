@@ -1,7 +1,7 @@
 import type { Difficulty } from './types';
 
 /**
- * Topic 01 Analysis exercise types (#315, #316). Titles and grouping live here;
+ * Analysis exercise types for Topic 01 and sections 02–03 (#315, #316). Titles and grouping live here;
  * the server catalogue (`exercises` on GET /topics) decides which types and
  * levels a signed-in learner is offered.
  */
@@ -33,6 +33,15 @@ export const ANALYSIS_EXERCISES = [
   { slug: 'log-inequalities', topic: 'exponential-and-logarithmic', title: 'Logarithmic inequalities' },
   { slug: 'trig-equations', topic: 'trigonometric-functions', title: 'Trigonometric equations' },
   { slug: 'trig-square', topic: 'trigonometric-functions', title: 'Sine and cosine squares' },
+  { slug: 'sequence-limits', topic: 'functions-and-sequences', title: 'Limit of a rational or root sequence' },
+  { slug: 'sequence-monotonicity', topic: 'functions-and-sequences', title: 'Monotonicity and the index range' },
+  { slug: 'sequence-bounds', topic: 'functions-and-sequences', title: 'Exact infimum and supremum' },
+  { slug: 'sequence-e-limits', topic: 'functions-and-sequences', title: 'Exponential limits and e' },
+  { slug: 'limit-finite-point', topic: 'limits-and-continuity', title: 'Limit at a finite point' },
+  { slug: 'limit-infinity', topic: 'limits-and-continuity', title: 'Limit at infinity' },
+  { slug: 'limit-standard', topic: 'limits-and-continuity', title: 'Standard special limits' },
+  { slug: 'limit-one-sided', topic: 'limits-and-continuity', title: 'One-sided and two-sided limits' },
+  { slug: 'limit-parameters', topic: 'limits-and-continuity', title: 'Parameter conditions for limits' },
 ] as const;
 
 export type AnalysisExercise = (typeof ANALYSIS_EXERCISES)[number];
@@ -46,16 +55,20 @@ export const EXERCISE_LEVELS: readonly { level: Difficulty; name: string }[] = [
 ];
 export const EXERCISE_LEVEL_NAMES = EXERCISE_LEVELS.map(entry => entry.name);
 
+/** Section 02 (numeric sequences) shares the Functions and sequences topic but has its own menu entry. */
+export const SEQUENCES_SECTION = 'sequences';
+
 /**
  * Functions and sequences is long, so its types are grouped. The groups follow the
- * Analysis type list (01.02 domain, 01.03 range, 01.04 composition, 01.05 inverse);
- * the local preview and the signed-in site share this order.
+ * Analysis type list (01.02 domain, 01.03 range, 01.04 composition, 01.05 inverse,
+ * then section 02: 02.01 to 02.04); the local preview and the signed-in site share this order.
  */
-const FUNCTIONS_GROUPS: readonly { title: string; types: readonly AnalysisExerciseMode[] }[] = [
+const FUNCTIONS_GROUPS: readonly { title: string; section?: string; types: readonly AnalysisExerciseMode[] }[] = [
   { title: 'Algebraic and logarithmic domains', types: ['domain-parabola', 'domain-quartic', 'domain-root-rational', 'domain-quotient', 'domain-rational', 'domain-quadratic-rational', 'domain-log-ratio'] },
   { title: 'Inverse trigonometric domains', types: ['domain-arcsin-square', 'domain-arccos-square', 'domain-arctan-rational', 'domain-arccot-affine', 'domain-arcsin-affine'] },
   { title: 'Piecewise and mixed-domain practice', types: ['domain-piecewise', 'domain-mixed'] },
   { title: 'Ranges, composition and inverse functions', types: ['function-range', 'absolute-range', 'composed-range', 'function-composition', 'inverse-quadratic', 'inverse-semicircle'] },
+  { title: 'Numeric sequences', section: SEQUENCES_SECTION, types: ['sequence-limits', 'sequence-monotonicity', 'sequence-bounds', 'sequence-e-limits'] },
 ];
 
 export function analysisExercise(slug: unknown): AnalysisExercise | undefined {
@@ -73,12 +86,15 @@ export function isAnalysisExerciseMode(topic: string, mode: unknown): mode is An
 /**
  * The topic's types in display order, in titled groups for Functions and sequences
  * and one untitled group otherwise. `offered` limits them to the listed slugs.
+ * `section` picks a menu entry: undefined keeps every group (the type picker),
+ * null only the groups without a section, and a name that section's types, untitled.
  */
-export function analysisExerciseGroups(topic: string, offered?: readonly string[]): { title?: string; exercises: AnalysisExercise[] }[] {
+export function analysisExerciseGroups(topic: string, offered?: readonly string[], section?: string | null): { title?: string; exercises: AnalysisExercise[] }[] {
   const keep = (exercise: AnalysisExercise) => exercise.topic === topic && (!offered || offered.includes(exercise.slug));
   const groups = topic === 'functions-and-sequences'
-    ? FUNCTIONS_GROUPS.map(group => ({ title: group.title, exercises: group.types.map(slug => analysisExercise(slug)!).filter(keep) }))
-    : [{ exercises: ANALYSIS_EXERCISES.filter(keep) }];
+    ? FUNCTIONS_GROUPS.filter(group => section === undefined || (group.section ?? null) === section)
+      .map(group => ({ title: section ? undefined : group.title, exercises: group.types.map(slug => analysisExercise(slug)!).filter(keep) }))
+    : section ? [] : [{ exercises: ANALYSIS_EXERCISES.filter(keep) }];
   return groups.filter(group => group.exercises.length > 0);
 }
 

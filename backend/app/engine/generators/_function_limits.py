@@ -19,6 +19,12 @@ from app.engine.generators._sequence_limits import finish
 from app.math_input.contracts import Domain
 
 SIDES = ("Left limit", "Right limit", "Two-sided limit")
+PARAMETER_CLASSES = (
+    "Values of m with a finite limit",
+    "Values of m with limit positive infinity",
+    "Values of m with limit negative infinity",
+    "Values of m with no limit",
+)
 JOINS = ("First parameter", "Second parameter")
 ASYMPTOTES = ("Vertical locations", "Left line", "Right line")
 DISCONTINUITY = ("removable", "jump", "infinite", "oscillatory")
@@ -1153,4 +1159,188 @@ def oblique_pole(expr: sp.Expr, pole: int, line: sp.Expr, remainder: int) -> Bui
         rf"f(x)={tex(line)}+\frac{{{remainder}}}{{{tex(X - pole)}}},"
         r"\qquad\text{the remainder tends to }0\text{ at both ends and to }\pm\infty"
         rf"\text{{ at }}{pole}.",
+    )
+
+
+def infinity_power_quotient(a: int, b: int, c: int) -> Built:
+    numerator_degree = (a - 1) % 3 + 1
+    denominator_degree = (b - 1) % 3 + 1
+    expr = a * X**numerator_degree / (c * X**denominator_degree + b)
+    expected = (
+        sp.oo
+        if numerator_degree > denominator_degree
+        else sp.S.Zero
+        if numerator_degree < denominator_degree
+        else sp.Rational(a, c)
+    )
+    return function_limit(
+        expr,
+        sp.oo,
+        expected,
+        r"\text{Compare the highest powers of }x\text{ in the numerator and denominator.}",
+        rf"\frac{{{a}x^{{{numerator_degree}}}}}{{{c}x^{{{denominator_degree}}}+{b}}}"
+        rf"\sim\frac{{{a}}}{{{c}}}x^{{{numerator_degree - denominator_degree}}}.",
+    )
+
+
+def infinity_radical_cancellation(a: int, b: int, c: int) -> Built:
+    expr = sp.sqrt(X**2 + a * X + b) - X
+    return function_limit(
+        expr,
+        sp.oo,
+        sp.Rational(a, 2),
+        r"\text{Multiply by the conjugate to expose the leading-term cancellation.}",
+        rf"\sqrt{{x^2+{a}x+{b}}}-x"
+        rf"=\frac{{{a}x+{b}}}{{\sqrt{{x^2+{a}x+{b}}}+x}}"
+        rf"\to\frac{{{a}}}{{2}}.",
+    )
+
+
+def infinity_growth_hierarchy(a: int, b: int, c: int) -> Built:
+    expr = (sp.log(X**a + b) + X**c) / (sp.exp(X) + X ** (a + b))
+    return function_limit(
+        expr,
+        sp.oo,
+        0,
+        r"\text{The exponential in the denominator grows faster than the}"
+        r"\text{logarithmic and power terms in the numerator.}",
+        rf"\frac{{\log(x^{a}+{b})+x^{c}}}{{e^x+x^{a + b}}}"
+        rf"=\frac{{\log(x^{a}+{b})/e^x+x^{c}/e^x}}{{1+x^{a + b}/e^x}}\to0.",
+    )
+
+
+def standard_sine_ratio(a: int, b: int, c: int) -> Built:
+    return function_limit(
+        sp.sin(a * X) / (b * X),
+        0,
+        sp.Rational(a, b),
+        r"\text{Use }\lim_{u\to0}\frac{\sin u}{u}=1\text{ with }u=ax.",
+        rf"\frac{{\sin(ax)}}{{bx}}=\frac{{a}}{{b}}\frac{{\sin(ax)}}{{ax}}"
+        rf"\to\frac{{{a}}}{{{b}}}.",
+    )
+
+
+def standard_variable_power(a: int, b: int, c: int) -> Built:
+    expr = (1 + a * sp.sin(X)) ** (b / X)
+    return function_limit(
+        expr,
+        0,
+        sp.exp(a * b),
+        r"\text{The base is positive near zero. Take the logarithm and use }\sin x\sim x.\text{",
+        rf"\log f(x)=\frac{{b}}{{x}}\log(1+{a}\sin x)"
+        rf"\to {a * b},\qquad f(x)\to e^{{{a * b}}}.",
+    )
+
+
+def one_sided_absolute_sign(a: int, b: int, c: int) -> Built:
+    expr = a * (X - c) / sp.Abs(X - c) + b
+    return finish(
+        rf"\text{{Give the left, right, and two-sided limits at }}x={c}:\quad f(x)={tex(expr)}.",
+        OrderedAnswer((LimitAnswer(b - a), LimitAnswer(b + a), LimitAnswer(DNE)), SIDES),
+        r"\text{For }x\ne c,\ (x-c)/|x-c|\text{ is }-1\text{ on the left and}"
+        r"\text{ }1\text{ on the right.}",
+        rf"\lim_{{x\to{c}^-}}f(x)={b - a},\qquad"
+        rf"\lim_{{x\to{c}^+}}f(x)={b + a}.\quad"
+        r"\text{They differ, so the two-sided limit does not exist.}",
+    )
+
+
+def one_sided_piecewise_branches(a: int, b: int, c: int) -> Built:
+    right_value = b + (c % 2) * a
+    expr = sp.Piecewise((a * X + b, X < 0), (c * X + right_value, True))
+    two_sided = b if right_value == b else DNE
+    return finish(
+        r"\text{Give the left, right, and two-sided limits at }x=0:\quad f(x)=" + tex(expr),
+        OrderedAnswer((LimitAnswer(b), LimitAnswer(right_value), LimitAnswer(two_sided)), SIDES),
+        r"\text{Approach zero in each branch. The branch formulas apply on opposite sides.}",
+        rf"\lim_{{x\to0^-}}( {a}x+{b})={b},\qquad"
+        rf"\lim_{{x\to0^+}}( {c}x+{right_value})={right_value}."
+        + (
+            rf"\quad\text{{They agree, so }}\lim_{{x\to0}}f(x)={b}."
+            if right_value == b
+            else r"\quad\text{They differ, so the two-sided limit does not exist.}"
+        ),
+    )
+
+
+def one_sided_limit_classification(a: int, b: int, c: int) -> Built:
+    t = X - c
+    if a % 2:
+        expr = b + sp.sin(1 / t)
+        left = right = both = DNE
+        method = (
+            r"\text{The sine keeps taking values }-1\text{ and }1\text{ arbitrarily}"
+            r"\text{ close to }x=c."
+        )
+        derivation = (
+            rf"x_k^\pm=c\pm\frac{{1}}{{\pi/2+2k\pi}}\Rightarrow f(x_k^\pm)={b + 1},\quad"
+            rf"y_k^\pm=c\pm\frac{{1}}{{3\pi/2+2k\pi}}\Rightarrow f(y_k^\pm)={b - 1}."
+        )
+    else:
+        expr = b + 1 / t
+        left, right, both = -sp.oo, sp.oo, DNE
+        method = r"\text{The reciprocal has opposite infinite signs on the two sides of }x=c."
+        derivation = (
+            rf"x\to{c}^-:\ {b}+\frac{{1}}{{x-{c}}}\to-\infty,\qquad"
+            rf"x\to{c}^+:\ {b}+\frac{{1}}{{x-{c}}}\to+\infty."
+        )
+    return finish(
+        rf"\text{{Give the left, right, and two-sided limits at }}x={c}:\quad f(x)={tex(expr)}.",
+        OrderedAnswer((LimitAnswer(left), LimitAnswer(right), LimitAnswer(both)), SIDES),
+        method,
+        derivation,
+    )
+
+
+def parameter_remove_pole(a: int, b: int, c: int) -> Built:
+    m = sp.Symbol("m", real=True)
+    expr = (m - a) / (X - c) + b
+    return finish(
+        rf"\text{{Find the real value of }}m\text{{ that makes }}"
+        rf"\lim_{{x\to{c}}}f(x)\text{{ finite, where }}f(x)={tex(expr)}.",
+        FormulaAnswer(a),
+        r"\text{A finite limit requires the coefficient of }1/(x-c)\text{ to be zero.}",
+        rf"m-{a}=0\quad\Rightarrow\quad m={a}."
+        rf"\quad\text{{Then }}f(x)={b}\text{{ for }}x\ne{c},\text{{ so the limit is }}{b}.",
+    )
+
+
+def parameter_match_branches(a: int, b: int, c: int) -> Built:
+    m = sp.Symbol("m", real=True)
+    expr = sp.Piecewise((a * X + b, X < 0), (c * X + m, True))
+    return finish(
+        r"\text{Find the real value of }m\text{ that makes the two-sided limit at }x=0"
+        r"\text{ exist for }f(x)=" + tex(expr),
+        FormulaAnswer(b),
+        r"\text{A two-sided limit exists when the left and right branch limits agree.}",
+        rf"\lim_{{x\to0^-}}f(x)={b},\qquad\lim_{{x\to0^+}}f(x)=m."
+        rf"\quad\text{{Set }}m={b}\text{{ to match the branches.}}",
+    )
+
+
+def parameter_classification(a: int, b: int, c: int) -> Built:
+    m = sp.Symbol("m", real=True)
+    t = X - c
+    expr = 1 + m * (m - 1) / t + (1 - m) * sp.sin(1 / t)
+    expected = OrderedAnswer(
+        (
+            RealSetAnswer(sp.FiniteSet(1)),
+            RealSetAnswer(sp.Interval.open(-sp.oo, 0).union(sp.Interval.open(1, sp.oo))),
+            RealSetAnswer(sp.Interval.open(0, 1)),
+            RealSetAnswer(sp.FiniteSet(0)),
+        ),
+        PARAMETER_CLASSES,
+    )
+    return finish(
+        rf"\text{{For }}m\in\mathbb{{R}},\text{{ classify the right-hand limit of}}"
+        rf"\quad f_m(x)={tex(expr)}\quad\text{{as }}x\to{c}^+."
+        r"\text{Give the parameter set for each result: finite, }+\infty,"
+        r"-\infty,\text{ or no limit.}",
+        expected,
+        r"\text{The sine term is bounded. A nonzero pole coefficient determines}"
+        r"\text{ the infinite limit.}",
+        r"m=1:\ f_m(x)=1\to1.\quad m=0:\ f_m(x)=1+\sin\frac1{x-c},"
+        r"\text{which has no limit.}"
+        r"\quad m(m-1)>0\text{ for }m<0\text{ or }m>1,\text{ so the limit is }+\infty."
+        r"\quad m(m-1)<0\text{ for }0<m<1,\text{ so the limit is }-\infty.",
     )

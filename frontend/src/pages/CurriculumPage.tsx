@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { probabilitySections } from '../data/curriculum';
 import { algebraGroups } from '../data/algebraGroups';
 import { analysisGroups } from '../data/analysisGroups';
-import { analysisExerciseGroups, analysisExerciseModes } from '../data/analysisExercises';
+import { analysisExerciseGroups } from '../data/analysisExercises';
 import { Link } from '../router';
 
 const PRACTICE: Record<string, { topic: string; scope: string }> = {
@@ -71,8 +71,8 @@ const PRACTICE: Record<string, { topic: string; scope: string }> = {
 };
 
 /** The Topic 01 Analysis exercise types under their topic, each linking to its dashboard selection. */
-function ExerciseTypes({ topic, area }: { topic: string; area: string }) {
-  const groups = analysisExerciseGroups(topic);
+function ExerciseTypes({ topic, area, section }: { topic: string; area: string; section?: string }) {
+  const groups = analysisExerciseGroups(topic, undefined, section ?? null);
   if (groups.length === 0) return null;
   const links = (exercises: (typeof groups)[number]['exercises']) => <ul>{exercises.map(exercise => <li key={exercise.slug}>
     <Link to={`/dashboard?area=${area}&topic=${topic}&type=${exercise.slug}`}>{exercise.title}</Link>
@@ -101,11 +101,17 @@ export function CurriculumPage({ guest = false }: { guest?: boolean }) {
           <details className="pl-card" key={group.title}>
             <summary className="pl-h-lg">{group.title}</summary>
             <ul>
-              {group.items.map(item => <li key={item.title}>
-                {item.topic ? <Link to={`/dashboard?area=${practiceArea}&topic=${item.topic}${item.section ? `&section=${item.section}` : ''}`}>{item.title}</Link> : item.title}
-                <span className="pl-small pl-muted"> — {item.topic ? item.note ?? 'Available' : 'Coming soon'}{item.topic && area === 'analysis' && analysisExerciseModes(item.topic).length > 0 && ` · ${analysisExerciseModes(item.topic).length} exercise types, each at Basic, Middle and Advanced`}</span>
-                {item.topic && area === 'analysis' && <ExerciseTypes topic={item.topic} area={practiceArea} />}
-              </li>)}
+              {group.items.map(item => {
+                // An Analysis section entry counts and opens only its own types.
+                const exerciseCount = item.topic && area === 'analysis' ? analysisExerciseGroups(item.topic, undefined, item.section ?? null).flatMap(entry => entry.exercises).length : 0;
+                const firstType = item.topic && area === 'analysis' && item.section ? analysisExerciseGroups(item.topic, undefined, item.section)[0]?.exercises[0]?.slug : undefined;
+                const query = firstType ? `&type=${firstType}` : item.section ? `&section=${item.section}` : '';
+                return <li key={item.title}>
+                  {item.topic ? <Link to={`/dashboard?area=${practiceArea}&topic=${item.topic}${query}`}>{item.title}</Link> : item.title}
+                  <span className="pl-small pl-muted"> — {item.topic ? item.note ?? 'Available' : 'Coming soon'}{exerciseCount > 0 && ` · ${exerciseCount} exercise types, each at Basic, Middle and Advanced`}</span>
+                  {item.topic && area === 'analysis' && <ExerciseTypes topic={item.topic} area={practiceArea} section={item.section} />}
+                </li>;
+              })}
             </ul>
           </details>
         ))}

@@ -462,6 +462,51 @@ def reference_functions(name, a, b, c):  # noqa: PLR0911, PLR0912
         t, big = mpmath.mpf("1e-15"), mpmath.mpf("1e15")
         if name == "rational_substitution":
             return float((c * c - a) / mpmath.mpf(c * c - b * c + b * b))
+        if name == "infinity_power_quotient":
+            numerator_degree = (a - 1) % 3 + 1
+            denominator_degree = (b - 1) % 3 + 1
+            if numerator_degree > denominator_degree:
+                return sp.oo
+            if numerator_degree < denominator_degree:
+                return sp.S.Zero
+            return sp.Rational(a, c)
+        if name == "infinity_radical_cancellation":
+            return sp.Rational(a, 2)
+        if name == "infinity_growth_hierarchy":
+            return sp.S.Zero
+        if name == "standard_sine_ratio":
+            return sp.Rational(a, b)
+        if name == "standard_variable_power":
+            return sp.exp(a * b)
+        if name == "one_sided_absolute_sign":
+            return b - a, b + a, "does_not_exist"
+        if name == "one_sided_piecewise_branches":
+            right_value = b + (c % 2) * a
+            return b, right_value, b if right_value == b else "does_not_exist"
+        if name == "one_sided_limit_classification":
+            if a % 2:
+                return "does_not_exist", "does_not_exist", "does_not_exist"
+            return -sp.oo, sp.oo, "does_not_exist"
+        if name == "parameter_remove_pole":
+            return sp.Integer(a)
+        if name == "parameter_match_branches":
+            return sp.Integer(b)
+        if name == "parameter_classification":
+            return (
+                sp.FiniteSet(1),
+                sp.Interval.open(-sp.oo, 0).union(sp.Interval.open(1, sp.oo)),
+                sp.Interval.open(0, 1),
+                sp.FiniteSet(0),
+            )
+        if name == "one_sided_absolute_sign":
+            return b - a, b + a, "does_not_exist"
+        if name == "one_sided_piecewise_branches":
+            right_value = b + (c % 2) * a
+            return b, right_value, b if right_value == b else "does_not_exist"
+        if name == "one_sided_limit_classification":
+            if a % 2:
+                return "does_not_exist", "does_not_exist", "does_not_exist"
+            return -sp.oo, sp.oo, "does_not_exist"
         if name == "radical_quotient_zero":
             return float((a * t + b * mpmath.sqrt(t)) / (c * mpmath.sqrt(t)))
         if name == "power_difference_quotient":

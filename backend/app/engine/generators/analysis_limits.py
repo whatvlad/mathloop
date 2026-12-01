@@ -277,6 +277,9 @@ TWO_DISCONTINUITIES = InputContract(
 ROOT = InputContract("tuple", components=(CONSTANT, CONSTANT), labels=functions.ROOT)
 # #259: asymptotes by the slope and offset limits at each end of the domain.
 REAL_SET = InputContract("real_set")
+PARAMETER_CLASSIFICATION = InputContract(
+    "tuple", components=(REAL_SET,) * 4, labels=functions.PARAMETER_CLASSES
+)
 ENDS = InputContract(
     "tuple", components=(REAL_SET, LIMIT, LIMIT, LIMIT, LIMIT), labels=functions.ENDS
 )
@@ -1343,6 +1346,21 @@ SPECS = (
         "LTBC",
         LAPLACE_RESPONSE,
     ),
+    # Section 03.02: level-aligned variants for the exercise-mode route.
+    (functions.infinity_power_quotient, FUNCTIONS, 1, "FLCR", LIMIT),
+    (functions.infinity_radical_cancellation, FUNCTIONS, 2, "FLCS", LIMIT),
+    (functions.infinity_growth_hierarchy, FUNCTIONS, 3, "FLCT", LIMIT),
+    # Section 03.03: standard special limits.
+    (functions.standard_sine_ratio, FUNCTIONS, 1, "FLCU", LIMIT),
+    (functions.standard_variable_power, FUNCTIONS, 3, "FLCW", LIMIT),
+    # Section 03.04: matching one-sided/two-sided result contract.
+    (functions.one_sided_absolute_sign, FUNCTIONS, 1, "FLCX", SIDES),
+    (functions.one_sided_piecewise_branches, FUNCTIONS, 2, "FLCY", SIDES),
+    (functions.one_sided_limit_classification, FUNCTIONS, 3, "FLCZ", SIDES),
+    # Section 03.05: parameter solution sets and their limit classes.
+    (functions.parameter_remove_pole, FUNCTIONS, 1, "FLDA", CONSTANT),
+    (functions.parameter_match_branches, FUNCTIONS, 2, "FLDB", CONSTANT),
+    (functions.parameter_classification, FUNCTIONS, 3, "FLDC", PARAMETER_CLASSIFICATION),
 )
 
 

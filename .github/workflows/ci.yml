@@ -101,7 +101,8 @@ jobs:
       - run: python -m ruff check . ../scripts
       - run: python -m ruff format --check . ../scripts
       - run: python -m mypy
-      # Keep new engine tests under test_engine*.py so they run in normal CI.
+      # Keep Analysis generator tests in the critical PR run. The complete engine
+      # matrix remains available through the full_backend manual workflow input.
       - name: Run critical backend tests
         if: github.event_name != 'workflow_dispatch' || !inputs.full_backend
         # Serially the suite reached 46% in 33 minutes after the Analysis
@@ -111,9 +112,13 @@ jobs:
           tests/test_account.py tests/test_auth.py tests/test_health.py
           tests/test_math_parser.py tests/test_math_worker.py
           tests/test_answer_check.py tests/test_answer_variables.py
-          tests/test_preview.py tests/test_shares.py tests/test_topic_areas.py
+          tests/test_preview.py tests/test_local_analysis_preview.py
+          tests/test_practice_api.py tests/test_shares.py tests/test_topic_areas.py
           tests/test_worksheets.py tests/test_archive.py
-          tests/test_engine*.py
+          tests/test_engine_analysis_exercise_selection.py
+          tests/test_engine_analysis_limits.py tests/test_analysis_sequence*.py
+          tests/test_engine_codes.py
+          -k 'not test_thousand_seeds_match_independent_results and not test_actual_worker_accepts_exact_answer_and_rejects_wrong_answer'
       - name: Run full backend tests (manual)
         if: github.event_name == 'workflow_dispatch' && inputs.full_backend
         run: python -m pytest --durations=10

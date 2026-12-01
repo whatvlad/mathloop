@@ -21,7 +21,7 @@ import type { Plot2dSpec, VisualSpec } from './visual/spec';
 import { startTheme } from './theme';
 
 type PreviewTopic = { slug: string; levels: Difficulty[] };
-type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise'; title: string };
+type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise' | 'sequence-limits' | 'sequence-monotonicity' | 'sequence-bounds' | 'sequence-e-limits' | 'limit-finite-point' | 'limit-infinity' | 'limit-standard' | 'limit-one-sided' | 'limit-parameters'; title: string };
 const EXERCISES: ExerciseChoice[] = [
   { topic: 'functions-and-sequences', level: 1, type: 'function-composition', title: 'Function composition' },
   { topic: 'functions-and-sequences', level: 1, type: 'function-range', title: 'Range of a function' },
@@ -50,6 +50,15 @@ const EXERCISES: ExerciseChoice[] = [
   { topic: 'functions-and-sequences', level: 1, type: 'domain-log-ratio', title: 'Logarithm of a fraction' },
   { topic: 'trigonometric-functions', level: 1, type: 'trig-equations', title: 'Trigonometric equations' },
   { topic: 'trigonometric-functions', level: 2, type: 'trig-square', title: 'Sine and cosine squares' },
+  { topic: 'functions-and-sequences', level: 1, type: 'sequence-limits', title: 'Limit of a rational or root sequence' },
+  { topic: 'functions-and-sequences', level: 1, type: 'sequence-monotonicity', title: 'Monotonicity and the index range' },
+  { topic: 'functions-and-sequences', level: 1, type: 'sequence-bounds', title: 'Exact infimum and supremum' },
+  { topic: 'functions-and-sequences', level: 1, type: 'sequence-e-limits', title: 'Exponential limits and e' },
+  { topic: 'limits-and-continuity', level: 1, type: 'limit-finite-point', title: 'Limit at a finite point' },
+  { topic: 'limits-and-continuity', level: 1, type: 'limit-infinity', title: 'Limit at infinity' },
+  { topic: 'limits-and-continuity', level: 1, type: 'limit-standard', title: 'Standard special limits' },
+  { topic: 'limits-and-continuity', level: 1, type: 'limit-one-sided', title: 'One-sided and two-sided limits' },
+  { topic: 'limits-and-continuity', level: 1, type: 'limit-parameters', title: 'Parameter conditions for limits' },
 ];
 type PreviewProblem = {
   id: string; topic: string; level: Difficulty; statement: string;
@@ -74,7 +83,7 @@ function LocalAnalysisProblem({ topic, choice }: { topic: PreviewTopic; choice: 
   const [visual, setVisual] = useState<VisualSpec | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const threeLevels = choice?.type === 'function-composition' || choice?.type === 'trig-equations' || choice?.type === 'trig-square' || choice?.type === 'inverse-quadratic' || choice?.type === 'inverse-semicircle' || (choice?.type.endsWith('range') ?? false) || (choice?.type.startsWith('domain-') ?? false) || (choice?.type.startsWith('log-') ?? false) || (choice?.type.startsWith('exp-') ?? false);
+  const threeLevels = choice?.type === 'function-composition' || choice?.type === 'trig-equations' || choice?.type === 'trig-square' || choice?.type === 'inverse-quadratic' || choice?.type === 'inverse-semicircle' || (choice?.type.endsWith('range') ?? false) || (choice?.type.startsWith('domain-') ?? false) || (choice?.type.startsWith('log-') ?? false) || (choice?.type.startsWith('exp-') ?? false) || (choice?.type.startsWith('sequence-') ?? false) || (choice?.type.startsWith('limit-') ?? false);
   const normalizedTopicLevels = !choice && topic.levels.length >= 3
     ? [topic.levels[0], topic.levels[Math.ceil((topic.levels.length - 1) / 2)], topic.levels.at(-1)!]
     : null;
@@ -156,7 +165,7 @@ export function LocalAnalysisPreview() {
   };
   return <div className="pl-page">
     <header className="pl-nav pl-nav--bare"><Logo to="/practice" /><ThemeToggle /></header>
-    <div className="pl-wrap pl-api-notice"><p className="pl-small pl-muted">Local preview · No account required · Topic 01 only</p></div>
+    <div className="pl-wrap pl-api-notice"><p className="pl-small pl-muted">Local preview · No account required · Topics 01, 02 and 03</p></div>
     <button type="button" className="pl-btn pl-btn--secondary pl-local-menu-toggle" aria-expanded={menuOpen} aria-controls="local-analysis-topics" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close topics' : 'Choose topic'}</button>
     <div className="pl-workspace"><div id="local-analysis-topics" className={`pl-local-topic-panel${menuOpen ? ' is-open' : ''}`}>
       <aside className="pl-practice-sidebar is-open" aria-label="Practice topics"><div className="pl-sidebar-tree">
@@ -166,18 +175,28 @@ export function LocalAnalysisPreview() {
               const available = topics.find(topic => topic.slug === item.topic);
               if (!available) return null;
               const exercises = EXERCISES.filter(exercise => exercise.topic === available.slug);
+              const exerciseRow = (exercise: ExerciseChoice) => <li key={exercise.type}><button type="button" className="pl-sidebar-topic" aria-current={choice?.type === exercise.type ? 'page' : undefined} onClick={() => selectTopic(available.slug, exercise)}>{exercise.title}</button></li>;
+              // Section 02 shares Functions and sequences: its entry lists only its own types, without mixed practice.
+              if (item.section) {
+                const sectionExercises = analysisExerciseGroups(available.slug, undefined, item.section)
+                  .flatMap(group => group.exercises.flatMap(entry => exercises.filter(exercise => exercise.type === entry.slug)));
+                return sectionExercises.length ? <li key={`${available.slug}:${item.section}`}><details className="pl-local-topic-group">
+                  <summary>{item.title}</summary>
+                  <ul>{sectionExercises.map(exerciseRow)}</ul>
+                </details></li> : null;
+              }
               return <li key={available.slug}>{exercises.length ? <details className="pl-local-topic-group">
                 <summary>{item.title}</summary>
-                <ul><li><button type="button" className="pl-sidebar-topic" aria-current={selected === available.slug && !choice ? 'page' : undefined} onClick={() => selectTopic(available.slug)}>Mixed practice</button></li>
+                <ul>
                   {available.slug === 'functions-and-sequences'
-                    ? analysisExerciseGroups(available.slug).map(group => {
+                    ? analysisExerciseGroups(available.slug, undefined, null).map(group => {
                       const groupExercises = group.exercises.flatMap(entry => exercises.filter(exercise => exercise.type === entry.slug));
                       return groupExercises.length ? <li key={group.title}><details className="pl-local-exercise-group">
                         <summary>{group.title}</summary>
-                        <ul>{groupExercises.map(exercise => <li key={exercise.type}><button type="button" className="pl-sidebar-topic" aria-current={choice?.type === exercise.type ? 'page' : undefined} onClick={() => selectTopic(available.slug, exercise)}>{exercise.title}</button></li>)}</ul>
+                        <ul>{groupExercises.map(exerciseRow)}</ul>
                       </details></li> : null;
                     })
-                    : exercises.map(exercise => <li key={exercise.type}><button type="button" className="pl-sidebar-topic" aria-current={choice?.type === exercise.type ? 'page' : undefined} onClick={() => selectTopic(available.slug, exercise)}>{exercise.title}</button></li>)}
+                    : exercises.map(exerciseRow)}
                 </ul>
               </details> : <button type="button" className="pl-sidebar-topic" aria-current={selected === available.slug && !choice ? 'page' : undefined} onClick={() => selectTopic(available.slug)}>{item.title}</button>}</li>;
             })}</ul>

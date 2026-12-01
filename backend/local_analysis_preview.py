@@ -1,4 +1,4 @@
-"""Topic 01 preview for localhost/Tailscale only. Never mount in the real app."""
+"""Local Analysis preview for localhost/Tailscale only. Never mount in the real app."""
 
 import json
 import os
@@ -153,6 +153,21 @@ from app.engine.analysis_range_solution import (
     range_params,
     range_steps,
 )
+from app.engine.analysis_sequence_solution import (
+    BOUND_L1,
+    BOUND_L2,
+    BOUND_L3,
+    E_L1,
+    E_L2,
+    E_L3,
+    LIMIT_L1,
+    LIMIT_L2,
+    LIMIT_L3,
+    MONOTONE_L1,
+    MONOTONE_L2,
+    MONOTONE_L3,
+    sequence_steps,
+)
 from app.engine.analysis_trig_equation_solution import prompt_visual as trig_equation_prompt_visual
 from app.engine.analysis_trig_equation_solution import trig_equation_steps
 from app.engine.analysis_trig_square_solution import (
@@ -172,6 +187,7 @@ from app.engine.generators.analysis_trig_equation_levels import (
     VERSION as TRIG_EQUATION_VERSION,
 )
 from app.engine.rendering import Issued, render
+from app.engine.topics import analysis_exercises
 from app.engine.topics.catalogue import topics
 
 TOPICS = (
@@ -179,7 +195,24 @@ TOPICS = (
     "functions-and-sequences",
     "exponential-and-logarithmic",
     "trigonometric-functions",
+    "limits-and-continuity",
 )
+LIMIT_EXERCISES = frozenset(
+    {
+        "limit-finite-point",
+        "limit-infinity",
+        "limit-standard",
+        "limit-one-sided",
+        "limit-parameters",
+    }
+)
+# Section 02 numeric sequences: type -> level -> versions, in the type list's order.
+SEQUENCE_EXERCISES = {
+    "sequence-limits": {1: LIMIT_L1, 2: LIMIT_L2, 3: LIMIT_L3},
+    "sequence-monotonicity": {1: MONOTONE_L1, 2: MONOTONE_L2, 3: MONOTONE_L3},
+    "sequence-bounds": {1: BOUND_L1, 2: BOUND_L2, 3: BOUND_L3},
+    "sequence-e-limits": {1: E_L1, 2: E_L2, 3: E_L3},
+}
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 _lock = Lock()
 _check_slot = BoundedSemaphore(1)
@@ -195,6 +228,7 @@ class Generate(BaseModel):
         "functions-and-sequences",
         "exponential-and-logarithmic",
         "trigonometric-functions",
+        "limits-and-continuity",
     ]
     level: int = Field(ge=1, le=5)
     exerciseType: (
@@ -226,6 +260,15 @@ class Generate(BaseModel):
             "domain-quadratic-rational",
             "domain-mixed",
             "domain-piecewise",
+            "sequence-limits",
+            "sequence-monotonicity",
+            "sequence-bounds",
+            "sequence-e-limits",
+            "limit-finite-point",
+            "limit-infinity",
+            "limit-standard",
+            "limit-one-sided",
+            "limit-parameters",
         ]
         | None
     ) = None
@@ -512,6 +555,19 @@ def generate(body: Generate) -> dict[str, object]:
                 body.level,
                 secrets.choice(versions[body.level]),
             )
+        elif body.exerciseType in LIMIT_EXERCISES:
+            versions = analysis_exercises.versions(body.topic, body.exerciseType, body.level)
+            if not versions:
+                raise HTTPException(422, "unavailable_exercise_type")
+            topic_slug, level = body.topic, body.level
+            version = secrets.choice(versions)
+        elif body.exerciseType in SEQUENCE_EXERCISES:
+            sequence_versions = SEQUENCE_EXERCISES[body.exerciseType]
+            if body.topic != "functions-and-sequences" or body.level not in sequence_versions:
+                raise HTTPException(422, "unavailable_exercise_type")
+            choices = sequence_versions[body.level]
+            topic_slug, level = body.topic, body.level
+            version = choices[0] if len(choices) == 1 else secrets.choice(choices)
         else:
             raise HTTPException(422, "unavailable_exercise_type")
         if (body.topic, body.level) != (topic_slug, level):
@@ -615,6 +671,9 @@ def answer(identifier: str) -> dict[str, str]:
 @app.post("/analysis-preview/problems/{identifier}/solution")
 def solution(identifier: str) -> dict[str, object]:
     issued = _problem(identifier)
+    sequence = sequence_steps(issued.record)
+    if sequence is not None:
+        return {"steps": sequence}
     inverse_quadratic = inverse_quadratic_steps(issued.record)
     if inverse_quadratic is not None:
         return {"steps": inverse_quadratic}
