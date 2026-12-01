@@ -1,13 +1,13 @@
 """Section 02 numeric sequences: reveal-time staged steps for types 02.01 to 02.04.
 
 02.01 (limit of a rational or root sequence) reuses frozen `analysis1-limits-*`
-versions at L1 and L2; 02.02 (monotonicity and the relevant index range) reuses
-frozen `analysis1-limits-monotone-*` versions at L2 and L3; 02.04 (exponential
-limits and e) reuses frozen e-families at L2 and L3. They keep their
-statements, codes and answers; only the staged steps revealed for them are
-fuller than the stored one-line method. The new versions live in
-`generators.analysis_sequence_levels`. Every diagram shows discrete terms as
-points, never as a continuous curve.
+families at L1 and L2; 02.02 (monotonicity and the relevant index range) reuses
+frozen `analysis1-limits-monotone-*` families at L2 and L3; 02.04 (exponential
+limits and e) reuses frozen e-families at L2 and L3. Section 02 issues their v2
+revisions: the v1 statements and answers under code version 2, revealed with the
+fuller staged steps below. Every v1 code keeps its historical reveal. The new
+versions live in `generators.analysis_sequence_levels`. Every diagram shows
+discrete terms as points, never as a continuous curve.
 """
 
 from __future__ import annotations
@@ -26,49 +26,39 @@ from app.visuals.plot2d import validate_plot
 Step = dict[str, object]
 
 LIMIT_L1 = (
-    "analysis1-limits-rational-leading-v1",
-    "analysis1-limits-rational-zero-v1",
-    "analysis1-limits-rational-growth-v1",
+    "analysis1-limits-rational-leading-v2",
+    "analysis1-limits-rational-zero-v2",
+    "analysis1-limits-rational-growth-v2",
 )
 LIMIT_L2 = (
-    "analysis1-limits-conjugate-sequence-v1",
-    "analysis1-limits-product-radical-v1",
-    "analysis1-limits-radical-difference-growth-v1",
+    "analysis1-limits-conjugate-sequence-v2",
+    "analysis1-limits-product-radical-v2",
+    "analysis1-limits-radical-difference-growth-v2",
 )
 LIMIT_L3 = (levels.SUBSEQUENCE_VERSION,)
 MONOTONE_L1 = (levels.MONOTONE_DIFFERENCE_VERSION,)
 MONOTONE_L2 = (
     levels.MONOTONE_TRANSFORM_VERSION,
-    "analysis1-limits-monotone-conjugate-v1",
-    "analysis1-limits-monotone-ratio-v1",
+    "analysis1-limits-monotone-conjugate-v2",
+    "analysis1-limits-monotone-ratio-v2",
 )
 MONOTONE_L3 = (
-    "analysis1-limits-monotone-rational-v1",
-    "analysis1-limits-monotone-factorial-v1",
+    "analysis1-limits-monotone-rational-v2",
+    "analysis1-limits-monotone-factorial-v2",
 )
 BOUND_L1 = (levels.BOUND_STANDARD_VERSION,)
 BOUND_L2 = (levels.BOUND_PARITY_VERSION,)
 BOUND_L3 = (levels.BOUND_ATTAINMENT_VERSION,)
 E_L1 = (levels.E_STANDARD_VERSION,)
 E_L2 = (
-    "analysis1-limits-reciprocal-power-v1",
-    "analysis1-limits-exponential-power-v1",
-    "analysis1-limits-negative-growing-power-v1",
+    "analysis1-limits-reciprocal-power-v2",
+    "analysis1-limits-exponential-power-v2",
+    "analysis1-limits-negative-growing-power-v2",
 )
 E_L3 = (
-    "analysis1-limits-logarithmic-power-v1",
-    "analysis1-limits-product-of-powers-v1",
-    "analysis1-limits-exponential-difference-v1",
-)
-# New versions reveal their staged steps by default; frozen ones keep their stored reveal.
-STAGED = (
-    *LIMIT_L3,
-    *MONOTONE_L1,
-    levels.MONOTONE_TRANSFORM_VERSION,
-    *BOUND_L1,
-    *BOUND_L2,
-    *BOUND_L3,
-    *E_L1,
+    "analysis1-limits-logarithmic-power-v2",
+    "analysis1-limits-product-of-powers-v2",
+    "analysis1-limits-exponential-difference-v2",
 )
 VERSIONS = frozenset(
     (
@@ -86,6 +76,8 @@ VERSIONS = frozenset(
         *E_L3,
     )
 )
+# Every section 02 version is new (no v1 code), so each reveals its staged steps.
+STAGED = VERSIONS
 TERMS = 20
 
 POWER_RULE = {

@@ -30,7 +30,7 @@ FROZEN_DIFFICULTY = {
     "analysis1-limits-product-radical-v1": 3,
     "analysis1-limits-radical-difference-growth-v1": 3,
 }
-REUSED_FORMS = {
+REUSED_FORMS_V1 = {
     "analysis1-limits-rational-leading-v1": lambda a, b, c, n: sp.Rational(
         a * n**3 + b * n + c, n - (c + 1) * n**3
     ),
@@ -46,6 +46,8 @@ REUSED_FORMS = {
         sp.sqrt(((c + 1) ** 2 + a - 3) * n**2 + b) - (c + 1) * n
     ),
 }
+# Section 02 issues the v2 revisions; their forms are the v1 families'.
+REUSED_FORMS = {levels.revision(version): form for version, form in REUSED_FORMS_V1.items()}
 
 
 def _record(version: str, seed: int) -> tuple[dict[str, object], object]:
@@ -64,8 +66,9 @@ def test_level_versions_exist_and_keep_frozen_difficulty():
     registry = engine._registry()
     for version, difficulty in FROZEN_DIFFICULTY.items():
         assert registry.get(version).difficulty == difficulty
+        assert registry.get(levels.revision(version)).difficulty == difficulty
     assert registry.get(levels.SUBSEQUENCE_VERSION).difficulty == 3
-    assert set(LIMIT_L1) | set(LIMIT_L2) == set(FROZEN_DIFFICULTY)
+    assert set(LIMIT_L1) | set(LIMIT_L2) == {levels.revision(v) for v in FROZEN_DIFFICULTY}
     assert LIMIT_L3 == (levels.SUBSEQUENCE_VERSION,)
 
 
@@ -102,6 +105,21 @@ def test_reused_versions_replay_unchanged_and_reveal_staged_steps():
         assert engine.replay(record) == task
         steps = sequence_steps(record)
         assert steps is not None and len(steps) >= 4
+
+
+@pytest.mark.parametrize("version", sorted(FROZEN_DIFFICULTY))
+def test_v1_codes_keep_their_historical_reveal(version):
+    """A v1 code replays unchanged with no staged reveal; its v2 twin matches it."""
+    record, task = _record(version, 7)
+    assert engine.replay(record) == task
+    assert sequence_steps(record) is None
+    _, revised = _record(levels.revision(version), 7)
+    assert (revised.statement, revised.steps, revised.answer.latex()) == (
+        task.statement,
+        task.steps,
+        task.answer.latex(),
+    )
+    assert revised.code != task.code
 
 
 @pytest.mark.parametrize(
@@ -174,7 +192,7 @@ def test_solution_payload_reveals_staged_steps_only_for_the_new_version():
     assert "visual" not in payload or payload["visual"] is None
     assert staged_solution_version(levels.SUBSEQUENCE_VERSION)
     for version in (*LIMIT_L1, *LIMIT_L2):
-        assert not staged_solution_version(version)
+        assert staged_solution_version(version)
 
 
 def test_other_versions_and_bad_records():

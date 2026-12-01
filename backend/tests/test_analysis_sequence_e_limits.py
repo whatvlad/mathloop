@@ -59,6 +59,7 @@ def _independent_l1(p, q, variant):
 
 def _independent_reused(version, a, b, c):
     """Hand-derived limit of a frozen family and log a_n (None if not an e-power)."""
+    original = version.removesuffix("-v2")
     low, high = a, a + b
     known = {
         "reciprocal-power": (
@@ -83,7 +84,7 @@ def _independent_reused(version, a, b, c):
         ),
         "exponential-difference": ((1 - sp.exp(b)) / (sp.exp(b) - sp.exp(b + c)), None),
     }
-    return known[version.removeprefix("analysis1-limits-").removesuffix("-v1")]
+    return known[original.removeprefix("analysis1-limits-").removesuffix("-v1")]
 
 
 def _record(version, seed):
@@ -111,10 +112,13 @@ def _check_text(steps):
 def test_level_versions_and_frozen_difficulty():
     registry = engine._registry()
     assert registry.get(E_L1[0]).difficulty == 2
-    assert set(E_L2) | set(E_L3) == set(FROZEN_DIFFICULTY)
+    assert set(E_L2) | set(E_L3) == {levels.revision(version) for version in FROZEN_DIFFICULTY}
     for version, difficulty in FROZEN_DIFFICULTY.items():
         assert registry.get(version).difficulty == difficulty
-        assert version in VERSIONS and version not in STAGED
+        assert registry.get(levels.revision(version)).difficulty == difficulty
+        assert version not in VERSIONS and version not in STAGED
+        revised = levels.revision(version)
+        assert revised in VERSIONS and revised in STAGED
     assert E_L1[0] in STAGED and E_L1[0] in VERSIONS
 
 
@@ -163,7 +167,7 @@ def test_reused_families_every_parameter(version):
             assert math.isclose(
                 visual["paths"][0]["points"][0][1], float(sp.log(expected)), rel_tol=1e-12
             )
-            if version.endswith("logarithmic-power-v1"):
+            if version.endswith("logarithmic-power-v2"):
                 # Convergence is only logarithmic: u - u^2/2 <= log(1+u) <= u with
                 # u = a/log(n+c) gives 0 <= ab - log a_n <= a^2 b / (2 log(n+c)).
                 n = 10**6
@@ -171,7 +175,7 @@ def test_reused_families_every_parameter(version):
                 assert 0 <= gap <= a * a * b / (2 * math.log(n + c)) + 1e-9
             else:
                 assert abs(log_term(10**6) - float(sp.log(expected))) < 1e-3
-        elif version.endswith("exponential-difference-v1"):
+        elif version.endswith("exponential-difference-v2"):
             limit = float(expected)
             assert math.isclose(visual["paths"][0]["points"][0][1], limit, rel_tol=1e-12)
             n = 3000
@@ -194,7 +198,7 @@ def test_versions_replay_unchanged_and_reveal_staged_steps():
     for version in FROZEN_DIFFICULTY:
         record, task = _record(version, 3)
         assert engine.replay(record) == task
-        assert sequence_steps(record) is not None
+        assert sequence_steps(record) is None
         assert not staged_solution_version(version)
 
 

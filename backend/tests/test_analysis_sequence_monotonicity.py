@@ -29,7 +29,7 @@ FROZEN_DIFFICULTY = {
     "analysis1-limits-monotone-rational-v1": 3,
     "analysis1-limits-monotone-factorial-v1": 4,
 }
-REUSED_FORMS = {
+REUSED_FORMS_V1 = {
     "analysis1-limits-monotone-conjugate-v1": lambda a, b, c, n: (
         c * (math.sqrt(n * n + 2 * b * n + b * b + a) - n)
     ),
@@ -41,6 +41,7 @@ REUSED_FORMS = {
         b * (a + 2) ** n / math.factorial(n + c)
     ),
 }
+REUSED_FORMS = {levels.revision(version): form for version, form in REUSED_FORMS_V1.items()}
 
 
 def _l1_form(p, q, r, variant):
@@ -93,12 +94,29 @@ def test_level_versions_exist_and_keep_frozen_difficulty():
     registry = engine._registry()
     for version, difficulty in FROZEN_DIFFICULTY.items():
         assert registry.get(version).difficulty == difficulty
+        assert registry.get(levels.revision(version)).difficulty == difficulty
     assert registry.get(levels.MONOTONE_DIFFERENCE_VERSION).difficulty == 2
     assert registry.get(levels.MONOTONE_TRANSFORM_VERSION).difficulty == 3
     assert MONOTONE_L1 == (levels.MONOTONE_DIFFERENCE_VERSION,)
-    assert set(MONOTONE_L2[1:]) | set(MONOTONE_L3) == set(FROZEN_DIFFICULTY)
+    assert set(MONOTONE_L2[1:]) | set(MONOTONE_L3) == {
+        levels.revision(version) for version in FROZEN_DIFFICULTY
+    }
     assert "analysis1-sequence-increment-v1" not in (*MONOTONE_L1, *MONOTONE_L2, *MONOTONE_L3)
     assert set(STAGED) & set(FROZEN_DIFFICULTY) == set()
+
+
+@pytest.mark.parametrize("version", sorted(FROZEN_DIFFICULTY))
+def test_v1_codes_keep_their_historical_reveal(version):
+    record, task = _record(version, 7)
+    assert engine.replay(record) == task
+    assert sequence_steps(record) is None
+    _, revised = _record(levels.revision(version), 7)
+    assert (revised.statement, revised.steps, revised.answer.latex()) == (
+        task.statement,
+        task.steps,
+        task.answer.latex(),
+    )
+    assert revised.code != task.code
 
 
 @pytest.mark.parametrize("level", [1, 2])

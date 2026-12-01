@@ -23,6 +23,10 @@ or an attainment question, so they are not 02.03 cells.
 rewrite to the standard form) and L3 (`logarithmic-power`, `product-of-powers`,
 `exponential-difference`: logarithms or several standard limits combined).
 Reveal-time staged steps live in `app.engine.analysis_sequence_solution`.
+
+"Reuse" of a frozen family means its v2 revision (`SequenceRevision`): the same
+draw, statement, stored steps and answer under code version 2. The staged reveal
+belongs to v2 only, so every v1 code keeps its historical output and reveal.
 """
 
 from __future__ import annotations
@@ -44,7 +48,9 @@ from app.engine.answers.computational import (
     OrderedAnswer,
 )
 from app.engine.codes import encode
+from app.engine.generators import analysis_limits
 from app.engine.generators._sequence_limits import MONOTONICITY, MONOTONICITY_LABELS
+from app.engine.generators.analysis_limits import AnalysisLimits, LimitParams
 from app.engine.models import Answer, Drawn, Step, Task, TaskGenerator
 from app.engine.prng import DeterministicRNG
 from app.math_input.contracts import InputContract
@@ -835,6 +841,97 @@ class EStandardExercise:
             raise ValueError("The e-limit does not match the terms")
 
 
+# --- Section 02 revisions of frozen `analysis1-limits-*` families ----------------------
+
+# The frozen v1 versions that section 02 offers. Their codes, statements, stored steps,
+# answers and reveal never change; section 02 issues their v2 revisions instead.
+REVISED_FROZEN = (
+    "analysis1-limits-rational-leading-v1",
+    "analysis1-limits-rational-zero-v1",
+    "analysis1-limits-rational-growth-v1",
+    "analysis1-limits-conjugate-sequence-v1",
+    "analysis1-limits-product-radical-v1",
+    "analysis1-limits-radical-difference-growth-v1",
+    "analysis1-limits-monotone-conjugate-v1",
+    "analysis1-limits-monotone-ratio-v1",
+    "analysis1-limits-monotone-rational-v1",
+    "analysis1-limits-monotone-factorial-v1",
+    "analysis1-limits-reciprocal-power-v1",
+    "analysis1-limits-exponential-power-v1",
+    "analysis1-limits-negative-growing-power-v1",
+    "analysis1-limits-logarithmic-power-v1",
+    "analysis1-limits-product-of-powers-v1",
+    "analysis1-limits-exponential-difference-v1",
+)
+
+
+def revision(frozen: str) -> str:
+    """The section 02 v2 version of a frozen v1 version."""
+    return frozen.removesuffix("-v1") + "-v2"
+
+
+@dataclass(frozen=True)
+class SequenceRevision:
+    """A frozen v1 limit family under a new code version with a staged reveal.
+
+    The draw, statement, stored steps and answer equal the v1 family's; only the
+    code version and the generator version differ. The staged steps in
+    `analysis_sequence_solution` attach to this version, so a v1 code keeps its
+    historical reveal wherever it is opened.
+    """
+
+    frozen: AnalysisLimits
+    code_version: ClassVar[int] = 2
+    params: ClassVar[type[LimitParams]] = LimitParams
+    requires: tuple[str, ...] = ()
+
+    @property
+    def version(self) -> str:
+        return revision(self.frozen.version)
+
+    @property
+    def family(self) -> str:
+        return self.frozen.family
+
+    @property
+    def prefix(self) -> str:
+        return self.frozen.prefix
+
+    @property
+    def difficulty(self) -> int:
+        return self.frozen.difficulty
+
+    @property
+    def answer(self) -> type[Answer]:
+        return self.frozen.answer
+
+    @property
+    def step_text(self) -> dict[str, str]:
+        return self.frozen.step_text
+
+    def draw(self, seed: int) -> LimitParams:
+        return self.frozen.draw(seed)
+
+    def input_contract(self, params: LimitParams) -> InputContract | None:
+        return self.frozen.input_contract(params)
+
+    def build(self, params: LimitParams) -> Task:
+        task = self.frozen.build(params)
+        return Task(
+            task.statement,
+            task.steps,
+            task.answer,
+            task.metadata,
+            encode(self.prefix, self.code_version, params.seed),
+            self.version,
+        )
+
+
+def revisions() -> tuple[SequenceRevision, ...]:
+    frozen = {generator.version: generator for generator in analysis_limits.generators()}
+    return tuple(SequenceRevision(frozen[version]) for version in REVISED_FROZEN)
+
+
 def generators() -> tuple[TaskGenerator[Any], ...]:
     return (
         SequenceExercise(SUBSEQUENCE_VERSION, "SEQLA", 3),
@@ -844,4 +941,5 @@ def generators() -> tuple[TaskGenerator[Any], ...]:
         BoundExercise(BOUND_PARITY_VERSION, "SEQBB", 3, 2),
         BoundExercise(BOUND_ATTAINMENT_VERSION, "SEQBC", 4, 3),
         EStandardExercise(E_STANDARD_VERSION, "SEQEA", 2),
+        *revisions(),
     )

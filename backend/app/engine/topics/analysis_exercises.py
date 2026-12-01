@@ -122,17 +122,20 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             3: ("analysis-log-fraction-advanced-v2",),
         },
         # Section 02 numeric sequences (02.01 to 02.04), in the type list's order. The
-        # versions equal `analysis_sequence_solution.LIMIT_L1` ... `E_L3`.
+        # versions equal `analysis_sequence_solution.LIMIT_L1` ... `E_L3`. The
+        # `analysis1-limits-*-v2` entries are section 02 revisions of frozen v1
+        # families; the v1 versions stay out of this list so their codes keep
+        # their historical reveal.
         "sequence-limits": {
             1: (
-                "analysis1-limits-rational-leading-v1",
-                "analysis1-limits-rational-zero-v1",
-                "analysis1-limits-rational-growth-v1",
+                "analysis1-limits-rational-leading-v2",
+                "analysis1-limits-rational-zero-v2",
+                "analysis1-limits-rational-growth-v2",
             ),
             2: (
-                "analysis1-limits-conjugate-sequence-v1",
-                "analysis1-limits-product-radical-v1",
-                "analysis1-limits-radical-difference-growth-v1",
+                "analysis1-limits-conjugate-sequence-v2",
+                "analysis1-limits-product-radical-v2",
+                "analysis1-limits-radical-difference-growth-v2",
             ),
             3: ("analysis-sequence-subsequence-limits-v1",),
         },
@@ -140,12 +143,12 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             1: ("analysis-sequence-monotone-difference-v1",),
             2: (
                 "analysis-sequence-monotone-transform-v1",
-                "analysis1-limits-monotone-conjugate-v1",
-                "analysis1-limits-monotone-ratio-v1",
+                "analysis1-limits-monotone-conjugate-v2",
+                "analysis1-limits-monotone-ratio-v2",
             ),
             3: (
-                "analysis1-limits-monotone-rational-v1",
-                "analysis1-limits-monotone-factorial-v1",
+                "analysis1-limits-monotone-rational-v2",
+                "analysis1-limits-monotone-factorial-v2",
             ),
         },
         "sequence-bounds": {
@@ -156,14 +159,14 @@ EXERCISES: dict[str, dict[str, Levels]] = {
         "sequence-e-limits": {
             1: ("analysis-sequence-e-standard-v1",),
             2: (
-                "analysis1-limits-reciprocal-power-v1",
-                "analysis1-limits-exponential-power-v1",
-                "analysis1-limits-negative-growing-power-v1",
+                "analysis1-limits-reciprocal-power-v2",
+                "analysis1-limits-exponential-power-v2",
+                "analysis1-limits-negative-growing-power-v2",
             ),
             3: (
-                "analysis1-limits-logarithmic-power-v1",
-                "analysis1-limits-product-of-powers-v1",
-                "analysis1-limits-exponential-difference-v1",
+                "analysis1-limits-logarithmic-power-v2",
+                "analysis1-limits-product-of-powers-v2",
+                "analysis1-limits-exponential-difference-v2",
             ),
         },
     },
