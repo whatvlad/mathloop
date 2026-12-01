@@ -146,3 +146,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: Assigned final section-02 integration task_id "08dd8ae4aa78" after per-type commits. Scope: menu/catalogue, generate/solution routes, preview parity, signed-in API path, UI checks at mobile/desktop and full local suite; no merge or publication. This is the remaining work before section 02 can be presented as complete.
 
+## Claude section-02 logarithmic-power visual fix
+
+- 2026-12-01: Initial section-02 integration task "08dd8ae4aa78" timed out after editing integration files, before verification. Our focused backend test found one staged-reveal gap: the reused logarithmic-power family had no visual. Fix task "a427ce26cca6" delegated to add a log-sequence plot and independent assertion before integration verification.
+
