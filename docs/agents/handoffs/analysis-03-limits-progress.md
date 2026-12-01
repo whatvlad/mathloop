@@ -150,3 +150,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: Initial section-02 integration task "08dd8ae4aa78" timed out after editing integration files, before verification. Our focused backend test found one staged-reveal gap: the reused logarithmic-power family had no visual. Fix task "a427ce26cca6" delegated to add a log-sequence plot and independent assertion before integration verification.
 
+
+## Claude section-02 integration review follow-up
+
+- 2026-12-01: Assigned review-fix task_id "980b6babe09f" after independent backend and frontend runs found: the shared exact-answer test helper did not handle LimitAnswer, and CurriculumPage still expected 27 rather than 31 types. Requested exact-answer coverage, refreshed matrix/menu assertions and verification; no commit/merge/push requested.
