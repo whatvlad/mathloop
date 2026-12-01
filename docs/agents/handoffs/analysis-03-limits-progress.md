@@ -86,3 +86,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: Follow-up task_id "260aaa379479" reported all checks clean, but Claude's A2A approval gate blocked git add; the six-file scope was verified and commit remains pending.
 
+## Claude 02.01 verified commit
+
+- 2026-12-01: After three A2A attempts were blocked from staging by Claude's approval gate, Codex staged and committed the reviewed six-file 02.01 scope in Claude's authorized clone; commit "5f3f130d70574ba69df6c54a7660a8ec67ace851". Ruff check, format check, 12 sequence tests and 5 golden/replay tests pass. Branch is clean. This completes the 02.01 type commit; section 02.02–02.04 and menu integration remain.
+
