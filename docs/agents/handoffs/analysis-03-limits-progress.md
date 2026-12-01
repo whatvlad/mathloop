@@ -138,3 +138,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: Independent Ruff audit after the "\\toe" fix found one remaining E501/format line in "EStandardExercise.build". Formatting follow-up task "cada69256e21" applied Ruff's suggested wrapping; rechecks remain.
 
+## Claude 02.04 verified commit
+
+- 2026-12-01: 02.04 committed on Claude's branch as "167855d". Combined 02.01–02.04 unit tests: 107 passed; golden/replay: 97 passed, 4932 deselected; new-version golden code opening: 21 passed; 7 limited worker tests skipped on Windows. Ruff check and format check passed. The \\toe LaTeX rendering issue found in review is fixed. Original A2A 02.04 task timed out; Codex completed the fixture, independent checks and commit. All four types are committed, but chapter 02 is not ready until catalogue/menu/preview integration and full local suite; no local merge has been done.
+
