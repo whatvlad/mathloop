@@ -163,3 +163,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: Assigned follow-up task_id "a45bbb7d65ca" after pre-push --no-db rerun passed Ruff/format but found three remaining 
 o-any-return errors in subsequence_value (lines 119, 121, 124). Requested the minimal runtime-neutral type fix; section-02 tests currently pass 470/470 and targeted golden/opening checks 37 passed, 7 Linux-only skips.
+
+## Claude subsequence return typing follow-up
+
+- 2026-12-01: Assigned task_id "a45bbb7d65ca" after full mypy rerun narrowed the residual errors to three int ** 0.5 expressions in subsequence_value; requested runtime-neutral local float annotations and re-verification.
