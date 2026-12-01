@@ -24459,6 +24459,77 @@
       }
     }
   ],
+  "analysis-sequence-subsequence-limits-v1": [
+    {
+      "code": "SEQLA-1-0000000000000000-58",
+      "statement": "Let \\(a_n=2+(-1)^n\\left(\\sqrt{n^2+4n}-n\\right)\\) for integers \\(n\\ge1\\). Find the limits of the even-indexed terms \\(a_{2k}\\) and of the odd-indexed terms \\(a_{2k-1}\\) as \\(k\\to\\infty\\). Then find \\(\\lim_{n\\to\\infty}a_n\\), or state that it does not exist.",
+      "steps": [
+        [
+          "method",
+          "a_n=2+(-1)^n\\left(\\sqrt{n^2+4n}-n\\right),\\quad(-1)^{2k}=1,\\ (-1)^{2k-1}=-1"
+        ],
+        [
+          "calculation",
+          "a_{2k}\\to4,\\qquad a_{2k-1}\\to0"
+        ],
+        [
+          "result",
+          "\\left(4,\\;0,\\;\\text{does not exist}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(4,\\;0,\\;\\text{does not exist}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SEQLA-1-0000000000000001-75",
+      "statement": "Let \\(a_n=2+(-1)^n\\left(\\sqrt{n^2+4}-n\\right)\\) for integers \\(n\\ge1\\). Find the limits of the even-indexed terms \\(a_{2k}\\) and of the odd-indexed terms \\(a_{2k-1}\\) as \\(k\\to\\infty\\). Then find \\(\\lim_{n\\to\\infty}a_n\\), or state that it does not exist.",
+      "steps": [
+        [
+          "method",
+          "a_n=2+(-1)^n\\left(\\sqrt{n^2+4}-n\\right),\\quad(-1)^{2k}=1,\\ (-1)^{2k-1}=-1"
+        ],
+        [
+          "calculation",
+          "a_{2k}\\to2,\\qquad a_{2k-1}\\to2"
+        ],
+        [
+          "result",
+          "\\left(2,\\;2,\\;2\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(2,\\;2,\\;2\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SEQLA-1-0000000000000200-88",
+      "statement": "Let \\(a_n=\\frac{5n+(-1)^n\\sqrt{n+1}}{n+1}\\) for integers \\(n\\ge1\\). Find the limits of the even-indexed terms \\(a_{2k}\\) and of the odd-indexed terms \\(a_{2k-1}\\) as \\(k\\to\\infty\\). Then find \\(\\lim_{n\\to\\infty}a_n\\), or state that it does not exist.",
+      "steps": [
+        [
+          "method",
+          "a_n=\\frac{5n+(-1)^n\\sqrt{n+1}}{n+1},\\quad(-1)^{2k}=1,\\ (-1)^{2k-1}=-1"
+        ],
+        [
+          "calculation",
+          "a_{2k}\\to5,\\qquad a_{2k-1}\\to5"
+        ],
+        [
+          "result",
+          "\\left(5,\\;5,\\;5\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(5,\\;5,\\;5\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
   "analysis1-limits-bound-trigonometric-v1": [
     {
       "code": "SLAA-1-0000000000000003-11",
