@@ -137,11 +137,11 @@ def staged_solution_version(version: object) -> bool:
     from app.engine.analysis_log_inequalities_solution import VERSIONS as LOG_INEQUALITY_VERSIONS
     from app.engine.analysis_log_values_solution import VERSIONS as LOG_VALUE_VERSIONS
     from app.engine.analysis_range_solution import ALL_RANGE_VERSIONS as RANGE_VERSIONS
-    from app.engine.analysis_sequence_solution import LIMIT_L3 as SEQUENCE_L3
+    from app.engine.analysis_sequence_solution import STAGED as SEQUENCE_STAGED
 
     return (
         version in {COMPOSITION_VERSION, COMPOSITION_ADVANCED_VERSION}
-        or version in SEQUENCE_L3
+        or version in SEQUENCE_STAGED
         or version in COMPOSITION_MIDDLE
         or version
         in (
@@ -264,10 +264,10 @@ def solution_payload(steps: Any, record: dict[str, object]) -> dict[str, Any]:
     range_reveal = range_steps(record)
     if range_reveal is not None:
         rendered = range_reveal
-    from app.engine.analysis_sequence_solution import LIMIT_L3 as SEQUENCE_L3
+    from app.engine.analysis_sequence_solution import STAGED as SEQUENCE_STAGED
     from app.engine.analysis_sequence_solution import sequence_steps
 
-    if version in SEQUENCE_L3:
+    if version in SEQUENCE_STAGED:
         sequence_reveal = sequence_steps(record)
         if sequence_reveal is not None:
             rendered = sequence_reveal

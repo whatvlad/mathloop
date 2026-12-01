@@ -1,10 +1,12 @@
-"""Section 02 numeric sequences: reveal-time staged steps for type 02.01.
+"""Section 02 numeric sequences: reveal-time staged steps for types 02.01 and 02.02.
 
 02.01 (limit of a rational or root sequence) reuses frozen `analysis1-limits-*`
-versions at L1 and L2. They keep their statements, codes and answers; only the
-staged steps revealed for them are fuller than the stored one-line method. The
-L3 version lives in `generators.analysis_sequence_levels`. Every diagram shows
-discrete terms as points, never as a continuous curve.
+versions at L1 and L2; 02.02 (monotonicity and the relevant index range) reuses
+frozen `analysis1-limits-monotone-*` versions at L2 and L3. They keep their
+statements, codes and answers; only the staged steps revealed for them are
+fuller than the stored one-line method. The new versions live in
+`generators.analysis_sequence_levels`. Every diagram shows discrete terms as
+points, never as a continuous curve.
 """
 
 from __future__ import annotations
@@ -33,7 +35,19 @@ LIMIT_L2 = (
     "analysis1-limits-radical-difference-growth-v1",
 )
 LIMIT_L3 = (levels.SUBSEQUENCE_VERSION,)
-VERSIONS = frozenset((*LIMIT_L1, *LIMIT_L2, *LIMIT_L3))
+MONOTONE_L1 = (levels.MONOTONE_DIFFERENCE_VERSION,)
+MONOTONE_L2 = (
+    levels.MONOTONE_TRANSFORM_VERSION,
+    "analysis1-limits-monotone-conjugate-v1",
+    "analysis1-limits-monotone-ratio-v1",
+)
+MONOTONE_L3 = (
+    "analysis1-limits-monotone-rational-v1",
+    "analysis1-limits-monotone-factorial-v1",
+)
+# New versions reveal their staged steps by default; frozen ones keep their stored reveal.
+STAGED = (*LIMIT_L3, *MONOTONE_L1, levels.MONOTONE_TRANSFORM_VERSION)
+VERSIONS = frozenset((*LIMIT_L1, *LIMIT_L2, *LIMIT_L3, *MONOTONE_L1, *MONOTONE_L2, *MONOTONE_L3))
 TERMS = 20
 
 POWER_RULE = {
@@ -478,6 +492,342 @@ def _subsequences(params: levels.SequenceParams) -> list[Step]:
     ]
 
 
+# --- 02.02: monotonicity and the strict tail --------------------------------------------
+
+DIFFERENCE_RULE = {
+    "title": "Monotonicity from differences",
+    "latex": r"a_{n+1}-a_n>0\ \text{for all }n\ge N\iff a_N<a_{N+1}<a_{N+2}<\dots",
+    "explanation": (
+        "A sequence is strictly increasing from index N when every step from n to n+1 "
+        "with n at least N goes up; a negative sign gives a decreasing tail."
+    ),
+}
+RATIO_RULE = {
+    "title": "Ratio of positive terms",
+    "latex": r"a_n>0:\quad a_{n+1}>a_n\iff\frac{a_{n+1}}{a_n}>1",
+    "explanation": "For positive terms, compare the quotient of consecutive terms with 1.",
+}
+
+
+def monotone_plot(values: list[float], first: int, direction: str) -> dict[str, object]:
+    """The first terms as points with a vertical marker where the strict tail starts."""
+    xs = list(range(1, 1 + len(values)))
+    low, high = min(values), max(values)
+    pad = max(0.15 * (high - low), 0.5)
+    window = (low - pad, high + pad)
+    marker = first - 0.5
+    return validate_plot(
+        {
+            "kind": "plot2d",
+            "version": 1,
+            "title": "Terms of the sequence",
+            "description": _label(
+                f"From n = {first} on, each point lies "
+                f"{'above' if direction == 'increasing' else 'below'} the previous one."
+            ),
+            "x": [0.0, float(xs[-1] + 1)],
+            "y": [float(window[0]), float(window[1])],
+            "xLabel": "n",
+            "yLabel": "a(n)",
+            "paths": [
+                {
+                    "label": _label(f"Strict tail from n = {first}"),
+                    "points": [[marker, window[0]], [marker, window[1]]],
+                    "tone": "active",
+                }
+            ],
+            "points": [
+                {"label": f"a({n})", "x": float(n), "y": float(v)}
+                for n, v in zip(xs, values, strict=True)
+            ],
+        }
+    )
+
+
+def _answer_latex(direction: str, first: int) -> str:
+    return rf"\left(\text{{{direction}}},\;N={first}\right)"
+
+
+def _paren(value: int) -> str:
+    return str(value) if value >= 0 else f"({value})"
+
+
+EVERY = r"\quad\text{(every }n\ge1\text{)}"
+
+
+def _least_index(first: int, at_previous: str) -> str:
+    """Why N is least: the step from N-1 to N is not strict in the tail's direction."""
+    if first == 1:
+        return EVERY
+    return rf"\quad\text{{but at }}n={first - 1}:\ {at_previous}"
+
+
+def _conclusion(direction: str, first: int) -> str:
+    ending = ", and not from any smaller index." if first > 1 else "."
+    return f"So the sequence is strictly {direction} from n = {first} on{ending}"
+
+
+def _monotone_new(params: levels.SequenceParams, level: int) -> list[Step]:
+    data = levels.monotone_data(level, params)
+    q, r, variant = params.q, params.r, params.variant
+    direction, first = data["direction"], data["first"]
+    up = direction == "increasing"
+    relation = ">" if up else "<"
+    head: Step = {"say": "Write the sequence.", "latex": rf"a_n={data['latex']}"}
+    steps: list[Step]
+    if level == 1:
+        rules = [DIFFERENCE_RULE]
+        if variant in (0, 1):
+            expand = (
+                rf"a_{{n+1}}-a_n=\frac{{{q}}}{{n+{r}}}-\frac{{{q}}}{{n+{r + 1}}}"
+                if variant == 0
+                else rf"a_{{n+1}}-a_n=\frac{{{q}}}{{n+{r + 1}}}-\frac{{{q}}}{{n+{r}}}"
+            )
+            steps = [
+                {
+                    "say": "Subtract consecutive terms. The constant cancels.",
+                    "latex": rf"{expand}={data['difference']}",
+                },
+                {
+                    "say": (
+                        "Both factors of the denominator are positive for n at least 1, "
+                        "so the sign never changes."
+                    ),
+                    "latex": rf"(n+{r})(n+{r + 1})>0\ \Longrightarrow\ "
+                    rf"a_{{n+1}}-a_n{relation}0{EVERY}",
+                    "rules": rules,
+                },
+            ]
+        elif variant == 2:
+            tail = _least_index(first, rf"2\cdot{r - 1}-{2 * r - 1}=-1<0")
+            steps = [
+                {
+                    "say": "Subtract consecutive terms. The constant cancels.",
+                    "latex": rf"a_{{n+1}}-a_n=(n+1-{r})^2-(n-{r})^2={data['difference']}",
+                },
+                {
+                    "say": "Find where the difference is positive. n is an integer.",
+                    "latex": rf"2n-{2 * r - 1}>0\iff n>{r}-\tfrac12\iff n\ge{r}{tail}",
+                    "rules": rules,
+                },
+            ]
+        else:
+            m = q + r
+            tail = _least_index(first, rf"{m - 1}-2\cdot{first - 1}={m + 1 - 2 * first}\ge0")
+            half = frac(Fraction(m - 1, 2))
+            steps = [
+                {
+                    "say": "Subtract consecutive terms. The constant cancels.",
+                    "latex": rf"a_{{n+1}}-a_n={m}(n+1)-(n+1)^2-\left({m}n-n^2\right)"
+                    rf"={data['difference']}",
+                },
+                {
+                    "say": "Find where the difference is negative. n is an integer.",
+                    "latex": rf"{m - 1}-2n<0\iff n>{half}\iff n\ge{first}{tail}",
+                    "rules": rules,
+                },
+            ]
+    elif variant == 0:
+        s, delta = data["s"], data["delta"]
+        top_next = f"{term(q, 'n')}{levels.signed_constant(q + s)}"
+        top = f"{term(q, 'n')}{levels.signed_constant(s)}"
+        denominator = rf"(n+{r})(n+{r + 1})"
+        steps = [
+            {
+                "say": "Subtract consecutive terms and bring them to one fraction.",
+                "latex": rf"a_{{n+1}}-a_n=\frac{{{top_next}}}{{n+{r + 1}}}-\frac{{{top}}}{{n+{r}}}"
+                rf"=\frac{{({top_next})(n+{r})-({top})(n+{r + 1})}}{{{denominator}}}",
+            },
+            {
+                "say": "Expand the numerator. The terms with n cancel; a constant remains.",
+                "latex": rf"a_{{n+1}}-a_n=\frac{{{q}\cdot{r}-{_paren(s)}}}{{{denominator}}}"
+                rf"={data['difference']}",
+            },
+            {
+                "say": "The denominator is positive, so the sign is the sign of the constant.",
+                "latex": rf"{-delta}{relation}0\ \Longrightarrow\ "
+                rf"a_{{n+1}}-a_n{relation}0{EVERY}",
+                "rules": [DIFFERENCE_RULE],
+            },
+        ]
+    else:
+        base = data["base"]
+        gap = f"{term(base - 1, 'n')}{levels.signed_constant((base - 1) * r - 1)}"
+        quotient = (
+            rf"\frac{{{base}^{{n+1}}}}{{n+{r + 1}}}\cdot\frac{{n+{r}}}{{{base}^n}}"
+            if variant == 1
+            else rf"\frac{{n+{r + 1}}}{{{base}^{{n+1}}}}\cdot\frac{{{base}^n}}{{n+{r}}}"
+        )
+        steps = [
+            {
+                "say": "Every term is positive. Divide consecutive terms.",
+                "latex": rf"\frac{{a_{{n+1}}}}{{a_n}}={quotient}={data['ratio']}",
+                "rules": [RATIO_RULE],
+            },
+            {
+                "say": "Compare the numerator and the denominator of the ratio.",
+                "latex": rf"{base}(n+{r})-(n+{r + 1})={gap}>0\ \Longrightarrow\ "
+                rf"\frac{{a_{{n+1}}}}{{a_n}}{relation}1{EVERY}",
+            },
+        ]
+    count = 10 if level == 2 and variant == 1 else TERMS
+    return [
+        head,
+        *steps,
+        {
+            "say": _conclusion(direction, first),
+            "latex": _answer_latex(direction, first),
+            "visual": monotone_plot(
+                _values(lambda n: float(data["value"](n)), count), first, direction
+            ),
+        },
+    ]
+
+
+def _monotone_difference(params: levels.SequenceParams) -> list[Step]:
+    return _monotone_new(params, 1)
+
+
+def _monotone_transform(params: levels.SequenceParams) -> list[Step]:
+    return _monotone_new(params, 2)
+
+
+def _scaled(coefficient: int, power: str) -> str:
+    """`coefficient * power` with an explicit dot, since the power starts with a digit."""
+    return power if coefficient == 1 else rf"{coefficient}\cdot{power}"
+
+
+def _monotone_conjugate(a: int, b: int, c: int) -> list[Step]:
+    scale = "" if c == 1 else str(c)
+    root = rf"\sqrt{{(n+{b})^2+{a}}}"
+    values = _values(lambda n: c * (math.sqrt((n + b) ** 2 + a) - n))
+    return [
+        {
+            "say": "Write the sequence.",
+            "latex": rf"a_n={scale}\left(\sqrt{{n^2+{2 * b}n+{b * b + a}}}-n\right)",
+        },
+        {
+            "say": "Complete the square under the root and add and subtract the same term.",
+            "latex": rf"n^2+{2 * b}n+{b * b + a}=(n+{b})^2+{a},\qquad "
+            rf"a_n={b * c}+{scale}\left({root}-(n+{b})\right)",
+        },
+        {
+            "say": "Rationalize the root difference.",
+            "latex": rf"a_n={b * c}+\frac{{{a * c}}}{{{root}+n+{b}}}",
+            "rules": [CONJUGATE_RULE],
+        },
+        {
+            "say": (
+                "The denominator is positive and strictly increases with n, so the fraction "
+                "strictly decreases for every n at least 1."
+            ),
+            "latex": rf"{root}+n+{b}\ \text{{increases}}\ \Longrightarrow\ a_{{n+1}}<a_n{EVERY}",
+            "rules": [DIFFERENCE_RULE],
+        },
+        {
+            "say": "So the sequence is strictly decreasing from n = 1 on.",
+            "latex": _answer_latex("decreasing", 1),
+            "visual": monotone_plot(values, 1, "decreasing"),
+        },
+    ]
+
+
+def _monotone_ratio(a: int, b: int, c: int) -> list[Step]:
+    lower, upper = a + 1, a + b + 2
+    middle = upper - 1
+    second = _scaled(c, rf"\left(\frac{{{middle}}}{{{upper}}}\right)^n")
+    values = _values(lambda n: 1 / ((lower / upper) ** n + c * (middle / upper) ** n))
+    return [
+        {
+            "say": "Write the sequence.",
+            "latex": rf"a_n=\frac{{{upper}^n}}{{{lower}^n+{_scaled(c, f'{middle}^n')}}}",
+        },
+        {
+            "say": "Divide the numerator and the denominator by the numerator.",
+            "latex": rf"a_n=\frac{{1}}{{\left(\frac{{{lower}}}{{{upper}}}\right)^n"
+            rf"+{second}}}",
+        },
+        {
+            "say": (
+                "Both bases lie between 0 and 1, so both powers strictly decrease. The "
+                "positive denominator strictly decreases, and its reciprocal increases."
+            ),
+            "latex": rf"0<\frac{{{lower}}}{{{upper}}}<1,\quad0<\frac{{{middle}}}{{{upper}}}<1"
+            rf"\ \Longrightarrow\ a_{{n+1}}>a_n{EVERY}",
+            "rules": [DIFFERENCE_RULE],
+        },
+        {
+            "say": "So the sequence is strictly increasing from n = 1 on.",
+            "latex": _answer_latex("increasing", 1),
+            "visual": monotone_plot(values, 1, "increasing"),
+        },
+    ]
+
+
+def _monotone_rational(a: int, b: int, c: int) -> list[Step]:
+    s = a * c * (a + c)
+    first = next(n for n in range(1, 200) if n * (n + 1) > s)
+    denominator = rf"(n^2+{s})((n+1)^2+{s})"
+    times = "" if b == 1 else rf"{b}\cdot"
+    scale = "" if b == 1 else str(b)
+    tail = _least_index(first, rf"{first - 1}\cdot{first}={(first - 1) * first}\le{s}")
+    values = _values(lambda n: b * n / (n * n + s))
+    return [
+        {"say": "Write the sequence.", "latex": rf"a_n=\frac{{{term(b, 'n')}}}{{n^2+{s}}}"},
+        {
+            "say": "Subtract consecutive terms and bring them to one fraction.",
+            "latex": rf"a_{{n+1}}-a_n={times}\frac{{(n+1)(n^2+{s})-n\left((n+1)^2+{s}\right)}}"
+            rf"{{{denominator}}}",
+        },
+        {
+            "say": "Expand the numerator. The cubes cancel.",
+            "latex": rf"a_{{n+1}}-a_n=\frac{{{scale}\left({s}-n(n+1)\right)}}{{{denominator}}}",
+        },
+        {
+            "say": (
+                "The denominator is positive. The difference is negative exactly when "
+                "n(n+1) exceeds the constant; n(n+1) increases with n."
+            ),
+            "latex": rf"a_{{n+1}}-a_n<0\iff n(n+1)>{s}\iff n\ge{first}{tail}",
+            "rules": [DIFFERENCE_RULE],
+        },
+        {
+            "say": _conclusion("decreasing", first),
+            "latex": _answer_latex("decreasing", first),
+            "visual": monotone_plot(values, first, "decreasing"),
+        },
+    ]
+
+
+def _monotone_factorial(a: int, b: int, c: int) -> list[Step]:
+    base = a + 2
+    first = max(1, base - c)
+    tail = _least_index(first, rf"\frac{{{base}}}{{{first - 1}+{c + 1}}}=1")
+    values = _values(lambda n: b * base**n / math.factorial(n + c))
+    return [
+        {
+            "say": "Write the sequence. Every term is positive.",
+            "latex": rf"a_n=\frac{{{_scaled(b, f'{base}^n')}}}{{(n+{c})!}}",
+        },
+        {
+            "say": "Divide consecutive terms. Most factors cancel.",
+            "latex": rf"\frac{{a_{{n+1}}}}{{a_n}}=\frac{{{base}^{{n+1}}}}{{(n+{c + 1})!}}"
+            rf"\cdot\frac{{(n+{c})!}}{{{base}^n}}=\frac{{{base}}}{{n+{c + 1}}}",
+            "rules": [RATIO_RULE],
+        },
+        {
+            "say": "Compare the ratio with 1. n is an integer at least 1.",
+            "latex": rf"\frac{{{base}}}{{n+{c + 1}}}<1\iff n>{base - c - 1}"
+            rf"\iff n\ge{first}{tail}",
+        },
+        {
+            "say": _conclusion("decreasing", first),
+            "latex": _answer_latex("decreasing", first),
+            "visual": monotone_plot(values, first, "decreasing"),
+        },
+    ]
+
+
 # --- Dispatch ---------------------------------------------------------------------------
 
 REUSED: dict[str, Callable[[int, int, int], list[Step]]] = {
@@ -487,9 +837,15 @@ REUSED: dict[str, Callable[[int, int, int], list[Step]]] = {
     LIMIT_L2[0]: _conjugate_sequence,
     LIMIT_L2[1]: _product_radical,
     LIMIT_L2[2]: _radical_difference_growth,
+    MONOTONE_L2[1]: _monotone_conjugate,
+    MONOTONE_L2[2]: _monotone_ratio,
+    MONOTONE_L3[0]: _monotone_rational,
+    MONOTONE_L3[1]: _monotone_factorial,
 }
 NEW: dict[str, Callable[[levels.SequenceParams], list[Step]]] = {
     levels.SUBSEQUENCE_VERSION: _subsequences,
+    levels.MONOTONE_DIFFERENCE_VERSION: _monotone_difference,
+    levels.MONOTONE_TRANSFORM_VERSION: _monotone_transform,
 }
 
 
@@ -508,7 +864,7 @@ def _resolve(record: dict[str, object]) -> tuple[str, Any] | None:
 
 
 def sequence_steps(record: dict[str, object]) -> list[Step] | None:
-    """02.01 staged steps for a reveal; None for every other version."""
+    """02.01 and 02.02 staged steps for a reveal; None for every other version."""
     resolved = _resolve(record)
     if resolved is None:
         return None

@@ -89733,5 +89733,147 @@
         "difficulty": 3
       }
     }
+  ],
+  "analysis-sequence-monotone-difference-v1": [
+    {
+      "code": "SEQMA-1-0000000000000000-34",
+      "statement": "Let \\(a_n=2-\\frac{2}{n+3}\\) for integers \\(n\\ge1\\). Use the sign of \\(a_{n+1}-a_n\\). Give the direction (increasing or decreasing) in which the sequence is eventually strictly monotone, and the least \\(N\\ge1\\) such that every step from \\(a_n\\) to \\(a_{n+1}\\) with \\(n\\ge N\\) goes in that direction.",
+      "steps": [
+        [
+          "method",
+          "a_{n+1}-a_n=\\frac{2}{(n+3)(n+4)}"
+        ],
+        [
+          "calculation",
+          "a_{n+1}-a_n>0\\iff n\\ge1"
+        ],
+        [
+          "result",
+          "\\left(\\text{increasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{increasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SEQMA-1-0000000000000001-51",
+      "statement": "Let \\(a_n=2+\\frac{4}{n+4}\\) for integers \\(n\\ge1\\). Use the sign of \\(a_{n+1}-a_n\\). Give the direction (increasing or decreasing) in which the sequence is eventually strictly monotone, and the least \\(N\\ge1\\) such that every step from \\(a_n\\) to \\(a_{n+1}\\) with \\(n\\ge N\\) goes in that direction.",
+      "steps": [
+        [
+          "method",
+          "a_{n+1}-a_n=-\\frac{4}{(n+4)(n+5)}"
+        ],
+        [
+          "calculation",
+          "a_{n+1}-a_n<0\\iff n\\ge1"
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "SEQMA-1-0000000000000200-64",
+      "statement": "Let \\(a_n=4+6n-n^2\\) for integers \\(n\\ge1\\). Use the sign of \\(a_{n+1}-a_n\\). Give the direction (increasing or decreasing) in which the sequence is eventually strictly monotone, and the least \\(N\\ge1\\) such that every step from \\(a_n\\) to \\(a_{n+1}\\) with \\(n\\ge N\\) goes in that direction.",
+      "steps": [
+        [
+          "method",
+          "a_{n+1}-a_n=5-2n"
+        ],
+        [
+          "calculation",
+          "a_{n+1}-a_n<0\\iff n\\ge3"
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;3\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;3\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis-sequence-monotone-transform-v1": [
+    {
+      "code": "SEQMB-1-0000000000000000-58",
+      "statement": "Let \\(a_n=\\frac{n+3}{4^n}\\) for integers \\(n\\ge1\\). Transform \\(a_{n+1}-a_n\\) or, for positive terms, \\(a_{n+1}/a_n\\). Give the direction (increasing or decreasing) in which the sequence is eventually strictly monotone, and the least \\(N\\ge1\\) such that every step from \\(a_n\\) to \\(a_{n+1}\\) with \\(n\\ge N\\) goes in that direction.",
+      "steps": [
+        [
+          "method",
+          "a_n>0,\\quad\\frac{a_{n+1}}{a_n}=\\frac{n+4}{4(n+3)}"
+        ],
+        [
+          "calculation",
+          "\\frac{a_{n+1}}{a_n}<1\\iff n\\ge1"
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SEQMB-1-0000000000000001-75",
+      "statement": "Let \\(a_n=\\frac{4n+19}{n+4}\\) for integers \\(n\\ge1\\). Transform \\(a_{n+1}-a_n\\) or, for positive terms, \\(a_{n+1}/a_n\\). Give the direction (increasing or decreasing) in which the sequence is eventually strictly monotone, and the least \\(N\\ge1\\) such that every step from \\(a_n\\) to \\(a_{n+1}\\) with \\(n\\ge N\\) goes in that direction.",
+      "steps": [
+        [
+          "method",
+          "a_{n+1}-a_n=-\\frac{3}{(n+4)(n+5)}"
+        ],
+        [
+          "calculation",
+          "a_{n+1}-a_n<0\\iff n\\ge1"
+        ],
+        [
+          "result",
+          "\\left(\\text{decreasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{decreasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "SEQMB-1-0000000000000200-88",
+      "statement": "Let \\(a_n=\\frac{3^n}{n+1}\\) for integers \\(n\\ge1\\). Transform \\(a_{n+1}-a_n\\) or, for positive terms, \\(a_{n+1}/a_n\\). Give the direction (increasing or decreasing) in which the sequence is eventually strictly monotone, and the least \\(N\\ge1\\) such that every step from \\(a_n\\) to \\(a_{n+1}\\) with \\(n\\ge N\\) goes in that direction.",
+      "steps": [
+        [
+          "method",
+          "a_n>0,\\quad\\frac{a_{n+1}}{a_n}=\\frac{3(n+1)}{n+2}"
+        ],
+        [
+          "calculation",
+          "\\frac{a_{n+1}}{a_n}>1\\iff n\\ge1"
+        ],
+        [
+          "result",
+          "\\left(\\text{increasing},\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\text{increasing},\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
   ]
 }

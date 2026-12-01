@@ -91,8 +91,64 @@ Co-Authored-By, no `[skip ci]`):
 `backend/tests/fixtures/engine_golden_v1.json`,
 `docs/agents/handoffs/analysis-02-sequences-progress.md`.
 
+02.01 was committed as `5f3f130`.
+
+## 02.02 Monotonicity and the relevant index range (2026-12-01)
+
+Levels:
+- L1: new `analysis-sequence-monotone-difference-v1` (prefix `SEQMA`, difficulty 2):
+  `p∓q/(n+r)` (from n = 1), `(n-r)^2+p` (from n = r), `p+mn-n^2` (from
+  n = ⌈m/2⌉ with the strict-tail rule). The answer is (direction; least N).
+- L2: new `analysis-sequence-monotone-transform-v1` (`SEQMB`, difficulty 3):
+  `(qn+s)/(n+r)` (difference brought to one fraction, sign of `qr-s`), and
+  `b^n/(n+r)`, `(n+r)/b^n` (ratio of positive terms against 1); plus frozen
+  `analysis1-limits-monotone-conjugate-v1` and `-ratio-v1`.
+- L3: frozen `analysis1-limits-monotone-rational-v1` and `-factorial-v1`.
+- `analysis1-sequence-increment-v1` is not a 02.02 cell (one numeric increment only).
+- Staged reveal steps for all six versions in `app/engine/analysis_sequence_solution.py`
+  (rules, least-index justification at n = N-1, point plot with a marker at the
+  tail start). `spec.py` reveals them by default only for the new versions
+  (`STAGED`); frozen versions keep their stored reveal and difficulty.
+- Golden fixture: three entries per new version (+142 lines, no existing entries changed).
+
+Audit (by hand, this session): every difference/ratio identity re-derived; the least
+N matches the frozen generators' formulas (`max(1, base-c)`, least n with
+n(n+1) > ac(a+c), N = 1 for conjugate and ratio). The tests cross-check every
+parameter tuple against an exact brute-force strict-tail search on `Fraction` terms.
+
+Checks (from `backend`):
+- `python -m pytest -q tests/test_analysis_sequence_monotonicity.py tests/test_analysis_sequence_limits.py`:
+  23 passed.
+- `python -m pytest -q tests/test_engine_golden.py -k "has_golden_problems or monotone or subsequence"`:
+  81 passed, 4932 deselected.
+- `tests/test_engine_catalogue.py tests/test_engine_codes.py`: 25 passed, 1 skipped (Linux-only).
+- `tests/test_visuals.py tests/test_engine_practice.py tests/test_engine_analysis_exercise_selection.py`:
+  398 passed, 1 failed: `test_the_worker_checks_a_new_engine_record`
+  (`MathWorkerError: ... requires Linux`, environment only).
+- `git diff --check`: clean.
+- Not run: `ruff check` / `ruff format --check` (blocked by the approval gate).
+  Run them before pushing, or `python scripts/pre-push.py`.
+
+Ruff audit fixes (orchestrator's local Ruff run, applied by hand):
+- F841: dropped the unused `p` in `_monotone_new`.
+- B023: the reused-version tail check now uses a local `def value(n, a=a, b=b, c=c,
+  formula=formula)` so the loop variable `formula` is bound per iteration.
+- Format: `VERSIONS = frozenset(...)` on one line; the rational lambda in
+  `REUSED_FORMS` on one line; the conditional `form = (...)` split over three lines.
+- After the fixes, with `-o pythonpath=<checkout>/backend` (the default `app` import
+  resolves to another checkout): monotonicity + limits 23 passed; golden
+  `-k "has_golden_problems or monotone or subsequence"` 81 passed, 4932 deselected.
+- Still not verified here: `ruff check` / `ruff format --check` were blocked by the
+  approval gate again, so the formatting is hand-applied and unconfirmed. Not committed.
+- Orchestrator's `ruff format --check` then flagged only
+  `tests/test_analysis_sequence_monotonicity.py:112`: the conditional `form = ...`
+  is now on one line, as in Ruff's output. Monotonicity tests: 11 passed
+  (`-o pythonpath=<checkout>/backend`). Ruff not re-run here (gate). Not committed.
+
 Later:
 1. Publication: add a `sequence-limits` type to `topics/analysis_exercises.py`
    (L1 = LIMIT_L1, L2 = LIMIT_L2, L3 = LIMIT_L3), route the reused versions
    through `_exercise_steps` and the local preview's `/solution`. This touches
    the shared catalogue and preview, so it is a separate unit.
+
+Verification follow-up (2026-12-01): the orchestrator ran Ruff locally after the fixes: "ruff check" passed and "ruff format --check" reported 4 files already formatted. Claude's monotonicity test after the final formatting change: 11 passed. The earlier combined regression counts remain as recorded above; its single Linux-only worker failure is still unverified on this Windows machine. The A2A approval gate blocked staging/commit, so the orchestrator will commit this verified 02.02 block on the authorized section branch.
