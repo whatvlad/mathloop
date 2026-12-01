@@ -200,8 +200,7 @@ def _rational_leading(a: int, b: int, c: int) -> list[Step]:
         {"say": "Write the sequence.", "latex": rf"a_n={formula}"},
         {
             "say": "Compare the highest powers of n. Both have degree 3.",
-            "latex": rf"\text{{numerator: }}{term(a, 'n^3')},\qquad"
-            rf"\text{{denominator: }}-{c + 1}n^3",
+            "latex": rf"\frac{{{term(a, 'n^3')}}}{{-{c + 1}n^3}}",
         },
         {
             "say": "Divide the numerator and the denominator by n cubed.",
@@ -1288,6 +1287,11 @@ def _logarithmic_power(a: int, b: int, c: int) -> list[Step]:
             "say": "Return from logarithms. The terms approach the limit only slowly.",
             "latex": rf"\lim_{{n\to\infty}}a_n={_e_power(exponent)}",
             "rules": [EXP_RULE],
+            "visual": _log_plot(
+                1,
+                lambda n: b * math.log(n + c) * math.log1p(a / math.log(n + c)),
+                exponent,
+            ),
         },
     ]
 
@@ -1347,7 +1351,9 @@ def _exponential_difference(a: int, b: int, c: int) -> list[Step]:
         top = (n + a) ** n - (n + a + b) ** n
         return float(Fraction(top, (n + a + b) ** n - (n + a + d) ** n))
 
-    power = lambda k: rf"\left(1+\frac{{{k}}}{{n+{a}}}\right)^n"  # noqa: E731
+    def power(k: int) -> str:
+        return rf"\left(1+\frac{{{k}}}{{n+{a}}}\right)^n"
+
     return [
         {
             "say": "Write the sequence. Numerator and denominator both tend to minus infinity.",
@@ -1403,7 +1409,8 @@ REUSED: dict[str, Callable[[int, int, int], list[Step]]] = {
     E_L3[1]: _product_of_powers,
     E_L3[2]: _exponential_difference,
 }
-NEW: dict[str, Callable[[levels.SequenceParams], list[Step]]] = {
+# Each value takes its own version's params model; `_resolve` returns the draw untyped.
+NEW: dict[str, Callable[[Any], list[Step]]] = {
     levels.SUBSEQUENCE_VERSION: _subsequences,
     levels.MONOTONE_DIFFERENCE_VERSION: _monotone_difference,
     levels.MONOTONE_TRANSFORM_VERSION: _monotone_transform,

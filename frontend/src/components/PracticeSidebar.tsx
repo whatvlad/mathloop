@@ -67,20 +67,28 @@ export function PracticeSidebar({ preview, onLocalRandom, onPreviewTopic }: { pr
             const typeRow = (topic: AvailableTopic) => (exercise: AnalysisExercise) => <li key={exercise.slug}>
               <Link to={`/dashboard?area=${topic.area}&topic=${topic.slug}&type=${exercise.slug}`} aria-current={current === topic.slug && currentType === exercise.slug ? 'page' : undefined}>{exercise.title}</Link>
             </li>;
+            // One topic can back several menu entries (Functions and sequences: sections 01 and 02);
+            // each entry lists its own types and opens only for them.
             const shown = analysisGroups.map(group => ({ group, items: group.items.flatMap(item => {
               const topic = available.find(entry => entry.slug === item.topic);
-              return topic ? [{ title: item.title, topic }] : [];
+              if (!topic) return [];
+              const groups = analysisExerciseGroups(topic.slug, (topic.exercises ?? []).map(exercise => exercise.slug), item.section ?? null);
+              // A section entry exists only through its types; without them it is left out.
+              if (item.section && groups.length === 0) return [];
+              const holds = current === topic.slug && (currentType
+                ? groups.some(entry => entry.exercises.some(exercise => exercise.slug === currentType))
+                : !item.section);
+              return [{ title: item.title, topic, section: item.section, groups, holds }];
             }) })).filter(entry => entry.items.length > 0);
             if (shown.length === 0) return null;
-            return <details key={area.slug} open={shown.some(entry => entry.items.some(item => item.topic.slug === current)) || undefined}>
+            return <details key={area.slug} open={shown.some(entry => entry.items.some(item => item.holds)) || undefined}>
               <summary>{area.name}</summary>
-              {shown.map(({ group, items }) => <details className="pl-practice-sidebar-group" key={group.title} open={items.some(item => item.topic.slug === current) || undefined}>
+              {shown.map(({ group, items }) => <details className="pl-practice-sidebar-group" key={group.title} open={items.some(item => item.holds) || undefined}>
                 <summary>{group.title}</summary>
-                <ul>{items.map(({ title, topic }) => {
-                  const groups = analysisExerciseGroups(topic.slug, (topic.exercises ?? []).map(exercise => exercise.slug));
+                <ul>{items.map(({ title, topic, section, groups, holds }) => {
                   if (groups.length === 0) return topicRow(topic, title);
                   const rows = typeRow(topic);
-                  return <li key={topic.slug}><details className="pl-local-topic-group" open={current === topic.slug || undefined}>
+                  return <li key={`${topic.slug}:${section ?? ''}`}><details className="pl-local-topic-group" open={holds || undefined}>
                     <summary>{title}</summary>
                     <ul>{groups.length === 1 && !groups[0].title ? groups[0].exercises.map(rows)
                       : groups.map(entry => <li key={entry.title}><details className="pl-local-exercise-group" open={(current === topic.slug && entry.exercises.some(exercise => exercise.slug === currentType)) || undefined}>

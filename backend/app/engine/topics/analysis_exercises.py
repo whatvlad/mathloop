@@ -1,4 +1,4 @@
-"""Directly selectable Topic 01 Analysis exercise types (#315, #316).
+"""Directly selectable Analysis exercise types: Topic 01 (#315, #316) and section 02.
 
 The single production source for which generator versions an exercise type
 issues at each of its levels (Basic 1, Middle 2, Advanced 3). It copies the
@@ -120,6 +120,51 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             1: ("analysis-log-fraction-basic-v2",),
             2: ("analysis-log-fraction-middle-v1",),
             3: ("analysis-log-fraction-advanced-v2",),
+        },
+        # Section 02 numeric sequences (02.01 to 02.04), in the type list's order. The
+        # versions equal `analysis_sequence_solution.LIMIT_L1` ... `E_L3`.
+        "sequence-limits": {
+            1: (
+                "analysis1-limits-rational-leading-v1",
+                "analysis1-limits-rational-zero-v1",
+                "analysis1-limits-rational-growth-v1",
+            ),
+            2: (
+                "analysis1-limits-conjugate-sequence-v1",
+                "analysis1-limits-product-radical-v1",
+                "analysis1-limits-radical-difference-growth-v1",
+            ),
+            3: ("analysis-sequence-subsequence-limits-v1",),
+        },
+        "sequence-monotonicity": {
+            1: ("analysis-sequence-monotone-difference-v1",),
+            2: (
+                "analysis-sequence-monotone-transform-v1",
+                "analysis1-limits-monotone-conjugate-v1",
+                "analysis1-limits-monotone-ratio-v1",
+            ),
+            3: (
+                "analysis1-limits-monotone-rational-v1",
+                "analysis1-limits-monotone-factorial-v1",
+            ),
+        },
+        "sequence-bounds": {
+            1: ("analysis-sequence-bounds-standard-v1",),
+            2: ("analysis-sequence-bounds-parity-v1",),
+            3: ("analysis-sequence-bounds-attainment-v1",),
+        },
+        "sequence-e-limits": {
+            1: ("analysis-sequence-e-standard-v1",),
+            2: (
+                "analysis1-limits-reciprocal-power-v1",
+                "analysis1-limits-exponential-power-v1",
+                "analysis1-limits-negative-growing-power-v1",
+            ),
+            3: (
+                "analysis1-limits-logarithmic-power-v1",
+                "analysis1-limits-product-of-powers-v1",
+                "analysis1-limits-exponential-difference-v1",
+            ),
         },
     },
     "exponential-and-logarithmic": {

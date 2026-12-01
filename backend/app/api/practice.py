@@ -185,6 +185,10 @@ AnalysisExerciseMode = Literal[
     "domain-quadratic-rational",
     "domain-mixed",
     "domain-piecewise",
+    "sequence-limits",
+    "sequence-monotonicity",
+    "sequence-bounds",
+    "sequence-e-limits",
 ]
 
 

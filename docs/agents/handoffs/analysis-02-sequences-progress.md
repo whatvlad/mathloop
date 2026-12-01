@@ -203,3 +203,36 @@ Verification follow-up (2026-12-01): the orchestrator ran Ruff locally after the
 - Golden code opening/immutability across all new 02 versions: 21 passed, 4792 deselected.
 - Worker replay: 7 skipped due Linux resource limits on Windows.
 - `git diff --check`: clean. The 02.04 generator adds one new L1 version; L2/L3 reuse frozen versions. The incorrect `\\toe` rendering was fixed and regression-tested. No menu integration/local merge/push/PR yet. Claude's original 02.04 task timed out at 10 minutes; the orchestrator completed the golden fixture/checks and will commit this verified type block.
+
+## 02.04 follow-up: logarithmic-power reveal plot (2026-12-01, uncommitted)
+
+- Integration gap: `test_prepared_problems_reveal_the_staged_steps[sequence-e-limits-3-analysis1-limits-logarithmic-power-v1]`
+  failed because the staged reveal of `_logarithmic_power` had no visual.
+- Added `_log_plot(1, b*log(n+c)*log1p(a/log(n+c)), ab)` to its last step, as in the
+  other e-families. Staged reveal only; the frozen Task, its stored steps and the golden
+  fixture are unchanged.
+- `tests/test_analysis_sequence_e_limits.py`: the independent helper now gives
+  `log a_n = b log(n+c) log((log(n+c)+a)/log(n+c))` for this family; points and the
+  limit line are checked as for the others. Convergence is only logarithmic, so the
+  1e-3 check at n = 10^6 is replaced by the bound
+  `0 <= ab - log a_n <= a^2 b / (2 log(n+c))` (from `u - u^2/2 <= log(1+u) <= u`).
+- Checks (`-o pythonpath=<checkout>/backend`): `test_analysis_sequence_e_limits.py` +
+  `test_analysis_sequence_exercises.py` 123 passed (target test passes);
+  `test_engine_golden.py -k "logarithmic-power or has_golden"` 9 passed.
+  `git diff --check` clean. Ruff not run. Not committed.
+
+## Section 02 integration and review (2026-12-01)
+
+- Registered the four matrix-ordered types (`sequence-limits`, `sequence-monotonicity`, `sequence-bounds`, `sequence-e-limits`) after Topic 01 in the backend catalogue, signed-in generate API, local preview API, sidebar tree and curriculum page. The preview and signed-in UI each show a separate Numeric sequences entry; no mixed-practice/random-problem behavior was added.
+- Added parity checks for every type/version/level and staged solution, catalogue and frozen-difficulty checks, exact limit answer checks (including ordered answers and infinite/DNE states), all four signed-in API flows, `/topics` ordering, and frontend order/link/current-entry checks.
+- Review fixes: the reused logarithmic-power reveal now includes the `log(a_n)` convergence plot; the rational-leading comparison formula was shortened so it fits at 390px. `subsequence_value` square-root intermediates are explicitly typed as float without changing their operations. Existing generator versions, code outputs and golden fixtures remain frozen.
+- Local preview inspected at 390px and 1280px: generated problem, exact answer, step reveal and plot display without horizontal overflow.
+
+Verification:
+- Windows backend full suite before type-only mypy fixes: 15,152 passed, 2,557 Linux-worker tests skipped, 1,524 deselected; 14 failures were Linux-worker-only. Those 14 exact cases passed in WSL.
+- Section 02 focused backend checks: 470 passed on Windows and 470 passed in WSL (including signed-in API checking with the real Linux math worker).
+- WSL golden/replay: 29 passed. WSL code opening/immutability: 16 passed, 4,797 deselected.
+- Frontend Vitest: 980 passed across 73 files. ESLint, `tsc -b`, and production build passed. Build reports the existing large-chunk advisory.
+- `pre-push.py`: Ruff and formatting passed; the database isolation/e2e run passed in WSL (the disposable run took 1,716 seconds). Mypy initially found 17 section-02 typing errors; after the fixes, `pre-push.py --no-db` passed Ruff, formatting and mypy.
+- A separate full WSL backend run was stopped at 14% after early failures while running concurrently with the database suite. It did not produce a final result and is not counted as a pass. The section-specific WSL backend, golden and code-opening runs above passed independently.
+- No `.playwright-mcp/`, `frontend/tsconfig.tsbuildinfo`, or root screenshots are included. No push, PR or merge performed.

@@ -75,6 +75,49 @@ it('keeps Mixed practice out of every Analysis topic submenu until it is added a
   host.remove();
 });
 
+it('lists the section 02 sequence types in matrix order under their own entry and requests them by type', async () => {
+  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  vi.stubGlobal('fetch', vi.fn(async (path: string, init?: RequestInit) => new Response(JSON.stringify(
+    path.endsWith('/topics') ? { items: [{ slug: 'functions-and-sequences', levels: [1, 2, 3, 4, 5] }] }
+      : { id: 'test', statement: String.raw`\text{Calculate }1+2`, ...(init?.body ? JSON.parse(String(init.body)) : {}) },
+  ), { status: 200 })));
+  await act(async () => root.render(<LocalAnalysisPreview />));
+
+  const topicGroups = [...host.querySelectorAll('details.pl-local-topic-group')];
+  expect(topicGroups.map(item => item.querySelector(':scope > summary')?.textContent)).toEqual([
+    'Functions and sequences', 'Limits, monotonicity and bounds',
+  ]);
+  const sequences = topicGroups[1] as HTMLDetailsElement;
+  expect(sequences.closest('details.pl-practice-sidebar-group')?.querySelector(':scope > summary')?.textContent).toBe('Numeric sequences');
+  const buttons = [...sequences.querySelectorAll<HTMLButtonElement>(':scope > ul > li > button')];
+  // No mixed practice here: the entry holds only the four types, in 02.01-02.04 order.
+  expect(buttons.map(button => button.textContent)).toEqual([
+    'Limit of a rational or root sequence', 'Monotonicity and the index range', 'Exact infimum and supremum', 'Exponential limits and e',
+  ]);
+  // Section 02 types stay out of the Topic 01 entry.
+  expect(topicGroups[0].textContent).not.toContain('Exact infimum and supremum');
+
+  await act(async () => (sequences.querySelector(':scope > summary') as HTMLElement).click());
+  await act(async () => buttons[2].click());
+  const levels = host.querySelector<HTMLSelectElement>('select')!;
+  expect([...levels.options].map(option => option.text)).toEqual(['Basic', 'Middle', 'Advanced']);
+  await act(async () => {
+    levels.value = '3';
+    levels.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await act(async () => [...host.querySelectorAll('button')]
+    .find(button => button.textContent?.includes('Generate problem'))!.click());
+  expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body)))
+    .toEqual({ topic: 'functions-and-sequences', level: 3, exerciseType: 'sequence-bounds' });
+
+  await act(async () => root.unmount());
+  vi.unstubAllGlobals();
+  host.remove();
+});
+
 it('groups every Functions and sequences exercise by mathematical objective', async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   const host = document.createElement('div');

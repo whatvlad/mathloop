@@ -28,6 +28,7 @@ Reveal-time staged steps live in `app.engine.analysis_sequence_solution`.
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import pairwise
@@ -113,14 +114,18 @@ def subsequence_data(params: SequenceParams) -> dict[str, Any]:
 def subsequence_value(params: SequenceParams, n: int) -> float:
     """The term a_n, with each root difference already rationalized for accuracy."""
     p, q, r, variant = params.p % 5, params.q, params.r, params.variant
-    sign = (-1) ** n
+    sign: int = (-1) ** n
+    root: float  # typeshed types int ** 0.5 as Any (it may be complex for negative bases).
     if variant == 0:
-        return p + sign * (q * 2 * n / ((n * n + 2 * q * n) ** 0.5 + n))
+        root = (n * n + 2 * q * n) ** 0.5
+        return p + sign * (q * 2 * n / (root + n))
     if variant == 1:
-        return p + sign * (q / ((n * n + q) ** 0.5 + n))
+        root = (n * n + q) ** 0.5
+        return p + sign * (q / (root + n))
     if variant == 2:
         return (sign * q * n * n + n) / (r * n * n + 1)
-    return (q * n + sign * (n + r) ** 0.5) / (n + 1)
+    root = (n + r) ** 0.5
+    return (q * n + sign * root) / (n + 1)
 
 
 # --- Generators ----------------------------------------------------------------------
@@ -457,6 +462,8 @@ def bound_data(level: int, params: BoundParams) -> dict[str, Any]:
     """
     p, q, r, variant = params.p, params.q, params.r, params.variant
     extra: dict[str, Any] = {}
+    value: Callable[[int], Fraction]
+    branches: tuple[Branch, ...]
     if level == 1:
         if variant in (0, 1):  # (k n + m)/(n + r) = k +- q/(n + r)
             k, sign = p + 1, 1 if variant == 0 else -1
@@ -744,7 +751,8 @@ def e_standard_value(params: EParams, n: int) -> float:
     """The logarithm of a_n, computed stably as k n log(1 + x/n)."""
     data = e_standard_data(params)
     x = float(data["x"])
-    return data["k"] * n * math.log1p(x / n)
+    k: int = data["k"]
+    return k * n * math.log1p(x / n)
 
 
 @dataclass(frozen=True, slots=True)

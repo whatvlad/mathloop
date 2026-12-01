@@ -9,11 +9,13 @@ import types
 from collections import Counter
 
 import pytest
+import sympy as sp
 from fastapi.testclient import TestClient
 
 import local_analysis_preview as preview
 from app.api import codes as code_api
 from app.engine import catalogue, opening, practice
+from app.engine.answers.computational import LimitAnswer, OrderedAnswer
 from app.engine.codes import parse_code
 from app.engine.topics import analysis_exercises
 from app.engine.topics.analysis_exercises import EXERCISES, PER_VERSION
@@ -35,7 +37,7 @@ client = TestClient(preview.app)
 
 
 def test_every_preview_type_and_level_is_offered_in_order() -> None:
-    assert len(OFFERED) == sum(len(exercises) for exercises in EXERCISES.values()) * 3
+    assert len(OFFERED) == (27 + 4 + 5) * 3
     assert sorted(exercise for exercises in EXERCISES.values() for exercise in exercises) == sorted(
         preview.Generate.model_fields["exerciseType"].annotation.__args__[0].__args__
     )
@@ -237,7 +239,14 @@ def test_topics_listing_is_in_preview_order() -> None:
         {"slug": "trig-equations", "levels": [1, 2, 3]},
         {"slug": "trig-square", "levels": [1, 2, 3]},
     ]
-    assert len(analysis_exercises.offered("functions-and-sequences")) == 20
+    sequences = analysis_exercises.offered("functions-and-sequences")
+    assert len(sequences) == 20 + 4
+    assert [exercise["slug"] for exercise in sequences[-4:]] == [
+        "sequence-limits",
+        "sequence-monotonicity",
+        "sequence-bounds",
+        "sequence-e-limits",
+    ]
     assert analysis_exercises.offered("limits-and-continuity") == [
         {"slug": "limit-finite-point", "levels": [1, 2, 3]},
         {"slug": "limit-infinity", "levels": [1, 2, 3]},
@@ -433,7 +442,6 @@ def test_prepared_answers_check_exactly(
     topic: str, exercise: str, level: int, version: str
 ) -> None:
     from test_engine_analysis_limits import different_source
-    from test_engine_analysis_limits import source as limit_source
     from test_engine_elementary import source
     from test_engine_elementary_api import wrong
 
@@ -454,13 +462,41 @@ def test_prepared_answers_check_exactly(
         )
         return practice.check(record, tree)
 
+    # Section 02 limits: an infinite or missing limit is typed as its state, a
+    # finite one as an exact expression; limits may sit inside ordered answers.
+    states = {sp.oo: "inf", -sp.oo: "-inf", "does_not_exist": "does_not_exist"}
+
+    def limit_source(answer) -> str:
+        if isinstance(answer, LimitAnswer):
+            if answer.expected in states:
+                return states[answer.expected]
+            return str(answer.expected).replace("**", "^").replace("E", "e")
+        if isinstance(answer, OrderedAnswer):
+            return "(" + ";".join(map(limit_source, answer.components)) + ")"
+        return source(answer)
+
+    def limit_wrong(answer) -> str:
+        if isinstance(answer, LimitAnswer):
+            right = limit_source(answer)
+            return "0" if answer.expected in states else f"({right})+1"
+        if isinstance(answer, OrderedAnswer):
+            first, *rest = answer.components
+            return "(" + ";".join([limit_wrong(first), *map(limit_source, rest)]) + ")"
+        return wrong(answer)
+
     answer = practice.replay(record).answer
+    if isinstance(answer, LimitAnswer):
+        # A finite limit rejects every state; an infinite one rejects the others.
+        for state in set(states.values()) - {limit_source(answer)}:
+            assert check(state) == "incorrect"
     if answer.kind == "expression":
         text = str(answer.expected).replace("**", "^").replace("E", "e")
         right, incorrect = text, f"({text})+1"
     elif topic == "limits-and-continuity":
         right, incorrect = limit_source(answer), different_source(answer)
     else:
-        right, incorrect = source(answer), wrong(answer)
+        right, incorrect = limit_source(answer), limit_wrong(answer)
     assert check(right) == "correct"
     assert check(incorrect) != "correct"
+    if isinstance(answer, (LimitAnswer, OrderedAnswer)):
+        assert check(incorrect) == "incorrect"

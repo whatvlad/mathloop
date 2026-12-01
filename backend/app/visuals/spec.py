@@ -168,6 +168,7 @@ def exercise_staged_version(version: object, exercise: bool) -> bool:
     from app.engine.analysis_inverse_semicircle_solution import (
         VERSIONS as INVERSE_SEMICIRCLE_VERSIONS,
     )
+    from app.engine.analysis_sequence_solution import VERSIONS as SEQUENCE_VERSIONS
     from app.engine.generators.analysis_trig_equation_levels import (
         ADVANCED_VERSION as TRIG_EQUATION_ADVANCED,
     )
@@ -179,6 +180,7 @@ def exercise_staged_version(version: object, exercise: bool) -> bool:
         INVERSE_QUADRATIC_VERSIONS
         | INVERSE_SEMICIRCLE_VERSIONS
         | {TRIG_EQUATION_MIDDLE, TRIG_EQUATION_ADVANCED}
+        | SEQUENCE_VERSIONS
     )
 
 
@@ -188,12 +190,15 @@ def _exercise_steps(record: dict[str, object], rendered: list[Any]) -> list[Any]
     from app.engine.analysis_inverse_semicircle_solution import inverse_semicircle_steps
     from app.engine.analysis_range_compose_solution import compose_steps
     from app.engine.analysis_range_levels_solution import leveled_range_steps
+    from app.engine.analysis_sequence_solution import sequence_steps
 
     for build in (
         inverse_quadratic_steps,
         inverse_semicircle_steps,
         leveled_range_steps,
         compose_steps,
+        # Section 02: the staged steps of reused and new sequence versions.
+        sequence_steps,
     ):
         staged = build(record)
         if staged is not None:

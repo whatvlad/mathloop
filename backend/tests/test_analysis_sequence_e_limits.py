@@ -73,7 +73,10 @@ def _independent_reused(version, a, b, c):
             sp.exp(-b * c),
             lambda n: (a - c * n) * math.log((n + a + b) / (n + a)),
         ),
-        "logarithmic-power": (sp.exp(a * b), None),
+        "logarithmic-power": (
+            sp.exp(a * b),
+            lambda n: b * math.log(n + c) * math.log((math.log(n + c) + a) / math.log(n + c)),
+        ),
         "product-of-powers": (
             sp.exp(sp.Rational(1, low) + sp.Rational(c, high)),
             lambda n: n * math.log((low * n + 1) * (high * n + c) / (low * high * n * n)),
@@ -160,7 +163,14 @@ def test_reused_families_every_parameter(version):
             assert math.isclose(
                 visual["paths"][0]["points"][0][1], float(sp.log(expected)), rel_tol=1e-12
             )
-            assert abs(log_term(10**6) - float(sp.log(expected))) < 1e-3
+            if version.endswith("logarithmic-power-v1"):
+                # Convergence is only logarithmic: u - u^2/2 <= log(1+u) <= u with
+                # u = a/log(n+c) gives 0 <= ab - log a_n <= a^2 b / (2 log(n+c)).
+                n = 10**6
+                gap = a * b - log_term(n)
+                assert 0 <= gap <= a * a * b / (2 * math.log(n + c)) + 1e-9
+            else:
+                assert abs(log_term(10**6) - float(sp.log(expected))) < 1e-3
         elif version.endswith("exponential-difference-v1"):
             limit = float(expected)
             assert math.isclose(visual["paths"][0]["points"][0][1], limit, rel_tol=1e-12)
