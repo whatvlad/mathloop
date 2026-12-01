@@ -126,3 +126,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: 02.03 committed in Claude's authorized clone as "a4822f7". Bounds tests 8 passed; golden registry/replay 13 passed; golden code opening/immutability 9 passed; three Linux-only worker replay tests skipped on Windows. Ruff check and format check passed. The first A2A run timed out at 10 minutes; Codex verified the helper, tests, math coverage, lint and staged the exact 02.03 scope. No local merge or publication. 02.04 and menu integration remain.
 
+## Claude 02.04 delegation
+
+- 2026-12-01: Assigned 02.04 task_id "8d8476089b82" on the clean section-02 branch. Scope: exponential limits/e, three matrix levels, tests/golden and one commit; no menu integration or merge yet.
+
