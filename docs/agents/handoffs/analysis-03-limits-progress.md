@@ -90,3 +90,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: After three A2A attempts were blocked from staging by Claude's approval gate, Codex staged and committed the reviewed six-file 02.01 scope in Claude's authorized clone; commit "5f3f130d70574ba69df6c54a7660a8ec67ace851". Ruff check, format check, 12 sequence tests and 5 golden/replay tests pass. Branch is clean. This completes the 02.01 type commit; section 02.02–02.04 and menu integration remain.
 
+## Claude 02.02 delegation
+
+- 2026-12-01: Assigned 02.02 (monotonicity and relevant index range) task_id "4d0f006fb27a" on Claude's clean branch after 02.01 commit. Task is scoped to the type and requires its own tests/golden/version-immutability commit; menu registration waits until 02.01–02.04 are complete.
+
