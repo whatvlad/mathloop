@@ -134,3 +134,7 @@ Fourteen resource-limited worker checks require Linux; two WSL runs on the mount
 
 - 2026-12-01: Independent golden review found an invalid "\\toe" macro when "\\to" was interpolated directly before "e". Fix task "55748e2d577f" assigned to add a delimiter in new 02.04 solutions and regression assertions before verification/commit.
 
+## Claude 02.04 formatting follow-up
+
+- 2026-12-01: Independent Ruff audit after the "\\toe" fix found one remaining E501/format line in "EStandardExercise.build". Formatting follow-up task "cada69256e21" applied Ruff's suggested wrapping; rechecks remain.
+
