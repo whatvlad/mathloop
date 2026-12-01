@@ -156,7 +156,7 @@ class MatrixDimensions(BaseModel):
     colsB: int = Field(ge=1, le=5)
 
 
-# #316: Topic 01 Analysis exercise types; app.engine.topics.analysis_exercises maps them.
+# Analysis exercise types; app.engine.topics.analysis_exercises maps them.
 AnalysisExerciseMode = Literal[
     "trig-square",
     "trig-equations",
@@ -189,6 +189,12 @@ AnalysisExerciseMode = Literal[
     "sequence-monotonicity",
     "sequence-bounds",
     "sequence-e-limits",
+    # Section 03
+    "limit-finite-point",
+    "limit-infinity",
+    "limit-standard",
+    "limit-one-sided",
+    "limit-parameters",
 ]
 
 
