@@ -495,11 +495,13 @@ def test_catalogue_includes_the_reworked_function_limits_group():
         "exponential-and-logarithmic",
         "trigonometric-functions",
         "limits-and-continuity",
+        "differential-calculus",
     ]
     assert [item["levels"] for item in items] == [
         [1, 2, 3, 4],
         [1, 2, 3, 4, 5],
         [1, 2, 3, 4],
+        [1, 2, 3, 4, 5],
         [1, 2, 3, 4, 5],
         [1, 2, 3, 4, 5],
     ]
