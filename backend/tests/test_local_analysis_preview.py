@@ -1438,8 +1438,8 @@ def test_trigonometric_equation_levels_select_distinct_frozen_families(level, st
 
 
 def test_derivative_definition_preview_keeps_answers_private_and_reveals_work():
-    from local_analysis_preview import _problems
     from app.engine import practice as engine
+    from local_analysis_preview import _problems
 
     expected = {
         1: {"analysis1-derivatives-definition-power-v1"},
@@ -1452,7 +1452,11 @@ def test_derivative_definition_preview_keeps_answers_private_and_reveals_work():
     for level, versions in expected.items():
         response = client.post(
             "/analysis-preview/problems",
-            json={"topic": "differential-calculus", "level": level, "exerciseType": "derivative-definition"},
+            json={
+                "topic": "differential-calculus",
+                "level": level,
+                "exerciseType": "derivative-definition",
+            },
         )
         assert response.status_code == 200
         problem = response.json()
@@ -1460,7 +1464,9 @@ def test_derivative_definition_preview_keeps_answers_private_and_reveals_work():
         issued = _problems[problem["id"]][1]
         assert issued.record["generator_version"] in versions
         solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
-        assert len(solution["steps"]) >= (2 if issued.record["generator_version"] == "analysis1-chain-v1" else 3)
+        assert len(solution["steps"]) >= (
+            2 if issued.record["generator_version"] == "analysis1-chain-v1" else 3
+        )
         if level == 3:
             assert solution["visual"]["title"] == "Differentiable join"
             answer = engine.replay(issued.record).answer
@@ -1472,8 +1478,8 @@ def test_derivative_definition_preview_keeps_answers_private_and_reveals_work():
 
 
 def test_explicit_derivative_preview_uses_three_levels_and_a_power_rule_visual():
-    from local_analysis_preview import _problems
     from app.engine import practice as engine
+    from local_analysis_preview import _problems
 
     expected = {
         1: {"analysis1-derivatives-explicit-power-v1"},
@@ -1487,7 +1493,11 @@ def test_explicit_derivative_preview_uses_three_levels_and_a_power_rule_visual()
     for level, versions in expected.items():
         response = client.post(
             "/analysis-preview/problems",
-            json={"topic": "differential-calculus", "level": level, "exerciseType": "explicit-derivative"},
+            json={
+                "topic": "differential-calculus",
+                "level": level,
+                "exerciseType": "explicit-derivative",
+            },
         )
         assert response.status_code == 200
         problem = response.json()
@@ -1507,8 +1517,8 @@ def test_explicit_derivative_preview_uses_three_levels_and_a_power_rule_visual()
 
 
 def test_higher_order_derivative_preview_shows_stages_visuals_and_the_nth_formula():
-    from local_analysis_preview import _problems
     from app.engine import practice as engine
+    from local_analysis_preview import _problems
 
     expected = {
         1: {"analysis1-derivatives-higher-second-v1"},
@@ -1518,7 +1528,11 @@ def test_higher_order_derivative_preview_shows_stages_visuals_and_the_nth_formul
     for level, versions in expected.items():
         response = client.post(
             "/analysis-preview/problems",
-            json={"topic": "differential-calculus", "level": level, "exerciseType": "higher-order-derivative"},
+            json={
+                "topic": "differential-calculus",
+                "level": level,
+                "exerciseType": "higher-order-derivative",
+            },
         )
         assert response.status_code == 200
         problem = response.json()
@@ -1538,8 +1552,8 @@ def test_higher_order_derivative_preview_shows_stages_visuals_and_the_nth_formul
 
 
 def test_implicit_derivative_preview_recovers_regular_branches_and_checks_exact_answers():
-    from local_analysis_preview import _problems
     from app.engine import practice as engine
+    from local_analysis_preview import _problems
 
     expected = {
         1: {"analysis1-derivatives-implicit-circle-v1"},
@@ -1549,7 +1563,11 @@ def test_implicit_derivative_preview_recovers_regular_branches_and_checks_exact_
     for level, versions in expected.items():
         response = client.post(
             "/analysis-preview/problems",
-            json={"topic": "differential-calculus", "level": level, "exerciseType": "implicit-derivative"},
+            json={
+                "topic": "differential-calculus",
+                "level": level,
+                "exerciseType": "implicit-derivative",
+            },
         )
         assert response.status_code == 200
         problem = response.json()
@@ -1571,18 +1589,22 @@ def test_implicit_derivative_preview_recovers_regular_branches_and_checks_exact_
 
 
 def test_parametric_derivative_preview_checks_branch_specific_slopes():
-    from local_analysis_preview import _problems
     from app.engine import practice as engine
+    from local_analysis_preview import _problems
 
     expected = {
         1: {"analysis1-derivatives-parametric-slope-v1"},
-        2: {"analysis1-derivatives-parametric-second-v1"},
+        2: {"analysis1-derivatives-parametric-second-corrected-v1"},
         3: {"analysis1-derivatives-parametric-branches-v1"},
     }
     for level, versions in expected.items():
         response = client.post(
             "/analysis-preview/problems",
-            json={"topic": "differential-calculus", "level": level, "exerciseType": "parametric-derivative"},
+            json={
+                "topic": "differential-calculus",
+                "level": level,
+                "exerciseType": "parametric-derivative",
+            },
         )
         assert response.status_code == 200
         problem = response.json()
@@ -1604,8 +1626,8 @@ def test_parametric_derivative_preview_checks_branch_specific_slopes():
 
 
 def test_differential_approximation_preview_checks_increment_and_error_bound():
-    from local_analysis_preview import _problems
     from app.engine import practice as engine
+    from local_analysis_preview import _problems
 
     expected = {
         1: {"analysis1-differential-v1"},
@@ -1615,7 +1637,11 @@ def test_differential_approximation_preview_checks_increment_and_error_bound():
     for level, versions in expected.items():
         response = client.post(
             "/analysis-preview/problems",
-            json={"topic": "differential-calculus", "level": level, "exerciseType": "differential-approximation"},
+            json={
+                "topic": "differential-calculus",
+                "level": level,
+                "exerciseType": "differential-approximation",
+            },
         )
         assert response.status_code == 200
         problem = response.json()
@@ -1628,7 +1654,9 @@ def test_differential_approximation_preview_checks_increment_and_error_bound():
             assert solution["visual"]["paths"]
             answer = engine.replay(issued.record).answer
             if hasattr(answer, "components"):
-                answer_text = "(" + ";".join(sp.sstr(item.expected) for item in answer.components) + ")"
+                answer_text = (
+                    "(" + ";".join(sp.sstr(item.expected) for item in answer.components) + ")"
+                )
             else:
                 answer_text = sp.sstr(answer.expected).replace("**", "^")
             checked = client.post(

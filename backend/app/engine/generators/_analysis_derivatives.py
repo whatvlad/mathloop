@@ -26,9 +26,11 @@ def piecewise_derivative_definition(a: int, b: int, c: int) -> Built:
     )
     built = finish(
         rf"\text{{For }}f(x)=\begin{{cases}}{tex(quadratic)}&x\le {a}\\mx+q&x>{a}\end{{cases}}"
-        rf"\text{{, use the derivative definition to find }}m,q\text{{ so the join is differentiable. Give }}f'({a}).",
+        rf"\text{{, use the derivative definition to find }}m,q"
+        rf"\text{{ so the join is differentiable. Give }}f'({a}).",
         answer,
-        r"\text{Compare the two difference quotients at the join. A finite two-sided derivative also requires continuity.}",
+        r"\text{Compare the two difference quotients at the join. "
+        r"A finite two-sided derivative also requires continuity.}",
         rf"h<0:\ \frac{{f({a}+h)-f({a})}}{{h}}={tex(2 * b * a + c)}+{b}h\to {tex(slope)}."
         rf"\quad h>0:\ \frac{{f({a}+h)-f({a})}}{{h}}=m+\frac{{m{a}+q-{tex(value)}}}{{h}}."
         rf"\quad m{a}+q={tex(value)},\ m={tex(slope)}\ \Longrightarrow\ q={tex(intercept)}.",
@@ -92,7 +94,7 @@ def higher_chain_product(a: int, b: int, c: int) -> Built:
         FormulaAnswer(second, (("x", "real"),)),
         r"\text{Apply the product and chain rules twice.}",
         rf"f'(x)=e^{{{a}x}}({a}\sin {b}x+{b}\cos {b}x),\quad"
-        rf"f''(x)=e^{{{a}x}}(({a**2-b**2})\sin {b}x+{2*a*b}\cos {b}x).",
+        rf"f''(x)=e^{{{a}x}}(({a**2 - b**2})\sin {b}x+{2 * a * b}\cos {b}x).",
     )
     visual = plot(
         "Function and second derivative",
@@ -104,8 +106,7 @@ def higher_chain_product(a: int, b: int, c: int) -> Built:
                 -1,
                 1,
                 lambda x: float(
-                    sp.exp(a * x)
-                    * ((a**2 - b**2) * sp.sin(b * x) + 2 * a * b * sp.cos(b * x))
+                    sp.exp(a * x) * ((a**2 - b**2) * sp.sin(b * x) + 2 * a * b * sp.cos(b * x))
                 ),
             ),
         ],
@@ -119,7 +120,8 @@ def higher_nth_order(a: int, b: int, c: int) -> Built:
     function = sp.exp(rate * X)
     nth = rate**order * function
     built = finish(
-        rf"\text{{For }}f(x)=e^{{{rate}x}},\text{{ find }}f^{{(n)}}(x)\text{{ for an integer }}n\ge1.",
+        rf"\text{{For }}f(x)=e^{{{rate}x}},\text{{ find }}f^{{(n)}}(x)"
+        r"\text{ for an integer }n\ge1.",
         FormulaAnswer(nth, (("x", "real"), ("n", "integer"))),
         r"\text{Differentiate the first few times and identify the repeated factor.}",
         rf"f'(x)={rate}e^{{{rate}x}},\quad f''(x)={rate**2}e^{{{rate}x}},\quad"
@@ -143,10 +145,12 @@ def implicit_circle(a: int, b: int, c: int) -> Built:
     radius = float(sp.sqrt(a * a + b * b))
     answer = sp.Rational(-a, b)
     built = finish(
-        rf"\text{{For }}x^2+y^2={a*a+b*b}\text{{ at }}({a},{b}),\text{{ find }}\frac{{dy}}{{dx}}.",
+        rf"\text{{For }}x^2+y^2={a * a + b * b}\text{{ at }}({a},{b}),"
+        r"\text{ find }\frac{dy}{dx}.",
         FormulaAnswer(answer),
-        r"\text{Differentiate the equation with respect to }x\text{, treating }y\text{ as a function of }x.",
-        rf"2x+2y\frac{{dy}}{{dx}}=0,\quad F_y=2y={2*b}\ne0\text{{ at the point, so }}"
+        r"\text{Differentiate the equation with respect to }x\text{, treating "
+        r"}y\text{ as a function of }x.",
+        rf"2x+2y\frac{{dy}}{{dx}}=0,\quad F_y=2y={2 * b}\ne0\text{{ at the point, so }}"
         rf"\frac{{dy}}{{dx}}=-\frac{{x}}{{y}}=-\frac{{{a}}}{{{b}}}={tex(answer)}.",
     )
     circle = [
@@ -156,9 +160,7 @@ def implicit_circle(a: int, b: int, c: int) -> Built:
         ]
         for i in range(65)
     ]
-    tangent = [
-        [a - 2 + 4 * i / 31, b + float(answer) * (-2 + 4 * i / 31)] for i in range(32)
-    ]
+    tangent = [[a - 2 + 4 * i / 31, b + float(answer) * (-2 + 4 * i / 31)] for i in range(32)]
     visual = plot(
         "Implicit circle and tangent",
         "The marked point lies on a regular upper branch. The straight line is its tangent.",
@@ -184,11 +186,13 @@ def implicit_composite(a: int, b: int, c: int) -> Built:
     )
     extent = float(sp.sqrt(2 * constant / 3))
     edge = extent - 0.01
+
     def branch(x: float, sign: int) -> float:
         return float((-x + sign * sp.sqrt(2 * constant - 3 * x**2)) / 2)
 
     def line(x: float) -> float:
         return float(b + slope * (x - a))
+
     visual = plot(
         "Implicit curve and tangent",
         "The two ellipse branches meet the marked point with the shown tangent slope.",
@@ -211,14 +215,17 @@ def implicit_recover_branch(a: int, b: int, c: int) -> Built:
         ("Branch value", "Derivative", "Partial derivative"),
     )
     built = finish(
-        rf"\text{{For }}x^3+y^3={2*radius}xy\text{{, the local branch has }}y>\frac{{{4*radius}}}{{5}}."
+        rf"\text{{For }}x^3+y^3={2 * radius}xy\text{{, the local branch has }}"
+        rf"y>\frac{{{4 * radius}}}{{5}}."
         rf"\text{{ Recover }}y({radius})\text{{, verify regularity, and find }}y'({radius}).",
         answer,
-        rf"\text{{At }}x={radius}\text{{, factor the equation in }}y. The branch condition selects one root. Then check }}F_y\ne0.",
-        rf"y^3-{2*radius**2}y+{radius**3}=0=(y-{radius})(y^2+{radius}y-{radius**2})."
-        rf"\quad y>{4*radius}/5\Longrightarrow y={radius}.\quad"
-        rf"F_y=3y^2-{2*radius}x={radius**2}\ne0.\quad"
-        rf"y'=-\frac{{3x^2-{2*radius}y}}{{3y^2-{2*radius}x}}=-1\text{{ at }}({radius},{radius}).",
+        rf"\text{{At }}x={radius}\text{{, factor the equation in }}y. The branch condition "
+        r"selects one root. Then check }F_y\ne0.",
+        rf"y^3-{2 * radius**2}y+{radius**3}=0=(y-{radius})(y^2+{radius}y-{radius**2})."
+        rf"\quad y>{4 * radius}/5\Longrightarrow y={radius}.\quad"
+        rf"F_y=3y^2-{2 * radius}x={radius**2}\ne0.\quad"
+        rf"y'=-\frac{{3x^2-{2 * radius}y}}{{3y^2-{2 * radius}x}}=-1"
+        rf"\text{{ at }}({radius},{radius}).",
     )
     points = []
     for i in range(32):
@@ -242,11 +249,13 @@ def parametric_slope(a: int, b: int, c: int) -> Built:
         rf"\text{{For }}x={a}t,\ y={b}t^2,\text{{ find }}\frac{{dy}}{{dx}}\text{{ at }}t={c}.",
         FormulaAnswer(slope),
         r"\text{Divide }dy/dt\text{ by }dx/dt\text{, checking }dx/dt\ne0.",
-        rf"\frac{{dy}}{{dt}}={2*b}t,\quad\frac{{dx}}{{dt}}={a}\ne0,\quad"
+        rf"\frac{{dy}}{{dt}}={2 * b}t,\quad\frac{{dx}}{{dt}}={a}\ne0,\quad"
         rf"\frac{{dy}}{{dx}}=\frac{{2{b}t}}{{{a}}}={tex(slope)}\text{{ at }}t={c}.",
     )
+
     def tangent(x: float) -> float:
         return float(y_value + slope * (x - x_value))
+
     visual = plot(
         "Parametric curve and tangent",
         "The marked parameter point has the shown tangent slope.",
@@ -259,9 +268,9 @@ def parametric_slope(a: int, b: int, c: int) -> Built:
     return replace(built, visual=visual)
 
 
-def parametric_second(a: int, b: int, c: int) -> Built:
+def _parametric_second(a: int, b: int, c: int, *, denominator_power: int) -> Built:
     first = sp.Rational(3 * b * c, 2 * a)
-    second = sp.Rational(3 * b, 4 * a * c)
+    second = sp.Rational(3 * b, 4 * a**denominator_power * c)
     x_value = a * c**2
     y_value = b * c**3
     answer = OrderedAnswer(
@@ -272,10 +281,11 @@ def parametric_second(a: int, b: int, c: int) -> Built:
         rf"\text{{For }}x={a}t^2,\ y={b}t^3\text{{ at }}t={c},\text{{ find }}\frac{{dy}}{{dx}}"
         r"\text{ and }\frac{d^2y}{dx^2}.",
         answer,
-        r"\text{Use }\frac{dy}{dx}=\frac{dy/dt}{dx/dt}\text{, then differentiate it with respect to }t\text{ and divide by }dx/dt.",
+        r"\text{Use }\frac{dy}{dx}=\frac{dy/dt}{dx/dt}\text{, then differentiate it "
+        r"with respect to }t\text{ and divide by }dx/dt.",
         rf"\frac{{dy}}{{dx}}=\frac{{3{b}t^2}}{{2{a}t}}=\frac{{3{b}t}}{{2{a}}},\quad"
         rf"\frac{{d^2y}}{{dx^2}}=\frac{{d(3{b}t/(2{a}))/dt}}{{2{a}t}}"
-        rf"=\frac{{3{b}}}{{4{a}t}}={tex(second)}\text{{ at }}t={c}.",
+        rf"=\frac{{3{b}}}{{4{a**denominator_power}t}}={tex(second)}\text{{ at }}t={c}.",
     )
     t_lo, t_hi = max(c / 2, 0.5), c + 1
     x_lo, x_hi = a * t_lo**2, a * t_hi**2
@@ -292,22 +302,32 @@ def parametric_second(a: int, b: int, c: int) -> Built:
     return replace(built, visual=visual)
 
 
+def parametric_second(a: int, b: int, c: int) -> Built:
+    """Frozen first implementation; its output remains replayable under its old codes."""
+    return _parametric_second(a, b, c, denominator_power=1)
+
+
+def parametric_second_corrected(a: int, b: int, c: int) -> Built:
+    """Correctly divides the derivative of dy/dx by dx/dt."""
+    return _parametric_second(a, b, c, denominator_power=2)
+
+
 def parametric_branches(a: int, b: int, c: int) -> Built:
     answer = OrderedAnswer(
         tuple(FormulaAnswer(value) for value in (-1, 1, -1, 1)),
         ("First parameter", "Second parameter", "First slope", "Second slope"),
     )
     built = finish(
-        r"\text{For }x=t^2-1,\ y=t(t^2-1),\text{ find the two parameter values and branch slopes at }(0,0).",
+        r"\text{For }x=t^2-1,\ y=t(t^2-1),\text{ find the two parameter values and "
+        r"branch slopes at }(0,0).",
         answer,
-        r"\text{Solve }x=0\text{ and verify }y=0\text{ for each parameter. Then check }dx/dt\ne0\text{ and compute }(dy/dt)/(dx/dt).",
+        r"\text{Solve }x=0\text{ and verify }y=0\text{ for each parameter. "
+        r"Then check }dx/dt\ne0\text{ and compute }(dy/dt)/(dx/dt).",
         r"t^2-1=0\Longrightarrow t_1=-1<t_2=1.\quad"
         r"\frac{dx}{dt}=2t,\quad\frac{dy}{dt}=3t^2-1.\quad"
         r"\frac{dy}{dx}\bigg|_{t=-1}=-1,\qquad\frac{dy}{dx}\bigg|_{t=1}=1.",
     )
-    curve = [
-        [t**2 - 1, t * (t**2 - 1)] for t in (-1.8 + 3.6 * i / 63 for i in range(64))
-    ]
+    curve = [[t**2 - 1, t * (t**2 - 1)] for t in (-1.8 + 3.6 * i / 63 for i in range(64))]
     visual = plot(
         "Two branches at one point",
         "Both parameter values reach the origin, but their tangent slopes differ.",
@@ -329,12 +349,13 @@ def differential_recover_increment(a: int, b: int, c: int) -> Built:
         r"\text{ Recover }dx\text{ from }dy=y'(x)dx.",
         FormulaAnswer(increment),
         r"\text{Evaluate }y'(x)=3x^2\text{ at the supplied point, then solve for }dx.",
-        rf"dy=3\cdot {a}^2dx={3*a**2}dx={c}\quad\Longrightarrow\quad dx={tex(increment)}.",
+        rf"dy=3\cdot {a}^2dx={3 * a**2}dx={c}\quad\Longrightarrow\quad dx={tex(increment)}.",
     )
     lo, hi = max(0, a - 1), a + 1
 
     def tangent(x: float) -> float:
         return float(base_value + 3 * a**2 * (x - a))
+
     visual = plot(
         "Differential and tangent",
         "The marked base point sets the tangent slope used to recover the increment.",
@@ -357,7 +378,8 @@ def linear_approximation_bound(a: int, b: int, c: int) -> Built:
         ("Linear approximation", "Guaranteed error bound"),
     )
     built = finish(
-        rf"\text{{Use the linearization of }}f(x)=x^3\text{{ at }}x={a}\text{{ with }}h={tex(increment)}."
+        rf"\text{{Use the linearization of }}f(x)=x^3\text{{ at }}x={a}"
+        rf"\text{{ with }}h={tex(increment)}."
         r"\text{ Approximate }f(a+h)\text{ and give a guaranteed absolute error bound.}",
         answer,
         r"L(a+h)=f(a)+f'(a)h.\text{ On }[a,a+h],\ |f''(x)|=6x\le6(a+h).",
@@ -367,9 +389,11 @@ def linear_approximation_bound(a: int, b: int, c: int) -> Built:
 
     def tangent(x: float) -> float:
         return float(base**3 + 3 * base**2 * (x - a))
+
     visual = plot(
         "Linear approximation and error",
-        "The tangent line approximates the cubic near the base point. The remainder is bounded above.",
+        "The tangent line approximates the cubic near the base point. "
+        "The remainder is bounded above.",
         [
             path("Cubic", a, a + float(increment) * 2, lambda x: float(x**3)),
             path("Linearization", a, a + float(increment) * 2, tangent),

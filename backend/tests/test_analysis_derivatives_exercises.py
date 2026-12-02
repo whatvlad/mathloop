@@ -1,73 +1,73 @@
 """Section 05 derivative types keep the matrix levels and complete answer contracts."""
 
+import sympy as sp
+
+from app.engine.answers.computational import OrderedAnswer
+from app.engine.generators import _analysis_derivatives as derivatives
 from app.engine.topics import analysis_exercises
 
 
 def test_derivative_definition_has_three_matrix_aligned_levels() -> None:
-    assert analysis_exercises.versions(
-        "differential-calculus", "derivative-definition", 1
-    ) == ("analysis1-derivatives-definition-power-v1",)
-    assert analysis_exercises.versions(
-        "differential-calculus", "derivative-definition", 2
-    ) == (
+    assert analysis_exercises.versions("differential-calculus", "derivative-definition", 1) == (
+        "analysis1-derivatives-definition-power-v1",
+    )
+    assert analysis_exercises.versions("differential-calculus", "derivative-definition", 2) == (
         "analysis1-derivatives-definition-reciprocal-v1",
         "analysis1-derivatives-definition-root-v1",
     )
-    assert analysis_exercises.versions(
-        "differential-calculus", "derivative-definition", 3
-    ) == ("analysis1-derivatives-piecewise-derivative-definition-v1",)
+    assert analysis_exercises.versions("differential-calculus", "derivative-definition", 3) == (
+        "analysis1-derivatives-piecewise-derivative-definition-v1",
+    )
 
 
 def test_explicit_derivative_has_three_matrix_aligned_levels() -> None:
-    assert analysis_exercises.versions(
-        "differential-calculus", "explicit-derivative", 1
-    ) == ("analysis1-derivatives-explicit-power-v1",)
-    assert analysis_exercises.versions(
-        "differential-calculus", "explicit-derivative", 2
-    ) == (
+    assert analysis_exercises.versions("differential-calculus", "explicit-derivative", 1) == (
+        "analysis1-derivatives-explicit-power-v1",
+    )
+    assert analysis_exercises.versions("differential-calculus", "explicit-derivative", 2) == (
         "analysis1-chain-v1",
         "analysis1-derivatives-exponential-quadratic-v1",
         "analysis1-derivatives-rational-quotient-v1",
     )
-    assert analysis_exercises.versions(
-        "differential-calculus", "explicit-derivative", 3
-    ) == ("analysis1-derivatives-variable-power-v1",)
+    assert analysis_exercises.versions("differential-calculus", "explicit-derivative", 3) == (
+        "analysis1-derivatives-variable-power-v1",
+    )
 
 
 def test_higher_order_derivative_has_three_matrix_aligned_levels() -> None:
-    assert analysis_exercises.versions(
-        "differential-calculus", "higher-order-derivative", 1
-    ) == ("analysis1-derivatives-higher-second-v1",)
-    assert analysis_exercises.versions(
-        "differential-calculus", "higher-order-derivative", 2
-    ) == ("analysis1-derivatives-higher-chain-product-v1",)
-    assert analysis_exercises.versions(
-        "differential-calculus", "higher-order-derivative", 3
-    ) == ("analysis1-derivatives-higher-nth-order-v1",)
+    assert analysis_exercises.versions("differential-calculus", "higher-order-derivative", 1) == (
+        "analysis1-derivatives-higher-second-v1",
+    )
+    assert analysis_exercises.versions("differential-calculus", "higher-order-derivative", 2) == (
+        "analysis1-derivatives-higher-chain-product-v1",
+    )
+    assert analysis_exercises.versions("differential-calculus", "higher-order-derivative", 3) == (
+        "analysis1-derivatives-higher-nth-order-v1",
+    )
 
 
 def test_implicit_derivative_has_three_matrix_aligned_levels() -> None:
-    assert analysis_exercises.versions(
-        "differential-calculus", "implicit-derivative", 1
-    ) == ("analysis1-derivatives-implicit-circle-v1",)
-    assert analysis_exercises.versions(
-        "differential-calculus", "implicit-derivative", 2
-    ) == ("analysis1-derivatives-implicit-composite-v1",)
-    assert analysis_exercises.versions(
-        "differential-calculus", "implicit-derivative", 3
-    ) == ("analysis1-derivatives-implicit-recover-branch-v1",)
+    assert analysis_exercises.versions("differential-calculus", "implicit-derivative", 1) == (
+        "analysis1-derivatives-implicit-circle-v1",
+    )
+    assert analysis_exercises.versions("differential-calculus", "implicit-derivative", 2) == (
+        "analysis1-derivatives-implicit-composite-v1",
+    )
+    assert analysis_exercises.versions("differential-calculus", "implicit-derivative", 3) == (
+        "analysis1-derivatives-implicit-recover-branch-v1",
+    )
 
 
 def test_parametric_derivative_has_three_matrix_aligned_levels() -> None:
-    assert analysis_exercises.versions(
-        "differential-calculus", "parametric-derivative", 1
-    ) == ("analysis1-derivatives-parametric-slope-v1",)
-    assert analysis_exercises.versions(
-        "differential-calculus", "parametric-derivative", 2
-    ) == ("analysis1-derivatives-parametric-second-v1",)
-    assert analysis_exercises.versions(
-        "differential-calculus", "parametric-derivative", 3
-    ) == ("analysis1-derivatives-parametric-branches-v1",)
+    assert analysis_exercises.versions("differential-calculus", "parametric-derivative", 1) == (
+        "analysis1-derivatives-parametric-slope-v1",
+    )
+    assert analysis_exercises.versions("differential-calculus", "parametric-derivative", 2) == (
+        "analysis1-derivatives-parametric-second-corrected-v1",
+    )
+    assert analysis_exercises.versions("differential-calculus", "parametric-derivative", 3) == (
+        "analysis1-derivatives-parametric-branches-v1",
+    )
 
 
 def test_differential_and_linear_approximation_have_three_matrix_aligned_levels() -> None:
@@ -80,3 +80,52 @@ def test_differential_and_linear_approximation_have_three_matrix_aligned_levels(
     assert analysis_exercises.versions(
         "differential-calculus", "differential-approximation", 3
     ) == ("analysis1-derivatives-linear-approximation-bound-v1",)
+
+
+def test_new_derivative_families_match_symbolic_calculus_and_error_bounds() -> None:
+    x = derivatives.X
+    t = sp.Symbol("t", real=True)
+
+    second = derivatives.higher_second(2, 3, 4).answer.expected
+    assert sp.simplify(second - sp.diff(2 * x**4 + 3 * x**2, x, 2)) == 0
+
+    product = derivatives.higher_chain_product(2, 3, 4).answer.expected
+    assert sp.simplify(product - sp.diff(sp.exp(2 * x) * sp.sin(3 * x), x, 2)) == 0
+
+    circle = derivatives.implicit_circle(3, 4, 5).answer.expected
+    assert circle == sp.Rational(-3, 4)
+    composite = derivatives.implicit_composite(2, 3, 4).answer.expected
+    assert composite == sp.Rational(-(4 * 2 + 2 * 3), 2 * 2 + 4 * 3)
+    branch = derivatives.implicit_recover_branch(3, 4, 5).answer
+    assert isinstance(branch, OrderedAnswer)
+    assert tuple(value.expected for value in branch.components) == (5, -1, 25)
+
+    parametric = derivatives.parametric_slope(2, 3, 4).answer.expected
+    assert parametric == sp.diff(3 * t**2, t).subs(t, 4) / sp.diff(2 * t, t)
+    # Keep the already-issued v1 output frozen; the selected family uses the corrected new version.
+    old_parametric_second = derivatives.parametric_second(2, 3, 4).answer
+    assert isinstance(old_parametric_second, OrderedAnswer)
+    assert old_parametric_second.components[1].expected == sp.Rational(9, 32)
+    parametric_second = derivatives.parametric_second_corrected(2, 3, 4).answer
+    assert isinstance(parametric_second, OrderedAnswer)
+    first = sp.diff(3 * t**3, t) / sp.diff(2 * t**2, t)
+    second = sp.diff(first, t) / sp.diff(2 * t**2, t)
+    assert tuple(
+        sp.simplify(value.expected - expected)
+        for value, expected in zip(
+            parametric_second.components, (first.subs(t, 4), second.subs(t, 4)), strict=True
+        )
+    ) == (0, 0)
+    branches = derivatives.parametric_branches(2, 3, 4).answer
+    assert isinstance(branches, OrderedAnswer)
+    assert tuple(value.expected for value in branches.components) == (-1, 1, -1, 1)
+
+    increment = derivatives.differential_recover_increment(2, 3, 4).answer.expected
+    assert increment == sp.Rational(4, 12)
+    approximation = derivatives.linear_approximation_bound(2, 3, 4).answer
+    assert isinstance(approximation, OrderedAnswer)
+    h = sp.Rational(4, 10)
+    exact = (2 + h) ** 3
+    linear, bound = (value.expected for value in approximation.components)
+    assert linear == 2**3 + 3 * 2**2 * h
+    assert exact - linear <= bound

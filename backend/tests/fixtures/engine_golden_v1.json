@@ -92218,5 +92218,76 @@
         "difficulty": 3
       }
     }
+  ],
+  "analysis1-derivatives-parametric-second-corrected-v1": [
+    {
+      "code": "DVGS-1-0000000000000000-29",
+      "statement": "\\(\\text{For }x=3t^2,\\ y=2t^3\\text{ at }t=3,\\text{ find }\\frac{dy}{dx}\\text{ and }\\frac{d^2y}{dx^2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\text{, then differentiate it with respect to }t\\text{ and divide by }dx/dt."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dx}=\\frac{32t^2}{23t}=\\frac{32t}{23},\\quad\\frac{d^2y}{dx^2}=\\frac{d(32t/(23))/dt}{23t}=\\frac{32}{49t}=\\frac{1}{18}\\text{ at }t=3."
+        ],
+        [
+          "result",
+          "\\left(3,\\;\\frac{1}{18}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(3,\\;\\frac{1}{18}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGS-1-0000000000000001-46",
+      "statement": "\\(\\text{For }x=3t^2,\\ y=4t^3\\text{ at }t=4,\\text{ find }\\frac{dy}{dx}\\text{ and }\\frac{d^2y}{dx^2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\text{, then differentiate it with respect to }t\\text{ and divide by }dx/dt."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dx}=\\frac{34t^2}{23t}=\\frac{34t}{23},\\quad\\frac{d^2y}{dx^2}=\\frac{d(34t/(23))/dt}{23t}=\\frac{34}{49t}=\\frac{1}{12}\\text{ at }t=4."
+        ],
+        [
+          "result",
+          "\\left(8,\\;\\frac{1}{12}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(8,\\;\\frac{1}{12}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGS-1-0000000000000002-63",
+      "statement": "\\(\\text{For }x=4t^2,\\ y=1t^3\\text{ at }t=1,\\text{ find }\\frac{dy}{dx}\\text{ and }\\frac{d^2y}{dx^2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\text{, then differentiate it with respect to }t\\text{ and divide by }dx/dt."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dx}=\\frac{31t^2}{24t}=\\frac{31t}{24},\\quad\\frac{d^2y}{dx^2}=\\frac{d(31t/(24))/dt}{24t}=\\frac{31}{416t}=\\frac{3}{64}\\text{ at }t=1."
+        ],
+        [
+          "result",
+          "\\left(\\frac{3}{8},\\;\\frac{3}{64}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{3}{8},\\;\\frac{3}{64}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
   ]
 }

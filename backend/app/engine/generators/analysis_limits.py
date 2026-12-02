@@ -1420,6 +1420,13 @@ SPECS = (
     (analysis_derivatives.parametric_slope, DERIVATIVES, 1, "DVGN", CONSTANT),
     (analysis_derivatives.parametric_second, DERIVATIVES, 2, "DVGO", PARAMETRIC_SECOND),
     (analysis_derivatives.parametric_branches, DERIVATIVES, 3, "DVGP", PARAMETRIC_BRANCHES),
+    (
+        analysis_derivatives.parametric_second_corrected,
+        DERIVATIVES,
+        2,
+        "DVGS",
+        PARAMETRIC_SECOND,
+    ),
     # Section 05.06: recover a differential increment and certify linearization error.
     (analysis_derivatives.differential_recover_increment, DERIVATIVES, 2, "DVGQ", CONSTANT),
     (

@@ -147,6 +147,38 @@ AM1/44 and Analysis II derivative material at AM2A/4.2.
   exercise selection `466 passed`. Rendering directly verified both new
   versions before the catalogue rebuild.
 
+## Follow-up corrections and final local verification
+
+- The first `DVGO` implementation computed `d²y/dx²` without dividing by the
+  second factor of `a`; its already committed output is frozen under `DVGO`.
+  Added corrected provider/version `analysis1-derivatives-parametric-second-corrected-v1`
+  (`DVGS`) and routed 05.05 L2 to it. Golden snapshots for the new version pin
+  its corrected answers. Added exact symbolic checks for the old frozen output,
+  the corrected formula and the Taylor bound.
+- Added all six section-05 exercise names to `AnalysisExerciseMode` after the
+  section-03 names. Before this, signed-in `/problems` rejected the new types
+  with 422 before generation; the isolated WSL database test now passes all
+  Analysis type/level generations, and its migration, RLS and hosted-check SQL
+  passed.
+- Golden/replay for derivative families: `592 passed`; permanent-code opening
+  for `DVG*`: `42 passed`; derivative provider/symbolic checks: `44 passed`;
+  exercise selection plus matrix contracts: `473 passed`; derivative preview:
+  `5 passed`; curriculum UI: `5 passed`. Frontend: `981 passed`; production
+  build passed with the existing large-chunk warning. Ruff, format, mypy and
+  repository policy/hash checks passed. `pre-push.py --no-db` passed.
+- Full backend is not green locally. Windows run stopped at 87% with `13,816
+  passed, 2,324 skipped, 1 failed, 1,565 deselected`: an existing worker test
+  requires Linux. Full WSL run stopped at 5% with `935 passed, 1 failed, 1,565
+  deselected`: an existing mixed-answer worker check exceeded its 3-second
+  wall limit; an isolated retry reproduced the timeout. No worker limits were
+  changed. The earlier broad database run reported `1,482 passed, 18 failed`;
+  after adding the missing API literal, the targeted Analysis database test
+  passed. The entire database suite was not rerun after that fix.
+- The branch has not been pushed. Section 05 is not marked ready to merge while
+  the full backend/database checks remain incomplete. Latest fetched
+  `origin/main` is still `dd29181951cc6cc094b411134127cf9a55dd7a8b`; rebase is
+  pending committing these follow-up corrections.
+
 ## Section 04 delegation status
 
 A2A task `1295e8eed488` completed without implementation. Claude reported its
