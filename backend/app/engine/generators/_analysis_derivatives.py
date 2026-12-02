@@ -42,3 +42,23 @@ def piecewise_derivative_definition(a: int, b: int, c: int) -> Built:
         [point("Join", a, float(value), included=True)],
     )
     return replace(built, visual=visual)
+
+
+def explicit_power(a: int, b: int, c: int) -> Built:
+    function = a * X**2
+    derivative = 2 * a * X
+    built = finish(
+        rf"\text{{Differentiate using the power rule: }}f(x)={tex(function)}.",
+        FormulaAnswer(derivative, (("x", "real"),)),
+        r"\text{Apply }\frac{d}{dx}x^n=nx^{n-1}\text{ and keep the constant factor.}",
+        rf"f'(x)={a}\cdot 2x={tex(derivative)}.",
+    )
+    visual = plot(
+        "Function and derivative",
+        "The marked curves show the function and its slope function.",
+        [
+            path("f(x)", -2, 2, lambda x: float(a * x**2)),
+            path("Slope function", -2, 2, lambda x: float(2 * a * x)),
+        ],
+    )
+    return replace(built, visual=visual)

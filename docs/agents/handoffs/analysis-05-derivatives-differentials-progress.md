@@ -55,6 +55,27 @@ AM1/44 and Analysis II derivative material at AM2A/4.2.
   initial frontend run exposed stale matrix assertions; the assertions now
   include the new section and pass.
 
+### 05.02 Derivative of an explicit function
+
+- Reused `analysis1-chain-v1`, `analysis1-derivatives-exponential-quadratic-v1`
+  and `analysis1-derivatives-rational-quotient-v1` at L2, so the existing
+  examples cover chain, product/chain and quotient rules. Reused
+  `analysis1-derivatives-variable-power-v1` at L3. Added a new L1 power-rule
+  family, `analysis1-derivatives-explicit-power-v1` (code prefix `DVGB`), since
+  the old explicit-rule provider applies chain/product work and did not fit the
+  one-table-rule level. It includes a solution-only function/slope plot.
+- Registered `explicit-derivative` after 05.01 in matrix order across backend,
+  preview catalogue, dashboard exercise list and section sidebar. The local
+  production catalogue now has 2,048 exercise codes.
+- Added three golden codes for the new version. Verification: matrix/preview
+  selection `430 passed`; explicit derivative preview/privacy/exact-answer
+  test `1 passed`; curriculum UI `5 passed`; golden/replay `4 passed`;
+  code-opening immutability `3 passed`. Catalogue rebuild initially rejected a
+  Unicode prime in a plot label; replaced it with a supported plain label and
+  rebuilt successfully. The local preview first exposed a missing type literal;
+  after adding it the preview test passed. Reused `analysis1-chain-v1` retains
+  its two historical solution stages, checked explicitly.
+
 ## Section 04 delegation status
 
 A2A task `1295e8eed488` completed without implementation. Claude reported its

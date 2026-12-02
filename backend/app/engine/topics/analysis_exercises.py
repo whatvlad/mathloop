@@ -275,6 +275,15 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             ),
             3: ("analysis1-derivatives-piecewise-derivative-definition-v1",),
         },
+        "explicit-derivative": {
+            1: ("analysis1-derivatives-explicit-power-v1",),
+            2: (
+                "analysis1-chain-v1",
+                "analysis1-derivatives-exponential-quadratic-v1",
+                "analysis1-derivatives-rational-quotient-v1",
+            ),
+            3: ("analysis1-derivatives-variable-power-v1",),
+        },
     },
 }
 

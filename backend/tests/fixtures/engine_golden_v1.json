@@ -91366,5 +91366,76 @@
         "difficulty": 3
       }
     }
+  ],
+  "analysis1-derivatives-explicit-power-v1": [
+    {
+      "code": "DVGB-1-0000000000000000-27",
+      "statement": "\\(\\text{Differentiate using the power rule: }f(x)=3 x^{2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Apply }\\frac{d}{dx}x^n=nx^{n-1}\\text{ and keep the constant factor.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=3\\cdot 2x=6 x."
+        ],
+        [
+          "result",
+          "6 x"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "6 x",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGB-1-0000000000000001-44",
+      "statement": "\\(\\text{Differentiate using the power rule: }f(x)=3 x^{2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Apply }\\frac{d}{dx}x^n=nx^{n-1}\\text{ and keep the constant factor.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=3\\cdot 2x=6 x."
+        ],
+        [
+          "result",
+          "6 x"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "6 x",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGB-1-0000000000000002-61",
+      "statement": "\\(\\text{Differentiate using the power rule: }f(x)=4 x^{2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Apply }\\frac{d}{dx}x^n=nx^{n-1}\\text{ and keep the constant factor.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=4\\cdot 2x=8 x."
+        ],
+        [
+          "result",
+          "8 x"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "8 x",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
   ]
 }

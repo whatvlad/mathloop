@@ -21,7 +21,7 @@ import type { Plot2dSpec, VisualSpec } from './visual/spec';
 import { startTheme } from './theme';
 
 type PreviewTopic = { slug: string; levels: Difficulty[] };
-type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise' | 'sequence-limits' | 'sequence-monotonicity' | 'sequence-bounds' | 'sequence-e-limits' | 'limit-finite-point' | 'limit-infinity' | 'limit-standard' | 'limit-one-sided' | 'limit-parameters' | 'derivative-definition'; title: string };
+type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise' | 'sequence-limits' | 'sequence-monotonicity' | 'sequence-bounds' | 'sequence-e-limits' | 'limit-finite-point' | 'limit-infinity' | 'limit-standard' | 'limit-one-sided' | 'limit-parameters' | 'derivative-definition' | 'explicit-derivative'; title: string };
 const EXERCISES: ExerciseChoice[] = [
   { topic: 'functions-and-sequences', level: 1, type: 'function-composition', title: 'Function composition' },
   { topic: 'functions-and-sequences', level: 1, type: 'function-range', title: 'Range of a function' },
@@ -60,6 +60,7 @@ const EXERCISES: ExerciseChoice[] = [
   { topic: 'limits-and-continuity', level: 1, type: 'limit-one-sided', title: 'One-sided and two-sided limits' },
   { topic: 'limits-and-continuity', level: 1, type: 'limit-parameters', title: 'Parameter conditions for limits' },
   { topic: 'differential-calculus', level: 1, type: 'derivative-definition', title: 'Derivative from its definition' },
+  { topic: 'differential-calculus', level: 1, type: 'explicit-derivative', title: 'Derivative of an explicit function' },
 ];
 type PreviewProblem = {
   id: string; topic: string; level: Difficulty; statement: string;

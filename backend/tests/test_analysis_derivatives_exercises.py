@@ -16,3 +16,19 @@ def test_derivative_definition_has_three_matrix_aligned_levels() -> None:
     assert analysis_exercises.versions(
         "differential-calculus", "derivative-definition", 3
     ) == ("analysis1-derivatives-piecewise-derivative-definition-v1",)
+
+
+def test_explicit_derivative_has_three_matrix_aligned_levels() -> None:
+    assert analysis_exercises.versions(
+        "differential-calculus", "explicit-derivative", 1
+    ) == ("analysis1-derivatives-explicit-power-v1",)
+    assert analysis_exercises.versions(
+        "differential-calculus", "explicit-derivative", 2
+    ) == (
+        "analysis1-chain-v1",
+        "analysis1-derivatives-exponential-quadratic-v1",
+        "analysis1-derivatives-rational-quotient-v1",
+    )
+    assert analysis_exercises.versions(
+        "differential-calculus", "explicit-derivative", 3
+    ) == ("analysis1-derivatives-variable-power-v1",)

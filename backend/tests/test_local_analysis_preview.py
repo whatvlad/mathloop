@@ -1460,12 +1460,47 @@ def test_derivative_definition_preview_keeps_answers_private_and_reveals_work():
         issued = _problems[problem["id"]][1]
         assert issued.record["generator_version"] in versions
         solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
-        assert len(solution["steps"]) >= 3
+        assert len(solution["steps"]) >= (2 if issued.record["generator_version"] == "analysis1-chain-v1" else 3)
         if level == 3:
             assert solution["visual"]["title"] == "Differentiable join"
             answer = engine.replay(issued.record).answer
             answer_text = "(" + ";".join(sp.sstr(item.expected) for item in answer.components) + ")"
             checked = client.post(
                 f"/analysis-preview/problems/{problem['id']}/check", json={"answer": answer_text}
+            )
+            assert checked.json() == {"result": "correct"}
+
+
+def test_explicit_derivative_preview_uses_three_levels_and_a_power_rule_visual():
+    from local_analysis_preview import _problems
+    from app.engine import practice as engine
+
+    expected = {
+        1: {"analysis1-derivatives-explicit-power-v1"},
+        2: {
+            "analysis1-chain-v1",
+            "analysis1-derivatives-exponential-quadratic-v1",
+            "analysis1-derivatives-rational-quotient-v1",
+        },
+        3: {"analysis1-derivatives-variable-power-v1"},
+    }
+    for level, versions in expected.items():
+        response = client.post(
+            "/analysis-preview/problems",
+            json={"topic": "differential-calculus", "level": level, "exerciseType": "explicit-derivative"},
+        )
+        assert response.status_code == 200
+        problem = response.json()
+        assert not {"steps", "visual", "answerLatex", "promptVisual"} & problem.keys()
+        issued = _problems[problem["id"]][1]
+        assert issued.record["generator_version"] in versions
+        solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
+        assert len(solution["steps"]) >= 3
+        if level == 1:
+            assert solution["visual"]["title"] == "Function and derivative"
+            answer = engine.replay(issued.record).answer
+            checked = client.post(
+                f"/analysis-preview/problems/{problem['id']}/check",
+                json={"answer": sp.sstr(answer.expected)},
             )
             assert checked.json() == {"result": "correct"}

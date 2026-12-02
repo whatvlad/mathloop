@@ -1380,6 +1380,8 @@ SPECS = (
         "DVGA",
         PIECEWISE_DERIVATIVE_DEFINITION,
     ),
+    # Section 05.02: an explicit derivative using one table rule.
+    (analysis_derivatives.explicit_power, DERIVATIVES, 1, "DVGB", DERIVATIVE),
 )
 
 

@@ -46,6 +46,7 @@ export const ANALYSIS_EXERCISES = [
   { slug: 'straight-line-asymptotes', topic: 'limits-and-continuity', title: 'Straight-line asymptotes' },
   { slug: 'root-approximation', topic: 'limits-and-continuity', title: 'Approximate a root with an error bound' },
   { slug: 'derivative-definition', topic: 'differential-calculus', title: 'Derivative from its definition' },
+  { slug: 'explicit-derivative', topic: 'differential-calculus', title: 'Derivative of an explicit function' },
 ] as const;
 
 export type AnalysisExercise = (typeof ANALYSIS_EXERCISES)[number];

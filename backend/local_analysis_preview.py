@@ -210,7 +210,7 @@ LIMIT_EXERCISES = frozenset(
         "root-approximation",
     }
 )
-DERIVATIVE_EXERCISES = frozenset({"derivative-definition"})
+DERIVATIVE_EXERCISES = frozenset({"derivative-definition", "explicit-derivative"})
 # Section 02 numeric sequences: type -> level -> versions, in the type list's order.
 SEQUENCE_EXERCISES = {
     "sequence-limits": {1: LIMIT_L1, 2: LIMIT_L2, 3: LIMIT_L3},
@@ -279,6 +279,7 @@ class Generate(BaseModel):
             "straight-line-asymptotes",
             "root-approximation",
             "derivative-definition",
+            "explicit-derivative",
         ]
         | None
     ) = None
