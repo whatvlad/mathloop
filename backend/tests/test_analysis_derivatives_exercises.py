@@ -68,3 +68,15 @@ def test_parametric_derivative_has_three_matrix_aligned_levels() -> None:
     assert analysis_exercises.versions(
         "differential-calculus", "parametric-derivative", 3
     ) == ("analysis1-derivatives-parametric-branches-v1",)
+
+
+def test_differential_and_linear_approximation_have_three_matrix_aligned_levels() -> None:
+    assert analysis_exercises.versions(
+        "differential-calculus", "differential-approximation", 1
+    ) == ("analysis1-differential-v1",)
+    assert analysis_exercises.versions(
+        "differential-calculus", "differential-approximation", 2
+    ) == ("analysis1-derivatives-differential-recover-increment-v1",)
+    assert analysis_exercises.versions(
+        "differential-calculus", "differential-approximation", 3
+    ) == ("analysis1-derivatives-linear-approximation-bound-v1",)

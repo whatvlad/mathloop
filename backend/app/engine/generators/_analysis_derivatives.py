@@ -319,3 +319,61 @@ def parametric_branches(a: int, b: int, c: int) -> Built:
         [point("Shared point", 0, 0, included=True)],
     )
     return replace(built, visual=visual)
+
+
+def differential_recover_increment(a: int, b: int, c: int) -> Built:
+    increment = sp.Rational(c, 3 * a**2)
+    base_value = a**3
+    built = finish(
+        rf"\text{{For }}y=x^3\text{{ at }}x={a},\text{{ the differential is }}dy={c}."
+        r"\text{ Recover }dx\text{ from }dy=y'(x)dx.",
+        FormulaAnswer(increment),
+        r"\text{Evaluate }y'(x)=3x^2\text{ at the supplied point, then solve for }dx.",
+        rf"dy=3\cdot {a}^2dx={3*a**2}dx={c}\quad\Longrightarrow\quad dx={tex(increment)}.",
+    )
+    lo, hi = max(0, a - 1), a + 1
+
+    def tangent(x: float) -> float:
+        return float(base_value + 3 * a**2 * (x - a))
+    visual = plot(
+        "Differential and tangent",
+        "The marked base point sets the tangent slope used to recover the increment.",
+        [
+            path("Function", lo, hi, lambda x: float(x**3)),
+            path("Tangent", lo, hi, tangent),
+        ],
+        [point("Base point", a, base_value, included=True)],
+    )
+    return replace(built, visual=visual)
+
+
+def linear_approximation_bound(a: int, b: int, c: int) -> Built:
+    increment = sp.Rational(c, 10)
+    base = sp.Integer(a)
+    approximation = base**3 + 3 * base**2 * increment
+    error_bound = 3 * (base + increment) * increment**2
+    answer = OrderedAnswer(
+        (FormulaAnswer(approximation), FormulaAnswer(error_bound)),
+        ("Linear approximation", "Guaranteed error bound"),
+    )
+    built = finish(
+        rf"\text{{Use the linearization of }}f(x)=x^3\text{{ at }}x={a}\text{{ with }}h={tex(increment)}."
+        r"\text{ Approximate }f(a+h)\text{ and give a guaranteed absolute error bound.}",
+        answer,
+        r"L(a+h)=f(a)+f'(a)h.\text{ On }[a,a+h],\ |f''(x)|=6x\le6(a+h).",
+        rf"L(a+h)={tex(approximation)},\quad"
+        rf"|R_1|\le\frac{{6(a+h)}}{{2}}h^2=3(a+h)h^2\le{tex(error_bound)}.",
+    )
+
+    def tangent(x: float) -> float:
+        return float(base**3 + 3 * base**2 * (x - a))
+    visual = plot(
+        "Linear approximation and error",
+        "The tangent line approximates the cubic near the base point. The remainder is bounded above.",
+        [
+            path("Cubic", a, a + float(increment) * 2, lambda x: float(x**3)),
+            path("Linearization", a, a + float(increment) * 2, tangent),
+        ],
+        [point("Base point", a, a**3, included=True)],
+    )
+    return replace(built, visual=visual)

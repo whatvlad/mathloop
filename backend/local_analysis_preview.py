@@ -217,6 +217,7 @@ DERIVATIVE_EXERCISES = frozenset(
         "higher-order-derivative",
         "implicit-derivative",
         "parametric-derivative",
+        "differential-approximation",
     }
 )
 # Section 02 numeric sequences: type -> level -> versions, in the type list's order.
@@ -291,6 +292,7 @@ class Generate(BaseModel):
             "higher-order-derivative",
             "implicit-derivative",
             "parametric-derivative",
+            "differential-approximation",
         ]
         | None
     ) = None

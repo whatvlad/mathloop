@@ -111,8 +111,8 @@ it('lists Topic 01 and sections 02–05 exercise types in matrix order (#316)', 
   const group = [...element.querySelectorAll('details')].find(item =>
     item.querySelector(':scope > summary')?.textContent === 'Functions, logic and elementary transformations')!;
   const typeLinks = [...group.querySelectorAll<HTMLAnchorElement>('a[href*="&type="]')];
-  expect(ANALYSIS_EXERCISES).toHaveLength(27 + 4 + 5 + 3 + 5);
-  expect(new Set(ANALYSIS_EXERCISES.map(exercise => exercise.slug)).size).toBe(27 + 4 + 5 + 3 + 5);
+  expect(ANALYSIS_EXERCISES).toHaveLength(27 + 4 + 5 + 3 + 6);
+  expect(new Set(ANALYSIS_EXERCISES.map(exercise => exercise.slug)).size).toBe(27 + 4 + 5 + 3 + 6);
   expect(ANALYSIS_EXERCISES.slice(27, 31).map(exercise => exercise.slug)).toEqual(SEQUENCE_TYPES);
   expect(ANALYSIS_EXERCISES.slice(31, 36).map(exercise => exercise.slug)).toEqual(LIMIT_TYPES);
   expect(ANALYSIS_EXERCISES.slice(36).map(exercise => exercise.slug)).toEqual(CONTINUITY_TYPES);
@@ -121,6 +121,7 @@ it('lists Topic 01 and sections 02–05 exercise types in matrix order (#316)', 
   expect(ANALYSIS_EXERCISES.slice(41).map(exercise => exercise.slug)).toEqual(['higher-order-derivative']);
   expect(ANALYSIS_EXERCISES.slice(42).map(exercise => exercise.slug)).toEqual(['implicit-derivative']);
   expect(ANALYSIS_EXERCISES.slice(43).map(exercise => exercise.slug)).toEqual(['parametric-derivative']);
+  expect(ANALYSIS_EXERCISES.slice(44).map(exercise => exercise.slug)).toEqual(['differential-approximation']);
   expect(typeLinks).toHaveLength(27);
   const limits = [...element.querySelectorAll('details')].find(item =>
     item.querySelector(':scope > summary')?.textContent === 'Limits and continuity',
@@ -162,7 +163,7 @@ it('lists Topic 01 and sections 02–05 exercise types in matrix order (#316)', 
     ['exponential-and-logarithmic', 5, group],
     ['trigonometric-functions', 2, group],
     ['limits-and-continuity', 5, functionLimitsEntry],
-    ['differential-calculus', 5, derivatives],
+    ['differential-calculus', 6, derivatives],
   ] as const) {
     const item = owner.querySelector(`a[href="/dashboard?area=mathematical-analysis&topic=${topic}"]`)!.closest('li')!;
     expect(item.textContent).toContain(`${count} exercise types, each at Basic, Middle and Advanced`);

@@ -92076,5 +92076,147 @@
         "difficulty": 3
       }
     }
+  ],
+  "analysis1-derivatives-differential-recover-increment-v1": [
+    {
+      "code": "DVGQ-1-0000000000000000-22",
+      "statement": "\\(\\text{For }y=x^3\\text{ at }x=3,\\text{ the differential is }dy=3.\\text{ Recover }dx\\text{ from }dy=y'(x)dx.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Evaluate }y'(x)=3x^2\\text{ at the supplied point, then solve for }dx."
+        ],
+        [
+          "calculation",
+          "dy=3\\cdot 3^2dx=27dx=3\\quad\\Longrightarrow\\quad dx=\\frac{1}{9}."
+        ],
+        [
+          "result",
+          "\\frac{1}{9}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\frac{1}{9}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGQ-1-0000000000000001-39",
+      "statement": "\\(\\text{For }y=x^3\\text{ at }x=3,\\text{ the differential is }dy=4.\\text{ Recover }dx\\text{ from }dy=y'(x)dx.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Evaluate }y'(x)=3x^2\\text{ at the supplied point, then solve for }dx."
+        ],
+        [
+          "calculation",
+          "dy=3\\cdot 3^2dx=27dx=4\\quad\\Longrightarrow\\quad dx=\\frac{4}{27}."
+        ],
+        [
+          "result",
+          "\\frac{4}{27}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\frac{4}{27}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGQ-1-0000000000000002-56",
+      "statement": "\\(\\text{For }y=x^3\\text{ at }x=4,\\text{ the differential is }dy=1.\\text{ Recover }dx\\text{ from }dy=y'(x)dx.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Evaluate }y'(x)=3x^2\\text{ at the supplied point, then solve for }dx."
+        ],
+        [
+          "calculation",
+          "dy=3\\cdot 4^2dx=48dx=1\\quad\\Longrightarrow\\quad dx=\\frac{1}{48}."
+        ],
+        [
+          "result",
+          "\\frac{1}{48}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\frac{1}{48}",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-derivatives-linear-approximation-bound-v1": [
+    {
+      "code": "DVGR-1-0000000000000000-71",
+      "statement": "\\(\\text{Use the linearization of }f(x)=x^3\\text{ at }x=3\\text{ with }h=\\frac{3}{10}.\\text{ Approximate }f(a+h)\\text{ and give a guaranteed absolute error bound.}\\)",
+      "steps": [
+        [
+          "method",
+          "L(a+h)=f(a)+f'(a)h.\\text{ On }[a,a+h],\\ |f''(x)|=6x\\le6(a+h)."
+        ],
+        [
+          "calculation",
+          "L(a+h)=\\frac{351}{10},\\quad|R_1|\\le\\frac{6(a+h)}{2}h^2=3(a+h)h^2\\le\\frac{891}{1000}."
+        ],
+        [
+          "result",
+          "\\left(\\frac{351}{10},\\;\\frac{891}{1000}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{351}{10},\\;\\frac{891}{1000}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGR-1-0000000000000001-88",
+      "statement": "\\(\\text{Use the linearization of }f(x)=x^3\\text{ at }x=3\\text{ with }h=\\frac{2}{5}.\\text{ Approximate }f(a+h)\\text{ and give a guaranteed absolute error bound.}\\)",
+      "steps": [
+        [
+          "method",
+          "L(a+h)=f(a)+f'(a)h.\\text{ On }[a,a+h],\\ |f''(x)|=6x\\le6(a+h)."
+        ],
+        [
+          "calculation",
+          "L(a+h)=\\frac{189}{5},\\quad|R_1|\\le\\frac{6(a+h)}{2}h^2=3(a+h)h^2\\le\\frac{204}{125}."
+        ],
+        [
+          "result",
+          "\\left(\\frac{189}{5},\\;\\frac{204}{125}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{189}{5},\\;\\frac{204}{125}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGR-1-0000000000000002-08",
+      "statement": "\\(\\text{Use the linearization of }f(x)=x^3\\text{ at }x=4\\text{ with }h=\\frac{1}{10}.\\text{ Approximate }f(a+h)\\text{ and give a guaranteed absolute error bound.}\\)",
+      "steps": [
+        [
+          "method",
+          "L(a+h)=f(a)+f'(a)h.\\text{ On }[a,a+h],\\ |f''(x)|=6x\\le6(a+h)."
+        ],
+        [
+          "calculation",
+          "L(a+h)=\\frac{344}{5},\\quad|R_1|\\le\\frac{6(a+h)}{2}h^2=3(a+h)h^2\\le\\frac{123}{1000}."
+        ],
+        [
+          "result",
+          "\\left(\\frac{344}{5},\\;\\frac{123}{1000}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{344}{5},\\;\\frac{123}{1000}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
   ]
 }

@@ -334,6 +334,11 @@ PARAMETRIC_BRANCHES = InputContract(
     components=(CONSTANT,) * 4,
     labels=("First parameter", "Second parameter", "First slope", "Second slope"),
 )
+DIFFERENTIAL_APPROXIMATION = InputContract(
+    "tuple",
+    components=(CONSTANT, CONSTANT),
+    labels=("Linear approximation", "Guaranteed error bound"),
+)
 # #262: monotonicity, extrema and optimization.
 MONOTONIC = InputContract("tuple", components=(REAL_SET, REAL_SET), labels=extrema.MONOTONIC)
 EXTREMA = InputContract("tuple", components=(REAL_SET,) * 4, labels=extrema.EXTREMA)
@@ -1415,6 +1420,15 @@ SPECS = (
     (analysis_derivatives.parametric_slope, DERIVATIVES, 1, "DVGN", CONSTANT),
     (analysis_derivatives.parametric_second, DERIVATIVES, 2, "DVGO", PARAMETRIC_SECOND),
     (analysis_derivatives.parametric_branches, DERIVATIVES, 3, "DVGP", PARAMETRIC_BRANCHES),
+    # Section 05.06: recover a differential increment and certify linearization error.
+    (analysis_derivatives.differential_recover_increment, DERIVATIVES, 2, "DVGQ", CONSTANT),
+    (
+        analysis_derivatives.linear_approximation_bound,
+        DERIVATIVES,
+        3,
+        "DVGR",
+        DIFFERENTIAL_APPROXIMATION,
+    ),
 )
 
 

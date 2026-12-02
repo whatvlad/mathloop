@@ -129,6 +129,24 @@ AM1/44 and Analysis II derivative material at AM2A/4.2.
   golden/replay `12 passed`; code-opening immutability `9 passed`. Direct render
   confirmed all three curve visuals and exact outputs.
 
+### 05.06 Differential and linear approximation
+
+- Reused `analysis1-differential-v1` for L1 (point and increment supplied).
+  Added L2 `analysis1-derivatives-differential-recover-increment-v1`, solving
+  `dy=f'(a)dx` for the unknown increment, and L3
+  `analysis1-derivatives-linear-approximation-bound-v1`, which gives the cubic
+  linearization and the guaranteed Taylor remainder bound from
+  `max |f''|` on the supplied interval. Both new levels include tangent/cubic
+  visuals and exact constant/tuple answer checks.
+- Registered `differential-approximation` sixth in the section order across the
+  production mapping, local preview, dashboard list and sidebar. The rebuilt
+  local catalogue contains 2,240 exercise codes.
+- Added three golden codes per new version. Verification: matrix mapping
+  `6 passed`; preview privacy/stages/visual/answers `1 passed`; curriculum UI
+  `5 passed`; golden/replay `8 passed`; code-opening immutability `6 passed`;
+  exercise selection `466 passed`. Rendering directly verified both new
+  versions before the catalogue rebuild.
+
 ## Section 04 delegation status
 
 A2A task `1295e8eed488` completed without implementation. Claude reported its
