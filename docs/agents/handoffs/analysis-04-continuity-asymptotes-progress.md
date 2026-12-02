@@ -11,10 +11,16 @@
   cubic. Coverage readiness remains `unassessed` pending learner-content review.
 - Combined Section 04/05 verification: 518 focused Analysis API, selection,
   generator, replay and preview tests passed; the changed preview regression
-  tests passed 2/2. Frontend Vitest passed 981 tests; ESLint, TypeScript check,
+  tests passed 2/2. Frontend Vitest passed 982 tests; ESLint, TypeScript check,
   production build, Ruff check/format, and mypy passed. Frontend build reports
   its existing large-chunk advisory. The catalogue was generated locally as an
   ignored artifact.
-- Remaining: review representative learner-facing statements, staged solutions
-  and visuals in the app; run the focused DB and full pre-push checks before any
-  publication. No push, PR, merge, or GitHub queue change was made.
+- Manual preview review confirmed a middle-level jump discontinuity with
+  one-sided limits and graph, plus a level-2 exact root bracket with the
+  derivative lower bound and interval visualization. The local picker now lists
+  Section 04 types only under “Continuity and asymptotes,” with three levels.
+- Pre-push Ruff check/format and mypy passed. Database migrations, RLS isolation,
+  and hosted-check SQL passed. The full DB suite had 27 failures among 1,502
+  tests; the failures are in unrelated PracticeLoop families (series,
+  statistics, integrals, and similar topics). No Analysis test failed. No push,
+  PR, merge, or GitHub queue change was made.

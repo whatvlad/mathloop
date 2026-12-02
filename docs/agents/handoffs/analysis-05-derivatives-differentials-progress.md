@@ -180,11 +180,23 @@ AM1/44 and Analysis II derivative material at AM2A/4.2.
   `dd29181951cc6cc094b411134127cf9a55dd7a8b`.
 - Combined verification after rebase: 518 focused Analysis API, selection,
   generator, replay and preview tests passed; the two changed local-preview
-  regression tests passed; frontend Vitest 981/981, ESLint, TypeScript check,
+  regression tests passed; frontend Vitest 982/982, ESLint, TypeScript check,
   production build, Ruff check/format, and mypy passed. The catalogue was
   rebuilt locally. A full backend run previously hit the 3-second worker
   timeout; the full DB and full pre-push checks were not rerun after the rebase.
   No worker limits were changed.
-- The branch has not been pushed. Representative learner-facing statements,
-  staged solutions and visuals still need review in the app. No PR, merge, or
-  GitHub queue change was made.
+- Manual preview review confirmed a middle-level product-rule example renders
+  the derivative, full real differentiability domain, and all three solution
+  stages. Section 04's jump-continuity and root-bracketing examples were also
+  reviewed in the preview; its section-specific picker and three-level control
+  are covered by a new UI regression test.
+- Final frontend checks after that UI change: 982 tests across 73 files,
+  ESLint, TypeScript check and production build passed. Build retains the
+  existing large-chunk advisory. Representative visual review is not an
+  exhaustive content audit; coverage readiness for Section 04 remains
+  `unassessed` pending learner-content review.
+- Final pre-push Ruff check/format and mypy passed. Database migrations, RLS
+  isolation, and hosted-check SQL passed. The full DB suite had 27 failures
+  among 1,502 tests, all in unrelated PracticeLoop families; no Analysis test
+  failed. The branch has not been pushed. No PR, merge, or GitHub queue change
+  was made.
