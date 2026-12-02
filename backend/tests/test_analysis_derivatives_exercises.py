@@ -32,3 +32,15 @@ def test_explicit_derivative_has_three_matrix_aligned_levels() -> None:
     assert analysis_exercises.versions(
         "differential-calculus", "explicit-derivative", 3
     ) == ("analysis1-derivatives-variable-power-v1",)
+
+
+def test_higher_order_derivative_has_three_matrix_aligned_levels() -> None:
+    assert analysis_exercises.versions(
+        "differential-calculus", "higher-order-derivative", 1
+    ) == ("analysis1-derivatives-higher-second-v1",)
+    assert analysis_exercises.versions(
+        "differential-calculus", "higher-order-derivative", 2
+    ) == ("analysis1-derivatives-higher-chain-product-v1",)
+    assert analysis_exercises.versions(
+        "differential-calculus", "higher-order-derivative", 3
+    ) == ("analysis1-derivatives-higher-nth-order-v1",)

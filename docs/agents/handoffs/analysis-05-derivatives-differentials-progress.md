@@ -76,6 +76,25 @@ AM1/44 and Analysis II derivative material at AM2A/4.2.
   after adding it the preview test passed. Reused `analysis1-chain-v1` retains
   its two historical solution stages, checked explicitly.
 
+### 05.03 Higher-order derivative
+
+- Added three new versions because no existing family matched the matrix:
+  `analysis1-derivatives-higher-second-v1` (L1 power rule twice),
+  `analysis1-derivatives-higher-chain-product-v1` (L2 product and chain rules
+  twice), and `analysis1-derivatives-higher-nth-order-v1` (L3 exponential
+  family formula with an integer order). Each includes a solution-only plot.
+- Registered `higher-order-derivative` third in the section order across backend,
+  local preview, dashboard list and sidebar. The exact-answer test checks a
+  symbolic (n)-formula against the declared integer/real variables.
+- Added three golden codes per version. Verification: exercise selection
+  `439 passed`; preview privacy/stages/visual/exact-answer test `1 passed`;
+  curriculum UI `5 passed`; golden/replay `12 passed`; code-opening
+  immutability `9 passed`. Catalogue validation caught an unsupported
+  apostrophe in a plot description; replaced it with plain wording. The first
+  exact-answer probe used Python `**`, which the learner grammar rejects; the
+  test now uses its supported `^` input and passes. No changes were made to
+  worker limits.
+
 ## Section 04 delegation status
 
 A2A task `1295e8eed488` completed without implementation. Claude reported its

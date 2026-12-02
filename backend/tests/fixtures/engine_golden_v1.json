@@ -91437,5 +91437,218 @@
         "difficulty": 1
       }
     }
+  ],
+  "analysis1-derivatives-higher-second-v1": [
+    {
+      "code": "DVGC-1-0000000000000000-81",
+      "statement": "\\(\\text{Find the second derivative of }f(x)=3 x^{4} + 2 x^{2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate twice with the power rule.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=12 x^{3} + 4 x,\\qquad f''(x)=36 x^{2} + 4."
+        ],
+        [
+          "result",
+          "36 x^{2} + 4"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "36 x^{2} + 4",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGC-1-0000000000000001-01",
+      "statement": "\\(\\text{Find the second derivative of }f(x)=3 x^{4} + 4 x^{2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate twice with the power rule.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=12 x^{3} + 8 x,\\qquad f''(x)=36 x^{2} + 8."
+        ],
+        [
+          "result",
+          "36 x^{2} + 8"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "36 x^{2} + 8",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGC-1-0000000000000002-18",
+      "statement": "\\(\\text{Find the second derivative of }f(x)=4 x^{4} + x^{2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate twice with the power rule.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=16 x^{3} + 2 x,\\qquad f''(x)=48 x^{2} + 2."
+        ],
+        [
+          "result",
+          "48 x^{2} + 2"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "48 x^{2} + 2",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-derivatives-higher-chain-product-v1": [
+    {
+      "code": "DVGD-1-0000000000000000-21",
+      "statement": "\\(\\text{Find the second derivative of }f(x)=e^{3 x} \\sin{\\left(2 x \\right)}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Apply the product and chain rules twice.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=e^{3x}(3\\sin 2x+2\\cos 2x),\\quadf''(x)=e^{3x}((5)\\sin 2x+12\\cos 2x)."
+        ],
+        [
+          "result",
+          "\\left(5 \\sin{\\left(2 x \\right)} + 12 \\cos{\\left(2 x \\right)}\\right) e^{3 x}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\left(5 \\sin{\\left(2 x \\right)} + 12 \\cos{\\left(2 x \\right)}\\right) e^{3 x}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGD-1-0000000000000001-38",
+      "statement": "\\(\\text{Find the second derivative of }f(x)=e^{3 x} \\sin{\\left(4 x \\right)}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Apply the product and chain rules twice.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=e^{3x}(3\\sin 4x+4\\cos 4x),\\quadf''(x)=e^{3x}((-7)\\sin 4x+24\\cos 4x)."
+        ],
+        [
+          "result",
+          "\\left(- 7 \\sin{\\left(4 x \\right)} + 24 \\cos{\\left(4 x \\right)}\\right) e^{3 x}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\left(- 7 \\sin{\\left(4 x \\right)} + 24 \\cos{\\left(4 x \\right)}\\right) e^{3 x}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGD-1-0000000000000002-55",
+      "statement": "\\(\\text{Find the second derivative of }f(x)=e^{4 x} \\sin{\\left(x \\right)}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Apply the product and chain rules twice.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=e^{4x}(4\\sin 1x+1\\cos 1x),\\quadf''(x)=e^{4x}((15)\\sin 1x+8\\cos 1x)."
+        ],
+        [
+          "result",
+          "\\left(15 \\sin{\\left(x \\right)} + 8 \\cos{\\left(x \\right)}\\right) e^{4 x}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\left(15 \\sin{\\left(x \\right)} + 8 \\cos{\\left(x \\right)}\\right) e^{4 x}",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-derivatives-higher-nth-order-v1": [
+    {
+      "code": "DVGE-1-0000000000000000-49",
+      "statement": "\\(\\text{For }f(x)=e^{4x},\\text{ find }f^{(n)}(x)\\text{ for an integer }n\\ge1.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate the first few times and identify the repeated factor.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=4e^{4x},\\quad f''(x)=16e^{4x},\\quadf'''(x)=64e^{4x}\\quad\\Longrightarrow\\quadf^{(n)}(x)=4^n e^{4x}."
+        ],
+        [
+          "result",
+          "4^{n} e^{4 x}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "4^{n} e^{4 x}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGE-1-0000000000000001-66",
+      "statement": "\\(\\text{For }f(x)=e^{4x},\\text{ find }f^{(n)}(x)\\text{ for an integer }n\\ge1.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate the first few times and identify the repeated factor.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=4e^{4x},\\quad f''(x)=16e^{4x},\\quadf'''(x)=64e^{4x}\\quad\\Longrightarrow\\quadf^{(n)}(x)=4^n e^{4x}."
+        ],
+        [
+          "result",
+          "4^{n} e^{4 x}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "4^{n} e^{4 x}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGE-1-0000000000000002-83",
+      "statement": "\\(\\text{For }f(x)=e^{5x},\\text{ find }f^{(n)}(x)\\text{ for an integer }n\\ge1.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate the first few times and identify the repeated factor.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=5e^{5x},\\quad f''(x)=25e^{5x},\\quadf'''(x)=125e^{5x}\\quad\\Longrightarrow\\quadf^{(n)}(x)=5^n e^{5x}."
+        ],
+        [
+          "result",
+          "5^{n} e^{5 x}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "5^{n} e^{5 x}",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
   ]
 }

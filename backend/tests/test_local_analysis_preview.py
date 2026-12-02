@@ -1501,6 +1501,37 @@ def test_explicit_derivative_preview_uses_three_levels_and_a_power_rule_visual()
             answer = engine.replay(issued.record).answer
             checked = client.post(
                 f"/analysis-preview/problems/{problem['id']}/check",
-                json={"answer": sp.sstr(answer.expected)},
+                json={"answer": sp.sstr(answer.expected).replace("**", "^")},
+            )
+            assert checked.json() == {"result": "correct"}
+
+
+def test_higher_order_derivative_preview_shows_stages_visuals_and_the_nth_formula():
+    from local_analysis_preview import _problems
+    from app.engine import practice as engine
+
+    expected = {
+        1: {"analysis1-derivatives-higher-second-v1"},
+        2: {"analysis1-derivatives-higher-chain-product-v1"},
+        3: {"analysis1-derivatives-higher-nth-order-v1"},
+    }
+    for level, versions in expected.items():
+        response = client.post(
+            "/analysis-preview/problems",
+            json={"topic": "differential-calculus", "level": level, "exerciseType": "higher-order-derivative"},
+        )
+        assert response.status_code == 200
+        problem = response.json()
+        assert not {"steps", "visual", "answerLatex", "promptVisual"} & problem.keys()
+        issued = _problems[problem["id"]][1]
+        assert issued.record["generator_version"] in versions
+        solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
+        assert len(solution["steps"]) >= 3
+        assert solution["visual"]["paths"]
+        if level == 3:
+            answer = engine.replay(issued.record).answer
+            checked = client.post(
+                f"/analysis-preview/problems/{problem['id']}/check",
+                json={"answer": sp.sstr(answer.expected).replace("**", "^")},
             )
             assert checked.json() == {"result": "correct"}

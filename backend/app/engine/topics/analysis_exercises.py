@@ -284,6 +284,11 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             ),
             3: ("analysis1-derivatives-variable-power-v1",),
         },
+        "higher-order-derivative": {
+            1: ("analysis1-derivatives-higher-second-v1",),
+            2: ("analysis1-derivatives-higher-chain-product-v1",),
+            3: ("analysis1-derivatives-higher-nth-order-v1",),
+        },
     },
 }
 

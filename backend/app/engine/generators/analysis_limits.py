@@ -1382,6 +1382,16 @@ SPECS = (
     ),
     # Section 05.02: an explicit derivative using one table rule.
     (analysis_derivatives.explicit_power, DERIVATIVES, 1, "DVGB", DERIVATIVE),
+    # Section 05.03: second derivatives and the nth-order family pattern.
+    (analysis_derivatives.higher_second, DERIVATIVES, 1, "DVGC", DERIVATIVE),
+    (analysis_derivatives.higher_chain_product, DERIVATIVES, 2, "DVGD", DERIVATIVE),
+    (
+        analysis_derivatives.higher_nth_order,
+        DERIVATIVES,
+        3,
+        "DVGE",
+        InputContract("formula", symbols=(("x", "real"), ("n", "integer"))),
+    ),
 )
 
 

@@ -62,3 +62,78 @@ def explicit_power(a: int, b: int, c: int) -> Built:
         ],
     )
     return replace(built, visual=visual)
+
+
+def higher_second(a: int, b: int, c: int) -> Built:
+    function = a * X**4 + b * X**2
+    second = 12 * a * X**2 + 2 * b
+    built = finish(
+        rf"\text{{Find the second derivative of }}f(x)={tex(function)}.",
+        FormulaAnswer(second, (("x", "real"),)),
+        r"\text{Differentiate twice with the power rule.}",
+        rf"f'(x)={tex(4 * a * X**3 + 2 * b * X)},\qquad f''(x)={tex(second)}.",
+    )
+    visual = plot(
+        "Function and second derivative",
+        "The lower curve is the change in slope of the function above.",
+        [
+            path("f(x)", -1.5, 1.5, lambda x: float(a * x**4 + b * x**2)),
+            path("Second derivative", -1.5, 1.5, lambda x: float(12 * a * x**2 + 2 * b)),
+        ],
+    )
+    return replace(built, visual=visual)
+
+
+def higher_chain_product(a: int, b: int, c: int) -> Built:
+    function = sp.exp(a * X) * sp.sin(b * X)
+    second = sp.exp(a * X) * ((a**2 - b**2) * sp.sin(b * X) + 2 * a * b * sp.cos(b * X))
+    built = finish(
+        rf"\text{{Find the second derivative of }}f(x)={tex(function)}.",
+        FormulaAnswer(second, (("x", "real"),)),
+        r"\text{Apply the product and chain rules twice.}",
+        rf"f'(x)=e^{{{a}x}}({a}\sin {b}x+{b}\cos {b}x),\quad"
+        rf"f''(x)=e^{{{a}x}}(({a**2-b**2})\sin {b}x+{2*a*b}\cos {b}x).",
+    )
+    visual = plot(
+        "Function and second derivative",
+        "The second curve records where the function bends upward or downward.",
+        [
+            path("f(x)", -1, 1, lambda x: float(sp.exp(a * x) * sp.sin(b * x))),
+            path(
+                "Second derivative",
+                -1,
+                1,
+                lambda x: float(
+                    sp.exp(a * x)
+                    * ((a**2 - b**2) * sp.sin(b * x) + 2 * a * b * sp.cos(b * x))
+                ),
+            ),
+        ],
+    )
+    return replace(built, visual=visual)
+
+
+def higher_nth_order(a: int, b: int, c: int) -> Built:
+    order = sp.Symbol("n", integer=True)
+    rate = a + 1
+    function = sp.exp(rate * X)
+    nth = rate**order * function
+    built = finish(
+        rf"\text{{For }}f(x)=e^{{{rate}x}},\text{{ find }}f^{{(n)}}(x)\text{{ for an integer }}n\ge1.",
+        FormulaAnswer(nth, (("x", "real"), ("n", "integer"))),
+        r"\text{Differentiate the first few times and identify the repeated factor.}",
+        rf"f'(x)={rate}e^{{{rate}x}},\quad f''(x)={rate**2}e^{{{rate}x}},\quad"
+        rf"f'''(x)={rate**3}e^{{{rate}x}}\quad\Longrightarrow\quad"
+        rf"f^{{(n)}}(x)={rate}^n e^{{{rate}x}}.",
+    )
+    visual = plot(
+        "Exponential derivative pattern",
+        "Each shown derivative is the same curve scaled by another factor of a.",
+        [
+            path("f", -1, 1, lambda x: float(sp.exp(rate * x))),
+            path("f prime", -1, 1, lambda x: float(rate * sp.exp(rate * x))),
+            path("f double prime", -1, 1, lambda x: float(rate**2 * sp.exp(rate * x))),
+            path("f triple prime", -1, 1, lambda x: float(rate**3 * sp.exp(rate * x))),
+        ],
+    )
+    return replace(built, visual=visual)

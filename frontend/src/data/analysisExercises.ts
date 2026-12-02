@@ -47,6 +47,7 @@ export const ANALYSIS_EXERCISES = [
   { slug: 'root-approximation', topic: 'limits-and-continuity', title: 'Approximate a root with an error bound' },
   { slug: 'derivative-definition', topic: 'differential-calculus', title: 'Derivative from its definition' },
   { slug: 'explicit-derivative', topic: 'differential-calculus', title: 'Derivative of an explicit function' },
+  { slug: 'higher-order-derivative', topic: 'differential-calculus', title: 'Higher-order derivative' },
 ] as const;
 
 export type AnalysisExercise = (typeof ANALYSIS_EXERCISES)[number];
