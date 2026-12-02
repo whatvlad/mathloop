@@ -91863,5 +91863,218 @@
         "difficulty": 3
       }
     }
+  ],
+  "analysis1-derivatives-parametric-slope-v1": [
+    {
+      "code": "DVGN-1-0000000000000000-26",
+      "statement": "\\(\\text{For }x=3t,\\ y=2t^2,\\text{ find }\\frac{dy}{dx}\\text{ at }t=3.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide }dy/dt\\text{ by }dx/dt\\text{, checking }dx/dt\\ne0."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dt}=4t,\\quad\\frac{dx}{dt}=3\\ne0,\\quad\\frac{dy}{dx}=\\frac{22t}{3}=4\\text{ at }t=3."
+        ],
+        [
+          "result",
+          "4"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "4",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGN-1-0000000000000001-43",
+      "statement": "\\(\\text{For }x=3t,\\ y=4t^2,\\text{ find }\\frac{dy}{dx}\\text{ at }t=4.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide }dy/dt\\text{ by }dx/dt\\text{, checking }dx/dt\\ne0."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dt}=8t,\\quad\\frac{dx}{dt}=3\\ne0,\\quad\\frac{dy}{dx}=\\frac{24t}{3}=\\frac{32}{3}\\text{ at }t=4."
+        ],
+        [
+          "result",
+          "\\frac{32}{3}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\frac{32}{3}",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGN-1-0000000000000002-60",
+      "statement": "\\(\\text{For }x=4t,\\ y=1t^2,\\text{ find }\\frac{dy}{dx}\\text{ at }t=1.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide }dy/dt\\text{ by }dx/dt\\text{, checking }dx/dt\\ne0."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dt}=2t,\\quad\\frac{dx}{dt}=4\\ne0,\\quad\\frac{dy}{dx}=\\frac{21t}{4}=\\frac{1}{2}\\text{ at }t=1."
+        ],
+        [
+          "result",
+          "\\frac{1}{2}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\frac{1}{2}",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-derivatives-parametric-second-v1": [
+    {
+      "code": "DVGO-1-0000000000000000-32",
+      "statement": "\\(\\text{For }x=3t^2,\\ y=2t^3\\text{ at }t=3,\\text{ find }\\frac{dy}{dx}\\text{ and }\\frac{d^2y}{dx^2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\text{, then differentiate it with respect to }t\\text{ and divide by }dx/dt."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dx}=\\frac{32t^2}{23t}=\\frac{32t}{23},\\quad\\frac{d^2y}{dx^2}=\\frac{d(32t/(23))/dt}{23t}=\\frac{32}{43t}=\\frac{1}{6}\\text{ at }t=3."
+        ],
+        [
+          "result",
+          "\\left(3,\\;\\frac{1}{6}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(3,\\;\\frac{1}{6}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGO-1-0000000000000001-49",
+      "statement": "\\(\\text{For }x=3t^2,\\ y=4t^3\\text{ at }t=4,\\text{ find }\\frac{dy}{dx}\\text{ and }\\frac{d^2y}{dx^2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\text{, then differentiate it with respect to }t\\text{ and divide by }dx/dt."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dx}=\\frac{34t^2}{23t}=\\frac{34t}{23},\\quad\\frac{d^2y}{dx^2}=\\frac{d(34t/(23))/dt}{23t}=\\frac{34}{43t}=\\frac{1}{4}\\text{ at }t=4."
+        ],
+        [
+          "result",
+          "\\left(8,\\;\\frac{1}{4}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(8,\\;\\frac{1}{4}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGO-1-0000000000000002-66",
+      "statement": "\\(\\text{For }x=4t^2,\\ y=1t^3\\text{ at }t=1,\\text{ find }\\frac{dy}{dx}\\text{ and }\\frac{d^2y}{dx^2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\text{, then differentiate it with respect to }t\\text{ and divide by }dx/dt."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dx}=\\frac{31t^2}{24t}=\\frac{31t}{24},\\quad\\frac{d^2y}{dx^2}=\\frac{d(31t/(24))/dt}{24t}=\\frac{31}{44t}=\\frac{3}{16}\\text{ at }t=1."
+        ],
+        [
+          "result",
+          "\\left(\\frac{3}{8},\\;\\frac{3}{16}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{3}{8},\\;\\frac{3}{16}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-derivatives-parametric-branches-v1": [
+    {
+      "code": "DVGP-1-0000000000000000-85",
+      "statement": "\\(\\text{For }x=t^2-1,\\ y=t(t^2-1),\\text{ find the two parameter values and branch slopes at }(0,0).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Solve }x=0\\text{ and verify }y=0\\text{ for each parameter. Then check }dx/dt\\ne0\\text{ and compute }(dy/dt)/(dx/dt)."
+        ],
+        [
+          "calculation",
+          "t^2-1=0\\Longrightarrow t_1=-1<t_2=1.\\quad\\frac{dx}{dt}=2t,\\quad\\frac{dy}{dt}=3t^2-1.\\quad\\frac{dy}{dx}\\bigg|_{t=-1}=-1,\\qquad\\frac{dy}{dx}\\bigg|_{t=1}=1."
+        ],
+        [
+          "result",
+          "\\left(-1,\\;1,\\;-1,\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-1,\\;1,\\;-1,\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGP-1-0000000000000001-05",
+      "statement": "\\(\\text{For }x=t^2-1,\\ y=t(t^2-1),\\text{ find the two parameter values and branch slopes at }(0,0).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Solve }x=0\\text{ and verify }y=0\\text{ for each parameter. Then check }dx/dt\\ne0\\text{ and compute }(dy/dt)/(dx/dt)."
+        ],
+        [
+          "calculation",
+          "t^2-1=0\\Longrightarrow t_1=-1<t_2=1.\\quad\\frac{dx}{dt}=2t,\\quad\\frac{dy}{dt}=3t^2-1.\\quad\\frac{dy}{dx}\\bigg|_{t=-1}=-1,\\qquad\\frac{dy}{dx}\\bigg|_{t=1}=1."
+        ],
+        [
+          "result",
+          "\\left(-1,\\;1,\\;-1,\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-1,\\;1,\\;-1,\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGP-1-0000000000000002-22",
+      "statement": "\\(\\text{For }x=t^2-1,\\ y=t(t^2-1),\\text{ find the two parameter values and branch slopes at }(0,0).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Solve }x=0\\text{ and verify }y=0\\text{ for each parameter. Then check }dx/dt\\ne0\\text{ and compute }(dy/dt)/(dx/dt)."
+        ],
+        [
+          "calculation",
+          "t^2-1=0\\Longrightarrow t_1=-1<t_2=1.\\quad\\frac{dx}{dt}=2t,\\quad\\frac{dy}{dt}=3t^2-1.\\quad\\frac{dy}{dx}\\bigg|_{t=-1}=-1,\\qquad\\frac{dy}{dx}\\bigg|_{t=1}=1."
+        ],
+        [
+          "result",
+          "\\left(-1,\\;1,\\;-1,\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-1,\\;1,\\;-1,\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
   ]
 }

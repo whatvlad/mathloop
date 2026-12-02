@@ -324,6 +324,16 @@ IMPLICIT_BRANCH = InputContract(
     components=(CONSTANT, CONSTANT, CONSTANT),
     labels=("Branch value", "Derivative", "Partial derivative"),
 )
+PARAMETRIC_SECOND = InputContract(
+    "tuple",
+    components=(CONSTANT, CONSTANT),
+    labels=("First derivative", "Second derivative"),
+)
+PARAMETRIC_BRANCHES = InputContract(
+    "tuple",
+    components=(CONSTANT,) * 4,
+    labels=("First parameter", "Second parameter", "First slope", "Second slope"),
+)
 # #262: monotonicity, extrema and optimization.
 MONOTONIC = InputContract("tuple", components=(REAL_SET, REAL_SET), labels=extrema.MONOTONIC)
 EXTREMA = InputContract("tuple", components=(REAL_SET,) * 4, labels=extrema.EXTREMA)
@@ -1401,6 +1411,10 @@ SPECS = (
     (analysis_derivatives.implicit_circle, DERIVATIVES, 1, "DVGK", CONSTANT),
     (analysis_derivatives.implicit_composite, DERIVATIVES, 2, "DVGL", CONSTANT),
     (analysis_derivatives.implicit_recover_branch, DERIVATIVES, 3, "DVGM", IMPLICIT_BRANCH),
+    # Section 05.05: first, second and branch-specific parametric derivatives.
+    (analysis_derivatives.parametric_slope, DERIVATIVES, 1, "DVGN", CONSTANT),
+    (analysis_derivatives.parametric_second, DERIVATIVES, 2, "DVGO", PARAMETRIC_SECOND),
+    (analysis_derivatives.parametric_branches, DERIVATIVES, 3, "DVGP", PARAMETRIC_BRANCHES),
 )
 
 

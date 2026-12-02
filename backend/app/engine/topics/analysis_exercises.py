@@ -294,6 +294,11 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             2: ("analysis1-derivatives-implicit-composite-v1",),
             3: ("analysis1-derivatives-implicit-recover-branch-v1",),
         },
+        "parametric-derivative": {
+            1: ("analysis1-derivatives-parametric-slope-v1",),
+            2: ("analysis1-derivatives-parametric-second-v1",),
+            3: ("analysis1-derivatives-parametric-branches-v1",),
+        },
     },
 }
 

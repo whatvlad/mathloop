@@ -114,6 +114,21 @@ AM1/44 and Analysis II derivative material at AM2A/4.2.
   floats and used two plain sentences. A direct render of all three providers
   and the full preview answer check now pass.
 
+### 05.05 Derivative of a parametric curve
+
+- No existing parametric derivative answer family was found. Added three
+  versioned providers: L1 computes `(dy/dt)/(dx/dt)` at a supplied parameter;
+  L2 returns both derivatives and divides `d(dy/dx)/dt` by `dx/dt`; L3
+  recovers `t=-1,1` at the same figure-eight point and checks both branch
+  slopes separately. Each level includes a curve/tangent visual.
+- Registered `parametric-derivative` fifth in section order across the backend,
+  preview and dashboard menus. Catalogue rebuild now validates 2,192 exercise
+  codes.
+- Added three golden codes per version. Verification: matrix mapping `5 passed`;
+  preview privacy/stages/visual/answers `1 passed`; curriculum UI `5 passed`;
+  golden/replay `12 passed`; code-opening immutability `9 passed`. Direct render
+  confirmed all three curve visuals and exact outputs.
+
 ## Section 04 delegation status
 
 A2A task `1295e8eed488` completed without implementation. Claude reported its

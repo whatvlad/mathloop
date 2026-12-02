@@ -49,6 +49,7 @@ export const ANALYSIS_EXERCISES = [
   { slug: 'explicit-derivative', topic: 'differential-calculus', title: 'Derivative of an explicit function' },
   { slug: 'higher-order-derivative', topic: 'differential-calculus', title: 'Higher-order derivative' },
   { slug: 'implicit-derivative', topic: 'differential-calculus', title: 'Implicit derivative' },
+  { slug: 'parametric-derivative', topic: 'differential-calculus', title: 'Derivative of a parametric curve' },
 ] as const;
 
 export type AnalysisExercise = (typeof ANALYSIS_EXERCISES)[number];

@@ -232,3 +232,90 @@ def implicit_recover_branch(a: int, b: int, c: int) -> Built:
         [point("Recovered point", radius, radius, included=True)],
     )
     return replace(built, visual=visual)
+
+
+def parametric_slope(a: int, b: int, c: int) -> Built:
+    x_value = a * c
+    y_value = b * c**2
+    slope = sp.Rational(2 * b * c, a)
+    built = finish(
+        rf"\text{{For }}x={a}t,\ y={b}t^2,\text{{ find }}\frac{{dy}}{{dx}}\text{{ at }}t={c}.",
+        FormulaAnswer(slope),
+        r"\text{Divide }dy/dt\text{ by }dx/dt\text{, checking }dx/dt\ne0.",
+        rf"\frac{{dy}}{{dt}}={2*b}t,\quad\frac{{dx}}{{dt}}={a}\ne0,\quad"
+        rf"\frac{{dy}}{{dx}}=\frac{{2{b}t}}{{{a}}}={tex(slope)}\text{{ at }}t={c}.",
+    )
+    def tangent(x: float) -> float:
+        return float(y_value + slope * (x - x_value))
+    visual = plot(
+        "Parametric curve and tangent",
+        "The marked parameter point has the shown tangent slope.",
+        [
+            path("Curve", x_value - a, x_value + a, lambda x: float(b * (x / a) ** 2)),
+            path("Tangent", x_value - a, x_value + a, tangent),
+        ],
+        [point("At t", x_value, y_value, included=True)],
+    )
+    return replace(built, visual=visual)
+
+
+def parametric_second(a: int, b: int, c: int) -> Built:
+    first = sp.Rational(3 * b * c, 2 * a)
+    second = sp.Rational(3 * b, 4 * a * c)
+    x_value = a * c**2
+    y_value = b * c**3
+    answer = OrderedAnswer(
+        (FormulaAnswer(first), FormulaAnswer(second)),
+        ("First derivative", "Second derivative"),
+    )
+    built = finish(
+        rf"\text{{For }}x={a}t^2,\ y={b}t^3\text{{ at }}t={c},\text{{ find }}\frac{{dy}}{{dx}}"
+        r"\text{ and }\frac{d^2y}{dx^2}.",
+        answer,
+        r"\text{Use }\frac{dy}{dx}=\frac{dy/dt}{dx/dt}\text{, then differentiate it with respect to }t\text{ and divide by }dx/dt.",
+        rf"\frac{{dy}}{{dx}}=\frac{{3{b}t^2}}{{2{a}t}}=\frac{{3{b}t}}{{2{a}}},\quad"
+        rf"\frac{{d^2y}}{{dx^2}}=\frac{{d(3{b}t/(2{a}))/dt}}{{2{a}t}}"
+        rf"=\frac{{3{b}}}{{4{a}t}}={tex(second)}\text{{ at }}t={c}.",
+    )
+    t_lo, t_hi = max(c / 2, 0.5), c + 1
+    x_lo, x_hi = a * t_lo**2, a * t_hi**2
+    slope = float(first)
+    visual = plot(
+        "Parametric curve and tangent",
+        "The curve is plotted for positive t where x increases with the parameter.",
+        [
+            path("Curve", x_lo, x_hi, lambda x: float(b * (x / a) ** 1.5)),
+            path("Tangent", x_value - a, x_value + a, lambda x: y_value + slope * (x - x_value)),
+        ],
+        [point("At t", x_value, y_value, included=True)],
+    )
+    return replace(built, visual=visual)
+
+
+def parametric_branches(a: int, b: int, c: int) -> Built:
+    answer = OrderedAnswer(
+        tuple(FormulaAnswer(value) for value in (-1, 1, -1, 1)),
+        ("First parameter", "Second parameter", "First slope", "Second slope"),
+    )
+    built = finish(
+        r"\text{For }x=t^2-1,\ y=t(t^2-1),\text{ find the two parameter values and branch slopes at }(0,0).",
+        answer,
+        r"\text{Solve }x=0\text{ and verify }y=0\text{ for each parameter. Then check }dx/dt\ne0\text{ and compute }(dy/dt)/(dx/dt).",
+        r"t^2-1=0\Longrightarrow t_1=-1<t_2=1.\quad"
+        r"\frac{dx}{dt}=2t,\quad\frac{dy}{dt}=3t^2-1.\quad"
+        r"\frac{dy}{dx}\bigg|_{t=-1}=-1,\qquad\frac{dy}{dx}\bigg|_{t=1}=1.",
+    )
+    curve = [
+        [t**2 - 1, t * (t**2 - 1)] for t in (-1.8 + 3.6 * i / 63 for i in range(64))
+    ]
+    visual = plot(
+        "Two branches at one point",
+        "Both parameter values reach the origin, but their tangent slopes differ.",
+        [
+            {"label": "Curve", "points": curve},
+            path("First tangent", -1.2, 1.2, lambda x: -x),
+            path("Second tangent", -1.2, 1.2, lambda x: x),
+        ],
+        [point("Shared point", 0, 0, included=True)],
+    )
+    return replace(built, visual=visual)
