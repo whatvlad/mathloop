@@ -1535,3 +1535,36 @@ def test_higher_order_derivative_preview_shows_stages_visuals_and_the_nth_formul
                 json={"answer": sp.sstr(answer.expected).replace("**", "^")},
             )
             assert checked.json() == {"result": "correct"}
+
+
+def test_implicit_derivative_preview_recovers_regular_branches_and_checks_exact_answers():
+    from local_analysis_preview import _problems
+    from app.engine import practice as engine
+
+    expected = {
+        1: {"analysis1-derivatives-implicit-circle-v1"},
+        2: {"analysis1-derivatives-implicit-composite-v1"},
+        3: {"analysis1-derivatives-implicit-recover-branch-v1"},
+    }
+    for level, versions in expected.items():
+        response = client.post(
+            "/analysis-preview/problems",
+            json={"topic": "differential-calculus", "level": level, "exerciseType": "implicit-derivative"},
+        )
+        assert response.status_code == 200
+        problem = response.json()
+        assert not {"steps", "visual", "answerLatex", "promptVisual"} & problem.keys()
+        issued = _problems[problem["id"]][1]
+        assert issued.record["generator_version"] in versions
+        solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
+        assert len(solution["steps"]) >= 3
+        assert solution["visual"]["paths"]
+        answer = engine.replay(issued.record).answer
+        if hasattr(answer, "components"):
+            answer_text = "(" + ";".join(sp.sstr(item.expected) for item in answer.components) + ")"
+        else:
+            answer_text = sp.sstr(answer.expected).replace("**", "^")
+        checked = client.post(
+            f"/analysis-preview/problems/{problem['id']}/check", json={"answer": answer_text}
+        )
+        assert checked.json() == {"result": "correct"}

@@ -319,6 +319,11 @@ PIECEWISE_DERIVATIVE_DEFINITION = InputContract(
     components=(CONSTANT, CONSTANT, CONSTANT),
     labels=analysis_derivatives.PIECEWISE_DEFINITION_LABELS,
 )
+IMPLICIT_BRANCH = InputContract(
+    "tuple",
+    components=(CONSTANT, CONSTANT, CONSTANT),
+    labels=("Branch value", "Derivative", "Partial derivative"),
+)
 # #262: monotonicity, extrema and optimization.
 MONOTONIC = InputContract("tuple", components=(REAL_SET, REAL_SET), labels=extrema.MONOTONIC)
 EXTREMA = InputContract("tuple", components=(REAL_SET,) * 4, labels=extrema.EXTREMA)
@@ -1392,6 +1397,10 @@ SPECS = (
         "DVGE",
         InputContract("formula", symbols=(("x", "real"), ("n", "integer"))),
     ),
+    # Section 05.04: implicit differentiation with increasingly rich branch data.
+    (analysis_derivatives.implicit_circle, DERIVATIVES, 1, "DVGK", CONSTANT),
+    (analysis_derivatives.implicit_composite, DERIVATIVES, 2, "DVGL", CONSTANT),
+    (analysis_derivatives.implicit_recover_branch, DERIVATIVES, 3, "DVGM", IMPLICIT_BRANCH),
 )
 
 

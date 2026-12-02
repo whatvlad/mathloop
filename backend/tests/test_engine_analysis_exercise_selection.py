@@ -37,7 +37,7 @@ client = TestClient(preview.app)
 
 
 def test_every_preview_type_and_level_is_offered_in_order() -> None:
-    assert len(OFFERED) == (27 + 4 + 5 + 3 + 3) * 3
+    assert len(OFFERED) == (27 + 4 + 5 + 3 + 4) * 3
     assert sorted(exercise for exercises in EXERCISES.values() for exercise in exercises) == sorted(
         preview.Generate.model_fields["exerciseType"].annotation.__args__[0].__args__
     )

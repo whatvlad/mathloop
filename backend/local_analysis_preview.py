@@ -211,7 +211,12 @@ LIMIT_EXERCISES = frozenset(
     }
 )
 DERIVATIVE_EXERCISES = frozenset(
-    {"derivative-definition", "explicit-derivative", "higher-order-derivative"}
+    {
+        "derivative-definition",
+        "explicit-derivative",
+        "higher-order-derivative",
+        "implicit-derivative",
+    }
 )
 # Section 02 numeric sequences: type -> level -> versions, in the type list's order.
 SEQUENCE_EXERCISES = {
@@ -283,6 +288,7 @@ class Generate(BaseModel):
             "derivative-definition",
             "explicit-derivative",
             "higher-order-derivative",
+            "implicit-derivative",
         ]
         | None
     ) = None

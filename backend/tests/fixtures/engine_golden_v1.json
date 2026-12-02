@@ -91650,5 +91650,218 @@
         "difficulty": 3
       }
     }
+  ],
+  "analysis1-derivatives-implicit-circle-v1": [
+    {
+      "code": "DVGK-1-0000000000000000-41",
+      "statement": "\\(\\text{For }x^2+y^2=13\\text{ at }(3,2),\\text{ find }\\frac{dy}{dx}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate the equation with respect to }x\\text{, treating }y\\text{ as a function of }x."
+        ],
+        [
+          "calculation",
+          "2x+2y\\frac{dy}{dx}=0,\\quad F_y=2y=4\\ne0\\text{ at the point, so }\\frac{dy}{dx}=-\\frac{x}{y}=-\\frac{3}{2}=- \\frac{3}{2}."
+        ],
+        [
+          "result",
+          "- \\frac{3}{2}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "- \\frac{3}{2}",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGK-1-0000000000000001-58",
+      "statement": "\\(\\text{For }x^2+y^2=25\\text{ at }(3,4),\\text{ find }\\frac{dy}{dx}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate the equation with respect to }x\\text{, treating }y\\text{ as a function of }x."
+        ],
+        [
+          "calculation",
+          "2x+2y\\frac{dy}{dx}=0,\\quad F_y=2y=8\\ne0\\text{ at the point, so }\\frac{dy}{dx}=-\\frac{x}{y}=-\\frac{3}{4}=- \\frac{3}{4}."
+        ],
+        [
+          "result",
+          "- \\frac{3}{4}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "- \\frac{3}{4}",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGK-1-0000000000000002-75",
+      "statement": "\\(\\text{For }x^2+y^2=17\\text{ at }(4,1),\\text{ find }\\frac{dy}{dx}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate the equation with respect to }x\\text{, treating }y\\text{ as a function of }x."
+        ],
+        [
+          "calculation",
+          "2x+2y\\frac{dy}{dx}=0,\\quad F_y=2y=2\\ne0\\text{ at the point, so }\\frac{dy}{dx}=-\\frac{x}{y}=-\\frac{4}{1}=-4."
+        ],
+        [
+          "result",
+          "-4"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "-4",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-derivatives-implicit-composite-v1": [
+    {
+      "code": "DVGL-1-0000000000000000-85",
+      "statement": "\\(\\text{On }x^2+y^2+(x+y)^2=38\\text{, find }\\frac{dy}{dx}\\text{ at }(3,2).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate each composite term by the chain rule, with }y=y(x)."
+        ],
+        [
+          "calculation",
+          "2x+2yy'+2(x+y)(1+y')=0.\\quadF_y=2y+2(x+y)=14\\ne0.\\quady'=-\\frac{2x+2(x+y)}{2y+2(x+y)}=-\\frac{16}{14}=- \\frac{8}{7}."
+        ],
+        [
+          "result",
+          "- \\frac{8}{7}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "- \\frac{8}{7}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGL-1-0000000000000001-05",
+      "statement": "\\(\\text{On }x^2+y^2+(x+y)^2=74\\text{, find }\\frac{dy}{dx}\\text{ at }(3,4).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate each composite term by the chain rule, with }y=y(x)."
+        ],
+        [
+          "calculation",
+          "2x+2yy'+2(x+y)(1+y')=0.\\quadF_y=2y+2(x+y)=22\\ne0.\\quady'=-\\frac{2x+2(x+y)}{2y+2(x+y)}=-\\frac{20}{22}=- \\frac{10}{11}."
+        ],
+        [
+          "result",
+          "- \\frac{10}{11}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "- \\frac{10}{11}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGL-1-0000000000000002-22",
+      "statement": "\\(\\text{On }x^2+y^2+(x+y)^2=42\\text{, find }\\frac{dy}{dx}\\text{ at }(4,1).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate each composite term by the chain rule, with }y=y(x)."
+        ],
+        [
+          "calculation",
+          "2x+2yy'+2(x+y)(1+y')=0.\\quadF_y=2y+2(x+y)=12\\ne0.\\quady'=-\\frac{2x+2(x+y)}{2y+2(x+y)}=-\\frac{18}{12}=- \\frac{3}{2}."
+        ],
+        [
+          "result",
+          "- \\frac{3}{2}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "- \\frac{3}{2}",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-derivatives-implicit-recover-branch-v1": [
+    {
+      "code": "DVGM-1-0000000000000000-96",
+      "statement": "\\(\\text{For }x^3+y^3=10xy\\text{, the local branch has }y>\\frac{20}{5}.\\text{ Recover }y(5)\\text{, verify regularity, and find }y'(5).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{At }x=5\\text{, factor the equation in }y. The branch condition selects one root. Then check }F_y\\ne0."
+        ],
+        [
+          "calculation",
+          "y^3-50y+125=0=(y-5)(y^2+5y-25).\\quad y>20/5\\Longrightarrow y=5.\\quadF_y=3y^2-10x=25\\ne0.\\quady'=-\\frac{3x^2-10y}{3y^2-10x}=-1\\text{ at }(5,5)."
+        ],
+        [
+          "result",
+          "\\left(5,\\;-1,\\;25\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(5,\\;-1,\\;25\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGM-1-0000000000000001-16",
+      "statement": "\\(\\text{For }x^3+y^3=10xy\\text{, the local branch has }y>\\frac{20}{5}.\\text{ Recover }y(5)\\text{, verify regularity, and find }y'(5).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{At }x=5\\text{, factor the equation in }y. The branch condition selects one root. Then check }F_y\\ne0."
+        ],
+        [
+          "calculation",
+          "y^3-50y+125=0=(y-5)(y^2+5y-25).\\quad y>20/5\\Longrightarrow y=5.\\quadF_y=3y^2-10x=25\\ne0.\\quady'=-\\frac{3x^2-10y}{3y^2-10x}=-1\\text{ at }(5,5)."
+        ],
+        [
+          "result",
+          "\\left(5,\\;-1,\\;25\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(5,\\;-1,\\;25\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGM-1-0000000000000002-33",
+      "statement": "\\(\\text{For }x^3+y^3=12xy\\text{, the local branch has }y>\\frac{24}{5}.\\text{ Recover }y(6)\\text{, verify regularity, and find }y'(6).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{At }x=6\\text{, factor the equation in }y. The branch condition selects one root. Then check }F_y\\ne0."
+        ],
+        [
+          "calculation",
+          "y^3-72y+216=0=(y-6)(y^2+6y-36).\\quad y>24/5\\Longrightarrow y=6.\\quadF_y=3y^2-12x=36\\ne0.\\quady'=-\\frac{3x^2-12y}{3y^2-12x}=-1\\text{ at }(6,6)."
+        ],
+        [
+          "result",
+          "\\left(6,\\;-1,\\;36\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(6,\\;-1,\\;36\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
   ]
 }

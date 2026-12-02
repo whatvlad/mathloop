@@ -137,3 +137,98 @@ def higher_nth_order(a: int, b: int, c: int) -> Built:
         ],
     )
     return replace(built, visual=visual)
+
+
+def implicit_circle(a: int, b: int, c: int) -> Built:
+    radius = float(sp.sqrt(a * a + b * b))
+    answer = sp.Rational(-a, b)
+    built = finish(
+        rf"\text{{For }}x^2+y^2={a*a+b*b}\text{{ at }}({a},{b}),\text{{ find }}\frac{{dy}}{{dx}}.",
+        FormulaAnswer(answer),
+        r"\text{Differentiate the equation with respect to }x\text{, treating }y\text{ as a function of }x.",
+        rf"2x+2y\frac{{dy}}{{dx}}=0,\quad F_y=2y={2*b}\ne0\text{{ at the point, so }}"
+        rf"\frac{{dy}}{{dx}}=-\frac{{x}}{{y}}=-\frac{{{a}}}{{{b}}}={tex(answer)}.",
+    )
+    circle = [
+        [
+            float(radius * sp.cos(2 * sp.pi * i / 64)),
+            float(radius * sp.sin(2 * sp.pi * i / 64)),
+        ]
+        for i in range(65)
+    ]
+    tangent = [
+        [a - 2 + 4 * i / 31, b + float(answer) * (-2 + 4 * i / 31)] for i in range(32)
+    ]
+    visual = plot(
+        "Implicit circle and tangent",
+        "The marked point lies on a regular upper branch. The straight line is its tangent.",
+        [{"label": "Circle", "points": circle}, {"label": "Tangent", "points": tangent}],
+        [point("Given point", a, b, included=True)],
+    )
+    return replace(built, visual=visual)
+
+
+def implicit_composite(a: int, b: int, c: int) -> Built:
+    constant = a * a + b * b + (a + b) ** 2
+    fx = 4 * a + 2 * b
+    fy = 2 * a + 4 * b
+    slope = sp.Rational(-fx, fy)
+    built = finish(
+        rf"\text{{On }}x^2+y^2+(x+y)^2={constant}\text{{, find }}\frac{{dy}}{{dx}}"
+        rf"\text{{ at }}({a},{b}).",
+        FormulaAnswer(slope),
+        r"\text{Differentiate each composite term by the chain rule, with }y=y(x).",
+        rf"2x+2yy'+2(x+y)(1+y')=0.\quad"
+        rf"F_y=2y+2(x+y)={fy}\ne0.\quad"
+        rf"y'=-\frac{{2x+2(x+y)}}{{2y+2(x+y)}}=-\frac{{{fx}}}{{{fy}}}={tex(slope)}.",
+    )
+    extent = float(sp.sqrt(2 * constant / 3))
+    edge = extent - 0.01
+    def branch(x: float, sign: int) -> float:
+        return float((-x + sign * sp.sqrt(2 * constant - 3 * x**2)) / 2)
+
+    def line(x: float) -> float:
+        return float(b + slope * (x - a))
+    visual = plot(
+        "Implicit curve and tangent",
+        "The two ellipse branches meet the marked point with the shown tangent slope.",
+        [
+            path("Upper branch", -edge, edge, lambda x: branch(x, 1)),
+            path("Lower branch", -edge, edge, lambda x: branch(x, -1)),
+            path("Tangent", a - 2, a + 2, line),
+        ],
+        [point("Given point", a, b, included=True)],
+    )
+    return replace(built, visual=visual)
+
+
+def implicit_recover_branch(a: int, b: int, c: int) -> Built:
+    radius = a + 2
+    derivative = sp.Integer(-1)
+    partial_y = sp.Integer(radius**2)
+    answer = OrderedAnswer(
+        (FormulaAnswer(radius), FormulaAnswer(derivative), FormulaAnswer(partial_y)),
+        ("Branch value", "Derivative", "Partial derivative"),
+    )
+    built = finish(
+        rf"\text{{For }}x^3+y^3={2*radius}xy\text{{, the local branch has }}y>\frac{{{4*radius}}}{{5}}."
+        rf"\text{{ Recover }}y({radius})\text{{, verify regularity, and find }}y'({radius}).",
+        answer,
+        rf"\text{{At }}x={radius}\text{{, factor the equation in }}y. The branch condition selects one root. Then check }}F_y\ne0.",
+        rf"y^3-{2*radius**2}y+{radius**3}=0=(y-{radius})(y^2+{radius}y-{radius**2})."
+        rf"\quad y>{4*radius}/5\Longrightarrow y={radius}.\quad"
+        rf"F_y=3y^2-{2*radius}x={radius**2}\ne0.\quad"
+        rf"y'=-\frac{{3x^2-{2*radius}y}}{{3y^2-{2*radius}x}}=-1\text{{ at }}({radius},{radius}).",
+    )
+    points = []
+    for i in range(32):
+        t = 0.65 + 0.7 * i / 31
+        points.append([2 * radius * t / (1 + t**3), 2 * radius * t**2 / (1 + t**3)])
+    tangent = [[radius - 2 + 4 * i / 31, radius - (-2 + 4 * i / 31)] for i in range(32)]
+    visual = plot(
+        "Selected implicit branch",
+        "The highlighted point is regular and the straight line has the branch tangent slope.",
+        [{"label": "Selected branch", "points": points}, {"label": "Tangent", "points": tangent}],
+        [point("Recovered point", radius, radius, included=True)],
+    )
+    return replace(built, visual=visual)

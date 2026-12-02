@@ -95,6 +95,25 @@ AM1/44 and Analysis II derivative material at AM2A/4.2.
   test now uses its supported `^` input and passes. No changes were made to
   worker limits.
 
+### 05.04 Implicit derivative
+
+- Added three new versions: L1 differentiates a circle at a supplied point and
+  checks the nonzero partial derivative; L2 differentiates three composite
+  terms on an ellipse at a supplied regular point; L3 recovers a unique folium
+  branch from a stated inequality, verifies (F_y\ne0), and gives the branch
+  value, slope and partial derivative. Each answer has an exact constant or
+  ordered tuple contract and each solution has a curve/tangent visual.
+- Registered `implicit-derivative` fourth in section order in the production
+  map and preview/dashboard/sidebar catalogues. Local catalogue rebuild
+  verified 2,144 exercise codes across the 224 cells.
+- Added three golden codes per version. Verification: matrix mapping `3 passed`;
+  preview privacy/stages/visual/answer test `1 passed`; curriculum UI `5
+  passed`; golden/replay `12 passed`; code-opening immutability `9 passed`.
+  Catalogue validation caught SymPy float objects in the circle visual and a
+  disallowed semicolon in its description; converted coordinates to Python
+  floats and used two plain sentences. A direct render of all three providers
+  and the full preview answer check now pass.
+
 ## Section 04 delegation status
 
 A2A task `1295e8eed488` completed without implementation. Claude reported its
