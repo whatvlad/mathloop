@@ -115,13 +115,13 @@ it('lists Topic 01 and sections 02–05 exercise types in matrix order (#316)', 
   expect(new Set(ANALYSIS_EXERCISES.map(exercise => exercise.slug)).size).toBe(27 + 4 + 5 + 3 + 6);
   expect(ANALYSIS_EXERCISES.slice(27, 31).map(exercise => exercise.slug)).toEqual(SEQUENCE_TYPES);
   expect(ANALYSIS_EXERCISES.slice(31, 36).map(exercise => exercise.slug)).toEqual(LIMIT_TYPES);
-  expect(ANALYSIS_EXERCISES.slice(36).map(exercise => exercise.slug)).toEqual(CONTINUITY_TYPES);
-  expect(ANALYSIS_EXERCISES.slice(39).map(exercise => exercise.slug)).toEqual(['derivative-definition']);
-  expect(ANALYSIS_EXERCISES.slice(40).map(exercise => exercise.slug)).toEqual(['explicit-derivative']);
-  expect(ANALYSIS_EXERCISES.slice(41).map(exercise => exercise.slug)).toEqual(['higher-order-derivative']);
-  expect(ANALYSIS_EXERCISES.slice(42).map(exercise => exercise.slug)).toEqual(['implicit-derivative']);
-  expect(ANALYSIS_EXERCISES.slice(43).map(exercise => exercise.slug)).toEqual(['parametric-derivative']);
-  expect(ANALYSIS_EXERCISES.slice(44).map(exercise => exercise.slug)).toEqual(['differential-approximation']);
+  expect(ANALYSIS_EXERCISES.slice(36, 39).map(exercise => exercise.slug)).toEqual(CONTINUITY_TYPES);
+  expect(ANALYSIS_EXERCISES.slice(39, 40).map(exercise => exercise.slug)).toEqual(['derivative-definition']);
+  expect(ANALYSIS_EXERCISES.slice(40, 41).map(exercise => exercise.slug)).toEqual(['explicit-derivative']);
+  expect(ANALYSIS_EXERCISES.slice(41, 42).map(exercise => exercise.slug)).toEqual(['higher-order-derivative']);
+  expect(ANALYSIS_EXERCISES.slice(42, 43).map(exercise => exercise.slug)).toEqual(['implicit-derivative']);
+  expect(ANALYSIS_EXERCISES.slice(43, 44).map(exercise => exercise.slug)).toEqual(['parametric-derivative']);
+  expect(ANALYSIS_EXERCISES.slice(44, 45).map(exercise => exercise.slug)).toEqual(['differential-approximation']);
   expect(typeLinks).toHaveLength(27);
   const limits = [...element.querySelectorAll('details')].find(item =>
     item.querySelector(':scope > summary')?.textContent === 'Limits and continuity',

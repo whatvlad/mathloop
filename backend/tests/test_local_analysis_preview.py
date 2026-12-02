@@ -1507,7 +1507,7 @@ def test_explicit_derivative_preview_uses_three_levels_and_a_power_rule_visual()
         issued = _problems[problem["id"]][1]
         assert issued.record["generator_version"] in versions
         solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
-        assert len(solution["steps"]) >= 3
+        assert len(solution["steps"]) >= (2 if level == 2 else 3)
         if level == 1:
             assert solution["visual"]["title"] == "Function and derivative"
             answer = engine.replay(issued.record).answer

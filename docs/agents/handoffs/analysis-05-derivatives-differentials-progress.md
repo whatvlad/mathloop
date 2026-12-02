@@ -174,17 +174,17 @@ AM1/44 and Analysis II derivative material at AM2A/4.2.
   changed. The earlier broad database run reported `1,482 passed, 18 failed`;
   after adding the missing API literal, the targeted Analysis database test
   passed. The entire database suite was not rerun after that fix.
-- The branch has not been pushed. Section 05 is not marked ready to merge while
-  the full backend/database checks remain incomplete. Latest fetched
-  `origin/main` is still `dd29181951cc6cc094b411134127cf9a55dd7a8b`; rebase is
-  pending committing these follow-up corrections.
-
-## Section 04 delegation status
-
-A2A task `1295e8eed488` completed without implementation. Claude reported its
-clone remains on `claude/analysis-02-sequences` with five uncommitted section-02
-files including shared registry/golden files; git fetch/stash/switch/commit and
-external-file reads were blocked by its approval environment. No section-04
-branch or source edits exist; Claude created one untracked progress note in its
-clone. Resume section 04 only after the clone owner resolves that state and
-provides the required Git access.
+- Section 04 was completed locally in commit `be1f504`, and the Section 05
+  commits were rebased after it. The combined branch is
+  `codex/analysis-05-derivatives-differentials`, based on
+  `dd29181951cc6cc094b411134127cf9a55dd7a8b`.
+- Combined verification after rebase: 518 focused Analysis API, selection,
+  generator, replay and preview tests passed; the two changed local-preview
+  regression tests passed; frontend Vitest 981/981, ESLint, TypeScript check,
+  production build, Ruff check/format, and mypy passed. The catalogue was
+  rebuilt locally. A full backend run previously hit the 3-second worker
+  timeout; the full DB and full pre-push checks were not rerun after the rebase.
+  No worker limits were changed.
+- The branch has not been pushed. Representative learner-facing statements,
+  staged solutions and visuals still need review in the app. No PR, merge, or
+  GitHub queue change was made.
