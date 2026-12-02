@@ -275,6 +275,9 @@ TWO_DISCONTINUITIES = InputContract(
     "tuple", components=(DISCONTINUITY, DISCONTINUITY), labels=functions.TWO_LOCATIONS
 )
 ROOT = InputContract("tuple", components=(CONSTANT, CONSTANT), labels=functions.ROOT)
+ROOT_BRACKET = InputContract(
+    "tuple", components=(CONSTANT, CONSTANT, CONSTANT), labels=functions.ROOT_BRACKET_LABELS
+)
 # #259: asymptotes by the slope and offset limits at each end of the domain.
 REAL_SET = InputContract("real_set")
 PARAMETER_CLASSIFICATION = InputContract(
@@ -1361,6 +1364,8 @@ SPECS = (
     (functions.parameter_remove_pole, FUNCTIONS, 1, "FLDA", CONSTANT),
     (functions.parameter_match_branches, FUNCTIONS, 2, "FLDB", CONSTANT),
     (functions.parameter_classification, FUNCTIONS, 3, "FLDC", PARAMETER_CLASSIFICATION),
+    # Section 04.03: find a sign-changing bracket and certify uniqueness.
+    (functions.root_bracket, FUNCTIONS, 3, "FLDD", ROOT_BRACKET),
 )
 
 

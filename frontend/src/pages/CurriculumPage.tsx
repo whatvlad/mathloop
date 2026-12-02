@@ -115,7 +115,7 @@ export function CurriculumPage({ guest = false }: { guest?: boolean }) {
             </ul>
           </details>
         ))}
-        {/* Only Topic 01 of Analysis is reworked; its other sections stay hidden for now. */}
+        {/* Topic 01 and the explicitly selected Analysis sections are reworked; other sections stay hidden. */}
         {area === 'probability' && probabilitySections.map(section => (
           <details className="pl-card" key={section.name}>
             <summary className="pl-h-lg">{section.name} <span className="pl-small pl-muted">— {section.types.some(type => PRACTICE[type.name]) ? 'Selected problems available' : 'Coming soon'}</span></summary>

@@ -30,6 +30,7 @@ ASYMPTOTES = ("Vertical locations", "Left line", "Right line")
 DISCONTINUITY = ("removable", "jump", "infinite", "oscillatory")
 DISCONTINUITY_LABELS = ("Location", "Left limit", "Right limit", "Classification")
 ROOT = ("Approximation", "Error bound")
+ROOT_BRACKET_LABELS = ("Left endpoint", "Right endpoint", "Derivative lower bound")
 REAL_X: tuple[tuple[str, Domain], ...] = (("x", "real"),)
 DNE = "does_not_exist"
 
@@ -436,6 +437,46 @@ def certified_cubic(a: int, b: int, c: int) -> Built:
         rf"\quad g({a + 1})={upper_value}>0.",
         r"\text{The signs bracket the unique root at each step:}\quad "
         + r"\ \to\ ".join(bracket(left + c, right + c) for left, right in brackets),
+    )
+
+
+def root_bracket(a: int, b: int, c: int) -> Built:
+    def value(offset: Fraction) -> Fraction:
+        return offset**3 + a * offset - b - Fraction(1, 3)
+
+    bracket = next(
+        (Fraction(step, 2), Fraction(step + 1, 2))
+        for step in range(4)
+        if value(Fraction(step, 2)) < 0 < value(Fraction(step + 1, 2))
+    )
+    left, right = (c + endpoint for endpoint in bracket)
+    left_value, right_value = (value(endpoint) for endpoint in bracket)
+    left, right = (
+        sp.Rational(endpoint.numerator, endpoint.denominator) for endpoint in (left, right)
+    )
+    left_value, right_value = (
+        sp.Rational(result.numerator, result.denominator) for result in (left_value, right_value)
+    )
+    at_left = sp.Rational(value(Fraction(0)).numerator, value(Fraction(0)).denominator)
+    at_right = sp.Rational(value(Fraction(2)).numerator, value(Fraction(2)).denominator)
+    return finish(
+        r"\text{Find the unique adjacent half-unit interval containing the root. Give its}"
+        r"\text{ endpoints and a positive lower bound for }f'(x):\quad "
+        rf"f(x)=(x-{c})^3+{a}(x-{c})-{b}-\frac13,\qquad x\in[{c},{c + 2}].",
+        OrderedAnswer(
+            (
+                FormulaAnswer(left),
+                FormulaAnswer(right),
+                FormulaAnswer(a),
+            ),
+            ROOT_BRACKET_LABELS,
+        ),
+        rf"f\text{{ is continuous and }}f'(x)=3(x-{c})^2+{a}\ge {a}>0,"
+        rf"\text{{ so it is strictly increasing. }}f({c})={tex(at_left)}<0"
+        rf"\text{{ and }}f({c + 2})={tex(at_right)}>0,\text{{ so it has one root.}}",
+        rf"f({tex(left)})={tex(left_value)}<0<f({tex(right)})={tex(right_value)}."
+        rf"\quad\text{{The unique half-unit bracket is }}[{tex(left)},{tex(right)}]"
+        rf"\text{{ and the global derivative lower bound is }}{a}.",
     )
 
 

@@ -204,6 +204,9 @@ LIMIT_EXERCISES = frozenset(
         "limit-standard",
         "limit-one-sided",
         "limit-parameters",
+        "continuity-classification",
+        "straight-line-asymptotes",
+        "root-approximation",
     }
 )
 # Section 02 numeric sequences: type -> level -> versions, in the type list's order.
@@ -269,6 +272,9 @@ class Generate(BaseModel):
             "limit-standard",
             "limit-one-sided",
             "limit-parameters",
+            "continuity-classification",
+            "straight-line-asymptotes",
+            "root-approximation",
         ]
         | None
     ) = None

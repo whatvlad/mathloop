@@ -195,6 +195,10 @@ AnalysisExerciseMode = Literal[
     "limit-standard",
     "limit-one-sided",
     "limit-parameters",
+    # Section 04
+    "continuity-classification",
+    "straight-line-asymptotes",
+    "root-approximation",
 ]
 
 

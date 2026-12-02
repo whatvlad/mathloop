@@ -239,6 +239,31 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             2: ("analysis1-limits-parameter-match-branches-v1",),
             3: ("analysis1-limits-parameter-classification-v1",),
         },
+        # Section 04: continuity, asymptotes, and certified root approximation.
+        "continuity-classification": {
+            1: ("analysis1-limits-continuity-log-ratio-v1",),
+            2: (
+                "analysis1-limits-discontinuity-removable-v1",
+                "analysis1-limits-discontinuity-arctan-v1",
+            ),
+            3: (
+                "analysis1-limits-discontinuity-pole-and-hole-v1",
+                "analysis1-limits-discontinuity-infinite-v1",
+            ),
+        },
+        "straight-line-asymptotes": {
+            1: ("analysis1-limits-horizontal-asymptote-v1",),
+            2: ("analysis1-limits-rational-oblique-pole-v1",),
+            3: (
+                "analysis1-limits-asymptote-inverse-trig-v1",
+                "analysis1-limits-radical-asymptote-v1",
+            ),
+        },
+        "root-approximation": {
+            1: ("analysis1-bisection-v1",),
+            2: ("analysis1-limits-root-bracket-v1",),
+            3: ("analysis1-limits-certified-cubic-v1",),
+        },
     },
 }
 
