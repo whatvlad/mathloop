@@ -1,7 +1,7 @@
 import type { Difficulty } from './types';
 
 /**
- * Analysis exercise types for Topic 01 and sections 02–04 (#315, #316). Titles and grouping live here;
+ * Analysis exercise types for Topic 01 and sections 02–05 (#315, #316). Titles and grouping live here;
  * the server catalogue (`exercises` on GET /topics) decides which types and
  * levels a signed-in learner is offered.
  */
@@ -45,6 +45,7 @@ export const ANALYSIS_EXERCISES = [
   { slug: 'continuity-classification', topic: 'limits-and-continuity', title: 'Continuity and discontinuity' },
   { slug: 'straight-line-asymptotes', topic: 'limits-and-continuity', title: 'Straight-line asymptotes' },
   { slug: 'root-approximation', topic: 'limits-and-continuity', title: 'Approximate a root with an error bound' },
+  { slug: 'derivative-definition', topic: 'differential-calculus', title: 'Derivative from its definition' },
 ] as const;
 
 export type AnalysisExercise = (typeof ANALYSIS_EXERCISES)[number];

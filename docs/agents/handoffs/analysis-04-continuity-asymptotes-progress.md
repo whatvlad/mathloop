@@ -16,5 +16,5 @@
   chunk advisory. The catalogue was generated locally as an ignored artifact.
 - Remaining: review representative learner-facing statements, staged solutions
   and visuals in the app; run the focused DB and full pre-push checks if the work
-  is to be published; rebase Section 05 on this Section 04 branch and rerun the
-  combined checks. No push, PR, merge, or GitHub queue change was made.
+  is to be published; combine with Section 05 and rerun the combined checks. No
+  push, PR, merge, or GitHub queue change was made.

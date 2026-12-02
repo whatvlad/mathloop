@@ -270,6 +270,7 @@ def test_inverse_semicircle_choice_stages_quarter_circle_and_checks_tuple(monkey
     )
     assert checked.status_code == 200
     assert checked.json() == {"result": "correct"}
+
     wrong_branch = client.post(
         f"/analysis-preview/problems/{problem['id']}/check",
         json={"answer": "(sqrt(16-(4-x)^2);[0,4];[-4,0])"},
@@ -1434,3 +1435,37 @@ def test_trigonometric_equation_levels_select_distinct_frozen_families(level, st
         json={"answer": answer_input},
     )
     assert checked.json() == {"result": "correct"}
+
+
+def test_derivative_definition_preview_keeps_answers_private_and_reveals_work():
+    from local_analysis_preview import _problems
+    from app.engine import practice as engine
+
+    expected = {
+        1: {"analysis1-derivatives-definition-power-v1"},
+        2: {
+            "analysis1-derivatives-definition-reciprocal-v1",
+            "analysis1-derivatives-definition-root-v1",
+        },
+        3: {"analysis1-derivatives-piecewise-derivative-definition-v1"},
+    }
+    for level, versions in expected.items():
+        response = client.post(
+            "/analysis-preview/problems",
+            json={"topic": "differential-calculus", "level": level, "exerciseType": "derivative-definition"},
+        )
+        assert response.status_code == 200
+        problem = response.json()
+        assert not {"steps", "visual", "answerLatex", "promptVisual"} & problem.keys()
+        issued = _problems[problem["id"]][1]
+        assert issued.record["generator_version"] in versions
+        solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
+        assert len(solution["steps"]) >= 3
+        if level == 3:
+            assert solution["visual"]["title"] == "Differentiable join"
+            answer = engine.replay(issued.record).answer
+            answer_text = "(" + ";".join(sp.sstr(item.expected) for item in answer.components) + ")"
+            checked = client.post(
+                f"/analysis-preview/problems/{problem['id']}/check", json={"answer": answer_text}
+            )
+            assert checked.json() == {"result": "correct"}

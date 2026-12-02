@@ -91295,5 +91295,76 @@
         "difficulty": 5
       }
     }
+  ],
+  "analysis1-derivatives-piecewise-derivative-definition-v1": [
+    {
+      "code": "DVGA-1-0000000000000000-15",
+      "statement": "\\(\\text{For }f(x)=\\begin{cases}2 x^{2} + 3 x&x\\le 3\\\\mx+q&x>3\\end{cases}\\text{, use the derivative definition to find }m,q\\text{ so the join is differentiable. Give }f'(3).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Compare the two difference quotients at the join. A finite two-sided derivative also requires continuity.}"
+        ],
+        [
+          "calculation",
+          "h<0:\\ \\frac{f(3+h)-f(3)}{h}=15+2h\\to 15.\\quad h>0:\\ \\frac{f(3+h)-f(3)}{h}=m+\\frac{m3+q-27}{h}.\\quad m3+q=27,\\ m=15\\ \\Longrightarrow\\ q=-18."
+        ],
+        [
+          "result",
+          "\\left(15,\\;-18,\\;15\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(15,\\;-18,\\;15\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGA-1-0000000000000001-32",
+      "statement": "\\(\\text{For }f(x)=\\begin{cases}4 x^{2} + 4 x&x\\le 3\\\\mx+q&x>3\\end{cases}\\text{, use the derivative definition to find }m,q\\text{ so the join is differentiable. Give }f'(3).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Compare the two difference quotients at the join. A finite two-sided derivative also requires continuity.}"
+        ],
+        [
+          "calculation",
+          "h<0:\\ \\frac{f(3+h)-f(3)}{h}=28+4h\\to 28.\\quad h>0:\\ \\frac{f(3+h)-f(3)}{h}=m+\\frac{m3+q-48}{h}.\\quad m3+q=48,\\ m=28\\ \\Longrightarrow\\ q=-36."
+        ],
+        [
+          "result",
+          "\\left(28,\\;-36,\\;28\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(28,\\;-36,\\;28\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGA-1-0000000000000002-49",
+      "statement": "\\(\\text{For }f(x)=\\begin{cases}x^{2} + x&x\\le 4\\\\mx+q&x>4\\end{cases}\\text{, use the derivative definition to find }m,q\\text{ so the join is differentiable. Give }f'(4).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Compare the two difference quotients at the join. A finite two-sided derivative also requires continuity.}"
+        ],
+        [
+          "calculation",
+          "h<0:\\ \\frac{f(4+h)-f(4)}{h}=9+1h\\to 9.\\quad h>0:\\ \\frac{f(4+h)-f(4)}{h}=m+\\frac{m4+q-20}{h}.\\quad m4+q=20,\\ m=9\\ \\Longrightarrow\\ q=-16."
+        ],
+        [
+          "result",
+          "\\left(9,\\;-16,\\;9\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(9,\\;-16,\\;9\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
   ]
 }

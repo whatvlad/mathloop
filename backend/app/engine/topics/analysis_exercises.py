@@ -265,6 +265,17 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             3: ("analysis1-limits-certified-cubic-v1",),
         },
     },
+    # Section 05: Derivatives and differentials (matrix order).
+    "differential-calculus": {
+        "derivative-definition": {
+            1: ("analysis1-derivatives-definition-power-v1",),
+            2: (
+                "analysis1-derivatives-definition-reciprocal-v1",
+                "analysis1-derivatives-definition-root-v1",
+            ),
+            3: ("analysis1-derivatives-piecewise-derivative-definition-v1",),
+        },
+    },
 }
 
 # Reserved prepared problems per (topic, level, version); see catalogue.exercise_seed.

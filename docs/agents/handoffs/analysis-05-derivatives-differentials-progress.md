@@ -1,0 +1,66 @@
+# Analysis 05: Derivatives and differentials
+
+Status: in progress, local-only.
+
+- Branch: `codex/analysis-05-derivatives-differentials`
+- Exact base: `dd29181951cc6cc094b411134127cf9a55dd7a8b` (PR #328 merge commit)
+- Accountable human authorized section 05 and required checks. Per the owner's
+  explicit instruction, no GitHub Issue claims or project status changes will be
+  posted. No push, PR, merge, GitHub Actions, or sign-in is authorized.
+- No other open Analysis implementation PR was found. Draft PR #319 is still
+  open and touches shared visualization/replay files; its latest update predates
+  PR #328. Recheck before editing overlapping files and during final rebase.
+
+## Source and generator map
+
+Owner's AM1/AM2 course cards and extracted text were read from
+`C:\Code\PracticeLoop` (read-only). The AM1 card places derivative definition,
+elementary derivative rules, and differentials in programme point 4. The cards
+list syllabus content, not worked exercise examples. The matrix remains the
+source for the three target levels.
+
+| Type | Existing coverage to reuse | New contract needed |
+|---|---|---|
+| 05.01 Definition | AM1/40 providers `analysis1-derivatives-definition-{power,reciprocal,root}-v1` | Piecewise join with derivative-from-definition and full differentiability conditions |
+| 05.02 Explicit derivative | Existing AM1/41 rule providers; `practice-derivative-v1` | Matrix-aligned grouping for one rule, product/quotient/chain, and variable power/log differentiation |
+| 05.03 Higher order | No matching standalone second/nth derivative type found | Three requested orders and family pattern with exact checking and staged derivations |
+| 05.04 Implicit derivative | No matching first-order implicit derivative answer contract found | Regularity and branch-aware implicit derivatives for all three levels |
+| 05.05 Parametric curve | No parametric derivative answer contract found | First/second derivatives and all parameters at repeated points |
+| 05.06 Differential/approximation | AM1/44 differential/error providers | Inverse increment condition and a justified remainder bound |
+
+The existing target-coverage audit and source index identify AM1/40, AM1/41,
+AM1/44 and Analysis II derivative material at AM2A/4.2.
+
+## Review and verification log
+
+### 05.01 Derivative from its definition
+
+- Reused `analysis1-derivatives-definition-power-v1` for L1 and the existing
+  reciprocal/root versions for L2. Added only the missing L3 family,
+  `analysis1-derivatives-piecewise-derivative-definition-v1` (code prefix
+  `DVGA`), for a quadratic/linear join. Its tuple answer checks right slope,
+  right intercept and derivative at the join; staged work enforces continuity
+  and equality of one-sided derivatives. A solution-only plot marks the join.
+- Registered `derivative-definition` as the first type of `differential-calculus`
+  in backend and preview maps, GET `/topics` source, local preview, dashboard
+  selection and sidebar tree. No issue was claimed; no issue/project status was
+  changed.
+- Added three golden codes for the new version. Existing versions and historic
+  difficulties are unchanged. Rebuilt the ignored local engine catalogue: 224
+  cells, 15,584 regular codes and 1,968 Analysis exercise codes.
+- Verification: exercise selection `417 passed`; preview boundary/answer test
+  `1 passed`; curriculum UI `5 passed`; new-version golden/replay `4 passed`;
+  code-opening immutability `3 passed`. Initial preview test found the expected
+  stale local catalogue, which was rebuilt before rerunning successfully. An
+  initial frontend run exposed stale matrix assertions; the assertions now
+  include the new section and pass.
+
+## Section 04 delegation status
+
+A2A task `1295e8eed488` completed without implementation. Claude reported its
+clone remains on `claude/analysis-02-sequences` with five uncommitted section-02
+files including shared registry/golden files; git fetch/stash/switch/commit and
+external-file reads were blocked by its approval environment. No section-04
+branch or source edits exist; Claude created one untracked progress note in its
+clone. Resume section 04 only after the clone owner resolves that state and
+provides the required Git access.

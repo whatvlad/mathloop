@@ -17,6 +17,9 @@ export const analysisGroups: AlgebraGroup[] = [
     { title: 'Function limits', topic: 'limits-and-continuity', note: 'Chosen exercise types' },
     { title: 'Continuity and asymptotes', topic: 'limits-and-continuity', section: CONTINUITY_SECTION, note: 'Chosen exercise types' },
   ] },
+  { title: 'Derivatives and differentials', items: [
+    { title: 'Single-variable derivatives', topic: 'differential-calculus', note: 'Chosen exercise types' },
+  ] },
 ];
 
 export const ANALYSIS_AREA = 'mathematical-analysis';

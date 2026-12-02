@@ -77,7 +77,7 @@ it('shows both areas, descriptions, subtypes and an inactive placeholder', async
   expect(element.querySelector('button')?.textContent).not.toContain('Generate');
   const analysis = [...element.querySelectorAll('button')].find(button => button.textContent === 'Mathematical Analysis')!;
   await act(async () => analysis.click());
-  for (const topic of ['derivatives', 'differential-calculus', 'series']) {
+  for (const topic of ['derivatives', 'series']) {
     expect(ready.querySelector(`a[href="/dashboard?area=mathematical-analysis&topic=${topic}"]`)).toBeNull();
   }
   expect(ready.textContent).toContain('Functions, logic and elementary transformations');
@@ -100,7 +100,7 @@ const SEQUENCE_TYPES = ['sequence-limits', 'sequence-monotonicity', 'sequence-bo
 const LIMIT_TYPES = ['limit-finite-point', 'limit-infinity', 'limit-standard', 'limit-one-sided', 'limit-parameters'];
 const CONTINUITY_TYPES = ['continuity-classification', 'straight-line-asymptotes', 'root-approximation'];
 
-it('lists Topic 01 and sections 02–04 exercise types in matrix order (#316)', async () => {
+it('lists Topic 01 and sections 02–05 exercise types in matrix order (#316)', async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   const element = document.createElement('div');
   document.body.append(element);
@@ -111,11 +111,12 @@ it('lists Topic 01 and sections 02–04 exercise types in matrix order (#316)', 
   const group = [...element.querySelectorAll('details')].find(item =>
     item.querySelector(':scope > summary')?.textContent === 'Functions, logic and elementary transformations')!;
   const typeLinks = [...group.querySelectorAll<HTMLAnchorElement>('a[href*="&type="]')];
-  expect(ANALYSIS_EXERCISES).toHaveLength(27 + 4 + 5 + 3);
-  expect(new Set(ANALYSIS_EXERCISES.map(exercise => exercise.slug)).size).toBe(27 + 4 + 5 + 3);
+  expect(ANALYSIS_EXERCISES).toHaveLength(27 + 4 + 5 + 3 + 1);
+  expect(new Set(ANALYSIS_EXERCISES.map(exercise => exercise.slug)).size).toBe(27 + 4 + 5 + 3 + 1);
   expect(ANALYSIS_EXERCISES.slice(27, 31).map(exercise => exercise.slug)).toEqual(SEQUENCE_TYPES);
   expect(ANALYSIS_EXERCISES.slice(31, 36).map(exercise => exercise.slug)).toEqual(LIMIT_TYPES);
   expect(ANALYSIS_EXERCISES.slice(36).map(exercise => exercise.slug)).toEqual(CONTINUITY_TYPES);
+  expect(ANALYSIS_EXERCISES.slice(39).map(exercise => exercise.slug)).toEqual(['derivative-definition']);
   expect(typeLinks).toHaveLength(27);
   const limits = [...element.querySelectorAll('details')].find(item =>
     item.querySelector(':scope > summary')?.textContent === 'Limits and continuity',
@@ -124,6 +125,9 @@ it('lists Topic 01 and sections 02–04 exercise types in matrix order (#316)', 
     item.querySelector(':scope > a')?.textContent === 'Function limits',
   )!;
   const limitTypeLinks = [...functionLimitsEntry.querySelectorAll<HTMLAnchorElement>('a[href*="&type="]')];
+  const derivatives = [...element.querySelectorAll('details')].find(item =>
+    item.querySelector(':scope > summary')?.textContent === 'Derivatives and differentials',
+  )!;
   expect(limitTypeLinks).toHaveLength(5);
   const continuityEntry = [...limits.querySelectorAll(':scope > ul > li')].find(item =>
     item.querySelector(':scope > a')?.textContent === 'Continuity and asymptotes',
@@ -133,7 +137,7 @@ it('lists Topic 01 and sections 02–04 exercise types in matrix order (#316)', 
     `/dashboard?area=mathematical-analysis&topic=limits-and-continuity&type=${slug}`));
   for (const exercise of [...ANALYSIS_EXERCISES.slice(0, 27), ...ANALYSIS_EXERCISES.slice(31)]) {
     const owner = exercise.topic !== 'limits-and-continuity'
-      ? group
+      ? exercise.topic === 'differential-calculus' ? derivatives : group
       : CONTINUITY_TYPES.includes(exercise.slug) ? continuityEntry : functionLimitsEntry;
     const typeLink = `a[href="/dashboard?area=mathematical-analysis&topic=${exercise.topic}&type=${exercise.slug}"]`;
     const link = owner.querySelector<HTMLAnchorElement>(CONTINUITY_TYPES.includes(exercise.slug)
@@ -154,6 +158,7 @@ it('lists Topic 01 and sections 02–04 exercise types in matrix order (#316)', 
     ['exponential-and-logarithmic', 5, group],
     ['trigonometric-functions', 2, group],
     ['limits-and-continuity', 5, functionLimitsEntry],
+    ['differential-calculus', 1, derivatives],
   ] as const) {
     const item = owner.querySelector(`a[href="/dashboard?area=mathematical-analysis&topic=${topic}"]`)!.closest('li')!;
     expect(item.textContent).toContain(`${count} exercise types, each at Basic, Middle and Advanced`);
@@ -182,7 +187,7 @@ it('lists the four section 02 sequence types in matrix order under their own ent
   const analysis = [...element.querySelectorAll('button')].find(button => button.textContent === 'Mathematical Analysis')!;
   await act(async () => analysis.click());
   const summaries = [...element.querySelectorAll('details.pl-card > summary')].map(summary => summary.textContent);
-  expect(summaries).toEqual(['Functions, logic and elementary transformations', 'Numeric sequences', 'Limits and continuity']);
+  expect(summaries).toEqual(['Functions, logic and elementary transformations', 'Numeric sequences', 'Limits and continuity', 'Derivatives and differentials']);
   const group = [...element.querySelectorAll('details')].find(item =>
     item.querySelector(':scope > summary')?.textContent === 'Numeric sequences')!;
   const items = [...group.querySelectorAll(':scope > ul > li')];

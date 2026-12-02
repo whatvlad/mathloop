@@ -18,6 +18,7 @@ from app.engine.answers.computational import (
 from app.engine.answers.logic import LogicAnswer
 from app.engine.codes import encode
 from app.engine.generators import _alternating_power_series as alternating_power_series
+from app.engine.generators import _analysis_derivatives as analysis_derivatives
 from app.engine.generators import _antiderivatives as antiderivatives
 from app.engine.generators import _applied_optimization as applied_optimization
 from app.engine.generators import _convexity as convexity
@@ -312,6 +313,11 @@ TANGENT_FULL = InputContract(
 )
 TWO_TANGENTS = InputContract(
     "tuple", components=(TANGENT_FULL, TANGENT_FULL), labels=derivatives.TWO_TANGENTS
+)
+PIECEWISE_DERIVATIVE_DEFINITION = InputContract(
+    "tuple",
+    components=(CONSTANT, CONSTANT, CONSTANT),
+    labels=analysis_derivatives.PIECEWISE_DEFINITION_LABELS,
 )
 # #262: monotonicity, extrema and optimization.
 MONOTONIC = InputContract("tuple", components=(REAL_SET, REAL_SET), labels=extrema.MONOTONIC)
@@ -1365,7 +1371,15 @@ SPECS = (
     (functions.parameter_match_branches, FUNCTIONS, 2, "FLDB", CONSTANT),
     (functions.parameter_classification, FUNCTIONS, 3, "FLDC", PARAMETER_CLASSIFICATION),
     # Section 04.03: find a sign-changing bracket and certify uniqueness.
-    (functions.root_bracket, FUNCTIONS, 3, "FLDD", ROOT_BRACKET),
+    (functions.root_bracket, FUNCTIONS, 2, "FLDD", ROOT_BRACKET),
+    # Section 05: derivative from its definition.
+    (
+        analysis_derivatives.piecewise_derivative_definition,
+        DERIVATIVES,
+        3,
+        "DVGA",
+        PIECEWISE_DERIVATIVE_DEFINITION,
+    ),
 )
 
 
