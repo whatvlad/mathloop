@@ -94,7 +94,7 @@ def higher_chain_product(a: int, b: int, c: int) -> Built:
         rf"\text{{Find the second derivative of }}f(x)={tex(function)}.",
         FormulaAnswer(second, (("x", "real"),)),
         r"\text{Apply the product and chain rules twice.}",
-        rf"f'(x)=e^{{{a}x}}({a}\sin {b}x+{b}\cos {b}x),\quad"
+        rf"f'(x)=e^{{{a}x}}({a}\sin {b}x+{b}\cos {b}x),\quad "
         rf"f''(x)=e^{{{a}x}}(({a**2 - b**2})\sin {b}x+{2 * a * b}\cos {b}x).",
     )
     visual = plot(
@@ -125,8 +125,8 @@ def higher_nth_order(a: int, b: int, c: int) -> Built:
         r"\text{ for an integer }n\ge1.",
         FormulaAnswer(nth, (("x", "real"), ("n", "integer"))),
         r"\text{Differentiate the first few times and identify the repeated factor.}",
-        rf"f'(x)={rate}e^{{{rate}x}},\quad f''(x)={rate**2}e^{{{rate}x}},\quad"
-        rf"f'''(x)={rate**3}e^{{{rate}x}}\quad\Longrightarrow\quad"
+        rf"f'(x)={rate}e^{{{rate}x}},\quad f''(x)={rate**2}e^{{{rate}x}},\quad "
+        rf"f'''(x)={rate**3}e^{{{rate}x}}\quad\Longrightarrow\quad "
         rf"f^{{(n)}}(x)={rate}^n e^{{{rate}x}}.",
     )
     visual = plot(
@@ -181,8 +181,8 @@ def implicit_composite(a: int, b: int, c: int) -> Built:
         rf"\text{{ at }}({a},{b}).",
         FormulaAnswer(slope),
         r"\text{Differentiate each composite term by the chain rule, with }y=y(x).",
-        rf"2x+2yy'+2(x+y)(1+y')=0.\quad"
-        rf"F_y=2y+2(x+y)={fy}\ne0.\quad"
+        rf"2x+2yy'+2(x+y)(1+y')=0.\quad "
+        rf"F_y=2y+2(x+y)={fy}\ne0.\quad "
         rf"y'=-\frac{{2x+2(x+y)}}{{2y+2(x+y)}}=-\frac{{{fx}}}{{{fy}}}={tex(slope)}.",
     )
     extent = float(sp.sqrt(2 * constant / 3))
@@ -251,7 +251,9 @@ def parametric_slope(a: int, b: int, c: int) -> Built:
         FormulaAnswer(slope),
         r"\text{Divide }dy/dt\text{ by }dx/dt\text{, checking }dx/dt\ne0.",
         rf"\frac{{dy}}{{dt}}={2 * b}t,\quad\frac{{dx}}{{dt}}={a}\ne0,\quad"
-        rf"\frac{{dy}}{{dx}}=\frac{{2{b}t}}{{{a}}}={tex(slope)}\text{{ at }}t={c}.",
+        rf"\frac{{dy}}{{dx}}=\frac{{2\cdot {b}t}}{{{a}}}="
+        rf"\frac{{{sp.Rational(2 * b, a).p}}}{{{sp.Rational(2 * b, a).q}}}t,\quad"
+        rf"\left.\frac{{dy}}{{dx}}\right|_{{t={c}}}={tex(slope)}.",
     )
 
     def tangent(x: float) -> float:
@@ -278,15 +280,28 @@ def _parametric_second(a: int, b: int, c: int, *, denominator_power: int) -> Bui
         (FormulaAnswer(first), FormulaAnswer(second)),
         ("First derivative", "Second derivative"),
     )
+    calculation = (
+        rf"\frac{{dy}}{{dx}}=\frac{{3{b}t^2}}{{2{a}t}}=\frac{{3{b}t}}{{2{a}}},\quad"
+        rf"\frac{{d^2y}}{{dx^2}}=\frac{{d(3{b}t/(2{a}))/dt}}{{2{a}t}}"
+        rf"=\frac{{3{b}}}{{4{a**denominator_power}t}}={tex(second)}\text{{ at }}t={c}."
+        if denominator_power == 1
+        else (
+            rf"\frac{{dy}}{{dx}}=\frac{{3\cdot {b}t^2}}{{2\cdot {a}t}}="
+            rf"\frac{{3\cdot {b}t}}{{2\cdot {a}}},\quad "
+            rf"\left.\frac{{dy}}{{dx}}\right|_{{t={c}}}={tex(first)},\quad "
+            rf"\frac{{d^2y}}{{dx^2}}=\frac{{d(3\cdot {b}t/(2\cdot {a}))/dt}}{{2\cdot {a}t}}"
+            rf"=\frac{{3\cdot {b}/(2\cdot {a})}}{{2\cdot {a}t}}"
+            rf"=\frac{{3\cdot {b}}}{{4\cdot {a**denominator_power}t}},\quad "
+            rf"\left.\frac{{d^2y}}{{dx^2}}\right|_{{t={c}}}={tex(second)}."
+        )
+    )
     built = finish(
         rf"\text{{For }}x={a}t^2,\ y={b}t^3\text{{ at }}t={c},\text{{ find }}\frac{{dy}}{{dx}}"
         r"\text{ and }\frac{d^2y}{dx^2}.",
         answer,
         r"\text{Use }\frac{dy}{dx}=\frac{dy/dt}{dx/dt}\text{, then differentiate it "
         r"with respect to }t\text{ and divide by }dx/dt.",
-        rf"\frac{{dy}}{{dx}}=\frac{{3{b}t^2}}{{2{a}t}}=\frac{{3{b}t}}{{2{a}}},\quad"
-        rf"\frac{{d^2y}}{{dx^2}}=\frac{{d(3{b}t/(2{a}))/dt}}{{2{a}t}}"
-        rf"=\frac{{3{b}}}{{4{a**denominator_power}t}}={tex(second)}\text{{ at }}t={c}.",
+        calculation,
     )
     t_lo, t_hi = max(c / 2, 0.5), c + 1
     x_lo, x_hi = a * t_lo**2, a * t_hi**2

@@ -166,3 +166,27 @@ def test_linear_approximation_and_error_bound_are_explained_in_separate_stages()
     assert r"M=\max_{x\in[5,\frac{11}{2}]}|6x|=6\left(\frac{11}{2}\right)=33." in steps[12].latex
     assert r"|R_1|\le\frac12\cdot33\cdot\left(\frac{1}{2}\right)^2." in steps[13].latex
     assert r"|R_1|\le\frac{33}{8}." in steps[14].latex
+
+
+def test_new_derivative_solutions_render_and_show_correct_parametric_work() -> None:
+    chain = derivatives.higher_chain_product(3, 2, 4).steps[1].latex
+    assert r"\quad f''(x)" in chain
+    assert r"\quadf" not in chain
+
+    nth = derivatives.higher_nth_order(3, 1, 1).steps[1].latex
+    assert r"\quad f'''(x)" in nth
+    assert r"\quad f^{(n)}(x)" in nth
+    assert r"\quadf" not in nth
+
+    implicit = derivatives.implicit_composite(3, 2, 1).steps[1].latex
+    assert r"\quad F_y=" in implicit
+    assert r"\quad y'=" in implicit
+
+    slope = derivatives.parametric_slope(3, 2, 3).steps[1].latex
+    assert r"\frac{2\cdot 2t}{3}=\frac{4}{3}t" in slope
+    assert r"\left.\frac{dy}{dx}\right|_{t=3}=4" in slope
+
+    second = derivatives.parametric_second_corrected(3, 2, 3).steps[1].latex
+    assert r"\frac{3\cdot 2t^2}{2\cdot 3t}=\frac{3\cdot 2t}{2\cdot 3}" in second
+    assert r"\frac{3\cdot 2}{4\cdot 9t}" in second
+    assert r"\left.\frac{d^2y}{dx^2}\right|_{t=3}=\frac{1}{18}" in second
