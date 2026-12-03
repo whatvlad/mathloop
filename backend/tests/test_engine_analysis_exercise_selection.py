@@ -279,6 +279,66 @@ def test_finite_point_limit_type_has_three_registered_levels() -> None:
         assert generator.solution_visual(generator.draw(0))["kind"] == "plot2d"
 
 
+def test_derivative_applications_section_has_all_nine_types_at_three_levels() -> None:
+    expected = [
+        "tangent-normal-line",
+        "monotonicity-intervals",
+        "local-extrema",
+        "global-extrema",
+        "convexity-inflections",
+        "mean-value-theorem",
+        "lhopital-limits",
+        "applied-optimization",
+        "related-rates",
+    ]
+    offered = list(EXERCISES["differential-calculus"])
+    assert offered[-len(expected) :] == expected
+    assert all(
+        analysis_exercises.versions("differential-calculus", exercise, level)
+        for exercise in expected
+        for level in (1, 2, 3)
+    )
+
+
+def test_derivative_application_issuance_uses_registered_versions_and_public_contracts() -> None:
+    from test_engine_elementary import source as elementary_source
+
+    from app.math_input import parse_answer_input
+
+    def answer_source(answer: object) -> str:
+        if isinstance(answer, LimitAnswer):
+            if answer.expected == sp.oo:
+                return "inf"
+            if answer.expected == -sp.oo:
+                return "-inf"
+            if answer.expected == "does_not_exist":
+                return "does_not_exist"
+            return str(answer.expected).replace("**", "^").replace("E", "e")
+        if isinstance(answer, OrderedAnswer):
+            return "(" + ";".join(answer_source(component) for component in answer.components) + ")"
+        return elementary_source(answer).replace("E", "e").replace("log(", "ln(")
+
+    for exercise in list(EXERCISES["differential-calculus"])[-9:]:
+        for level in (1, 2, 3):
+            version = analysis_exercises.versions("differential-calculus", exercise, level)[0]
+            issued = practice.issue("differential-calculus", level, 0, exercise_mode=exercise)
+            assert issued.record["generator_version"] == version
+            public = practice.problem_projection(issued.record)
+            assert "answerInput" in public
+            assert not {"answer", "expected", "parameters", "generator", "record"} & public.keys()
+            answer = practice.replay(issued.record).answer
+            try:
+                tree = parse_answer_input(
+                    answer_source(answer),
+                    practice.input_kind(issued.record),
+                    practice.input_variables(issued.record),
+                    contract=practice.input_contract(issued.record),
+                )
+            except Exception as exc:
+                raise AssertionError(f"{exercise} level {level}: {answer_source(answer)}") from exc
+            assert practice.check(issued.record, tree) == "correct"
+
+
 def test_finite_point_limit_preview_reveals_its_solution(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(preview.engine, "problem_projection", lambda record: {})
     response = client.post(

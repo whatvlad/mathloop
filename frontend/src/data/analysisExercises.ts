@@ -1,7 +1,7 @@
 import type { Difficulty } from './types';
 
 /**
- * Analysis exercise types for Topic 01 and sections 02–05 (#315, #316). Titles and grouping live here;
+ * Analysis exercise types for Topic 01 and sections 02–06 (#315, #316, #330). Titles and grouping live here;
  * the server catalogue (`exercises` on GET /topics) decides which types and
  * levels a signed-in learner is offered.
  */
@@ -51,6 +51,15 @@ export const ANALYSIS_EXERCISES = [
   { slug: 'implicit-derivative', topic: 'differential-calculus', title: 'Implicit derivative' },
   { slug: 'parametric-derivative', topic: 'differential-calculus', title: 'Derivative of a parametric curve' },
   { slug: 'differential-approximation', topic: 'differential-calculus', title: 'Differential and linear approximation' },
+  { slug: 'tangent-normal-line', topic: 'differential-calculus', title: 'Tangent and normal lines' },
+  { slug: 'monotonicity-intervals', topic: 'differential-calculus', title: 'Intervals of monotonicity' },
+  { slug: 'local-extrema', topic: 'differential-calculus', title: 'Local extrema' },
+  { slug: 'global-extrema', topic: 'differential-calculus', title: 'Largest and smallest values on a set' },
+  { slug: 'convexity-inflections', topic: 'differential-calculus', title: 'Convexity and inflection points' },
+  { slug: 'mean-value-theorem', topic: 'differential-calculus', title: 'Mean Value Theorem' },
+  { slug: 'lhopital-limits', topic: 'differential-calculus', title: 'Limits using L’Hôpital’s rule' },
+  { slug: 'applied-optimization', topic: 'differential-calculus', title: 'Applied optimization' },
+  { slug: 'related-rates', topic: 'differential-calculus', title: 'Rates of change and related rates' },
 ] as const;
 
 export type AnalysisExercise = (typeof ANALYSIS_EXERCISES)[number];
@@ -68,6 +77,8 @@ export const EXERCISE_LEVEL_NAMES = EXERCISE_LEVELS.map(entry => entry.name);
 export const SEQUENCES_SECTION = 'sequences';
 export const FUNCTION_LIMITS_SECTION = 'function-limits';
 export const CONTINUITY_SECTION = 'continuity-asymptotes';
+export const DERIVATIVES_SECTION = 'derivatives';
+export const DERIVATIVE_APPLICATIONS_SECTION = 'derivative-applications';
 
 /**
  * Functions and sequences is long, so its types are grouped. The groups follow the
@@ -85,6 +96,11 @@ const FUNCTIONS_GROUPS: readonly { title: string; section?: string; types: reado
 const LIMITS_GROUPS: readonly { title: string; section: string; types: readonly AnalysisExerciseMode[] }[] = [
   { title: 'Function limits', section: FUNCTION_LIMITS_SECTION, types: ['limit-finite-point', 'limit-infinity', 'limit-standard', 'limit-one-sided', 'limit-parameters'] },
   { title: 'Continuity and asymptotes', section: CONTINUITY_SECTION, types: ['continuity-classification', 'straight-line-asymptotes', 'root-approximation'] },
+];
+
+const DERIVATIVE_GROUPS: readonly { title: string; section: string; types: readonly AnalysisExerciseMode[] }[] = [
+  { title: 'Derivatives and differentials', section: DERIVATIVES_SECTION, types: ['derivative-definition', 'explicit-derivative', 'higher-order-derivative', 'implicit-derivative', 'parametric-derivative', 'differential-approximation'] },
+  { title: 'Derivative applications', section: DERIVATIVE_APPLICATIONS_SECTION, types: ['tangent-normal-line', 'monotonicity-intervals', 'local-extrema', 'global-extrema', 'convexity-inflections', 'mean-value-theorem', 'lhopital-limits', 'applied-optimization', 'related-rates'] },
 ];
 
 export function analysisExercise(slug: unknown): AnalysisExercise | undefined {
@@ -113,7 +129,10 @@ export function analysisExerciseGroups(topic: string, offered?: readonly string[
     : topic === 'limits-and-continuity'
       ? LIMITS_GROUPS.filter(group => section === undefined || group.section === (section ?? FUNCTION_LIMITS_SECTION))
         .map(group => ({ title: section ? undefined : group.title, exercises: group.types.map(slug => analysisExercise(slug)!).filter(keep) }))
-    : section ? [] : [{ exercises: ANALYSIS_EXERCISES.filter(keep) }];
+      : topic === 'differential-calculus'
+        ? DERIVATIVE_GROUPS.filter(group => section === undefined || group.section === section)
+          .map(group => ({ title: section ? undefined : group.title, exercises: group.types.map(slug => analysisExercise(slug)!).filter(keep) }))
+        : section ? [] : [{ exercises: ANALYSIS_EXERCISES.filter(keep) }];
   return groups.filter(group => group.exercises.length > 0);
 }
 

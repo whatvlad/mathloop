@@ -1,5 +1,5 @@
 import type { AlgebraGroup } from './algebraGroups';
-import { CONTINUITY_SECTION, SEQUENCES_SECTION } from './analysisExercises';
+import { CONTINUITY_SECTION, DERIVATIVE_APPLICATIONS_SECTION, DERIVATIVES_SECTION, SEQUENCES_SECTION } from './analysisExercises';
 
 /** Topic 01 and section 02 use existing practice topics, whose exercise types are in analysisExercises. */
 export const analysisGroups: AlgebraGroup[] = [
@@ -18,7 +18,8 @@ export const analysisGroups: AlgebraGroup[] = [
     { title: 'Continuity and asymptotes', topic: 'limits-and-continuity', section: CONTINUITY_SECTION, note: 'Chosen exercise types' },
   ] },
   { title: 'Derivatives and differentials', items: [
-    { title: 'Single-variable derivatives', topic: 'differential-calculus', note: 'Chosen exercise types' },
+    { title: 'Single-variable derivatives', topic: 'differential-calculus', section: DERIVATIVES_SECTION, note: 'Chosen exercise types' },
+    { title: 'Derivative applications', topic: 'differential-calculus', section: DERIVATIVE_APPLICATIONS_SECTION, note: 'Chosen exercise types' },
   ] },
 ];
 

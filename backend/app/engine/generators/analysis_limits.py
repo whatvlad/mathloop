@@ -23,6 +23,7 @@ from app.engine.generators import _antiderivatives as antiderivatives
 from app.engine.generators import _applied_optimization as applied_optimization
 from app.engine.generators import _convexity as convexity
 from app.engine.generators import _definite_integrals as definite_integrals
+from app.engine.generators import _derivative_applications as derivative_applications
 from app.engine.generators import _derivatives as derivatives
 from app.engine.generators import _double_integrals as double_integrals
 from app.engine.generators import _extrema as extrema
@@ -281,6 +282,15 @@ ROOT_BRACKET = InputContract(
 )
 # #259: asymptotes by the slope and offset limits at each end of the domain.
 REAL_SET = InputContract("real_set")
+ATTAINMENT = InputContract("category", choices=("attained", "not_attained"))
+OPEN_EXTREMA = InputContract(
+    "tuple",
+    components=(CONSTANT, CONSTANT, ATTAINMENT, ATTAINMENT),
+    labels=("Infimum", "Supremum", "Minimum attained", "Maximum attained"),
+)
+MOTION_RATES = InputContract(
+    "tuple", components=(CONSTANT, CONSTANT), labels=("Velocity at stated time", "Acceleration")
+)
 PARAMETER_CLASSIFICATION = InputContract(
     "tuple", components=(REAL_SET,) * 4, labels=functions.PARAMETER_CLASSES
 )
@@ -299,6 +309,9 @@ CONTINUITY_AT = InputContract(
 )
 # #260: derivatives with domains and tangent lines.
 LINE = InputContract("formula", symbols=derivatives.REAL_X)
+TANGENT_NORMAL = InputContract(
+    "tuple", components=(LINE, LINE), labels=("Tangent line", "Normal line")
+)
 DERIVATIVE = LINE
 DERIVATIVE_DOMAIN = InputContract(
     "tuple", components=(LINE, REAL_SET), labels=derivatives.DERIVATIVE_DOMAIN
@@ -619,6 +632,48 @@ SPECS = (
     (convexity.increasing_concave_arccot, DERIVATIVES, 5, "DVEK", REAL_SET),
     (convexity.polynomial_extrema, DERIVATIVES, 3, "DVEL", LINE),
     (convexity.polynomial_inflection, DERIVATIVES, 3, "DVEM", LINE),
+    # #330: theorem applications and related rates (Analysis section 06).
+    (derivative_applications.mean_value_quadratic, DERIVATIVES, 2, "DVHA", REAL_SET),
+    (derivative_applications.mean_value_cubic, DERIVATIVES, 3, "DVHB", REAL_SET),
+    (derivative_applications.tangent_and_normal_parabola, DERIVATIVES, 2, "DVHK", TANGENT_NORMAL),
+    (derivative_applications.motion_rate, DERIVATIVES, 2, "DVHL", MOTION_RATES),
+    (derivative_applications.mean_value_parameter_cubic, DERIVATIVES, 4, "DVHF", REAL_SET),
+    (derivative_applications.monotone_parameter_cubic, DERIVATIVES, 3, "DVHG", MONOTONIC),
+    (derivative_applications.extrema_parameter_cubic, DERIVATIVES, 4, "DVHH", EXTREMA),
+    (derivative_applications.convexity_parameter_quartic, DERIVATIVES, 4, "DVHI", CONVEXITY),
+    (derivative_applications.global_open_linear, DERIVATIVES, 4, "DVHJ", OPEN_EXTREMA),
+    (derivative_applications.circle_area_rate, DERIVATIVES, 2, "DVHC", CONSTANT),
+    (derivative_applications.ladder_rate, DERIVATIVES, 3, "DVHD", CONSTANT),
+    (derivative_applications.sphere_volume_rate, DERIVATIVES, 3, "DVHE", CONSTANT),
+    (derivative_applications.optimize_parabola_rectangle, DERIVATIVES, 3, "DVHM", DIMENSIONS),
+    (derivative_applications.optimize_semicircle_rectangle, DERIVATIVES, 3, "DVHN", DIMENSIONS),
+    (derivative_applications.optimize_circle_rectangle, DERIVATIVES, 3, "DVHO", DIMENSIONS),
+    (derivative_applications.lhopital_log_exponential_growth, DERIVATIVES, 2, "DVHP", LIMIT),
+    (derivative_applications.lhopital_exponential_cosh_twice, DERIVATIVES, 3, "DVHQ", LIMIT),
+    (derivative_applications.lhopital_variable_power, DERIVATIVES, 4, "DVHR", LIMIT),
+    (
+        derivative_applications.tangent_parallel_quartic_detailed,
+        DERIVATIVES,
+        2,
+        "DVHS",
+        TANGENT_FULL,
+    ),
+    (
+        derivative_applications.tangent_pair_perpendicular_detailed,
+        DERIVATIVES,
+        3,
+        "DVHT",
+        TWO_TANGENTS,
+    ),
+    (derivative_applications.monotone_cubic_basic, DERIVATIVES, 1, "DVHU", MONOTONIC),
+    (derivative_applications.monotone_rational_poles, DERIVATIVES, 3, "DVHV", MONOTONIC),
+    (derivative_applications.extrema_single_quadratic, DERIVATIVES, 1, "DVHW", EXTREMA),
+    (derivative_applications.extrema_two_point_cubic, DERIVATIVES, 2, "DVHX", EXTREMA),
+    (derivative_applications.global_closed_quadratic, DERIVATIVES, 2, "DVIB", GLOBAL),
+    (derivative_applications.global_closed_cubic, DERIVATIVES, 3, "DVHY", GLOBAL),
+    (derivative_applications.convex_cubic_detailed, DERIVATIVES, 1, "DVHZ", CONVEXITY),
+    (derivative_applications.convex_rational_poles, DERIVATIVES, 3, "DVIA", CONVEXITY),
+    (derivative_applications.optimize_wall_rectangle, DERIVATIVES, 3, "DVIC", DIMENSIONS),
     # #264
     (taylor.taylor_cubic, DERIVATIVES, 3, "DVEN", TAYLOR),
     (taylor.taylor_reciprocal_power, DERIVATIVES, 3, "DVEO", TAYLOR),
@@ -1525,10 +1580,28 @@ class AnalysisLimits:
     def step_text(self) -> dict[str, str]:
         return {
             "method": "Identify the applicable definition or method.",
-            "calculation": "Work with the given parameters.",
+            "calculation": "Apply the stated identities and show the intermediate calculations.",
             "linearization_rule": "Write the linearization formula.",
             "first_derivative": "Find the first derivative.",
             "second_derivative": "Find the second derivative.",
+            "hypotheses": "Check the theorem's domain and differentiability hypotheses.",
+            "average_rate": "Compute the secant slope from the interval endpoints.",
+            "derivative": "Differentiate the given function.",
+            "solve": "Solve the derivative equation and retain every admissible value.",
+            "critical_values": "Find the real critical values and divide the domain.",
+            "sign_analysis": "Determine the derivative sign on each interval.",
+            "classification": "Classify extrema or curvature from the sign changes.",
+            "domain": "Identify the domain and whether its endpoints are included.",
+            "bounds": "Determine the infimum and supremum from the range.",
+            "attainment": "Check whether either bound is attained on the domain.",
+            "point": "Evaluate the relevant quantity at the stated point or time.",
+            "tangent": "Use the tangent slope and contact point in point-slope form.",
+            "normal": "Use the negative reciprocal tangent slope for the normal line.",
+            "objective": "Express the objective quantity in terms of the chosen variable.",
+            "candidates": "Compare feasible critical points and boundary values.",
+            "form": "Identify the limiting form and verify that the rule applies.",
+            "lhopital": "Differentiate the numerator and denominator and recheck the form.",
+            "simplify": "Simplify the quotient and evaluate its limit.",
             "function_at_base": "Evaluate the function at the base point.",
             "derivative_at_base": "Evaluate the first derivative at the base point.",
             "linearization_substitute": "Substitute into the linearization formula.",

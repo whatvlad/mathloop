@@ -265,7 +265,7 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             3: ("analysis1-limits-certified-cubic-v1",),
         },
     },
-    # Section 05: Derivatives and differentials (matrix order).
+    # Sections 05–06: Derivatives and derivative applications (matrix order).
     "differential-calculus": {
         "derivative-definition": {
             1: ("analysis1-derivatives-definition-power-v1",),
@@ -303,6 +303,51 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             1: ("analysis1-differential-v1",),
             2: ("analysis1-derivatives-differential-recover-increment-v1",),
             3: ("analysis1-derivatives-linear-approximation-bound-v1",),
+        },
+        "tangent-normal-line": {
+            1: ("analysis1-derivatives-tangent-and-normal-parabola-v1",),
+            2: ("analysis1-derivatives-tangent-parallel-quartic-detailed-v1",),
+            3: ("analysis1-derivatives-tangent-pair-perpendicular-detailed-v1",),
+        },
+        "monotonicity-intervals": {
+            1: ("analysis1-derivatives-monotone-cubic-basic-v1",),
+            2: ("analysis1-derivatives-monotone-rational-poles-v1",),
+            3: ("analysis1-derivatives-monotone-parameter-cubic-v1",),
+        },
+        "local-extrema": {
+            1: ("analysis1-derivatives-extrema-single-quadratic-v1",),
+            2: ("analysis1-derivatives-extrema-two-point-cubic-v1",),
+            3: ("analysis1-derivatives-extrema-parameter-cubic-v1",),
+        },
+        "global-extrema": {
+            1: ("analysis1-derivatives-global-closed-quadratic-v1",),
+            2: ("analysis1-derivatives-global-closed-cubic-v1",),
+            3: ("analysis1-derivatives-global-open-linear-v1",),
+        },
+        "convexity-inflections": {
+            1: ("analysis1-derivatives-convex-cubic-detailed-v1",),
+            2: ("analysis1-derivatives-convex-rational-poles-v1",),
+            3: ("analysis1-derivatives-convexity-parameter-quartic-v1",),
+        },
+        "mean-value-theorem": {
+            1: ("analysis1-derivatives-mean-value-quadratic-v1",),
+            2: ("analysis1-derivatives-mean-value-cubic-v1",),
+            3: ("analysis1-derivatives-mean-value-parameter-cubic-v1",),
+        },
+        "lhopital-limits": {
+            1: ("analysis1-derivatives-lhopital-log-exponential-growth-v1",),
+            2: ("analysis1-derivatives-lhopital-exponential-cosh-twice-v1",),
+            3: ("analysis1-derivatives-lhopital-variable-power-v1",),
+        },
+        "applied-optimization": {
+            1: ("analysis1-derivatives-optimize-parabola-rectangle-v1",),
+            2: ("analysis1-derivatives-optimize-semicircle-rectangle-v1",),
+            3: ("analysis1-derivatives-optimize-wall-rectangle-v1",),
+        },
+        "related-rates": {
+            1: ("analysis1-derivatives-motion-rate-v1",),
+            2: ("analysis1-derivatives-circle-area-rate-v1",),
+            3: ("analysis1-derivatives-ladder-rate-v1",),
         },
     },
 }
