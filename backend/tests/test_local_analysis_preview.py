@@ -1652,6 +1652,25 @@ def test_differential_approximation_preview_checks_increment_and_error_bound():
         assert issued.record["generator_version"] in versions
         solution = client.post(f"/analysis-preview/problems/{problem['id']}/solution").json()
         assert len(solution["steps"]) >= 2
+        if level == 3:
+            assert [step["say"] for step in solution["steps"]] == [
+                "Write the linearization formula.",
+                "Find the first derivative.",
+                "Find the second derivative.",
+                "Evaluate the function at the base point.",
+                "Evaluate the first derivative at the base point.",
+                "Substitute into the linearization formula.",
+                "Substitute the given base point and increment.",
+                "Evaluate the powers.",
+                "Evaluate the product.",
+                "Combine the terms.",
+                "Use the first-order Taylor remainder estimate.",
+                "Since x is positive, maximize at the right endpoint.",
+                "Evaluate the maximum second derivative.",
+                "Substitute the maximum into the error estimate.",
+                "Evaluate the guaranteed error bound.",
+                "Read off the exact result.",
+            ]
         if level > 1:
             assert solution["visual"]["paths"]
             answer = engine.replay(issued.record).answer

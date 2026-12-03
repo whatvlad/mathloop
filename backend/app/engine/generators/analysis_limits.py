@@ -1526,6 +1526,21 @@ class AnalysisLimits:
         return {
             "method": "Identify the applicable definition or method.",
             "calculation": "Work with the given parameters.",
+            "linearization_rule": "Write the linearization formula.",
+            "first_derivative": "Find the first derivative.",
+            "second_derivative": "Find the second derivative.",
+            "function_at_base": "Evaluate the function at the base point.",
+            "derivative_at_base": "Evaluate the first derivative at the base point.",
+            "linearization_substitute": "Substitute into the linearization formula.",
+            "numeric_substitute": "Substitute the given base point and increment.",
+            "evaluate_powers": "Evaluate the powers.",
+            "evaluate_product": "Evaluate the product.",
+            "combine_terms": "Combine the terms.",
+            "remainder_rule": "Use the first-order Taylor remainder estimate.",
+            "select_interval_maximum": "Since x is positive, maximize at the right endpoint.",
+            "bound_second_derivative": "Evaluate the maximum second derivative.",
+            "substitute_error_bound": "Substitute the maximum into the error estimate.",
+            "evaluate_error_bound": "Evaluate the guaranteed error bound.",
             "result": "Read off the exact result.",
         }
 

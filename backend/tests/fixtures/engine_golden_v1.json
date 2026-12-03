@@ -92151,15 +92151,67 @@
   "analysis1-derivatives-linear-approximation-bound-v1": [
     {
       "code": "DVGR-1-0000000000000000-71",
-      "statement": "\\(\\text{Use the linearization of }f(x)=x^3\\text{ at }x=3\\text{ with }h=\\frac{3}{10}.\\text{ Approximate }f(a+h)\\text{ and give a guaranteed absolute error bound.}\\)",
+      "statement": "Use the linearization of \\(f(x)=x^3\\) at \\(x=3\\) with \\(h=\\frac{3}{10}\\). Approximate \\(f(a+h)\\) and give a guaranteed absolute error bound.",
       "steps": [
         [
-          "method",
-          "L(a+h)=f(a)+f'(a)h.\\text{ On }[a,a+h],\\ |f''(x)|=6x\\le6(a+h)."
+          "linearization_rule",
+          "L(a+h)=f(a)+f'(a)h."
         ],
         [
-          "calculation",
-          "L(a+h)=\\frac{351}{10},\\quad|R_1|\\le\\frac{6(a+h)}{2}h^2=3(a+h)h^2\\le\\frac{891}{1000}."
+          "first_derivative",
+          "f'(x)=3x^2."
+        ],
+        [
+          "second_derivative",
+          "f''(x)=6x."
+        ],
+        [
+          "function_at_base",
+          "f(a)=a^3."
+        ],
+        [
+          "derivative_at_base",
+          "f'(a)=3a^2."
+        ],
+        [
+          "linearization_substitute",
+          "L(a+h)=a^3+3a^2h."
+        ],
+        [
+          "numeric_substitute",
+          "L(3+\\frac{3}{10})=3^3+3\\cdot 3^2\\cdot \\frac{3}{10}."
+        ],
+        [
+          "evaluate_powers",
+          "=27+3\\cdot 9\\cdot \\frac{3}{10}."
+        ],
+        [
+          "evaluate_product",
+          "=27+\\frac{81}{10}."
+        ],
+        [
+          "combine_terms",
+          "=\\frac{351}{10}."
+        ],
+        [
+          "remainder_rule",
+          "|R_1|\\le\\frac12Mh^2."
+        ],
+        [
+          "select_interval_maximum",
+          "x>0\\text{ on the interval, so }|6x|\\text{ is largest at the right endpoint}."
+        ],
+        [
+          "bound_second_derivative",
+          "M=\\max_{x\\in[3,\\frac{33}{10}]}|6x|=6\\left(\\frac{33}{10}\\right)=\\frac{99}{5}."
+        ],
+        [
+          "substitute_error_bound",
+          "|R_1|\\le\\frac12\\cdot\\frac{99}{5}\\cdot\\left(\\frac{3}{10}\\right)^2."
+        ],
+        [
+          "evaluate_error_bound",
+          "|R_1|\\le\\frac{891}{1000}."
         ],
         [
           "result",
@@ -92174,15 +92226,67 @@
     },
     {
       "code": "DVGR-1-0000000000000001-88",
-      "statement": "\\(\\text{Use the linearization of }f(x)=x^3\\text{ at }x=3\\text{ with }h=\\frac{2}{5}.\\text{ Approximate }f(a+h)\\text{ and give a guaranteed absolute error bound.}\\)",
+      "statement": "Use the linearization of \\(f(x)=x^3\\) at \\(x=3\\) with \\(h=\\frac{2}{5}\\). Approximate \\(f(a+h)\\) and give a guaranteed absolute error bound.",
       "steps": [
         [
-          "method",
-          "L(a+h)=f(a)+f'(a)h.\\text{ On }[a,a+h],\\ |f''(x)|=6x\\le6(a+h)."
+          "linearization_rule",
+          "L(a+h)=f(a)+f'(a)h."
         ],
         [
-          "calculation",
-          "L(a+h)=\\frac{189}{5},\\quad|R_1|\\le\\frac{6(a+h)}{2}h^2=3(a+h)h^2\\le\\frac{204}{125}."
+          "first_derivative",
+          "f'(x)=3x^2."
+        ],
+        [
+          "second_derivative",
+          "f''(x)=6x."
+        ],
+        [
+          "function_at_base",
+          "f(a)=a^3."
+        ],
+        [
+          "derivative_at_base",
+          "f'(a)=3a^2."
+        ],
+        [
+          "linearization_substitute",
+          "L(a+h)=a^3+3a^2h."
+        ],
+        [
+          "numeric_substitute",
+          "L(3+\\frac{2}{5})=3^3+3\\cdot 3^2\\cdot \\frac{2}{5}."
+        ],
+        [
+          "evaluate_powers",
+          "=27+3\\cdot 9\\cdot \\frac{2}{5}."
+        ],
+        [
+          "evaluate_product",
+          "=27+\\frac{54}{5}."
+        ],
+        [
+          "combine_terms",
+          "=\\frac{189}{5}."
+        ],
+        [
+          "remainder_rule",
+          "|R_1|\\le\\frac12Mh^2."
+        ],
+        [
+          "select_interval_maximum",
+          "x>0\\text{ on the interval, so }|6x|\\text{ is largest at the right endpoint}."
+        ],
+        [
+          "bound_second_derivative",
+          "M=\\max_{x\\in[3,\\frac{17}{5}]}|6x|=6\\left(\\frac{17}{5}\\right)=\\frac{102}{5}."
+        ],
+        [
+          "substitute_error_bound",
+          "|R_1|\\le\\frac12\\cdot\\frac{102}{5}\\cdot\\left(\\frac{2}{5}\\right)^2."
+        ],
+        [
+          "evaluate_error_bound",
+          "|R_1|\\le\\frac{204}{125}."
         ],
         [
           "result",
@@ -92197,15 +92301,67 @@
     },
     {
       "code": "DVGR-1-0000000000000002-08",
-      "statement": "\\(\\text{Use the linearization of }f(x)=x^3\\text{ at }x=4\\text{ with }h=\\frac{1}{10}.\\text{ Approximate }f(a+h)\\text{ and give a guaranteed absolute error bound.}\\)",
+      "statement": "Use the linearization of \\(f(x)=x^3\\) at \\(x=4\\) with \\(h=\\frac{1}{10}\\). Approximate \\(f(a+h)\\) and give a guaranteed absolute error bound.",
       "steps": [
         [
-          "method",
-          "L(a+h)=f(a)+f'(a)h.\\text{ On }[a,a+h],\\ |f''(x)|=6x\\le6(a+h)."
+          "linearization_rule",
+          "L(a+h)=f(a)+f'(a)h."
         ],
         [
-          "calculation",
-          "L(a+h)=\\frac{344}{5},\\quad|R_1|\\le\\frac{6(a+h)}{2}h^2=3(a+h)h^2\\le\\frac{123}{1000}."
+          "first_derivative",
+          "f'(x)=3x^2."
+        ],
+        [
+          "second_derivative",
+          "f''(x)=6x."
+        ],
+        [
+          "function_at_base",
+          "f(a)=a^3."
+        ],
+        [
+          "derivative_at_base",
+          "f'(a)=3a^2."
+        ],
+        [
+          "linearization_substitute",
+          "L(a+h)=a^3+3a^2h."
+        ],
+        [
+          "numeric_substitute",
+          "L(4+\\frac{1}{10})=4^3+3\\cdot 4^2\\cdot \\frac{1}{10}."
+        ],
+        [
+          "evaluate_powers",
+          "=64+3\\cdot 16\\cdot \\frac{1}{10}."
+        ],
+        [
+          "evaluate_product",
+          "=64+\\frac{24}{5}."
+        ],
+        [
+          "combine_terms",
+          "=\\frac{344}{5}."
+        ],
+        [
+          "remainder_rule",
+          "|R_1|\\le\\frac12Mh^2."
+        ],
+        [
+          "select_interval_maximum",
+          "x>0\\text{ on the interval, so }|6x|\\text{ is largest at the right endpoint}."
+        ],
+        [
+          "bound_second_derivative",
+          "M=\\max_{x\\in[4,\\frac{41}{10}]}|6x|=6\\left(\\frac{41}{10}\\right)=\\frac{123}{5}."
+        ],
+        [
+          "substitute_error_bound",
+          "|R_1|\\le\\frac12\\cdot\\frac{123}{5}\\cdot\\left(\\frac{1}{10}\\right)^2."
+        ],
+        [
+          "evaluate_error_bound",
+          "|R_1|\\le\\frac{123}{1000}."
         ],
         [
           "result",

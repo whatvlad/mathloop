@@ -137,3 +137,32 @@ def test_implicit_branch_solution_tex_separates_text_and_control_words() -> None
     assert r"\text{ The branch condition selects one root. Then check }F_y\ne0." in steps[0].latex
     assert r"\quad F_y=" in steps[1].latex
     assert r"\quad y'=" in steps[1].latex
+
+
+def test_linear_approximation_and_error_bound_are_explained_in_separate_stages() -> None:
+    steps = derivatives.linear_approximation_bound(5, 2, 5).steps
+
+    assert [step.text_key for step in steps] == [
+        "linearization_rule",
+        "first_derivative",
+        "second_derivative",
+        "function_at_base",
+        "derivative_at_base",
+        "linearization_substitute",
+        "numeric_substitute",
+        "evaluate_powers",
+        "evaluate_product",
+        "combine_terms",
+        "remainder_rule",
+        "select_interval_maximum",
+        "bound_second_derivative",
+        "substitute_error_bound",
+        "evaluate_error_bound",
+        "result",
+    ]
+    assert r"L(5+\frac{1}{2})=5^3+3\cdot 5^2\cdot \frac{1}{2}." in steps[6].latex
+    assert r"=125+\frac{75}{2}." in steps[8].latex
+    assert r"=\frac{325}{2}." in steps[9].latex
+    assert r"M=\max_{x\in[5,\frac{11}{2}]}|6x|=6\left(\frac{11}{2}\right)=33." in steps[12].latex
+    assert r"|R_1|\le\frac12\cdot33\cdot\left(\frac{1}{2}\right)^2." in steps[13].latex
+    assert r"|R_1|\le\frac{33}{8}." in steps[14].latex

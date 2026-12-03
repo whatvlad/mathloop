@@ -206,3 +206,11 @@ AM1/44 and Analysis II derivative material at AM2A/4.2.
   generator regression and a frontend KaTeX-rendering regression pass; the
   fresh Tailscale preview was checked through the full reveal flow with no
   console errors.
+- Owner feedback on 05.06: the advanced linear-approximation solution bundled
+  several algebraic operations into single stages. Expanded it into 16 ordered
+  stages, separating derivative/base-point evaluation, each linearization
+  substitution and simplification, then the Taylor remainder rule, interval
+  maximum, and bound calculation. The statement now uses supported inline math.
+  Added generator and preview regressions and refreshed the three golden codes.
+  Latest focused checks: generator tests 9 passed, preview test 1 passed,
+  selected golden replay 4 passed, Ruff, formatting and mypy passed. After restarting the API, reviewed the advanced exercise at a 390×844 viewport: all 16 cards and formulas rendered; longer equations remain horizontally scrollable. The browser reported no errors or warnings.

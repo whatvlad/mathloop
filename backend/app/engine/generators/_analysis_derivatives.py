@@ -8,6 +8,7 @@ from app.engine.answers.computational import FormulaAnswer, OrderedAnswer
 from app.engine.generators._elementary_common import Built, tex
 from app.engine.generators._limit_visuals import path, plot, point
 from app.engine.generators._sequence_limits import finish
+from app.engine.models import Step
 
 X = sp.Symbol("x", real=True)
 PIECEWISE_DEFINITION_LABELS = ("Right slope", "Right intercept", "Derivative at join")
@@ -377,14 +378,53 @@ def linear_approximation_bound(a: int, b: int, c: int) -> Built:
         (FormulaAnswer(approximation), FormulaAnswer(error_bound)),
         ("Linear approximation", "Guaranteed error bound"),
     )
-    built = finish(
-        rf"\text{{Use the linearization of }}f(x)=x^3\text{{ at }}x={a}"
-        rf"\text{{ with }}h={tex(increment)}."
-        r"\text{ Approximate }f(a+h)\text{ and give a guaranteed absolute error bound.}",
+    statement = (
+        r"Use the linearization of \(f(x)=x^3\) at "
+        rf"\(x={a}\) with \(h={tex(increment)}\). "
+        r"Approximate \(f(a+h)\) and give a guaranteed absolute error bound."
+    )
+    second_derivative_bound = sp.simplify(6 * (base + increment))
+    built = Built(
+        statement,
         answer,
-        r"L(a+h)=f(a)+f'(a)h.\text{ On }[a,a+h],\ |f''(x)|=6x\le6(a+h).",
-        rf"L(a+h)={tex(approximation)},\quad"
-        rf"|R_1|\le\frac{{6(a+h)}}{{2}}h^2=3(a+h)h^2\le{tex(error_bound)}.",
+        (
+            Step("linearization_rule", r"L(a+h)=f(a)+f'(a)h."),
+            Step("first_derivative", r"f'(x)=3x^2."),
+            Step("second_derivative", r"f''(x)=6x."),
+            Step("function_at_base", r"f(a)=a^3."),
+            Step("derivative_at_base", r"f'(a)=3a^2."),
+            Step("linearization_substitute", r"L(a+h)=a^3+3a^2h."),
+            Step(
+                "numeric_substitute",
+                rf"L({base}+{tex(increment)})={base}^3+3\cdot {base}^2\cdot {tex(increment)}.",
+            ),
+            Step(
+                "evaluate_powers",
+                rf"={base**3}+3\cdot {base**2}\cdot {tex(increment)}.",
+            ),
+            Step(
+                "evaluate_product",
+                rf"={base**3}+{tex(3 * base**2 * increment)}.",
+            ),
+            Step("combine_terms", rf"={tex(approximation)}."),
+            Step("remainder_rule", r"|R_1|\le\frac12Mh^2."),
+            Step(
+                "select_interval_maximum",
+                r"x>0\text{ on the interval, so }|6x|\text{ is largest at the right endpoint}.",
+            ),
+            Step(
+                "bound_second_derivative",
+                rf"M=\max_{{x\in[{tex(base)},{tex(base + increment)}]}}|6x|"
+                rf"=6\left({tex(base + increment)}\right)={tex(second_derivative_bound)}.",
+            ),
+            Step(
+                "substitute_error_bound",
+                rf"|R_1|\le\frac12\cdot{tex(second_derivative_bound)}"
+                rf"\cdot\left({tex(increment)}\right)^2.",
+            ),
+            Step("evaluate_error_bound", rf"|R_1|\le{tex(error_bound)}."),
+            Step("result", answer.latex()),
+        ),
     )
 
     def tangent(x: float) -> float:
