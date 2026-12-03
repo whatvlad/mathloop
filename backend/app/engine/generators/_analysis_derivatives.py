@@ -219,11 +219,11 @@ def implicit_recover_branch(a: int, b: int, c: int) -> Built:
         rf"y>\frac{{{4 * radius}}}{{5}}."
         rf"\text{{ Recover }}y({radius})\text{{, verify regularity, and find }}y'({radius}).",
         answer,
-        rf"\text{{At }}x={radius}\text{{, factor the equation in }}y. The branch condition "
-        r"selects one root. Then check }F_y\ne0.",
+        rf"\text{{At }}x={radius}\text{{, factor the equation in }}y."
+        r"\text{ The branch condition selects one root. Then check }F_y\ne0.",
         rf"y^3-{2 * radius**2}y+{radius**3}=0=(y-{radius})(y^2+{radius}y-{radius**2})."
-        rf"\quad y>{4 * radius}/5\Longrightarrow y={radius}.\quad"
-        rf"F_y=3y^2-{2 * radius}x={radius**2}\ne0.\quad"
+        rf"\quad y>{4 * radius}/5\Longrightarrow y={radius}.\quad "
+        rf"F_y=3y^2-{2 * radius}x={radius**2}\ne0.\quad "
         rf"y'=-\frac{{3x^2-{2 * radius}y}}{{3y^2-{2 * radius}x}}=-1"
         rf"\text{{ at }}({radius},{radius}).",
     )

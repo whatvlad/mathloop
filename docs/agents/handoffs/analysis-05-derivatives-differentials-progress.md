@@ -200,3 +200,9 @@ AM1/44 and Analysis II derivative material at AM2A/4.2.
   among 1,502 tests, all in unrelated PracticeLoop families; no Analysis test
   failed. The branch has not been pushed. No PR, merge, or GitHub queue change
   was made.
+- Owner's mobile preview exposed raw TeX in the advanced implicit-derivative
+  solution. The generator had plain prose outside `\text{...}` and concatenated
+  `\quad` with the following control word. Both were corrected. A backend
+  generator regression and a frontend KaTeX-rendering regression pass; the
+  fresh Tailscale preview was checked through the full reveal flow with no
+  console errors.

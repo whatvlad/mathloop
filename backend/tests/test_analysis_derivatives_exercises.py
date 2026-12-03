@@ -129,3 +129,11 @@ def test_new_derivative_families_match_symbolic_calculus_and_error_bounds() -> N
     linear, bound = (value.expected for value in approximation.components)
     assert linear == 2**3 + 3 * 2**2 * h
     assert exact - linear <= bound
+
+
+def test_implicit_branch_solution_tex_separates_text_and_control_words() -> None:
+    steps = derivatives.implicit_recover_branch(3, 4, 5).steps
+
+    assert r"\text{ The branch condition selects one root. Then check }F_y\ne0." in steps[0].latex
+    assert r"\quad F_y=" in steps[1].latex
+    assert r"\quad y'=" in steps[1].latex
