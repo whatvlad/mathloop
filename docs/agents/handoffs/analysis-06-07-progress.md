@@ -30,7 +30,7 @@ Current status: in progress; local only; no push, PR, merge or hosted CI
 - [x] Create isolated worktree from current `main` at the recorded base.
 - [x] Audit the target coverage rows for topic 06; all 27 target cells are currently marked unassessed.
 - [x] Implement and inspect all topic 06 types; update only rows 06.01–06.09, retaining unassessed readiness.
-- [ ] Complete topic 06 HANDOFF and keep changes local pending push approval.
+- [x] Complete topic 06 HANDOFF and keep changes local pending push approval; implementation commit is 405739491cfbd1c817f77e1f3ab53d4050ea6e21.
 - [ ] Implement, test and inspect all topic 07 types and update only rows 07.01–07.06.
 - [ ] Complete topic 07 HANDOFF and keep changes local pending push approval.
 
