@@ -30,6 +30,7 @@ ASYMPTOTES = ("Vertical locations", "Left line", "Right line")
 DISCONTINUITY = ("removable", "jump", "infinite", "oscillatory")
 DISCONTINUITY_LABELS = ("Location", "Left limit", "Right limit", "Classification")
 ROOT = ("Approximation", "Error bound")
+ROOT_BRACKET_LABELS = ("Left endpoint", "Right endpoint", "Derivative lower bound")
 REAL_X: tuple[tuple[str, Domain], ...] = (("x", "real"),)
 DNE = "does_not_exist"
 
@@ -404,9 +405,9 @@ def discontinuity_infinite(a: int, b: int, c: int) -> Built:
     )
 
 
-def cubic_brackets(a: int, b: int) -> list[tuple[Fraction, Fraction]]:
+def cubic_bisection_steps(a: int, b: int) -> list[tuple[Fraction, Fraction, Fraction, Fraction]]:
     lo, hi = Fraction(0), Fraction(a + 1)
-    brackets = []
+    steps = []
     for _ in range(5):
         mid = (lo + hi) / 2
         residual = mid**3 + (b + 1) * mid - a
@@ -416,15 +417,40 @@ def cubic_brackets(a: int, b: int) -> list[tuple[Fraction, Fraction]]:
             lo = mid
         else:
             hi = mid
-        brackets.append((lo, hi))
-    return brackets
+        steps.append((mid, residual, lo, hi))
+        if residual == 0:
+            break
+    return steps
+
+
+def cubic_brackets(a: int, b: int) -> list[tuple[Fraction, Fraction]]:
+    return [(lo, hi) for _, _, lo, hi in cubic_bisection_steps(a, b)]
 
 
 def certified_cubic(a: int, b: int, c: int) -> Built:
-    brackets = cubic_brackets(a, b)
+    bisections = cubic_bisection_steps(a, b)
+    brackets = [(lo, hi) for _, _, lo, hi in bisections]
     lo, hi = brackets[-1]
     upper_value = (a + 1) ** 3 + (b + 1) * (a + 1) - a
     midpoint, error = c + (lo + hi) / 2, (hi - lo) / 2
+    interval_steps = []
+    for index, (mid, residual, next_lo, next_hi) in enumerate(bisections, start=1):
+        mid_tex = tex(sp.Rational(mid.numerator, mid.denominator))
+        if residual == 0:
+            root = tex(sp.Rational((mid + c).numerator, (mid + c).denominator))
+            interval_steps.append(
+                rf"t_{{{index}}}={mid_tex},\quad g(t_{{{index}}})=0"
+                rf"\Longrightarrow x_*={root},\quad |x_*-{root}|=0."
+            )
+            break
+        sign = "<" if residual < 0 else ">"
+        residual_tex = tex(sp.Rational(residual.numerator, residual.denominator))
+        left = tex(sp.Rational((next_lo + c).numerator, (next_lo + c).denominator))
+        right = tex(sp.Rational((next_hi + c).numerator, (next_hi + c).denominator))
+        interval_steps.append(
+            rf"t_{{{index}}}={mid_tex},\quad g(t_{{{index}}})={residual_tex}{sign}0"
+            rf"\Longrightarrow I_{{{index}}}=[{left},{right}]."
+        )
     return finish(
         r"\text{Bisect the unique root bracket five times. Give the final midpoint and half-width.}"
         r"\text{ If a midpoint is an exact root, report it with zero error:}\quad "
@@ -434,8 +460,47 @@ def certified_cubic(a: int, b: int, c: int) -> Built:
         ),
         rf"\text{{In }}t=x-{c},\quad g'(t)=3t^2+{b + 1}>0,\quad g(0)=-{a},"
         rf"\quad g({a + 1})={upper_value}>0.",
-        r"\text{The signs bracket the unique root at each step:}\quad "
-        + r"\ \to\ ".join(bracket(left + c, right + c) for left, right in brackets),
+        " ".join(interval_steps),
+    )
+
+
+def root_bracket(a: int, b: int, c: int) -> Built:
+    def value(offset: Fraction) -> Fraction:
+        return offset**3 + a * offset - b - Fraction(1, 3)
+
+    bracket = next(
+        (Fraction(step, 2), Fraction(step + 1, 2))
+        for step in range(4)
+        if value(Fraction(step, 2)) < 0 < value(Fraction(step + 1, 2))
+    )
+    left, right = (c + endpoint for endpoint in bracket)
+    left_value, right_value = (value(endpoint) for endpoint in bracket)
+    left, right = (
+        sp.Rational(endpoint.numerator, endpoint.denominator) for endpoint in (left, right)
+    )
+    left_value, right_value = (
+        sp.Rational(result.numerator, result.denominator) for result in (left_value, right_value)
+    )
+    at_left = sp.Rational(value(Fraction(0)).numerator, value(Fraction(0)).denominator)
+    at_right = sp.Rational(value(Fraction(2)).numerator, value(Fraction(2)).denominator)
+    return finish(
+        r"\text{Find the unique adjacent half-unit interval containing the root. Give its}"
+        r"\text{ endpoints and a positive lower bound for }f'(x):\quad "
+        rf"f(x)=(x-{c})^3+{a}(x-{c})-{b}-\frac13,\qquad x\in[{c},{c + 2}].",
+        OrderedAnswer(
+            (
+                FormulaAnswer(left),
+                FormulaAnswer(right),
+                FormulaAnswer(a),
+            ),
+            ROOT_BRACKET_LABELS,
+        ),
+        rf"f\text{{ is continuous and }}f'(x)=3(x-{c})^2+{a}\ge {a}>0,"
+        rf"\text{{ so it is strictly increasing. }}f({c})={tex(at_left)}<0"
+        rf"\text{{ and }}f({c + 2})={tex(at_right)}>0,\text{{ so it has one root.}}",
+        rf"f({tex(left)})={tex(left_value)}<0<f({tex(right)})={tex(right_value)}."
+        rf"\quad\text{{The unique half-unit bracket is }}[{tex(left)},{tex(right)}]"
+        rf"\text{{ and the global derivative lower bound is }}{a}.",
     )
 
 
@@ -456,7 +521,13 @@ def radical_asymptote(a: int, b: int, c: int) -> Built:
         rf"\quad f(x)\to-\infty\quad(x\to-{b}^-).",
         rf"x\to{b}^+:\quad \frac{{x-{b}}}{{\sqrt{{(x-{b})(x+{b})}}}}"
         rf"=\sqrt{{\frac{{x-{b}}}{{x+{b}}}}}\to0."
-        r"\quad\text{At infinity divide by }|x|\text{ to obtain the two horizontal lines.}",
+        rf"\quad f(x)={c}+{a}\frac{{x-{b}}}{{\sqrt{{x^2-{b}^2}}}}\to{c}."
+        rf"\quad\frac{{x-{b}}}{{\sqrt{{x^2-{b}^2}}}}="
+        rf"\frac{{x/|x|-{b}/|x|}}{{\sqrt{{1-{b}^2/x^2}}}}."
+        rf"\quad\lim_{{x\to-\infty}}\frac{{x-{b}}}{{\sqrt{{x^2-{b}^2}}}}=-1,\quad"
+        rf"\lim_{{x\to+\infty}}\frac{{x-{b}}}{{\sqrt{{x^2-{b}^2}}}}=1."
+        rf"\quad\lim_{{x\to-\infty}}f(x)={c - a},\quad"
+        rf"\lim_{{x\to+\infty}}f(x)={c + a}.",
     )
 
 

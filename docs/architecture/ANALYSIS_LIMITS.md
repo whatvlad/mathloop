@@ -133,6 +133,22 @@ The exponential root bracket uses rational Taylor enclosures.
 | | 4 | Transcendental equivalents, exponential essential limits, directional lines, poles, coupled and free continuity parameters, exact monotone roots |
 | | 5 | Logarithmic treatment of variable powers, radical-domain asymptotes, oscillatory and multiple discontinuities, certified root brackets |
 
+## Curriculum Section 04 exercise selection
+
+Section 04 exposes continuity/discontinuity, straight-line asymptotes and root
+approximation as three separate exercise types in the existing Limits and
+continuity topic. Levels 1–3 reuse the mapped continuity and asymptote versions
+listed above. Root approximation uses the supplied-interval bisection at level
+1, the new `analysis1-limits-root-bracket-v1` at level 2, and the certified
+cubic version at level 3. The level-2 cubic is
+\(f(x)=(x-c)^3+a(x-c)-b-1/3\), with \(a,b,c\in\{1,\ldots,5\}\). The
+generator chooses an adjacent half-unit interval around its unique root and
+returns exact endpoint signs and the global derivative lower bound \(a\).
+The focused exercise and local-preview tests cover all nine type/level cells;
+the new provider test samples 50 deterministic seeds. Curriculum coverage
+readiness remains `unassessed` pending the learner-content review recorded in
+`analysis_curriculum_target_coverage.csv`.
+
 ## Exact answer policy
 
 Limits accept a real exact expression, `inf`, `-inf`, or `does_not_exist`.

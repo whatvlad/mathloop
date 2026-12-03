@@ -1,7 +1,7 @@
 import type { Difficulty } from './types';
 
 /**
- * Analysis exercise types for Topic 01 and sections 02–03 (#315, #316). Titles and grouping live here;
+ * Analysis exercise types for Topic 01 and sections 02–05 (#315, #316). Titles and grouping live here;
  * the server catalogue (`exercises` on GET /topics) decides which types and
  * levels a signed-in learner is offered.
  */
@@ -42,6 +42,15 @@ export const ANALYSIS_EXERCISES = [
   { slug: 'limit-standard', topic: 'limits-and-continuity', title: 'Standard special limits' },
   { slug: 'limit-one-sided', topic: 'limits-and-continuity', title: 'One-sided and two-sided limits' },
   { slug: 'limit-parameters', topic: 'limits-and-continuity', title: 'Parameter conditions for limits' },
+  { slug: 'continuity-classification', topic: 'limits-and-continuity', title: 'Continuity and discontinuity' },
+  { slug: 'straight-line-asymptotes', topic: 'limits-and-continuity', title: 'Straight-line asymptotes' },
+  { slug: 'root-approximation', topic: 'limits-and-continuity', title: 'Approximate a root with an error bound' },
+  { slug: 'derivative-definition', topic: 'differential-calculus', title: 'Derivative from its definition' },
+  { slug: 'explicit-derivative', topic: 'differential-calculus', title: 'Derivative of an explicit function' },
+  { slug: 'higher-order-derivative', topic: 'differential-calculus', title: 'Higher-order derivative' },
+  { slug: 'implicit-derivative', topic: 'differential-calculus', title: 'Implicit derivative' },
+  { slug: 'parametric-derivative', topic: 'differential-calculus', title: 'Derivative of a parametric curve' },
+  { slug: 'differential-approximation', topic: 'differential-calculus', title: 'Differential and linear approximation' },
 ] as const;
 
 export type AnalysisExercise = (typeof ANALYSIS_EXERCISES)[number];
@@ -57,6 +66,8 @@ export const EXERCISE_LEVEL_NAMES = EXERCISE_LEVELS.map(entry => entry.name);
 
 /** Section 02 (numeric sequences) shares the Functions and sequences topic but has its own menu entry. */
 export const SEQUENCES_SECTION = 'sequences';
+export const FUNCTION_LIMITS_SECTION = 'function-limits';
+export const CONTINUITY_SECTION = 'continuity-asymptotes';
 
 /**
  * Functions and sequences is long, so its types are grouped. The groups follow the
@@ -69,6 +80,11 @@ const FUNCTIONS_GROUPS: readonly { title: string; section?: string; types: reado
   { title: 'Piecewise and mixed-domain practice', types: ['domain-piecewise', 'domain-mixed'] },
   { title: 'Ranges, composition and inverse functions', types: ['function-range', 'absolute-range', 'composed-range', 'function-composition', 'inverse-quadratic', 'inverse-semicircle'] },
   { title: 'Numeric sequences', section: SEQUENCES_SECTION, types: ['sequence-limits', 'sequence-monotonicity', 'sequence-bounds', 'sequence-e-limits'] },
+];
+
+const LIMITS_GROUPS: readonly { title: string; section: string; types: readonly AnalysisExerciseMode[] }[] = [
+  { title: 'Function limits', section: FUNCTION_LIMITS_SECTION, types: ['limit-finite-point', 'limit-infinity', 'limit-standard', 'limit-one-sided', 'limit-parameters'] },
+  { title: 'Continuity and asymptotes', section: CONTINUITY_SECTION, types: ['continuity-classification', 'straight-line-asymptotes', 'root-approximation'] },
 ];
 
 export function analysisExercise(slug: unknown): AnalysisExercise | undefined {
@@ -94,6 +110,9 @@ export function analysisExerciseGroups(topic: string, offered?: readonly string[
   const groups = topic === 'functions-and-sequences'
     ? FUNCTIONS_GROUPS.filter(group => section === undefined || (group.section ?? null) === section)
       .map(group => ({ title: section ? undefined : group.title, exercises: group.types.map(slug => analysisExercise(slug)!).filter(keep) }))
+    : topic === 'limits-and-continuity'
+      ? LIMITS_GROUPS.filter(group => section === undefined || group.section === (section ?? FUNCTION_LIMITS_SECTION))
+        .map(group => ({ title: section ? undefined : group.title, exercises: group.types.map(slug => analysisExercise(slug)!).filter(keep) }))
     : section ? [] : [{ exercises: ANALYSIS_EXERCISES.filter(keep) }];
   return groups.filter(group => group.exercises.length > 0);
 }

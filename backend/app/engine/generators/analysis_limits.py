@@ -18,6 +18,7 @@ from app.engine.answers.computational import (
 from app.engine.answers.logic import LogicAnswer
 from app.engine.codes import encode
 from app.engine.generators import _alternating_power_series as alternating_power_series
+from app.engine.generators import _analysis_derivatives as analysis_derivatives
 from app.engine.generators import _antiderivatives as antiderivatives
 from app.engine.generators import _applied_optimization as applied_optimization
 from app.engine.generators import _convexity as convexity
@@ -275,6 +276,9 @@ TWO_DISCONTINUITIES = InputContract(
     "tuple", components=(DISCONTINUITY, DISCONTINUITY), labels=functions.TWO_LOCATIONS
 )
 ROOT = InputContract("tuple", components=(CONSTANT, CONSTANT), labels=functions.ROOT)
+ROOT_BRACKET = InputContract(
+    "tuple", components=(CONSTANT, CONSTANT, CONSTANT), labels=functions.ROOT_BRACKET_LABELS
+)
 # #259: asymptotes by the slope and offset limits at each end of the domain.
 REAL_SET = InputContract("real_set")
 PARAMETER_CLASSIFICATION = InputContract(
@@ -309,6 +313,31 @@ TANGENT_FULL = InputContract(
 )
 TWO_TANGENTS = InputContract(
     "tuple", components=(TANGENT_FULL, TANGENT_FULL), labels=derivatives.TWO_TANGENTS
+)
+PIECEWISE_DERIVATIVE_DEFINITION = InputContract(
+    "tuple",
+    components=(CONSTANT, CONSTANT, CONSTANT),
+    labels=analysis_derivatives.PIECEWISE_DEFINITION_LABELS,
+)
+IMPLICIT_BRANCH = InputContract(
+    "tuple",
+    components=(CONSTANT, CONSTANT, CONSTANT),
+    labels=("Branch value", "Derivative", "Partial derivative"),
+)
+PARAMETRIC_SECOND = InputContract(
+    "tuple",
+    components=(CONSTANT, CONSTANT),
+    labels=("First derivative", "Second derivative"),
+)
+PARAMETRIC_BRANCHES = InputContract(
+    "tuple",
+    components=(CONSTANT,) * 4,
+    labels=("First parameter", "Second parameter", "First slope", "Second slope"),
+)
+DIFFERENTIAL_APPROXIMATION = InputContract(
+    "tuple",
+    components=(CONSTANT, CONSTANT),
+    labels=("Linear approximation", "Guaranteed error bound"),
 )
 # #262: monotonicity, extrema and optimization.
 MONOTONIC = InputContract("tuple", components=(REAL_SET, REAL_SET), labels=extrema.MONOTONIC)
@@ -1361,6 +1390,52 @@ SPECS = (
     (functions.parameter_remove_pole, FUNCTIONS, 1, "FLDA", CONSTANT),
     (functions.parameter_match_branches, FUNCTIONS, 2, "FLDB", CONSTANT),
     (functions.parameter_classification, FUNCTIONS, 3, "FLDC", PARAMETER_CLASSIFICATION),
+    # Section 04.03: find a sign-changing bracket and certify uniqueness.
+    (functions.root_bracket, FUNCTIONS, 2, "FLDD", ROOT_BRACKET),
+    # Section 05: derivative from its definition.
+    (
+        analysis_derivatives.piecewise_derivative_definition,
+        DERIVATIVES,
+        3,
+        "DVGA",
+        PIECEWISE_DERIVATIVE_DEFINITION,
+    ),
+    # Section 05.02: an explicit derivative using one table rule.
+    (analysis_derivatives.explicit_power, DERIVATIVES, 1, "DVGB", DERIVATIVE),
+    # Section 05.03: second derivatives and the nth-order family pattern.
+    (analysis_derivatives.higher_second, DERIVATIVES, 1, "DVGC", DERIVATIVE),
+    (analysis_derivatives.higher_chain_product, DERIVATIVES, 2, "DVGD", DERIVATIVE),
+    (
+        analysis_derivatives.higher_nth_order,
+        DERIVATIVES,
+        3,
+        "DVGE",
+        InputContract("formula", symbols=(("x", "real"), ("n", "integer"))),
+    ),
+    # Section 05.04: implicit differentiation with increasingly rich branch data.
+    (analysis_derivatives.implicit_circle, DERIVATIVES, 1, "DVGK", CONSTANT),
+    (analysis_derivatives.implicit_composite, DERIVATIVES, 2, "DVGL", CONSTANT),
+    (analysis_derivatives.implicit_recover_branch, DERIVATIVES, 3, "DVGM", IMPLICIT_BRANCH),
+    # Section 05.05: first, second and branch-specific parametric derivatives.
+    (analysis_derivatives.parametric_slope, DERIVATIVES, 1, "DVGN", CONSTANT),
+    (analysis_derivatives.parametric_second, DERIVATIVES, 2, "DVGO", PARAMETRIC_SECOND),
+    (analysis_derivatives.parametric_branches, DERIVATIVES, 3, "DVGP", PARAMETRIC_BRANCHES),
+    (
+        analysis_derivatives.parametric_second_corrected,
+        DERIVATIVES,
+        2,
+        "DVGS",
+        PARAMETRIC_SECOND,
+    ),
+    # Section 05.06: recover a differential increment and certify linearization error.
+    (analysis_derivatives.differential_recover_increment, DERIVATIVES, 2, "DVGQ", CONSTANT),
+    (
+        analysis_derivatives.linear_approximation_bound,
+        DERIVATIVES,
+        3,
+        "DVGR",
+        DIFFERENTIAL_APPROXIMATION,
+    ),
 )
 
 
@@ -1451,6 +1526,21 @@ class AnalysisLimits:
         return {
             "method": "Identify the applicable definition or method.",
             "calculation": "Work with the given parameters.",
+            "linearization_rule": "Write the linearization formula.",
+            "first_derivative": "Find the first derivative.",
+            "second_derivative": "Find the second derivative.",
+            "function_at_base": "Evaluate the function at the base point.",
+            "derivative_at_base": "Evaluate the first derivative at the base point.",
+            "linearization_substitute": "Substitute into the linearization formula.",
+            "numeric_substitute": "Substitute the given base point and increment.",
+            "evaluate_powers": "Evaluate the powers.",
+            "evaluate_product": "Evaluate the product.",
+            "combine_terms": "Combine the terms.",
+            "remainder_rule": "Use the first-order Taylor remainder estimate.",
+            "select_interval_maximum": "Since x is positive, maximize at the right endpoint.",
+            "bound_second_derivative": "Evaluate the maximum second derivative.",
+            "substitute_error_bound": "Substitute the maximum into the error estimate.",
+            "evaluate_error_bound": "Evaluate the guaranteed error bound.",
             "result": "Read off the exact result.",
         }
 

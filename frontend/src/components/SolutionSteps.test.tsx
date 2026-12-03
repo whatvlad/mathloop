@@ -21,6 +21,26 @@ it('shows the original matrix first and opens explanations only on request', asy
   await act(async () => root.unmount()); host.remove();
 });
 
+it('renders every implicit-branch solution step as TeX instead of raw source', async () => {
+  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  const host = document.createElement('div'); document.body.append(host);
+  const root = createRoot(host);
+  await act(async () => root.render(<SolutionSteps steps={[
+    {
+      say: 'Identify the applicable definition or method.',
+      latex: String.raw`\text{At }x=5\text{, factor the equation in }y.\text{ The branch condition selects one root. Then check }F_y\ne0.`,
+    },
+    {
+      say: 'Work with the given parameters.',
+      latex: String.raw`y^3-50y+125=0=(y-5)(y^2+5y-25).\quad y>20/5\Longrightarrow y=5.\quad F_y=25\ne0.\quad y'=-1\text{ at }(5,5).`,
+    },
+    { say: 'Read off the exact result.', latex: String.raw`\left(5,\;-1,\;25\right)` },
+  ]} />));
+  expect(host.querySelectorAll('.pl-mono')).toHaveLength(0);
+  expect(host.querySelectorAll('.katex')).toHaveLength(3);
+  await act(async () => root.unmount()); host.remove();
+});
+
 it('shows the selected row and column calculation for a numeric matrix product', async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   const host = document.createElement('div'); document.body.append(host);

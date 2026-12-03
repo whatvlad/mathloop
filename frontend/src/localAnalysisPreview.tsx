@@ -21,7 +21,7 @@ import type { Plot2dSpec, VisualSpec } from './visual/spec';
 import { startTheme } from './theme';
 
 type PreviewTopic = { slug: string; levels: Difficulty[] };
-type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise' | 'sequence-limits' | 'sequence-monotonicity' | 'sequence-bounds' | 'sequence-e-limits' | 'limit-finite-point' | 'limit-infinity' | 'limit-standard' | 'limit-one-sided' | 'limit-parameters'; title: string };
+type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise' | 'sequence-limits' | 'sequence-monotonicity' | 'sequence-bounds' | 'sequence-e-limits' | 'limit-finite-point' | 'limit-infinity' | 'limit-standard' | 'limit-one-sided' | 'limit-parameters' | 'continuity-classification' | 'straight-line-asymptotes' | 'root-approximation' | 'derivative-definition' | 'explicit-derivative' | 'higher-order-derivative' | 'implicit-derivative' | 'parametric-derivative' | 'differential-approximation'; title: string };
 const EXERCISES: ExerciseChoice[] = [
   { topic: 'functions-and-sequences', level: 1, type: 'function-composition', title: 'Function composition' },
   { topic: 'functions-and-sequences', level: 1, type: 'function-range', title: 'Range of a function' },
@@ -59,6 +59,15 @@ const EXERCISES: ExerciseChoice[] = [
   { topic: 'limits-and-continuity', level: 1, type: 'limit-standard', title: 'Standard special limits' },
   { topic: 'limits-and-continuity', level: 1, type: 'limit-one-sided', title: 'One-sided and two-sided limits' },
   { topic: 'limits-and-continuity', level: 1, type: 'limit-parameters', title: 'Parameter conditions for limits' },
+  { topic: 'limits-and-continuity', level: 1, type: 'continuity-classification', title: 'Continuity and discontinuity' },
+  { topic: 'limits-and-continuity', level: 1, type: 'straight-line-asymptotes', title: 'Straight-line asymptotes' },
+  { topic: 'limits-and-continuity', level: 1, type: 'root-approximation', title: 'Approximate a root with an error bound' },
+  { topic: 'differential-calculus', level: 1, type: 'derivative-definition', title: 'Derivative from its definition' },
+  { topic: 'differential-calculus', level: 1, type: 'explicit-derivative', title: 'Derivative of an explicit function' },
+  { topic: 'differential-calculus', level: 1, type: 'higher-order-derivative', title: 'Higher-order derivative' },
+  { topic: 'differential-calculus', level: 1, type: 'implicit-derivative', title: 'Implicit derivative' },
+  { topic: 'differential-calculus', level: 1, type: 'parametric-derivative', title: 'Derivative of a parametric curve' },
+  { topic: 'differential-calculus', level: 1, type: 'differential-approximation', title: 'Differential and linear approximation' },
 ];
 type PreviewProblem = {
   id: string; topic: string; level: Difficulty; statement: string;
@@ -83,7 +92,7 @@ function LocalAnalysisProblem({ topic, choice }: { topic: PreviewTopic; choice: 
   const [visual, setVisual] = useState<VisualSpec | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const threeLevels = choice?.type === 'function-composition' || choice?.type === 'trig-equations' || choice?.type === 'trig-square' || choice?.type === 'inverse-quadratic' || choice?.type === 'inverse-semicircle' || (choice?.type.endsWith('range') ?? false) || (choice?.type.startsWith('domain-') ?? false) || (choice?.type.startsWith('log-') ?? false) || (choice?.type.startsWith('exp-') ?? false) || (choice?.type.startsWith('sequence-') ?? false) || (choice?.type.startsWith('limit-') ?? false);
+  const threeLevels = choice?.type === 'function-composition' || choice?.type === 'trig-equations' || choice?.type === 'trig-square' || choice?.type === 'inverse-quadratic' || choice?.type === 'inverse-semicircle' || (choice?.type.endsWith('range') ?? false) || (choice?.type.startsWith('domain-') ?? false) || (choice?.type.startsWith('log-') ?? false) || (choice?.type.startsWith('exp-') ?? false) || (choice?.type.startsWith('sequence-') ?? false) || (choice?.type.startsWith('limit-') ?? false) || choice?.type === 'continuity-classification' || choice?.type === 'straight-line-asymptotes' || choice?.type === 'root-approximation' || choice?.topic === 'differential-calculus';
   const normalizedTopicLevels = !choice && topic.levels.length >= 3
     ? [topic.levels[0], topic.levels[Math.ceil((topic.levels.length - 1) / 2)], topic.levels.at(-1)!]
     : null;
@@ -165,7 +174,7 @@ export function LocalAnalysisPreview() {
   };
   return <div className="pl-page">
     <header className="pl-nav pl-nav--bare"><Logo to="/practice" /><ThemeToggle /></header>
-    <div className="pl-wrap pl-api-notice"><p className="pl-small pl-muted">Local preview · No account required · Topics 01, 02 and 03</p></div>
+    <div className="pl-wrap pl-api-notice"><p className="pl-small pl-muted">Local preview · No account required · Topics 01–05</p></div>
     <button type="button" className="pl-btn pl-btn--secondary pl-local-menu-toggle" aria-expanded={menuOpen} aria-controls="local-analysis-topics" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close topics' : 'Choose topic'}</button>
     <div className="pl-workspace"><div id="local-analysis-topics" className={`pl-local-topic-panel${menuOpen ? ' is-open' : ''}`}>
       <aside className="pl-practice-sidebar is-open" aria-label="Practice topics"><div className="pl-sidebar-tree">
@@ -196,6 +205,10 @@ export function LocalAnalysisPreview() {
                         <ul>{groupExercises.map(exerciseRow)}</ul>
                       </details></li> : null;
                     })
+                    : available.slug === 'limits-and-continuity'
+                      ? analysisExerciseGroups(available.slug, undefined, null).flatMap(group =>
+                        group.exercises.flatMap(entry => exercises.filter(exercise => exercise.type === entry.slug))
+                          .map(exerciseRow))
                     : exercises.map(exerciseRow)}
                 </ul>
               </details> : <button type="button" className="pl-sidebar-topic" aria-current={selected === available.slug && !choice ? 'page' : undefined} onClick={() => selectTopic(available.slug)}>{item.title}</button>}</li>;

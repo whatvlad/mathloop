@@ -196,6 +196,7 @@ TOPICS = (
     "exponential-and-logarithmic",
     "trigonometric-functions",
     "limits-and-continuity",
+    "differential-calculus",
 )
 LIMIT_EXERCISES = frozenset(
     {
@@ -204,6 +205,19 @@ LIMIT_EXERCISES = frozenset(
         "limit-standard",
         "limit-one-sided",
         "limit-parameters",
+        "continuity-classification",
+        "straight-line-asymptotes",
+        "root-approximation",
+    }
+)
+DERIVATIVE_EXERCISES = frozenset(
+    {
+        "derivative-definition",
+        "explicit-derivative",
+        "higher-order-derivative",
+        "implicit-derivative",
+        "parametric-derivative",
+        "differential-approximation",
     }
 )
 # Section 02 numeric sequences: type -> level -> versions, in the type list's order.
@@ -229,6 +243,7 @@ class Generate(BaseModel):
         "exponential-and-logarithmic",
         "trigonometric-functions",
         "limits-and-continuity",
+        "differential-calculus",
     ]
     level: int = Field(ge=1, le=5)
     exerciseType: (
@@ -269,6 +284,15 @@ class Generate(BaseModel):
             "limit-standard",
             "limit-one-sided",
             "limit-parameters",
+            "continuity-classification",
+            "straight-line-asymptotes",
+            "root-approximation",
+            "derivative-definition",
+            "explicit-derivative",
+            "higher-order-derivative",
+            "implicit-derivative",
+            "parametric-derivative",
+            "differential-approximation",
         ]
         | None
     ) = None
@@ -558,6 +582,12 @@ def generate(body: Generate) -> dict[str, object]:
         elif body.exerciseType in LIMIT_EXERCISES:
             versions = analysis_exercises.versions(body.topic, body.exerciseType, body.level)
             if not versions:
+                raise HTTPException(422, "unavailable_exercise_type")
+            topic_slug, level = body.topic, body.level
+            version = secrets.choice(versions)
+        elif body.exerciseType in DERIVATIVE_EXERCISES:
+            versions = analysis_exercises.versions(body.topic, body.exerciseType, body.level)
+            if body.topic != "differential-calculus" or not versions:
                 raise HTTPException(422, "unavailable_exercise_type")
             topic_slug, level = body.topic, body.level
             version = secrets.choice(versions)

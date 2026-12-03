@@ -118,6 +118,44 @@ it('lists the section 02 sequence types in matrix order under their own entry an
   host.remove();
 });
 
+it('shows Section 04 types only under continuity and asymptotes in the local preview', async () => {
+  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  vi.stubGlobal('fetch', vi.fn(async (path: string) => new Response(JSON.stringify(
+    path.endsWith('/topics')
+      ? { items: [{ slug: 'limits-and-continuity', levels: [1, 2, 3, 4, 5] }] }
+      : { id: 'test', statement: String.raw`\\text{Find a root}`, ...(path.endsWith('/problems') ? { topic: 'limits-and-continuity', level: 1 } : {}) },
+  ), { status: 200 })));
+  await act(async () => root.render(<LocalAnalysisPreview />));
+
+  expect(host.textContent).toContain('Topics 01–05');
+  const groups = [...host.querySelectorAll('details.pl-local-topic-group')];
+  expect(groups.map(group => group.querySelector(':scope > summary')?.textContent)).toEqual([
+    'Function limits', 'Continuity and asymptotes',
+  ]);
+  const functionTypes = [...groups[0].querySelectorAll<HTMLButtonElement>(':scope > ul > li > button')];
+  const continuityTypes = [...groups[1].querySelectorAll<HTMLButtonElement>(':scope > ul > li > button')];
+  expect(functionTypes).toHaveLength(5);
+  expect(continuityTypes.map(button => button.textContent)).toEqual([
+    'Continuity and discontinuity', 'Straight-line asymptotes', 'Approximate a root with an error bound',
+  ]);
+  expect(groups[0].textContent).not.toContain('Straight-line asymptotes');
+
+  await act(async () => continuityTypes[2].click());
+  expect([...host.querySelectorAll<HTMLOptionElement>('select option')].map(option => option.text)).toEqual(['Basic', 'Middle', 'Advanced']);
+  await act(async () => [...host.querySelectorAll('button')]
+    .find(button => button.textContent?.includes('Generate problem'))!.click());
+  expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({
+    topic: 'limits-and-continuity', level: 1, exerciseType: 'root-approximation',
+  });
+
+  await act(async () => root.unmount());
+  vi.unstubAllGlobals();
+  host.remove();
+});
+
 it('groups every Functions and sequences exercise by mathematical objective', async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   const host = document.createElement('div');

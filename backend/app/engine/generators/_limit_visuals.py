@@ -7,6 +7,7 @@ from typing import Any
 
 import sympy as sp
 
+from app.engine.answers.computational import FormulaAnswer, OrderedAnswer
 from app.engine.blocks.analysis_one import X, bisect_exp
 from app.engine.generators import _definite_integrals as definite
 from app.engine.generators import _function_limits as forms
@@ -291,6 +292,33 @@ def certified_cubic(a: int, b: int, c: int) -> dict[str, Any]:
             point("Lower endpoint", lo, 0, included=True),
             point("Upper endpoint", hi, 0, included=True),
             point("Midpoint", mid, 0, included=True),
+        ],
+    )
+
+
+def root_bracket(a: int, b: int, c: int) -> dict[str, Any]:
+    built = forms.root_bracket(a, b, c)
+    if not isinstance(built.answer, OrderedAnswer) or len(built.answer.components) != 3:
+        raise TypeError("root-bracket visual requires an ordered bracket answer")
+    left_answer, right_answer = built.answer.components[:2]
+    if not isinstance(left_answer, FormulaAnswer) or not isinstance(right_answer, FormulaAnswer):
+        raise TypeError("root-bracket visual requires exact formula endpoints")
+    left, right = float(left_answer.expected), float(right_answer.expected)
+
+    def residual(x: float) -> float:
+        shifted = x - c
+        return shifted**3 + a * shifted - b - 1 / 3
+
+    return plot(
+        "Unique root bracket",
+        "The increasing curve crosses zero between the two marked half-unit endpoints.",
+        [
+            path("Polynomial", left - 0.2, right + 0.2, residual),
+            {"label": "Zero", "points": [[left - 0.2, 0], [right + 0.2, 0]]},
+        ],
+        [
+            point("Left endpoint", left, residual(left), included=True),
+            point("Right endpoint", right, residual(right), included=True),
         ],
     )
 
@@ -837,6 +865,7 @@ diagrams: dict[Callable[[int, int, int], Built], Callable[[int, int, int], dict[
     forms.discontinuity_removable: discontinuity_removable,
     forms.discontinuity_infinite: discontinuity_infinite,
     forms.certified_cubic: certified_cubic,
+    forms.root_bracket: root_bracket,
     forms.radical_asymptote: radical_asymptote,
     forms.high_order_pole: high_order_pole,
     forms.continuity_free_parameter: continuity_free_parameter,

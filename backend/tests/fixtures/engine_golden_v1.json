@@ -7542,31 +7542,31 @@
       "steps": [
         [
           "reason",
-          "F(0)=-3<0,\\ F(3)>0,\\ F'(x)=e^x+2x>0\\ (x\\geq0)"
+          "F(x)=e^x+x^2-4,\\quad F(0)=-3<0,\\quad F(3)>0,\\quad F'(x)=e^x+2x>0\\ (x\\geq0)."
         ],
         [
           "reason",
-          "I_{1}=[0,\\frac{3}{2}]"
+          "m_{1}=\\frac{3}{2},\\quad F(m_{1})>0\\Longrightarrow I_{1}=[0,\\frac{3}{2}]"
         ],
         [
           "reason",
-          "I_{2}=[\\frac{3}{4},\\frac{3}{2}]"
+          "m_{2}=\\frac{3}{4},\\quad F(m_{2})<0\\Longrightarrow I_{2}=[\\frac{3}{4},\\frac{3}{2}]"
         ],
         [
           "reason",
-          "I_{3}=[\\frac{3}{4},\\frac{9}{8}]"
+          "m_{3}=\\frac{9}{8},\\quad F(m_{3})>0\\Longrightarrow I_{3}=[\\frac{3}{4},\\frac{9}{8}]"
         ],
         [
           "reason",
-          "I_{4}=[\\frac{15}{16},\\frac{9}{8}]"
+          "m_{4}=\\frac{15}{16},\\quad F(m_{4})<0\\Longrightarrow I_{4}=[\\frac{15}{16},\\frac{9}{8}]"
         ],
         [
           "reason",
-          "I_{5}=[\\frac{33}{32},\\frac{9}{8}]"
+          "m_{5}=\\frac{33}{32},\\quad F(m_{5})<0\\Longrightarrow I_{5}=[\\frac{33}{32},\\frac{9}{8}]"
         ],
         [
           "reason",
-          "I_{6}=[\\frac{33}{32},\\frac{69}{64}]"
+          "m_{6}=\\frac{69}{64},\\quad F(m_{6})>0\\Longrightarrow I_{6}=[\\frac{33}{32},\\frac{69}{64}]"
         ],
         [
           "reason",
@@ -7590,31 +7590,31 @@
       "steps": [
         [
           "reason",
-          "F(0)=-4<0,\\ F(4)>0,\\ F'(x)=e^x+2x>0\\ (x\\geq0)"
+          "F(x)=e^x+x^2-5,\\quad F(0)=-4<0,\\quad F(4)>0,\\quad F'(x)=e^x+2x>0\\ (x\\geq0)."
         ],
         [
           "reason",
-          "I_{1}=[0,2]"
+          "m_{1}=2,\\quad F(m_{1})>0\\Longrightarrow I_{1}=[0,2]"
         ],
         [
           "reason",
-          "I_{2}=[1,2]"
+          "m_{2}=1,\\quad F(m_{2})<0\\Longrightarrow I_{2}=[1,2]"
         ],
         [
           "reason",
-          "I_{3}=[1,\\frac{3}{2}]"
+          "m_{3}=\\frac{3}{2},\\quad F(m_{3})>0\\Longrightarrow I_{3}=[1,\\frac{3}{2}]"
         ],
         [
           "reason",
-          "I_{4}=[1,\\frac{5}{4}]"
+          "m_{4}=\\frac{5}{4},\\quad F(m_{4})>0\\Longrightarrow I_{4}=[1,\\frac{5}{4}]"
         ],
         [
           "reason",
-          "I_{5}=[\\frac{9}{8},\\frac{5}{4}]"
+          "m_{5}=\\frac{9}{8},\\quad F(m_{5})<0\\Longrightarrow I_{5}=[\\frac{9}{8},\\frac{5}{4}]"
         ],
         [
           "reason",
-          "I_{6}=[\\frac{19}{16},\\frac{5}{4}]"
+          "m_{6}=\\frac{19}{16},\\quad F(m_{6})<0\\Longrightarrow I_{6}=[\\frac{19}{16},\\frac{5}{4}]"
         ],
         [
           "reason",
@@ -7638,31 +7638,31 @@
       "steps": [
         [
           "reason",
-          "F(0)=-3<0,\\ F(3)>0,\\ F'(x)=e^x+2x>0\\ (x\\geq0)"
+          "F(x)=e^x+x^2-4,\\quad F(0)=-3<0,\\quad F(3)>0,\\quad F'(x)=e^x+2x>0\\ (x\\geq0)."
         ],
         [
           "reason",
-          "I_{1}=[0,\\frac{3}{2}]"
+          "m_{1}=\\frac{3}{2},\\quad F(m_{1})>0\\Longrightarrow I_{1}=[0,\\frac{3}{2}]"
         ],
         [
           "reason",
-          "I_{2}=[\\frac{3}{4},\\frac{3}{2}]"
+          "m_{2}=\\frac{3}{4},\\quad F(m_{2})<0\\Longrightarrow I_{2}=[\\frac{3}{4},\\frac{3}{2}]"
         ],
         [
           "reason",
-          "I_{3}=[\\frac{3}{4},\\frac{9}{8}]"
+          "m_{3}=\\frac{9}{8},\\quad F(m_{3})>0\\Longrightarrow I_{3}=[\\frac{3}{4},\\frac{9}{8}]"
         ],
         [
           "reason",
-          "I_{4}=[\\frac{15}{16},\\frac{9}{8}]"
+          "m_{4}=\\frac{15}{16},\\quad F(m_{4})<0\\Longrightarrow I_{4}=[\\frac{15}{16},\\frac{9}{8}]"
         ],
         [
           "reason",
-          "I_{5}=[\\frac{33}{32},\\frac{9}{8}]"
+          "m_{5}=\\frac{33}{32},\\quad F(m_{5})<0\\Longrightarrow I_{5}=[\\frac{33}{32},\\frac{9}{8}]"
         ],
         [
           "reason",
-          "I_{6}=[\\frac{33}{32},\\frac{69}{64}]"
+          "m_{6}=\\frac{69}{64},\\quad F(m_{6})>0\\Longrightarrow I_{6}=[\\frac{33}{32},\\frac{69}{64}]"
         ],
         [
           "reason",
@@ -27949,7 +27949,7 @@
         ],
         [
           "calculation",
-          "\\text{The signs bracket the unique root at each step:}\\quad \\left[5,\\frac{13}{2}\\right]\\ \\to\\ \\left[\\frac{23}{4},\\frac{13}{2}\\right]\\ \\to\\ \\left[\\frac{23}{4},\\frac{49}{8}\\right]\\ \\to\\ \\left[\\frac{23}{4},\\frac{95}{16}\\right]\\ \\to\\ \\left[\\frac{23}{4},\\frac{187}{32}\\right]"
+          "t_{1}=\\frac{3}{2},\\quad g(t_{1})=\\frac{35}{8}>0\\Longrightarrow I_{1}=[5,\\frac{13}{2}]. t_{2}=\\frac{3}{4},\\quad g(t_{2})=- \\frac{5}{64}<0\\Longrightarrow I_{2}=[\\frac{23}{4},\\frac{13}{2}]. t_{3}=\\frac{9}{8},\\quad g(t_{3})=\\frac{857}{512}>0\\Longrightarrow I_{3}=[\\frac{23}{4},\\frac{49}{8}]. t_{4}=\\frac{15}{16},\\quad g(t_{4})=\\frac{2863}{4096}>0\\Longrightarrow I_{4}=[\\frac{23}{4},\\frac{95}{16}]. t_{5}=\\frac{27}{32},\\quad g(t_{5})=\\frac{9443}{32768}>0\\Longrightarrow I_{5}=[\\frac{23}{4},\\frac{187}{32}]."
         ],
         [
           "result",
@@ -27972,7 +27972,7 @@
         ],
         [
           "calculation",
-          "\\text{The signs bracket the unique root at each step:}\\quad \\left[1,4\\right]\\ \\to\\ \\left[1,\\frac{5}{2}\\right]\\ \\to\\ \\left[\\frac{7}{4},\\frac{5}{2}\\right]\\ \\to\\ \\left[\\frac{7}{4},\\frac{17}{8}\\right]\\ \\to\\ \\left[\\frac{7}{4},\\frac{31}{16}\\right]"
+          "t_{1}=3,\\quad g(t_{1})=40>0\\Longrightarrow I_{1}=[1,4]. t_{2}=\\frac{3}{2},\\quad g(t_{2})=\\frac{59}{8}>0\\Longrightarrow I_{2}=[1,\\frac{5}{2}]. t_{3}=\\frac{3}{4},\\quad g(t_{3})=- \\frac{5}{64}<0\\Longrightarrow I_{3}=[\\frac{7}{4},\\frac{5}{2}]. t_{4}=\\frac{9}{8},\\quad g(t_{4})=\\frac{1625}{512}>0\\Longrightarrow I_{4}=[\\frac{7}{4},\\frac{17}{8}]. t_{5}=\\frac{15}{16},\\quad g(t_{5})=\\frac{5935}{4096}>0\\Longrightarrow I_{5}=[\\frac{7}{4},\\frac{31}{16}]."
         ],
         [
           "result",
@@ -27995,7 +27995,7 @@
         ],
         [
           "calculation",
-          "\\text{The signs bracket the unique root at each step:}\\quad \\left[5,\\frac{13}{2}\\right]\\ \\to\\ \\left[5,\\frac{23}{4}\\right]\\ \\to\\ \\left[\\frac{43}{8},\\frac{23}{4}\\right]\\ \\to\\ \\left[\\frac{43}{8},\\frac{89}{16}\\right]\\ \\to\\ \\left[\\frac{175}{32},\\frac{89}{16}\\right]"
+          "t_{1}=\\frac{3}{2},\\quad g(t_{1})=\\frac{59}{8}>0\\Longrightarrow I_{1}=[5,\\frac{13}{2}]. t_{2}=\\frac{3}{4},\\quad g(t_{2})=\\frac{91}{64}>0\\Longrightarrow I_{2}=[5,\\frac{23}{4}]. t_{3}=\\frac{3}{8},\\quad g(t_{3})=- \\frac{229}{512}<0\\Longrightarrow I_{3}=[\\frac{43}{8},\\frac{23}{4}]. t_{4}=\\frac{9}{16},\\quad g(t_{4})=\\frac{1753}{4096}>0\\Longrightarrow I_{4}=[\\frac{43}{8},\\frac{89}{16}]. t_{5}=\\frac{15}{32},\\quad g(t_{5})=- \\frac{721}{32768}<0\\Longrightarrow I_{5}=[\\frac{175}{32},\\frac{89}{16}]."
         ],
         [
           "result",
@@ -28020,7 +28020,7 @@
         ],
         [
           "calculation",
-          "x\\to1^+:\\quad \\frac{x-1}{\\sqrt{(x-1)(x+1)}}=\\sqrt{\\frac{x-1}{x+1}}\\to0.\\quad\\text{At infinity divide by }|x|\\text{ to obtain the two horizontal lines.}"
+          "x\\to1^+:\\quad \\frac{x-1}{\\sqrt{(x-1)(x+1)}}=\\sqrt{\\frac{x-1}{x+1}}\\to0.\\quad f(x)=5+2\\frac{x-1}{\\sqrt{x^2-1^2}}\\to5.\\quad\\frac{x-1}{\\sqrt{x^2-1^2}}=\\frac{x/|x|-1/|x|}{\\sqrt{1-1^2/x^2}}.\\quad\\lim_{x\\to-\\infty}\\frac{x-1}{\\sqrt{x^2-1^2}}=-1,\\quad\\lim_{x\\to+\\infty}\\frac{x-1}{\\sqrt{x^2-1^2}}=1.\\quad\\lim_{x\\to-\\infty}f(x)=3,\\quad\\lim_{x\\to+\\infty}f(x)=7."
         ],
         [
           "result",
@@ -28043,7 +28043,7 @@
         ],
         [
           "calculation",
-          "x\\to5^+:\\quad \\frac{x-5}{\\sqrt{(x-5)(x+5)}}=\\sqrt{\\frac{x-5}{x+5}}\\to0.\\quad\\text{At infinity divide by }|x|\\text{ to obtain the two horizontal lines.}"
+          "x\\to5^+:\\quad \\frac{x-5}{\\sqrt{(x-5)(x+5)}}=\\sqrt{\\frac{x-5}{x+5}}\\to0.\\quad f(x)=1+5\\frac{x-5}{\\sqrt{x^2-5^2}}\\to1.\\quad\\frac{x-5}{\\sqrt{x^2-5^2}}=\\frac{x/|x|-5/|x|}{\\sqrt{1-5^2/x^2}}.\\quad\\lim_{x\\to-\\infty}\\frac{x-5}{\\sqrt{x^2-5^2}}=-1,\\quad\\lim_{x\\to+\\infty}\\frac{x-5}{\\sqrt{x^2-5^2}}=1.\\quad\\lim_{x\\to-\\infty}f(x)=-4,\\quad\\lim_{x\\to+\\infty}f(x)=6."
         ],
         [
           "result",
@@ -28066,7 +28066,7 @@
         ],
         [
           "calculation",
-          "x\\to3^+:\\quad \\frac{x-3}{\\sqrt{(x-3)(x+3)}}=\\sqrt{\\frac{x-3}{x+3}}\\to0.\\quad\\text{At infinity divide by }|x|\\text{ to obtain the two horizontal lines.}"
+          "x\\to3^+:\\quad \\frac{x-3}{\\sqrt{(x-3)(x+3)}}=\\sqrt{\\frac{x-3}{x+3}}\\to0.\\quad f(x)=5+2\\frac{x-3}{\\sqrt{x^2-3^2}}\\to5.\\quad\\frac{x-3}{\\sqrt{x^2-3^2}}=\\frac{x/|x|-3/|x|}{\\sqrt{1-3^2/x^2}}.\\quad\\lim_{x\\to-\\infty}\\frac{x-3}{\\sqrt{x^2-3^2}}=-1,\\quad\\lim_{x\\to+\\infty}\\frac{x-3}{\\sqrt{x^2-3^2}}=1.\\quad\\lim_{x\\to-\\infty}f(x)=3,\\quad\\lim_{x\\to+\\infty}f(x)=7."
         ],
         [
           "result",
@@ -91293,6 +91293,1227 @@
       "answer_latex": "\\frac{1 - e^{3}}{- e^{8} + e^{3}}",
       "metadata": {
         "difficulty": 5
+      }
+    }
+  ],
+  "analysis1-derivatives-piecewise-derivative-definition-v1": [
+    {
+      "code": "DVGA-1-0000000000000000-15",
+      "statement": "\\(\\text{For }f(x)=\\begin{cases}2 x^{2} + 3 x&x\\le 3\\\\mx+q&x>3\\end{cases}\\text{, use the derivative definition to find }m,q\\text{ so the join is differentiable. Give }f'(3).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Compare the two difference quotients at the join. A finite two-sided derivative also requires continuity.}"
+        ],
+        [
+          "calculation",
+          "h<0:\\ \\frac{f(3+h)-f(3)}{h}=15+2h\\to 15.\\quad h>0:\\ \\frac{f(3+h)-f(3)}{h}=m+\\frac{m3+q-27}{h}.\\quad m3+q=27,\\ m=15\\ \\Longrightarrow\\ q=-18."
+        ],
+        [
+          "result",
+          "\\left(15,\\;-18,\\;15\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(15,\\;-18,\\;15\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGA-1-0000000000000001-32",
+      "statement": "\\(\\text{For }f(x)=\\begin{cases}4 x^{2} + 4 x&x\\le 3\\\\mx+q&x>3\\end{cases}\\text{, use the derivative definition to find }m,q\\text{ so the join is differentiable. Give }f'(3).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Compare the two difference quotients at the join. A finite two-sided derivative also requires continuity.}"
+        ],
+        [
+          "calculation",
+          "h<0:\\ \\frac{f(3+h)-f(3)}{h}=28+4h\\to 28.\\quad h>0:\\ \\frac{f(3+h)-f(3)}{h}=m+\\frac{m3+q-48}{h}.\\quad m3+q=48,\\ m=28\\ \\Longrightarrow\\ q=-36."
+        ],
+        [
+          "result",
+          "\\left(28,\\;-36,\\;28\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(28,\\;-36,\\;28\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGA-1-0000000000000002-49",
+      "statement": "\\(\\text{For }f(x)=\\begin{cases}x^{2} + x&x\\le 4\\\\mx+q&x>4\\end{cases}\\text{, use the derivative definition to find }m,q\\text{ so the join is differentiable. Give }f'(4).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Compare the two difference quotients at the join. A finite two-sided derivative also requires continuity.}"
+        ],
+        [
+          "calculation",
+          "h<0:\\ \\frac{f(4+h)-f(4)}{h}=9+1h\\to 9.\\quad h>0:\\ \\frac{f(4+h)-f(4)}{h}=m+\\frac{m4+q-20}{h}.\\quad m4+q=20,\\ m=9\\ \\Longrightarrow\\ q=-16."
+        ],
+        [
+          "result",
+          "\\left(9,\\;-16,\\;9\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(9,\\;-16,\\;9\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-derivatives-explicit-power-v1": [
+    {
+      "code": "DVGB-1-0000000000000000-27",
+      "statement": "\\(\\text{Differentiate using the power rule: }f(x)=3 x^{2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Apply }\\frac{d}{dx}x^n=nx^{n-1}\\text{ and keep the constant factor.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=3\\cdot 2x=6 x."
+        ],
+        [
+          "result",
+          "6 x"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "6 x",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGB-1-0000000000000001-44",
+      "statement": "\\(\\text{Differentiate using the power rule: }f(x)=3 x^{2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Apply }\\frac{d}{dx}x^n=nx^{n-1}\\text{ and keep the constant factor.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=3\\cdot 2x=6 x."
+        ],
+        [
+          "result",
+          "6 x"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "6 x",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGB-1-0000000000000002-61",
+      "statement": "\\(\\text{Differentiate using the power rule: }f(x)=4 x^{2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Apply }\\frac{d}{dx}x^n=nx^{n-1}\\text{ and keep the constant factor.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=4\\cdot 2x=8 x."
+        ],
+        [
+          "result",
+          "8 x"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "8 x",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-derivatives-higher-second-v1": [
+    {
+      "code": "DVGC-1-0000000000000000-81",
+      "statement": "\\(\\text{Find the second derivative of }f(x)=3 x^{4} + 2 x^{2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate twice with the power rule.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=12 x^{3} + 4 x,\\qquad f''(x)=36 x^{2} + 4."
+        ],
+        [
+          "result",
+          "36 x^{2} + 4"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "36 x^{2} + 4",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGC-1-0000000000000001-01",
+      "statement": "\\(\\text{Find the second derivative of }f(x)=3 x^{4} + 4 x^{2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate twice with the power rule.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=12 x^{3} + 8 x,\\qquad f''(x)=36 x^{2} + 8."
+        ],
+        [
+          "result",
+          "36 x^{2} + 8"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "36 x^{2} + 8",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGC-1-0000000000000002-18",
+      "statement": "\\(\\text{Find the second derivative of }f(x)=4 x^{4} + x^{2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate twice with the power rule.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=16 x^{3} + 2 x,\\qquad f''(x)=48 x^{2} + 2."
+        ],
+        [
+          "result",
+          "48 x^{2} + 2"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "48 x^{2} + 2",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-derivatives-higher-chain-product-v1": [
+    {
+      "code": "DVGD-1-0000000000000000-21",
+      "statement": "\\(\\text{Find the second derivative of }f(x)=e^{3 x} \\sin{\\left(2 x \\right)}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Apply the product and chain rules twice.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=e^{3x}(3\\sin 2x+2\\cos 2x),\\quad f''(x)=e^{3x}((5)\\sin 2x+12\\cos 2x)."
+        ],
+        [
+          "result",
+          "\\left(5 \\sin{\\left(2 x \\right)} + 12 \\cos{\\left(2 x \\right)}\\right) e^{3 x}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\left(5 \\sin{\\left(2 x \\right)} + 12 \\cos{\\left(2 x \\right)}\\right) e^{3 x}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGD-1-0000000000000001-38",
+      "statement": "\\(\\text{Find the second derivative of }f(x)=e^{3 x} \\sin{\\left(4 x \\right)}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Apply the product and chain rules twice.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=e^{3x}(3\\sin 4x+4\\cos 4x),\\quad f''(x)=e^{3x}((-7)\\sin 4x+24\\cos 4x)."
+        ],
+        [
+          "result",
+          "\\left(- 7 \\sin{\\left(4 x \\right)} + 24 \\cos{\\left(4 x \\right)}\\right) e^{3 x}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\left(- 7 \\sin{\\left(4 x \\right)} + 24 \\cos{\\left(4 x \\right)}\\right) e^{3 x}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGD-1-0000000000000002-55",
+      "statement": "\\(\\text{Find the second derivative of }f(x)=e^{4 x} \\sin{\\left(x \\right)}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Apply the product and chain rules twice.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=e^{4x}(4\\sin 1x+1\\cos 1x),\\quad f''(x)=e^{4x}((15)\\sin 1x+8\\cos 1x)."
+        ],
+        [
+          "result",
+          "\\left(15 \\sin{\\left(x \\right)} + 8 \\cos{\\left(x \\right)}\\right) e^{4 x}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\left(15 \\sin{\\left(x \\right)} + 8 \\cos{\\left(x \\right)}\\right) e^{4 x}",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-derivatives-higher-nth-order-v1": [
+    {
+      "code": "DVGE-1-0000000000000000-49",
+      "statement": "\\(\\text{For }f(x)=e^{4x},\\text{ find }f^{(n)}(x)\\text{ for an integer }n\\ge1.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate the first few times and identify the repeated factor.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=4e^{4x},\\quad f''(x)=16e^{4x},\\quad f'''(x)=64e^{4x}\\quad\\Longrightarrow\\quad f^{(n)}(x)=4^n e^{4x}."
+        ],
+        [
+          "result",
+          "4^{n} e^{4 x}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "4^{n} e^{4 x}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGE-1-0000000000000001-66",
+      "statement": "\\(\\text{For }f(x)=e^{4x},\\text{ find }f^{(n)}(x)\\text{ for an integer }n\\ge1.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate the first few times and identify the repeated factor.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=4e^{4x},\\quad f''(x)=16e^{4x},\\quad f'''(x)=64e^{4x}\\quad\\Longrightarrow\\quad f^{(n)}(x)=4^n e^{4x}."
+        ],
+        [
+          "result",
+          "4^{n} e^{4 x}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "4^{n} e^{4 x}",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGE-1-0000000000000002-83",
+      "statement": "\\(\\text{For }f(x)=e^{5x},\\text{ find }f^{(n)}(x)\\text{ for an integer }n\\ge1.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate the first few times and identify the repeated factor.}"
+        ],
+        [
+          "calculation",
+          "f'(x)=5e^{5x},\\quad f''(x)=25e^{5x},\\quad f'''(x)=125e^{5x}\\quad\\Longrightarrow\\quad f^{(n)}(x)=5^n e^{5x}."
+        ],
+        [
+          "result",
+          "5^{n} e^{5 x}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "5^{n} e^{5 x}",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-derivatives-implicit-circle-v1": [
+    {
+      "code": "DVGK-1-0000000000000000-41",
+      "statement": "\\(\\text{For }x^2+y^2=13\\text{ at }(3,2),\\text{ find }\\frac{dy}{dx}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate the equation with respect to }x\\text{, treating }y\\text{ as a function of }x."
+        ],
+        [
+          "calculation",
+          "2x+2y\\frac{dy}{dx}=0,\\quad F_y=2y=4\\ne0\\text{ at the point, so }\\frac{dy}{dx}=-\\frac{x}{y}=-\\frac{3}{2}=- \\frac{3}{2}."
+        ],
+        [
+          "result",
+          "- \\frac{3}{2}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "- \\frac{3}{2}",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGK-1-0000000000000001-58",
+      "statement": "\\(\\text{For }x^2+y^2=25\\text{ at }(3,4),\\text{ find }\\frac{dy}{dx}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate the equation with respect to }x\\text{, treating }y\\text{ as a function of }x."
+        ],
+        [
+          "calculation",
+          "2x+2y\\frac{dy}{dx}=0,\\quad F_y=2y=8\\ne0\\text{ at the point, so }\\frac{dy}{dx}=-\\frac{x}{y}=-\\frac{3}{4}=- \\frac{3}{4}."
+        ],
+        [
+          "result",
+          "- \\frac{3}{4}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "- \\frac{3}{4}",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGK-1-0000000000000002-75",
+      "statement": "\\(\\text{For }x^2+y^2=17\\text{ at }(4,1),\\text{ find }\\frac{dy}{dx}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate the equation with respect to }x\\text{, treating }y\\text{ as a function of }x."
+        ],
+        [
+          "calculation",
+          "2x+2y\\frac{dy}{dx}=0,\\quad F_y=2y=2\\ne0\\text{ at the point, so }\\frac{dy}{dx}=-\\frac{x}{y}=-\\frac{4}{1}=-4."
+        ],
+        [
+          "result",
+          "-4"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "-4",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-derivatives-implicit-composite-v1": [
+    {
+      "code": "DVGL-1-0000000000000000-85",
+      "statement": "\\(\\text{On }x^2+y^2+(x+y)^2=38\\text{, find }\\frac{dy}{dx}\\text{ at }(3,2).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate each composite term by the chain rule, with }y=y(x)."
+        ],
+        [
+          "calculation",
+          "2x+2yy'+2(x+y)(1+y')=0.\\quad F_y=2y+2(x+y)=14\\ne0.\\quad y'=-\\frac{2x+2(x+y)}{2y+2(x+y)}=-\\frac{16}{14}=- \\frac{8}{7}."
+        ],
+        [
+          "result",
+          "- \\frac{8}{7}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "- \\frac{8}{7}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGL-1-0000000000000001-05",
+      "statement": "\\(\\text{On }x^2+y^2+(x+y)^2=74\\text{, find }\\frac{dy}{dx}\\text{ at }(3,4).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate each composite term by the chain rule, with }y=y(x)."
+        ],
+        [
+          "calculation",
+          "2x+2yy'+2(x+y)(1+y')=0.\\quad F_y=2y+2(x+y)=22\\ne0.\\quad y'=-\\frac{2x+2(x+y)}{2y+2(x+y)}=-\\frac{20}{22}=- \\frac{10}{11}."
+        ],
+        [
+          "result",
+          "- \\frac{10}{11}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "- \\frac{10}{11}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGL-1-0000000000000002-22",
+      "statement": "\\(\\text{On }x^2+y^2+(x+y)^2=42\\text{, find }\\frac{dy}{dx}\\text{ at }(4,1).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Differentiate each composite term by the chain rule, with }y=y(x)."
+        ],
+        [
+          "calculation",
+          "2x+2yy'+2(x+y)(1+y')=0.\\quad F_y=2y+2(x+y)=12\\ne0.\\quad y'=-\\frac{2x+2(x+y)}{2y+2(x+y)}=-\\frac{18}{12}=- \\frac{3}{2}."
+        ],
+        [
+          "result",
+          "- \\frac{3}{2}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "- \\frac{3}{2}",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-derivatives-implicit-recover-branch-v1": [
+    {
+      "code": "DVGM-1-0000000000000000-96",
+      "statement": "\\(\\text{For }x^3+y^3=10xy\\text{, the local branch has }y>\\frac{20}{5}.\\text{ Recover }y(5)\\text{, verify regularity, and find }y'(5).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{At }x=5\\text{, factor the equation in }y.\\text{ The branch condition selects one root. Then check }F_y\\ne0."
+        ],
+        [
+          "calculation",
+          "y^3-50y+125=0=(y-5)(y^2+5y-25).\\quad y>20/5\\Longrightarrow y=5.\\quad F_y=3y^2-10x=25\\ne0.\\quad y'=-\\frac{3x^2-10y}{3y^2-10x}=-1\\text{ at }(5,5)."
+        ],
+        [
+          "result",
+          "\\left(5,\\;-1,\\;25\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(5,\\;-1,\\;25\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGM-1-0000000000000001-16",
+      "statement": "\\(\\text{For }x^3+y^3=10xy\\text{, the local branch has }y>\\frac{20}{5}.\\text{ Recover }y(5)\\text{, verify regularity, and find }y'(5).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{At }x=5\\text{, factor the equation in }y.\\text{ The branch condition selects one root. Then check }F_y\\ne0."
+        ],
+        [
+          "calculation",
+          "y^3-50y+125=0=(y-5)(y^2+5y-25).\\quad y>20/5\\Longrightarrow y=5.\\quad F_y=3y^2-10x=25\\ne0.\\quad y'=-\\frac{3x^2-10y}{3y^2-10x}=-1\\text{ at }(5,5)."
+        ],
+        [
+          "result",
+          "\\left(5,\\;-1,\\;25\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(5,\\;-1,\\;25\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGM-1-0000000000000002-33",
+      "statement": "\\(\\text{For }x^3+y^3=12xy\\text{, the local branch has }y>\\frac{24}{5}.\\text{ Recover }y(6)\\text{, verify regularity, and find }y'(6).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{At }x=6\\text{, factor the equation in }y.\\text{ The branch condition selects one root. Then check }F_y\\ne0."
+        ],
+        [
+          "calculation",
+          "y^3-72y+216=0=(y-6)(y^2+6y-36).\\quad y>24/5\\Longrightarrow y=6.\\quad F_y=3y^2-12x=36\\ne0.\\quad y'=-\\frac{3x^2-12y}{3y^2-12x}=-1\\text{ at }(6,6)."
+        ],
+        [
+          "result",
+          "\\left(6,\\;-1,\\;36\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(6,\\;-1,\\;36\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-derivatives-parametric-slope-v1": [
+    {
+      "code": "DVGN-1-0000000000000000-26",
+      "statement": "\\(\\text{For }x=3t,\\ y=2t^2,\\text{ find }\\frac{dy}{dx}\\text{ at }t=3.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide }dy/dt\\text{ by }dx/dt\\text{, checking }dx/dt\\ne0."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dt}=4t,\\quad\\frac{dx}{dt}=3\\ne0,\\quad\\frac{dy}{dx}=\\frac{2\\cdot 2t}{3}=\\frac{4}{3}t,\\quad\\left.\\frac{dy}{dx}\\right|_{t=3}=4."
+        ],
+        [
+          "result",
+          "4"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "4",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGN-1-0000000000000001-43",
+      "statement": "\\(\\text{For }x=3t,\\ y=4t^2,\\text{ find }\\frac{dy}{dx}\\text{ at }t=4.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide }dy/dt\\text{ by }dx/dt\\text{, checking }dx/dt\\ne0."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dt}=8t,\\quad\\frac{dx}{dt}=3\\ne0,\\quad\\frac{dy}{dx}=\\frac{2\\cdot 4t}{3}=\\frac{8}{3}t,\\quad\\left.\\frac{dy}{dx}\\right|_{t=4}=\\frac{32}{3}."
+        ],
+        [
+          "result",
+          "\\frac{32}{3}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\frac{32}{3}",
+      "metadata": {
+        "difficulty": 1
+      }
+    },
+    {
+      "code": "DVGN-1-0000000000000002-60",
+      "statement": "\\(\\text{For }x=4t,\\ y=1t^2,\\text{ find }\\frac{dy}{dx}\\text{ at }t=1.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Divide }dy/dt\\text{ by }dx/dt\\text{, checking }dx/dt\\ne0."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dt}=2t,\\quad\\frac{dx}{dt}=4\\ne0,\\quad\\frac{dy}{dx}=\\frac{2\\cdot 1t}{4}=\\frac{1}{2}t,\\quad\\left.\\frac{dy}{dx}\\right|_{t=1}=\\frac{1}{2}."
+        ],
+        [
+          "result",
+          "\\frac{1}{2}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\frac{1}{2}",
+      "metadata": {
+        "difficulty": 1
+      }
+    }
+  ],
+  "analysis1-derivatives-parametric-second-v1": [
+    {
+      "code": "DVGO-1-0000000000000000-32",
+      "statement": "\\(\\text{For }x=3t^2,\\ y=2t^3\\text{ at }t=3,\\text{ find }\\frac{dy}{dx}\\text{ and }\\frac{d^2y}{dx^2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\text{, then differentiate it with respect to }t\\text{ and divide by }dx/dt."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dx}=\\frac{32t^2}{23t}=\\frac{32t}{23},\\quad\\frac{d^2y}{dx^2}=\\frac{d(32t/(23))/dt}{23t}=\\frac{32}{43t}=\\frac{1}{6}\\text{ at }t=3."
+        ],
+        [
+          "result",
+          "\\left(3,\\;\\frac{1}{6}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(3,\\;\\frac{1}{6}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGO-1-0000000000000001-49",
+      "statement": "\\(\\text{For }x=3t^2,\\ y=4t^3\\text{ at }t=4,\\text{ find }\\frac{dy}{dx}\\text{ and }\\frac{d^2y}{dx^2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\text{, then differentiate it with respect to }t\\text{ and divide by }dx/dt."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dx}=\\frac{34t^2}{23t}=\\frac{34t}{23},\\quad\\frac{d^2y}{dx^2}=\\frac{d(34t/(23))/dt}{23t}=\\frac{34}{43t}=\\frac{1}{4}\\text{ at }t=4."
+        ],
+        [
+          "result",
+          "\\left(8,\\;\\frac{1}{4}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(8,\\;\\frac{1}{4}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGO-1-0000000000000002-66",
+      "statement": "\\(\\text{For }x=4t^2,\\ y=1t^3\\text{ at }t=1,\\text{ find }\\frac{dy}{dx}\\text{ and }\\frac{d^2y}{dx^2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\text{, then differentiate it with respect to }t\\text{ and divide by }dx/dt."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dx}=\\frac{31t^2}{24t}=\\frac{31t}{24},\\quad\\frac{d^2y}{dx^2}=\\frac{d(31t/(24))/dt}{24t}=\\frac{31}{44t}=\\frac{3}{16}\\text{ at }t=1."
+        ],
+        [
+          "result",
+          "\\left(\\frac{3}{8},\\;\\frac{3}{16}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{3}{8},\\;\\frac{3}{16}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-derivatives-parametric-branches-v1": [
+    {
+      "code": "DVGP-1-0000000000000000-85",
+      "statement": "\\(\\text{For }x=t^2-1,\\ y=t(t^2-1),\\text{ find the two parameter values and branch slopes at }(0,0).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Solve }x=0\\text{ and verify }y=0\\text{ for each parameter. Then check }dx/dt\\ne0\\text{ and compute }(dy/dt)/(dx/dt)."
+        ],
+        [
+          "calculation",
+          "t^2-1=0\\Longrightarrow t_1=-1<t_2=1.\\quad\\frac{dx}{dt}=2t,\\quad\\frac{dy}{dt}=3t^2-1.\\quad\\frac{dy}{dx}\\bigg|_{t=-1}=-1,\\qquad\\frac{dy}{dx}\\bigg|_{t=1}=1."
+        ],
+        [
+          "result",
+          "\\left(-1,\\;1,\\;-1,\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-1,\\;1,\\;-1,\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGP-1-0000000000000001-05",
+      "statement": "\\(\\text{For }x=t^2-1,\\ y=t(t^2-1),\\text{ find the two parameter values and branch slopes at }(0,0).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Solve }x=0\\text{ and verify }y=0\\text{ for each parameter. Then check }dx/dt\\ne0\\text{ and compute }(dy/dt)/(dx/dt)."
+        ],
+        [
+          "calculation",
+          "t^2-1=0\\Longrightarrow t_1=-1<t_2=1.\\quad\\frac{dx}{dt}=2t,\\quad\\frac{dy}{dt}=3t^2-1.\\quad\\frac{dy}{dx}\\bigg|_{t=-1}=-1,\\qquad\\frac{dy}{dx}\\bigg|_{t=1}=1."
+        ],
+        [
+          "result",
+          "\\left(-1,\\;1,\\;-1,\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-1,\\;1,\\;-1,\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGP-1-0000000000000002-22",
+      "statement": "\\(\\text{For }x=t^2-1,\\ y=t(t^2-1),\\text{ find the two parameter values and branch slopes at }(0,0).\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Solve }x=0\\text{ and verify }y=0\\text{ for each parameter. Then check }dx/dt\\ne0\\text{ and compute }(dy/dt)/(dx/dt)."
+        ],
+        [
+          "calculation",
+          "t^2-1=0\\Longrightarrow t_1=-1<t_2=1.\\quad\\frac{dx}{dt}=2t,\\quad\\frac{dy}{dt}=3t^2-1.\\quad\\frac{dy}{dx}\\bigg|_{t=-1}=-1,\\qquad\\frac{dy}{dx}\\bigg|_{t=1}=1."
+        ],
+        [
+          "result",
+          "\\left(-1,\\;1,\\;-1,\\;1\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(-1,\\;1,\\;-1,\\;1\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-derivatives-differential-recover-increment-v1": [
+    {
+      "code": "DVGQ-1-0000000000000000-22",
+      "statement": "\\(\\text{For }y=x^3\\text{ at }x=3,\\text{ the differential is }dy=3.\\text{ Recover }dx\\text{ from }dy=y'(x)dx.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Evaluate }y'(x)=3x^2\\text{ at the supplied point, then solve for }dx."
+        ],
+        [
+          "calculation",
+          "dy=3\\cdot 3^2dx=27dx=3\\quad\\Longrightarrow\\quad dx=\\frac{1}{9}."
+        ],
+        [
+          "result",
+          "\\frac{1}{9}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\frac{1}{9}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGQ-1-0000000000000001-39",
+      "statement": "\\(\\text{For }y=x^3\\text{ at }x=3,\\text{ the differential is }dy=4.\\text{ Recover }dx\\text{ from }dy=y'(x)dx.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Evaluate }y'(x)=3x^2\\text{ at the supplied point, then solve for }dx."
+        ],
+        [
+          "calculation",
+          "dy=3\\cdot 3^2dx=27dx=4\\quad\\Longrightarrow\\quad dx=\\frac{4}{27}."
+        ],
+        [
+          "result",
+          "\\frac{4}{27}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\frac{4}{27}",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGQ-1-0000000000000002-56",
+      "statement": "\\(\\text{For }y=x^3\\text{ at }x=4,\\text{ the differential is }dy=1.\\text{ Recover }dx\\text{ from }dy=y'(x)dx.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Evaluate }y'(x)=3x^2\\text{ at the supplied point, then solve for }dx."
+        ],
+        [
+          "calculation",
+          "dy=3\\cdot 4^2dx=48dx=1\\quad\\Longrightarrow\\quad dx=\\frac{1}{48}."
+        ],
+        [
+          "result",
+          "\\frac{1}{48}"
+        ]
+      ],
+      "answer_kind": "formula",
+      "answer_latex": "\\frac{1}{48}",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-derivatives-linear-approximation-bound-v1": [
+    {
+      "code": "DVGR-1-0000000000000000-71",
+      "statement": "Use the linearization of \\(f(x)=x^3\\) at \\(x=3\\) with \\(h=\\frac{3}{10}\\). Approximate \\(f(a+h)\\) and give a guaranteed absolute error bound.",
+      "steps": [
+        [
+          "linearization_rule",
+          "L(a+h)=f(a)+f'(a)h."
+        ],
+        [
+          "first_derivative",
+          "f'(x)=3x^2."
+        ],
+        [
+          "second_derivative",
+          "f''(x)=6x."
+        ],
+        [
+          "function_at_base",
+          "f(a)=a^3."
+        ],
+        [
+          "derivative_at_base",
+          "f'(a)=3a^2."
+        ],
+        [
+          "linearization_substitute",
+          "L(a+h)=a^3+3a^2h."
+        ],
+        [
+          "numeric_substitute",
+          "L(3+\\frac{3}{10})=3^3+3\\cdot 3^2\\cdot \\frac{3}{10}."
+        ],
+        [
+          "evaluate_powers",
+          "=27+3\\cdot 9\\cdot \\frac{3}{10}."
+        ],
+        [
+          "evaluate_product",
+          "=27+\\frac{81}{10}."
+        ],
+        [
+          "combine_terms",
+          "=\\frac{351}{10}."
+        ],
+        [
+          "remainder_rule",
+          "|R_1|\\le\\frac12Mh^2."
+        ],
+        [
+          "select_interval_maximum",
+          "x>0\\text{ on the interval, so }|6x|\\text{ is largest at the right endpoint}."
+        ],
+        [
+          "bound_second_derivative",
+          "M=\\max_{x\\in[3,\\frac{33}{10}]}|6x|=6\\left(\\frac{33}{10}\\right)=\\frac{99}{5}."
+        ],
+        [
+          "substitute_error_bound",
+          "|R_1|\\le\\frac12\\cdot\\frac{99}{5}\\cdot\\left(\\frac{3}{10}\\right)^2."
+        ],
+        [
+          "evaluate_error_bound",
+          "|R_1|\\le\\frac{891}{1000}."
+        ],
+        [
+          "result",
+          "\\left(\\frac{351}{10},\\;\\frac{891}{1000}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{351}{10},\\;\\frac{891}{1000}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGR-1-0000000000000001-88",
+      "statement": "Use the linearization of \\(f(x)=x^3\\) at \\(x=3\\) with \\(h=\\frac{2}{5}\\). Approximate \\(f(a+h)\\) and give a guaranteed absolute error bound.",
+      "steps": [
+        [
+          "linearization_rule",
+          "L(a+h)=f(a)+f'(a)h."
+        ],
+        [
+          "first_derivative",
+          "f'(x)=3x^2."
+        ],
+        [
+          "second_derivative",
+          "f''(x)=6x."
+        ],
+        [
+          "function_at_base",
+          "f(a)=a^3."
+        ],
+        [
+          "derivative_at_base",
+          "f'(a)=3a^2."
+        ],
+        [
+          "linearization_substitute",
+          "L(a+h)=a^3+3a^2h."
+        ],
+        [
+          "numeric_substitute",
+          "L(3+\\frac{2}{5})=3^3+3\\cdot 3^2\\cdot \\frac{2}{5}."
+        ],
+        [
+          "evaluate_powers",
+          "=27+3\\cdot 9\\cdot \\frac{2}{5}."
+        ],
+        [
+          "evaluate_product",
+          "=27+\\frac{54}{5}."
+        ],
+        [
+          "combine_terms",
+          "=\\frac{189}{5}."
+        ],
+        [
+          "remainder_rule",
+          "|R_1|\\le\\frac12Mh^2."
+        ],
+        [
+          "select_interval_maximum",
+          "x>0\\text{ on the interval, so }|6x|\\text{ is largest at the right endpoint}."
+        ],
+        [
+          "bound_second_derivative",
+          "M=\\max_{x\\in[3,\\frac{17}{5}]}|6x|=6\\left(\\frac{17}{5}\\right)=\\frac{102}{5}."
+        ],
+        [
+          "substitute_error_bound",
+          "|R_1|\\le\\frac12\\cdot\\frac{102}{5}\\cdot\\left(\\frac{2}{5}\\right)^2."
+        ],
+        [
+          "evaluate_error_bound",
+          "|R_1|\\le\\frac{204}{125}."
+        ],
+        [
+          "result",
+          "\\left(\\frac{189}{5},\\;\\frac{204}{125}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{189}{5},\\;\\frac{204}{125}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    },
+    {
+      "code": "DVGR-1-0000000000000002-08",
+      "statement": "Use the linearization of \\(f(x)=x^3\\) at \\(x=4\\) with \\(h=\\frac{1}{10}\\). Approximate \\(f(a+h)\\) and give a guaranteed absolute error bound.",
+      "steps": [
+        [
+          "linearization_rule",
+          "L(a+h)=f(a)+f'(a)h."
+        ],
+        [
+          "first_derivative",
+          "f'(x)=3x^2."
+        ],
+        [
+          "second_derivative",
+          "f''(x)=6x."
+        ],
+        [
+          "function_at_base",
+          "f(a)=a^3."
+        ],
+        [
+          "derivative_at_base",
+          "f'(a)=3a^2."
+        ],
+        [
+          "linearization_substitute",
+          "L(a+h)=a^3+3a^2h."
+        ],
+        [
+          "numeric_substitute",
+          "L(4+\\frac{1}{10})=4^3+3\\cdot 4^2\\cdot \\frac{1}{10}."
+        ],
+        [
+          "evaluate_powers",
+          "=64+3\\cdot 16\\cdot \\frac{1}{10}."
+        ],
+        [
+          "evaluate_product",
+          "=64+\\frac{24}{5}."
+        ],
+        [
+          "combine_terms",
+          "=\\frac{344}{5}."
+        ],
+        [
+          "remainder_rule",
+          "|R_1|\\le\\frac12Mh^2."
+        ],
+        [
+          "select_interval_maximum",
+          "x>0\\text{ on the interval, so }|6x|\\text{ is largest at the right endpoint}."
+        ],
+        [
+          "bound_second_derivative",
+          "M=\\max_{x\\in[4,\\frac{41}{10}]}|6x|=6\\left(\\frac{41}{10}\\right)=\\frac{123}{5}."
+        ],
+        [
+          "substitute_error_bound",
+          "|R_1|\\le\\frac12\\cdot\\frac{123}{5}\\cdot\\left(\\frac{1}{10}\\right)^2."
+        ],
+        [
+          "evaluate_error_bound",
+          "|R_1|\\le\\frac{123}{1000}."
+        ],
+        [
+          "result",
+          "\\left(\\frac{344}{5},\\;\\frac{123}{1000}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{344}{5},\\;\\frac{123}{1000}\\right)",
+      "metadata": {
+        "difficulty": 3
+      }
+    }
+  ],
+  "analysis1-derivatives-parametric-second-corrected-v1": [
+    {
+      "code": "DVGS-1-0000000000000000-29",
+      "statement": "\\(\\text{For }x=3t^2,\\ y=2t^3\\text{ at }t=3,\\text{ find }\\frac{dy}{dx}\\text{ and }\\frac{d^2y}{dx^2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\text{, then differentiate it with respect to }t\\text{ and divide by }dx/dt."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dx}=\\frac{3\\cdot 2t^2}{2\\cdot 3t}=\\frac{3\\cdot 2t}{2\\cdot 3},\\quad \\left.\\frac{dy}{dx}\\right|_{t=3}=3,\\quad \\frac{d^2y}{dx^2}=\\frac{d(3\\cdot 2t/(2\\cdot 3))/dt}{2\\cdot 3t}=\\frac{3\\cdot 2/(2\\cdot 3)}{2\\cdot 3t}=\\frac{3\\cdot 2}{4\\cdot 9t},\\quad \\left.\\frac{d^2y}{dx^2}\\right|_{t=3}=\\frac{1}{18}."
+        ],
+        [
+          "result",
+          "\\left(3,\\;\\frac{1}{18}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(3,\\;\\frac{1}{18}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGS-1-0000000000000001-46",
+      "statement": "\\(\\text{For }x=3t^2,\\ y=4t^3\\text{ at }t=4,\\text{ find }\\frac{dy}{dx}\\text{ and }\\frac{d^2y}{dx^2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\text{, then differentiate it with respect to }t\\text{ and divide by }dx/dt."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dx}=\\frac{3\\cdot 4t^2}{2\\cdot 3t}=\\frac{3\\cdot 4t}{2\\cdot 3},\\quad \\left.\\frac{dy}{dx}\\right|_{t=4}=8,\\quad \\frac{d^2y}{dx^2}=\\frac{d(3\\cdot 4t/(2\\cdot 3))/dt}{2\\cdot 3t}=\\frac{3\\cdot 4/(2\\cdot 3)}{2\\cdot 3t}=\\frac{3\\cdot 4}{4\\cdot 9t},\\quad \\left.\\frac{d^2y}{dx^2}\\right|_{t=4}=\\frac{1}{12}."
+        ],
+        [
+          "result",
+          "\\left(8,\\;\\frac{1}{12}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(8,\\;\\frac{1}{12}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "DVGS-1-0000000000000002-63",
+      "statement": "\\(\\text{For }x=4t^2,\\ y=1t^3\\text{ at }t=1,\\text{ find }\\frac{dy}{dx}\\text{ and }\\frac{d^2y}{dx^2}.\\)",
+      "steps": [
+        [
+          "method",
+          "\\text{Use }\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}\\text{, then differentiate it with respect to }t\\text{ and divide by }dx/dt."
+        ],
+        [
+          "calculation",
+          "\\frac{dy}{dx}=\\frac{3\\cdot 1t^2}{2\\cdot 4t}=\\frac{3\\cdot 1t}{2\\cdot 4},\\quad \\left.\\frac{dy}{dx}\\right|_{t=1}=\\frac{3}{8},\\quad \\frac{d^2y}{dx^2}=\\frac{d(3\\cdot 1t/(2\\cdot 4))/dt}{2\\cdot 4t}=\\frac{3\\cdot 1/(2\\cdot 4)}{2\\cdot 4t}=\\frac{3\\cdot 1}{4\\cdot 16t},\\quad \\left.\\frac{d^2y}{dx^2}\\right|_{t=1}=\\frac{3}{64}."
+        ],
+        [
+          "result",
+          "\\left(\\frac{3}{8},\\;\\frac{3}{64}\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{3}{8},\\;\\frac{3}{64}\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    }
+  ],
+  "analysis1-limits-root-bracket-v1": [
+    {
+      "code": "FLDD-1-0000000000000000-27",
+      "statement": "\\(\\text{Find the unique adjacent half-unit interval containing the root. Give its}\\text{ endpoints and a positive lower bound for }f'(x):\\quad f(x)=(x-3)^3+3(x-3)-2-\\frac13,\\qquad x\\in[3,5].\\)",
+      "steps": [
+        [
+          "method",
+          "f\\text{ is continuous and }f'(x)=3(x-3)^2+3\\ge 3>0,\\text{ so it is strictly increasing. }f(3)=- \\frac{7}{3}<0\\text{ and }f(5)=\\frac{35}{3}>0,\\text{ so it has one root.}"
+        ],
+        [
+          "calculation",
+          "f(\\frac{7}{2})=- \\frac{17}{24}<0<f(4)=\\frac{5}{3}.\\quad\\text{The unique half-unit bracket is }[\\frac{7}{2},4]\\text{ and the global derivative lower bound is }3."
+        ],
+        [
+          "result",
+          "\\left(\\frac{7}{2},\\;4,\\;3\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(\\frac{7}{2},\\;4,\\;3\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLDD-1-0000000000000001-44",
+      "statement": "\\(\\text{Find the unique adjacent half-unit interval containing the root. Give its}\\text{ endpoints and a positive lower bound for }f'(x):\\quad f(x)=(x-4)^3+3(x-4)-4-\\frac13,\\qquad x\\in[4,6].\\)",
+      "steps": [
+        [
+          "method",
+          "f\\text{ is continuous and }f'(x)=3(x-4)^2+3\\ge 3>0,\\text{ so it is strictly increasing. }f(4)=- \\frac{13}{3}<0\\text{ and }f(6)=\\frac{29}{3}>0,\\text{ so it has one root.}"
+        ],
+        [
+          "calculation",
+          "f(5)=- \\frac{1}{3}<0<f(\\frac{11}{2})=\\frac{85}{24}.\\quad\\text{The unique half-unit bracket is }[5,\\frac{11}{2}]\\text{ and the global derivative lower bound is }3."
+        ],
+        [
+          "result",
+          "\\left(5,\\;\\frac{11}{2},\\;3\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(5,\\;\\frac{11}{2},\\;3\\right)",
+      "metadata": {
+        "difficulty": 2
+      }
+    },
+    {
+      "code": "FLDD-1-0000000000000002-61",
+      "statement": "\\(\\text{Find the unique adjacent half-unit interval containing the root. Give its}\\text{ endpoints and a positive lower bound for }f'(x):\\quad f(x)=(x-1)^3+4(x-1)-1-\\frac13,\\qquad x\\in[1,3].\\)",
+      "steps": [
+        [
+          "method",
+          "f\\text{ is continuous and }f'(x)=3(x-1)^2+4\\ge 4>0,\\text{ so it is strictly increasing. }f(1)=- \\frac{4}{3}<0\\text{ and }f(3)=\\frac{44}{3}>0,\\text{ so it has one root.}"
+        ],
+        [
+          "calculation",
+          "f(1)=- \\frac{4}{3}<0<f(\\frac{3}{2})=\\frac{19}{24}.\\quad\\text{The unique half-unit bracket is }[1,\\frac{3}{2}]\\text{ and the global derivative lower bound is }4."
+        ],
+        [
+          "result",
+          "\\left(1,\\;\\frac{3}{2},\\;4\\right)"
+        ]
+      ],
+      "answer_kind": "tuple",
+      "answer_latex": "\\left(1,\\;\\frac{3}{2},\\;4\\right)",
+      "metadata": {
+        "difficulty": 2
       }
     }
   ]

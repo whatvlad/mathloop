@@ -66,7 +66,7 @@ REASONS = {
     "asymptote": "Polynomial division separates the line and a remainder tending to zero.",
     "continuity": "The value at the join must equal both one-sided limits.",
     "lhopital": "Both quotients have form 0/0; differentiate twice near zero.",
-    "bisection": "The function is continuous and strictly increasing; keep the sign-changing half.",
+    "bisection": "Evaluate the function at the midpoint and keep the sign-changing half.",
     "derivative-definition": "Expand the difference quotient and let h tend to zero.",
     "tangent": "The tangent slope equals the derivative, the limit of secant slopes.",
     "differential": "Multiply the derivative at the given point by dx.",

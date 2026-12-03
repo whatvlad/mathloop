@@ -215,6 +215,17 @@ def reference(name, a, b, c):
             else:
                 high = mid
         return sp.Rational((low + high) / 2), sp.Rational((high - low) / 2)
+    if name == "root_bracket":
+
+        def value(offset):
+            return offset**3 + a * offset - b - sp.Rational(1, 3)
+
+        left, right = next(
+            (sp.Rational(step, 2), sp.Rational(step + 1, 2))
+            for step in range(4)
+            if value(sp.Rational(step, 2)) < 0 < value(sp.Rational(step + 1, 2))
+        )
+        return c + left, c + right, a
     if name == "two_sided_absolute":
         return a * t + b, a * t + b, a * t + b
     if name == "squeeze_at_infinity":

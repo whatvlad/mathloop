@@ -37,7 +37,7 @@ client = TestClient(preview.app)
 
 
 def test_every_preview_type_and_level_is_offered_in_order() -> None:
-    assert len(OFFERED) == (27 + 4 + 5) * 3
+    assert len(OFFERED) == (27 + 4 + 5 + 3 + 6) * 3
     assert sorted(exercise for exercises in EXERCISES.values() for exercise in exercises) == sorted(
         preview.Generate.model_fields["exerciseType"].annotation.__args__[0].__args__
     )
@@ -253,6 +253,9 @@ def test_topics_listing_is_in_preview_order() -> None:
         {"slug": "limit-standard", "levels": [1, 2, 3]},
         {"slug": "limit-one-sided", "levels": [1, 2, 3]},
         {"slug": "limit-parameters", "levels": [1, 2, 3]},
+        {"slug": "continuity-classification", "levels": [1, 2, 3]},
+        {"slug": "straight-line-asymptotes", "levels": [1, 2, 3]},
+        {"slug": "root-approximation", "levels": [1, 2, 3]},
     ]
     assert analysis_exercises.offered("vectors") == []
 

@@ -239,6 +239,71 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             2: ("analysis1-limits-parameter-match-branches-v1",),
             3: ("analysis1-limits-parameter-classification-v1",),
         },
+        # Section 04: continuity, asymptotes, and certified root approximation.
+        "continuity-classification": {
+            1: ("analysis1-limits-continuity-log-ratio-v1",),
+            2: (
+                "analysis1-limits-discontinuity-removable-v1",
+                "analysis1-limits-discontinuity-arctan-v1",
+            ),
+            3: (
+                "analysis1-limits-discontinuity-pole-and-hole-v1",
+                "analysis1-limits-discontinuity-infinite-v1",
+            ),
+        },
+        "straight-line-asymptotes": {
+            1: ("analysis1-limits-horizontal-asymptote-v1",),
+            2: ("analysis1-limits-rational-oblique-pole-v1",),
+            3: (
+                "analysis1-limits-asymptote-inverse-trig-v1",
+                "analysis1-limits-radical-asymptote-v1",
+            ),
+        },
+        "root-approximation": {
+            1: ("analysis1-bisection-v1",),
+            2: ("analysis1-limits-root-bracket-v1",),
+            3: ("analysis1-limits-certified-cubic-v1",),
+        },
+    },
+    # Section 05: Derivatives and differentials (matrix order).
+    "differential-calculus": {
+        "derivative-definition": {
+            1: ("analysis1-derivatives-definition-power-v1",),
+            2: (
+                "analysis1-derivatives-definition-reciprocal-v1",
+                "analysis1-derivatives-definition-root-v1",
+            ),
+            3: ("analysis1-derivatives-piecewise-derivative-definition-v1",),
+        },
+        "explicit-derivative": {
+            1: ("analysis1-derivatives-explicit-power-v1",),
+            2: (
+                "analysis1-chain-v1",
+                "analysis1-derivatives-exponential-quadratic-v1",
+                "analysis1-derivatives-rational-quotient-v1",
+            ),
+            3: ("analysis1-derivatives-variable-power-v1",),
+        },
+        "higher-order-derivative": {
+            1: ("analysis1-derivatives-higher-second-v1",),
+            2: ("analysis1-derivatives-higher-chain-product-v1",),
+            3: ("analysis1-derivatives-higher-nth-order-v1",),
+        },
+        "implicit-derivative": {
+            1: ("analysis1-derivatives-implicit-circle-v1",),
+            2: ("analysis1-derivatives-implicit-composite-v1",),
+            3: ("analysis1-derivatives-implicit-recover-branch-v1",),
+        },
+        "parametric-derivative": {
+            1: ("analysis1-derivatives-parametric-slope-v1",),
+            2: ("analysis1-derivatives-parametric-second-corrected-v1",),
+            3: ("analysis1-derivatives-parametric-branches-v1",),
+        },
+        "differential-approximation": {
+            1: ("analysis1-differential-v1",),
+            2: ("analysis1-derivatives-differential-recover-increment-v1",),
+            3: ("analysis1-derivatives-linear-approximation-bound-v1",),
+        },
     },
 }
 

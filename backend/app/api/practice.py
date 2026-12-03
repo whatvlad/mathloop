@@ -195,6 +195,17 @@ AnalysisExerciseMode = Literal[
     "limit-standard",
     "limit-one-sided",
     "limit-parameters",
+    # Section 04
+    "continuity-classification",
+    "straight-line-asymptotes",
+    "root-approximation",
+    # Section 05
+    "derivative-definition",
+    "explicit-derivative",
+    "higher-order-derivative",
+    "implicit-derivative",
+    "parametric-derivative",
+    "differential-approximation",
 ]
 
 

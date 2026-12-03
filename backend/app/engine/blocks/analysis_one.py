@@ -49,21 +49,32 @@ def exp_bounds(x: Fraction) -> tuple[Fraction, Fraction]:
 
 def bisect_exp(a: int) -> tuple[Fraction, tuple[tuple[Fraction, Fraction], ...]]:
     """Six certified bisections of exp(x)+x^2=a+1 on [0,a]."""
+    steps = bisect_exp_steps(a)
+    final = steps[-1]
+    return (final[2] + final[3]) / 2, tuple((step[2], step[3]) for step in steps)
+
+
+def bisect_exp_steps(
+    a: int,
+) -> tuple[tuple[Fraction, str, Fraction, Fraction], ...]:
+    """Return each midpoint, its certified function sign, and resulting bracket."""
     if type(a) is not int or not 1 <= a <= 5:
         raise ValueError("Bisection parameter is outside [1,5]")
     lo, hi = Fraction(0), Fraction(a)
-    intervals = []
+    steps = []
     for _ in range(6):
         mid = (lo + hi) / 2
         lower, upper = exp_bounds(mid)
         if lower + mid**2 > a + 1:
+            sign = ">"
             hi = mid
         elif upper + mid**2 < a + 1:
+            sign = "<"
             lo = mid
         else:
             raise ValueError("Taylor bounds cannot certify the bisection sign")
-        intervals.append((lo, hi))
-    return (lo + hi) / 2, tuple(intervals)
+        steps.append((mid, sign, lo, hi))
+    return tuple(steps)
 
 
 @cache
@@ -211,18 +222,26 @@ def evaluate(kind: str, p: AnalysisOneForm) -> AnalysisOneData:
             rf"\frac{{{a**2}e^{{{a}x}}}}{{2}}\longrightarrow {sp.latex(expected)}",
         )
     elif kind == "bisection":
-        mid, intervals = bisect_exp(p.a)
-        expected = sp.Rational(mid.numerator, mid.denominator)
+        bisections = bisect_exp_steps(p.a)
+        expected = sp.Rational(
+            (bisections[-1][2] + bisections[-1][3]).numerator,
+            (bisections[-1][2] + bisections[-1][3]).denominator * 2,
+        )
         proof = expected
         prompt = (
             rf"Solve \(e^x+x^2={a + 1}\) approximately: start with \([0,{a}]\), "
             "perform six bisections, and enter the midpoint of the remaining interval."
         )
         details = (
-            (rf"F(0)=-{a}<0,\ F({a})>0,\ F'(x)=e^x+2x>0\ (x\geq0)",)
-            + tuple(
-                rf"I_{{{i + 1}}}=[{sp.latex(sp.Rational(lo))},{sp.latex(sp.Rational(hi))}]"
-                for i, (lo, hi) in enumerate(intervals)
+            rf"F(x)=e^x+x^2-{a + 1},\quad F(0)=-{a}<0,\quad F({a})>0,"
+            rf"\quad F'(x)=e^x+2x>0\ (x\geq0).",
+        ) + (
+            tuple(
+                rf"m_{{{i}}}={sp.latex(sp.Rational(mid.numerator, mid.denominator))},\quad "
+                rf"F(m_{{{i}}}){sign}0\Longrightarrow I_{{{i}}}="
+                rf"[{sp.latex(sp.Rational(lo.numerator, lo.denominator))},"
+                rf"{sp.latex(sp.Rational(hi.numerator, hi.denominator))}]"
+                for i, (mid, sign, lo, hi) in enumerate(bisections, start=1)
             )
             + (rf"|x_*-{sp.latex(expected)}|\leq {sp.latex(a / 128)}",)
         )
