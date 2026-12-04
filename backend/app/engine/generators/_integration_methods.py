@@ -105,7 +105,7 @@ def table_linearity_basic(a: int, b: int, c: int) -> Built:
             ),
             (
                 "combine",
-                rf"{k(a)}\cdot\frac{{x^{{{b + 1}}}}}{{{b + 1}}}+{k(c)}\ln x+{k(b)}e^{{x}}={tex(primitive)}.",
+                rf"{a}\cdot\frac{{x^{{{b + 1}}}}}{{{b + 1}}}+{k(c)}\ln x+{k(b)}e^{{x}}={tex(primitive)}.",
             ),
             (
                 "verify",
@@ -270,7 +270,7 @@ def substitution_root_arctangent(a: int, b: int, c: int) -> Built:
             ),
             (
                 "verify",
-                rf"\frac{{d}}{{dx}}{tex(primitive)}={tex(coefficient)}\cdot\frac{{1}}{{1+\frac{{x}}{{{a * a}}}}}\cdot\frac{{1}}{{{k(a)}\cdot 2\sqrt{{x}}}}=\frac{{{b}}}{{\sqrt{{x}}\,(x+{a * a})}}.",
+                rf"\frac{{d}}{{dx}}{tex(primitive)}={tex(coefficient)}\cdot\frac{{1}}{{1+\frac{{x}}{{{a * a}}}}}\cdot\frac{{1}}{{{2 * a}\sqrt{{x}}}}=\frac{{{b}}}{{\sqrt{{x}}\,(x+{a * a})}}.",
             ),
         ),
     )
@@ -350,11 +350,11 @@ def parts_linear_exponential(a: int, b: int, c: int) -> Built:
             ),
             (
                 "parts_formula",
-                rf"\int u\,dv=uv-\int v\,du:\quad\int {shown}\,dx={tex(first)}-{tex(sp.Rational(a, c))}\int {tex(exponential)}\,dx.",
+                rf"\int u\,dv=uv-\int v\,du:\quad\int {shown}\,dx={tex(first)}-{k(sp.Rational(a, c))}\int {tex(exponential)}\,dx.",
             ),
             (
                 "integrate",
-                rf"\int {tex(exponential)}\,dx={tex(exponential / c)}\ \Longrightarrow\ {tex(sp.Rational(a, c))}\int {tex(exponential)}\,dx={tex(second)}.",
+                rf"\int {tex(exponential)}\,dx={tex(exponential / c)}\ \Longrightarrow\ {k(sp.Rational(a, c))}\int {tex(exponential)}\,dx={tex(second)}.",
             ),
             ("combine", rf"{tex(first)}-{tex(second)}={tex(sp.factor(primitive))}."),
             (
@@ -435,11 +435,11 @@ def parts_after_root_substitution(a: int, b: int, c: int) -> Built:
             ("transformed", rf"\int {shown}\,dx=\int {2 * b}\,t\,{tex(et)}\,dt."),
             (
                 "parts",
-                rf"u=t,\ du=dt;\quad dv={tex(et)}\,dt,\ v={tex(et / a)}:\quad\int t\,{tex(et)}\,dt={tex(T * et / a)}-{tex(sp.Rational(1, a))}\int {tex(et)}\,dt.",
+                rf"u=t,\ du=dt;\quad dv={tex(et)}\,dt,\ v={tex(et / a)}:\quad\int t\,{tex(et)}\,dt={tex(T * et / a)}-{k(sp.Rational(1, a))}\int {tex(et)}\,dt.",
             ),
             (
                 "integrate",
-                rf"{tex(sp.Rational(1, a))}\int {tex(et)}\,dt={tex(et / a**2)}\ \Longrightarrow\ \int t\,{tex(et)}\,dt={tex(T * et / a)}-{tex(et / a**2)}={tex(in_t)}.",
+                rf"{k(sp.Rational(1, a))}\int {tex(et)}\,dt={tex(et / a**2)}\ \Longrightarrow\ \int t\,{tex(et)}\,dt={tex(T * et / a)}-{tex(et / a**2)}={tex(in_t)}.",
             ),
             ("combine", rf"\int {2 * b}\,t\,{tex(et)}\,dt={tex(2 * b * in_t)}."),
             ("back_substitute", rf"t=\sqrt{{x}}\ \Longrightarrow\ {tex(primitive)}."),
@@ -593,7 +593,7 @@ def rational_repeated_and_quadratic(a: int, b: int, c: int) -> Built:
             ),
             (
                 "coefficients",
-                rf"D={tex(second.rhs)}-{k(a)}A\ \Rightarrow\ {a * a + b * b}A={a * a + b * b}\ \Rightarrow\ A=1,\quad D={b},\quad C=-1.",
+                rf"D={tex(second.rhs)}-{k(a)}A\ \Rightarrow\ {tex(sp.expand(first.lhs.subs(D, second.rhs - a * A)))}={tex(first.rhs)}\ \Rightarrow\ {a * a + b * b}A={a * a + b * b}\ \Rightarrow\ A=1,\quad D={b},\quad C=-1.",
             ),
             (
                 "integrate",
@@ -601,7 +601,7 @@ def rational_repeated_and_quadratic(a: int, b: int, c: int) -> Built:
             ),
             (
                 "integrate",
-                rf"\int\frac{{-x+{b}}}{{x^{{2}}+{b * b}}}dx=-\frac{{1}}{{2}}\int\frac{{2x\,dx}}{{x^{{2}}+{b * b}}}+{b}\int\frac{{dx}}{{x^{{2}}+{b}^{{2}}}}=-\frac{{1}}{{2}}\ln\left(x^{{2}}+{b * b}\right)+{tex(sp.atan(X / b))}.",
+                rf"\int\frac{{-x+{b}}}{{x^{{2}}+{b * b}}}dx=-\frac{{1}}{{2}}\int\frac{{2x\,dx}}{{x^{{2}}+{b * b}}}+{k(b)}\int\frac{{dx}}{{x^{{2}}+{b}^{{2}}}}=-\frac{{1}}{{2}}\ln\left(x^{{2}}+{b * b}\right)+{tex(sp.atan(X / b))}.",
             ),
             (
                 "integration_domain",
@@ -636,14 +636,17 @@ def trigonometric_tangent_square(a: int, b: int, c: int) -> Built:
                 "integration_domain",
                 rf"\text{{For }}x\in{tex(domain)}\text{{ we have }}{tex(angle)}\in\left(-\frac{{\pi}}{{2}},\frac{{\pi}}{{2}}\right)\text{{, so }}\cos\left({tex(angle)}\right)>0.",
             ),
-            ("identity", r"\tan^{2}u=\frac{\sin^{2}u}{\cos^{2}u}=\frac{1-\cos^{2}u}{\cos^{2}u}=\frac{1}{\cos^{2}u}-1."),
+            (
+                "identity",
+                r"\tan^{2}u=\frac{\sin^{2}u}{\cos^{2}u}=\frac{1-\cos^{2}u}{\cos^{2}u}=\frac{1}{\cos^{2}u}-1.",
+            ),
             (
                 "rewrite",
                 rf"{shown}=\frac{{{a}}}{{\cos^{{2}}\left({tex(angle)}\right)}}-{a}.",
             ),
             (
                 "substitution",
-                rf"u={tex(angle)},\ du={b}\,dx:\quad\int\frac{{dx}}{{\cos^{{2}}\left({tex(angle)}\right)}}={tex(sp.Rational(1, b))}\int\frac{{du}}{{\cos^{{2}}u}}={tex(sp.tan(angle) / b)}.",
+                rf"u={tex(angle)},\ du={b}\,dx:\quad\int\frac{{dx}}{{\cos^{{2}}\left({tex(angle)}\right)}}={k(sp.Rational(1, b))}\int\frac{{du}}{{\cos^{{2}}u}}={tex(sp.tan(angle) / b)}.",
             ),
             (
                 "integrate",
@@ -713,7 +716,7 @@ def trigonometric_half_angle_substitution(a: int, b: int, c: int) -> Built:
     domain = sp.Interval.open(-sp.pi, sp.pi)
     in_t = coefficient * sp.atan(T / scale)
     return _task(
-        "Using the substitution t = \\tan(x/2), find",
+        r"Using the substitution }t=\tan\frac{x}{2}\text{, find",
         shown,
         integrand,
         primitive,
@@ -733,7 +736,7 @@ def trigonometric_half_angle_substitution(a: int, b: int, c: int) -> Built:
             ),
             (
                 "transformed",
-                rf"\int {shown}\,dx=\int {c}\cdot\frac{{1+t^{{2}}}}{{{p + q}+{p - q}t^{{2}}}}\cdot\frac{{2\,dt}}{{1+t^{{2}}}}=\int\frac{{{2 * c}\,dt}}{{{p + q}+{p - q}t^{{2}}}}={tex(sp.Rational(2 * c, p - q))}\int\frac{{dt}}{{t^{{2}}+{tex(scale**2)}}}.",
+                rf"\int {shown}\,dx=\int {c}\cdot\frac{{1+t^{{2}}}}{{{p + q}+{p - q}t^{{2}}}}\cdot\frac{{2\,dt}}{{1+t^{{2}}}}=\int\frac{{{2 * c}\,dt}}{{{p + q}+{p - q}t^{{2}}}}={k(sp.Rational(2 * c, p - q))}\int\frac{{dt}}{{t^{{2}}+{tex(scale**2)}}}.",
             ),
             (
                 "integrate",
@@ -742,7 +745,7 @@ def trigonometric_half_angle_substitution(a: int, b: int, c: int) -> Built:
             ("back_substitute", rf"t=\tan\frac{{x}}{{2}}\ \Longrightarrow\ {tex(primitive)}."),
             (
                 "verify",
-                rf"\frac{{d}}{{dx}}{tex(primitive)}={tex(coefficient / scale)}\cdot\frac{{1}}{{1+\frac{{t^{{2}}}}{{{tex(scale**2)}}}}}\cdot\frac{{1+t^{{2}}}}{{2}}=\frac{{{c}(1+t^{{2}})}}{{{p + q}+{p - q}t^{{2}}}}={shown}.",
+                rf"\frac{{d}}{{dx}}{tex(primitive)}={tex(coefficient / scale)}\cdot\frac{{1}}{{1+\frac{{t^{{2}}}}{{{tex(scale**2)}}}}}\cdot\frac{{1+t^{{2}}}}{{2}}=\frac{{{c}(1+t^{{2}})}}{{{p + q}+{p - q}t^{{2}}}}={shown}\quad\left(t=\tan\frac{{x}}{{2}}\right).",
             ),
         ),
     )
@@ -766,8 +769,11 @@ def choose_substitution_or_parts(a: int, b: int, c: int) -> Built:
                 "substitution",
                 rf"u={tex(inner)},\qquad du={2 * b}x\,dx\ \Longrightarrow\ x\,dx=\frac{{du}}{{{2 * b}}}.",
             ),
-            ("transformed", rf"\int {shown}\,dx={tex(sp.Rational(a, 2 * b))}\int e^{{u}}\,du."),
-            ("integrate", rf"{tex(sp.Rational(a, 2 * b))}\int e^{{u}}\,du={tex(sp.Rational(a, 2 * b))}e^{{u}}."),
+            ("transformed", rf"\int {shown}\,dx={k(sp.Rational(a, 2 * b))}\int e^{{u}}\,du."),
+            (
+                "integrate",
+                rf"{k(sp.Rational(a, 2 * b))}\int e^{{u}}\,du={tex(sp.Rational(a, 2 * b))}e^{{u}}.",
+            ),
             ("back_substitute", rf"u={tex(inner)}\ \Longrightarrow\ {tex(primitive)}."),
             (
                 "verify",
@@ -792,11 +798,11 @@ def choose_substitution_or_parts(a: int, b: int, c: int) -> Built:
             ),
             (
                 "parts_formula",
-                rf"\int {shown}\,dx={tex(first)}-{tex(sp.Rational(a, b))}\int {tex(exponential)}\,dx.",
+                rf"\int {shown}\,dx={tex(first)}-{k(sp.Rational(a, b))}\int {tex(exponential)}\,dx.",
             ),
             (
                 "integrate",
-                rf"{tex(sp.Rational(a, b))}\int {tex(exponential)}\,dx={tex(second)}.",
+                rf"{k(sp.Rational(a, b))}\int {tex(exponential)}\,dx={tex(second)}.",
             ),
             ("combine", rf"{tex(first)}-{tex(second)}={tex(sp.factor(primitive))}."),
             (
@@ -835,7 +841,7 @@ def choose_substitution_then_parts(a: int, b: int, c: int) -> Built:
                 "substitution",
                 rf"t={tex(inside)}\ge {a * a}>0,\qquad dt=2x\,dx\ \Longrightarrow\ x\,dx=\frac{{dt}}{{2}}.",
             ),
-            ("transformed", rf"\int {shown}\,dx={tex(half)}\int\ln t\,dt."),
+            ("transformed", rf"\int {shown}\,dx={k(half)}\int\ln t\,dt."),
             (
                 "parts",
                 r"u=\ln t,\ du=\frac{dt}{t};\quad dv=dt,\ v=t:\quad\int\ln t\,dt=t\ln t-\int t\cdot\frac{1}{t}\,dt=t\ln t-t.",

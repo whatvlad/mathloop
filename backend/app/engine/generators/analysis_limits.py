@@ -32,6 +32,7 @@ from app.engine.generators import _global_extrema as global_extrema
 from app.engine.generators import _gradient_directional as gradient_directional
 from app.engine.generators import _improper_integrals as improper_integrals
 from app.engine.generators import _integral_applications as integral_applications
+from app.engine.generators import _integration_methods as integration_methods
 from app.engine.generators import _inverse_laplace as inverse_laplace
 from app.engine.generators import _laplace_transforms as laplace_transforms
 from app.engine.generators import _lhopital as lhopital
@@ -850,6 +851,26 @@ SPECS = (
     (revolution_applications.sine_line_volume_exam, DEFINITE, 4, "INFT", CONSTANT),
     (revolution_applications.sine_volume_and_surface_exam, DEFINITE, 5, "INFU", VOLUME_SURFACE),
     (revolution_applications.torus_shell_volume, DEFINITE, 5, "INFV", CONSTANT),
+    # #331: detailed indefinite-integration methods (Analysis section 07). The section's
+    # exercise types are offered in basic-integrals, so its codes open there.
+    (integration_methods.table_linearity_basic, BASIC, 1, "INGA", PRIMITIVE),
+    (integration_methods.table_expand_root, BASIC, 2, "INGB", PRIMITIVE),
+    (integration_methods.table_hidden_trigonometric, BASIC, 3, "INGC", PRIMITIVE),
+    (integration_methods.substitution_visible_inner, BASIC, 1, "INGD", PRIMITIVE),
+    (integration_methods.substitution_root_arctangent, BASIC, 2, "INGE", PRIMITIVE),
+    (integration_methods.substitution_two_stage, BASIC, 3, "INGF", PRIMITIVE),
+    (integration_methods.parts_linear_exponential, BASIC, 1, "INGG", PRIMITIVE),
+    (integration_methods.parts_returning_integral, BASIC, 2, "INGH", PRIMITIVE),
+    (integration_methods.parts_after_root_substitution, BASIC, 3, "INGI", PRIMITIVE),
+    (integration_methods.rational_linear_factors, BASIC, 1, "INGJ", PRIMITIVE),
+    (integration_methods.rational_division_partial_fractions, BASIC, 2, "INGK", PRIMITIVE),
+    (integration_methods.rational_repeated_and_quadratic, BASIC, 3, "INGL", PRIMITIVE),
+    (integration_methods.trigonometric_tangent_square, BASIC, 1, "INGM", PRIMITIVE),
+    (integration_methods.trigonometric_power_reduction, BASIC, 2, "INGN", PRIMITIVE),
+    (integration_methods.trigonometric_half_angle_substitution, BASIC, 3, "INGO", PRIMITIVE),
+    (integration_methods.choose_substitution_or_parts, BASIC, 1, "INGP", PRIMITIVE),
+    (integration_methods.choose_substitution_then_parts, BASIC, 2, "INGQ", PRIMITIVE),
+    (integration_methods.combine_root_arctangent, BASIC, 3, "INGR", PRIMITIVE),
     # #271
     (improper_integrals.rational_tail_definition, IMPROPER, 2, "IPAA", IMPROPER_VALUE),
     (improper_integrals.root_quotient_divergence, IMPROPER, 2, "IPAB", IMPROPER_VALUE),
@@ -1556,6 +1577,7 @@ class AnalysisLimits:
                 "_antiderivatives",
                 "_definite_integrals",
                 "_integral_applications",
+                "_integration_methods",
                 "_revolution_applications",
             )
         ):
@@ -1602,6 +1624,21 @@ class AnalysisLimits:
             "form": "Identify the limiting form and verify that the rule applies.",
             "lhopital": "Differentiate the numerator and denominator and recheck the form.",
             "simplify": "Simplify the quotient and evaluate its limit.",
+            "integration_domain": "State the interval on which the primitive is valid.",
+            "rewrite": "Rewrite the integrand in an equivalent integrable form.",
+            "identity": "Apply the stated algebraic or trigonometric identity.",
+            "integrate": "Integrate each standard form.",
+            "combine": "Combine the partial results into one primitive.",
+            "verify": "Differentiate the result to recover the integrand.",
+            "substitution": "Introduce the substitution and its differential.",
+            "transformed": "Write the integral in the new variable.",
+            "back_substitute": "Return to the original variable.",
+            "parts": "Choose u and dv and compute du and v.",
+            "parts_formula": "Apply the integration-by-parts formula.",
+            "returning": "Solve the equation in which the original integral returns.",
+            "division": "Divide the polynomials to obtain a proper fraction.",
+            "decomposition": "Write the partial-fraction decomposition.",
+            "coefficients": "Determine the unknown coefficients.",
             "function_at_base": "Evaluate the function at the base point.",
             "derivative_at_base": "Evaluate the first derivative at the base point.",
             "linearization_substitute": "Substitute into the linearization formula.",

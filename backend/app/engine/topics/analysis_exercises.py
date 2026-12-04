@@ -350,6 +350,39 @@ EXERCISES: dict[str, dict[str, Levels]] = {
             3: ("analysis1-derivatives-ladder-rate-v1",),
         },
     },
+    # Section 07: Indefinite integrals and their methods (matrix order, #331).
+    "basic-integrals": {
+        "table-antiderivative": {
+            1: ("analysis1-integrals-table-linearity-basic-v1",),
+            2: ("analysis1-integrals-table-expand-root-v1",),
+            3: ("analysis1-integrals-table-hidden-trigonometric-v1",),
+        },
+        "integral-substitution": {
+            1: ("analysis1-integrals-substitution-visible-inner-v1",),
+            2: ("analysis1-integrals-substitution-root-arctangent-v1",),
+            3: ("analysis1-integrals-substitution-two-stage-v1",),
+        },
+        "integral-by-parts": {
+            1: ("analysis1-integrals-parts-linear-exponential-v1",),
+            2: ("analysis1-integrals-parts-returning-integral-v1",),
+            3: ("analysis1-integrals-parts-after-root-substitution-v1",),
+        },
+        "rational-function-integral": {
+            1: ("analysis1-integrals-rational-linear-factors-v1",),
+            2: ("analysis1-integrals-rational-division-partial-fractions-v1",),
+            3: ("analysis1-integrals-rational-repeated-and-quadratic-v1",),
+        },
+        "trigonometric-integral": {
+            1: ("analysis1-integrals-trigonometric-tangent-square-v1",),
+            2: ("analysis1-integrals-trigonometric-power-reduction-v1",),
+            3: ("analysis1-integrals-trigonometric-half-angle-substitution-v1",),
+        },
+        "integration-method-choice": {
+            1: ("analysis1-integrals-choose-substitution-or-parts-v1",),
+            2: ("analysis1-integrals-choose-substitution-then-parts-v1",),
+            3: ("analysis1-integrals-combine-root-arctangent-v1",),
+        },
+    },
 }
 
 # Reserved prepared problems per (topic, level, version); see catalogue.exercise_seed.
