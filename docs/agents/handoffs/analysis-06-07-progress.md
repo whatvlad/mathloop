@@ -5,7 +5,7 @@ Implementation agent: Codex
 Issues: #330 (active), #331 (after #330)
 Branch: `codex/analysis-06-derivative-applications`
 Base commit: `1f5cde82217c9f35013104c1318bcbbaea6dce43`
-Current status: topic-06 draft PR #332 is open through commit 54f067249c50e02f0e1b8472a23bab835d847d79; test-helper and dependency security fixes are pushed and the short CI is green. Topic 07 has not started.
+Current status: topic-06 PR #332 is ready at pushed commit de4e631aa5349c681efd3af3c075eec6145612d5; full hosted CI is green. Local-preview UI fix 2ac54e1 and handoff update are committed locally and require a follow-up push plus fresh CI. Topic 07 has not started.
 
 ## Decision log
 
@@ -20,7 +20,7 @@ Current status: topic-06 draft PR #332 is open through commit 54f067249c50e02f0e
 - New-family design: add theorem, parameter-edge, open-interval, motion/related-rate, normal-line, detailed optimization and explicit L'Hôpital families in the section-specific provider; use the existing registry contracts and keep all formulas in the current symbolic engine.
 - UI: expose section 06 as a separate exercise-type entry while keeping sections 05 and 06 distinct in the production curriculum menu.
 - Preview integration: API contract regression showed the nine new types also need validation/dispatch in `backend/local_analysis_preview.py`; PR #319 was superseded by merged PR #322, resolving overlap.
-- Responsive preview: the production curriculum page at 390 px showed all nine topic-06 links with no horizontal overflow; local preview UI was not visually inspected after its backend contract update.
+- Responsive preview: production curriculum and the local generated tangent/normal example were inspected at 390 px; measured document width was 375 px. Local preview showed all nine topic-06 types, six distinct solution steps, 8 KaTeX nodes and no KaTeX errors.
 - Release: obtain approval before every push; do not merge without green full CI. The user authorized completion of pushes and merges for topics 06 and 07; follow-up commits are pushed.
 
 ## Progress
@@ -33,7 +33,8 @@ Current status: topic-06 draft PR #332 is open through commit 54f067249c50e02f0e
 - [x] Push the initial topic-06 implementation and open draft PR #332; current PR head is 8aaf44fa26e580ab15d10f2f30566844ba548366.
 - [x] Add an API/preview validation regression fix after the full DB suite exposed a rejected section-06 mode; commit a3088e51c39f00ae5aebd838f04785e2336a49af is pushed.
 - [x] Close PR #319 as superseded by merged PR #322; preview-file overlap resolved.
-- [x] Commit and push the test-helper infinity serialization regression and `filelock==4.3.0` security update; rerun hosted checks. Short CI is green; mark ready and merge #330 after full green CI.
+- [x] Commit and push the test-helper infinity serialization regression and `filelock==4.3.0` security update; full hosted CI is green.
+- [ ] Push the local-preview UI and regression fix; merge #330 after its fresh hosted CI passes.
 - [ ] Implement, test and inspect all topic 07 types and update only rows 07.01–07.06.
 - [ ] Complete topic 07 HANDOFF and keep changes local pending push approval.
 
@@ -52,6 +53,7 @@ Current status: topic-06 draft PR #332 is open through commit 54f067249c50e02f0e
 - Full WSL pre-push after follow-up fixes: DB/E2E passed (1,531 DB tests), as did mypy; Ruff check/format flagged only the new test file's formatting. After applying Ruff formatting, its unit tests (2) and isolated Ruff/format checks passed. The targeted DB `sequence-limits` case passed with the answer serialization regression applied.
 - WSL `pip-audit` on pinned requirements (`--disable-pip --no-deps`): no known vulnerabilities after updating filelock from 4.2.4 to 4.3.0.
 - Hosted PR #332 short CI: Frontend and Changed areas passed; Security failed on pinned `filelock 4.2.4` advisories; Backend, Database isolation and Worksheet TeX skipped because the PR was draft. Rerun required after dependency update.
-- Hosted PR #332 short CI run 47875717897 on 54f0672: Frontend, Security and Changed areas passed; Backend, Database isolation and Worksheet TeX skipped because the PR was draft.
+- Hosted PR #332 run 47876313938 on de4e631: Frontend, Security, Changed areas, Backend and Database isolation passed; Worksheet TeX skipped by workflow configuration.
+- Local preview UI regression: focused test was red because section-06 types were not selectable and the header still said Topics 01–05; after exposing the nine types and updating the header, focused test passes. Full frontend test run: 73 files, 985 tests passed; lint, typecheck and build passed.
 - Full preview equivalence is not run; the new type names are covered by an API and preview request-model regression.
 - PR #319 was closed as superseded by #322; no active preview-file overlap remains.
