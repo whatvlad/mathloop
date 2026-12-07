@@ -295,11 +295,15 @@ def test_analysis_exercise_checks_reveals_reopens_and_shares(
 
     if sys.platform != "linux":
         monkeypatch.setattr(practice, "shared_check", check_locally)
-    created = client.post(
-        "/problems",
-        json={"topic": topic, "difficulty": level, "exerciseMode": exercise},
-        headers=key(),
-    )
+    body = {"topic": topic, "difficulty": level, "exerciseMode": exercise}
+    if (topic, exercise, level) == ("functions-and-sequences", "sequence-limits", 1):
+        # Exercise the infinite rational-growth member deterministically; its correct answer
+        # must use the public `inf` token, not SymPy's internal `oo` spelling.
+        with monkeypatch.context() as selection:
+            selection.setattr(practice.secrets, "randbelow", lambda upper: upper - 1)
+            created = client.post("/problems", json=body, headers=key())
+    else:
+        created = client.post("/problems", json=body, headers=key())
     assert created.status_code == 201, created.text
     problem = created.json()["problem"]
     problem_id = problem["id"]
@@ -718,10 +722,14 @@ def answer_of(url: str, problem_id: str, *, wrong: bool = False) -> str:
     from test_engine_elementary_api import wrong as computational_wrong
 
     from app.engine.answers.antiderivative import AntiderivativeAnswer
+    from app.engine.answers.computational import LimitAnswer
     from app.engine.answers.structured import BooleanAnswer, FiniteSetAnswer, IntervalAnswer
     from app.engine.generators.matrix_full import MatrixAnswer
 
     answer = engine.replay(data).answer
+    if isinstance(answer, LimitAnswer) and answer.expected in {sp.oo, -sp.oo}:
+        value = "inf" if answer.expected == sp.oo else "-inf"
+        return ("-inf" if value == "inf" else "inf") if wrong else value
     if str(data["generator_version"]).startswith("geometry-practice-"):
         from test_geometry_practice import answer_text
         from test_geometry_worker import wrong_answer
