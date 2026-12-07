@@ -1,16 +1,16 @@
 # Analysis section 07 handoff
 
-Agent: Codex (with two timed-out Claude A2A attempts)
+Agent: Codex (with authorized read-only Claude A2A audit and mathematical review)
 Accountable human: Bohdan
-Issue / PR: #331 / no PR created
-Branch: `codex/analysis-07-antiderivative-methods`
-Base commit: `8aaf44fa26e580ab15d10f2f30566844ba548366` (local topic-06 head; #330 is not merged yet)
-Head commit: `983623ccf08124f68a2bd77854bb898453bf7ac6` (implementation; this HANDOFF is a follow-up documentation commit)
-Current status: Local implementation committed and verified; waiting for #330 to merge and for approval before any push.
+Issue / PR: #331 / no PR created yet
+Branch: `codex/analysis-07-antiderivative-methods-integrated`
+Base commit: `ad95837a6708d2927f2c45820e372a4e2c87242c`
+Head commit: `d07bcde4dd90fed694736bb9fc6b722f0b75f706` (implementation and preview integration; this handoff follows in a documentation commit)
+Current status: Local implementation complete; full Windows/WSL pre-push gate passed. No 07 commit has been pushed and no PR exists yet.
 
 ## Scope
 
-Analysis section 07 only: table-based antiderivatives, substitution, integration by parts, rational-function integrals, trigonometric integrals, and method selection/combination. #331 depends on #330.
+Issue #331, after dependency #330 merged. Adds only Analysis section 07: table-based antiderivatives, substitution, integration by parts, rational-function integrals, trigonometric integrals, and method selection/combination. Each type has three levels.
 
 ## Files changed
 
@@ -19,52 +19,61 @@ Analysis section 07 only: table-based antiderivatives, substitution, integration
 - `backend/app/engine/topics/analysis_exercises.py`
 - `backend/tests/test_engine_integration_methods.py`
 - `backend/tests/test_engine_analysis_exercise_selection.py`
+- `backend/app/api/practice.py`
+- `backend/local_analysis_preview.py`
+- `backend/tests/test_analysis_exercise_api_contract.py`
+- `backend/tests/test_practice_api.py`
 - `frontend/src/data/analysisExercises.ts`
 - `frontend/src/data/analysisGroups.ts`
+- `frontend/src/localAnalysisPreview.tsx`
+- `frontend/src/localAnalysisPreview.test.tsx`
+- `frontend/src/components/PracticeSidebar.test.tsx`
+- `frontend/src/pages/RandomPracticePage.test.tsx`
 - `frontend/src/pages/CurriculumPage.test.tsx`
+- `docs/architecture/ANALYSIS_I.md`
 - `docs/architecture/analysis_curriculum_target_coverage.csv` (rows 07.01–07.06 only)
 - `docs/agents/handoffs/analysis-06-07-progress.md`
 - This HANDOFF.
 
 ## Completed work
 
-- Added and registered 18 detailed immutable families, covering all six matrix types at three levels, with explicit domains, substitutions, identities, partial-fraction coefficients, method order, verification and final `+C` results.
-- Mapped the six section-07 exercise types to the Basic integrals topic and exposed them in the curriculum menu.
-- Updated only coverage rows 07.01–07.06. Readiness remains `unassessed` because source-item alignment and release readiness are not established.
-- Kept the production `AntiderivativeAnswer` contract. Regression checks cover correct and wrong primitives, the arbitrary constant, invalid real-domain expressions, issue/replay, reveal and public-record privacy.
-- Reviewed representative generated examples using a temporary local page with the existing `ProblemCard` component at 1280 px and 390 px. Four examples were shown; solutions displayed 7–11 steps. At 390 px the document remained 375 px wide with no page overflow; long formula and solution boxes use the existing horizontal scrolling behavior.
-- Did not edit preview files owned by open PR #319. The pre-existing production/preview parity test now limits parity assertions to types supported by that preview; all production types remain covered by selector and generator tests.
+- Added 18 immutable generator families (six types × three levels) with explicit real domains, transformations/identities/partial-fraction work, stepwise solutions, final arbitrary constant, and derivative verification.
+- Registered all six modes in the production exercise pool and exposed them in the signed-in curriculum tree and local preview/API.
+- Added production answer-contract, privacy, reveal/replay, and preview parity regression coverage. Private answer and generator data remain omitted from public problem records until reveal.
+- Updated only coverage rows 07.01–07.06. Readiness remains `unassessed`; source-item alignment and release readiness are not established.
+- Revised legacy tree/random-practice tests that assumed integrals were hidden, keeping the Topic 01 random-draw assertion isolated.
+- A read-only Claude mathematical audit found no mathematical defects; independent symbolic and numerical generator tests also passed.
+- Inspected 07.01, 07.02, and 07.06 examples in local preview at a 375 px viewport. Each showed seven distinct solution steps; document width stayed 375 px, each representative render had 10 KaTeX nodes and 0 KaTeX errors. The topic chooser showed all six exercise types.
 
 ## Verification commands and exact results
 
-- From `backend`: `python -m pytest -q -x --tb=short tests/test_engine_integration_methods.py` — **64 passed in 79.84s**. All 18 families were differentiated over every one of 125 parameter triples and 50 registered seeds; edge cases, checking and reveal contracts also passed.
-- From `backend`: `python -m pytest -q -x --tb=short tests/test_engine_analysis_exercise_selection.py` — **595 passed in 26.73s**.
+- From `backend`: `python -m pytest -q -x --tb=short tests/test_engine_integration_methods.py` — **64 passed in 59.69s**. Covers all 18 families over all 125 `(a,b,c)` triples per family, 50-seed sweeps, edge domains, derivative checks, answer contracts and privacy/reveal behavior.
+- From `backend`: `python -m pytest -q -x --tb=short tests/test_engine_analysis_exercise_selection.py` — **640 passed in 21.10s**, including production/preview parity.
+- From `backend`: `python -m pytest -q -x --tb=short tests/test_analysis_exercise_api_contract.py` — **2 passed**.
+- From `backend` through WSL: `scripts/test-db.py --native -- tests/test_practice_api.py -k basic-integrals` — **7 passed, 1,408 deselected in 14.18s**; migration, RLS and hosted-check SQL passed.
 - From `backend`: `python -m app.engine.catalogue` — verified **224 cells, 15,584 codes, 3,152 exercise codes**.
-- From `backend` (PowerShell): `$env:MATHLOOP_TEX_DUMP='C:\Users\bohda\.a2a_link\worktrees\mathloop-analysis-06-6dc01104165f\backend\.local\topic07-tex.json'; python -m pytest -q -x --tb=short tests/test_engine_integration_methods.py::test_every_statement_and_step_is_exported_for_katex` — **1 passed in 7.99s**; strict KaTeX parsing accepted **8,126 unique** rendered fields.
-- From `backend`: Ruff check and format passed; targeted mypy reported **no issues in 3 source files**.
-- From `frontend`: `npm test -- --run src/pages/CurriculumPage.test.tsx` — **7 passed**.
-- From `frontend`: `npm run typecheck` passed; `npm exec eslint -- src/pages/CurriculumPage.test.tsx src/data/analysisExercises.ts src/data/analysisGroups.ts --max-warnings 0` passed; `npm run build` passed with the existing large-chunk advisory.
-- From repository root: `git diff --check` passed.
-- Pre-push: `python scripts/pre-push.py` stalled in the WSL database/API stage for about four minutes with no output and was interrupted. `python scripts/pre-push.py --no-db` passed Ruff, format and mypy. `python scripts/test-db.py --sql-only --wsl` passed migrations/RLS/hosted-check SQL. Full DB API integration is **unverified**.
+- From `backend`: generator TeX export test — **1 passed in 5.58s**; strict KaTeX parsing accepted **8,126 unique fields**.
+- From `frontend`: `npm run lint`, `npm run typecheck`, `npm test -- --run` — **73 files, 987 tests passed**, and `npm run build` all passed. Build reports the existing large-chunk advisory.
+- Browser preview at 375 px: three examples revealed 7 steps each, 10 rendered KaTeX nodes, 0 KaTeX errors, and no document-level horizontal overflow. Browser console reported 0 errors and 0 warnings.
+- Full pre-push gate in WSL ext4 worktree `/home/mathloop/.local/share/practiceloop/worktree-07-ext4`: `/home/mathloop/.local/share/practiceloop/venv/bin/python scripts/pre-push.py` — `ruff check`, `ruff format --check`, `mypy`, and `test-db.py` all passed; `test-db.py` took **674s** including the database and local E2E checks. `python` alone is not installed as a WSL alias, so the prepared venv interpreter was used.
+- `git diff --check` passed before implementation commit `d07bcde4dd90fed694736bb9fc6b722f0b75f706`.
 
 ## Checks not run and why
 
-- Hosted CI, PR review, merge, issue closure and project-queue updates were not run because no push has been authorized and #331 depends on #330.
-- Full DB API integration remains unverified after the WSL pre-push stage stalled; SQL migration/RLS checks passed separately.
-- The deployed app and full preview API flow were not checked. PR #319 owns the local preview/API files; representative UI rendering was inspected with the shared `ProblemCard` component without editing those files.
+- Hosted CI, PR review, merge, Issue closure and project-queue completion are pending the authorized first push and draft PR creation.
+- Live/deployed application behavior is unverified; preview inspection was local.
 
 ## Open findings and risks
 
-- Complete #330 integration first, then rebase this branch on the accepted `main` and run the first-push gate for its PR.
-- Formula and solution rows wider than a narrow screen require horizontal scrolling inside the existing math box; there is no document-level horizontal overflow.
-- No hosted CI or production readiness claim is made.
+- No known mathematical defects remain. The only observed build notice is the repository's current large JavaScript chunk advisory.
+- Formula rows may require horizontal scrolling within the existing math container on small screens; measured document width has no horizontal overflow.
 
-Dependencies: #330 (local implementation is complete; merge is pending).
-Potential overlap with the other agent: PR #319 owns the local analysis preview/API and shared renderer; those files were not edited.
-Uncommitted changes or recovery instructions: Implementation commit `983623ccf08124f68a2bd77854bb898453bf7ac6` follows delegated generator commit `f1158015986317fffb20a58aa38a18cd4f459358`. Screenshot/log artifacts remain in the ignored `.playwright-mcp/`; no `.playwright-mcp/` or `frontend/tsconfig.tsbuildinfo` files were staged.
+Dependencies: #330 is complete and merged as PR #332. Issue #331 is `In Progress` at Order 1.
+Potential overlap with the other agent: the old A2A worktree and its pre-existing untracked files were preserved. Current-main preview/API integration is in this branch; PR #319 had already been superseded by merged PR #322, so no active PR overlap remains.
+Uncommitted changes or recovery instructions: implementation is committed through `d07bcde4dd90fed694736bb9fc6b722f0b75f706`; handoff/progress documentation is the only pending local change for its follow-up commit. `.playwright-mcp/` and `frontend/tsconfig.tsbuildinfo` are not staged.
 
-Review status (if requested): No separate mathematical review requested; local symbolic differentiation, answer-contract tests and visual inspection passed.
-Merge status: Not merged; no PR created.
+Review status (if requested): Claude A2A read-only mathematical review found no defects; all generator families were checked independently by regression tests.
+Merge status: Not merged; no PR created yet.
 
-Next concrete action: After #330 merges and the accountable human approves the specific push, rebase this branch on current `main`, run `python scripts/pre-push.py`, push it and open a draft PR for #331.
-Message for the other agent: No additional Claude handoff is pending. Both A2A delegations timed out; their local changes were reviewed and completed on this branch.
+Next concrete action: commit this documentation update, push the feature branch, create draft PR #331, mark it ready when complete, and merge only after the ready-for-review hosted CI run is green. Then run `python scripts/finish-issue.py 331` followed by `--apply` and verify the queue.
+Message for the other agent: No additional Claude handoff is pending. The mathematical audit was read-only; the current branch contains the integrated section-07 implementation and verification results.
