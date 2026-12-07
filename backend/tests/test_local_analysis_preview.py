@@ -529,9 +529,7 @@ def test_generate_and_reveal_keep_private_data_separate():
 
 def test_rejects_unavailable_topics_levels_and_private_routes():
     assert (
-        client.post(
-            "/analysis-preview/problems", json={"topic": "series", "level": 1}
-        ).status_code
+        client.post("/analysis-preview/problems", json={"topic": "series", "level": 1}).status_code
         == 422
     )
     assert (
