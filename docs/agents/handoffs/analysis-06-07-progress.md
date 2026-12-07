@@ -5,7 +5,7 @@ Implementation agent: Codex
 Issues: #330 (done), #331 (active)
 Branch: `codex/analysis-07-antiderivative-methods-integrated`
 Base commit: `ad95837a6708d2927f2c45820e372a4e2c87242c`
-Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a4e2c87242c`; the Issue queue was updated with `finish-issue.py 330 --apply`. Topic 07 is implemented and pushed on this isolated branch; draft PR #333 is open. Full local verification and the WSL pre-push gate passed; hosted CI awaits the ready-for-review run.
+Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a4e2c87242c`; the Issue queue was updated with `finish-issue.py 330 --apply`. Topic 07 is implemented on this isolated branch; PR #333 is ready for review. The first full hosted run found two stale preview expectations and three worker-limit failures; the two section-07 expectations are fixed locally, and the worker-limit failures reproduced unchanged on the clean #332 baseline.
 
 ## Decision log
 
@@ -26,6 +26,7 @@ Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a
 - API/preview integration: extend the section-07 contract and local preview dispatch on the integrated branch because a model regression showed that production and preview did not accept the six new modes.
 - Visible curriculum: keep section 07 in the existing Analysis tree and revise legacy tree/random-practice tests to assert its availability while preserving their Topic 01 draw assertion.
 - WSL invocation: call the MathLoop test virtual environment's absolute Python path because the distro has no `python` command alias.
+- Hosted CI diagnosis: update only the two local-preview assertions affected by adding `basic-integrals`; compare the three `MathWorkerError` failures with clean #332 and keep the shared worker outside the section-07 patch.
 
 ## Progress
 
@@ -39,7 +40,8 @@ Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a
 - [x] Add regression coverage for mode contracts, preview dispatch, saved-practice generation, and visibility in the Analysis topic tree.
 - [x] Verify all 18 generator families over 125 parameter triples each and 50 seeds each; inspect topic-07 preview examples at narrow width.
 - [x] Finish full WSL `python scripts/pre-push.py`, update section-07 HANDOFF, and run final local diff/status checks.
-- [ ] Mark draft PR #333 ready, merge after full hosted CI passes, then run `finish-issue.py 331 --apply`.
+- [x] Mark PR #333 ready and diagnose the first full hosted CI run.
+- [ ] Push the section-07 preview expectation fix; merge only after a green full hosted CI run, then run `finish-issue.py 331 --apply`.
 
 ## Verification log
 
@@ -64,3 +66,5 @@ Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a
 - Topic 07 strict TeX: the generator export test passed and KaTeX strict parsing accepted **8,126 unique fields**.
 - Topic 07 preview: table-based, substitution, and method-choice examples showed 7 solution steps each; representative width was 375 px with 0 KaTeX errors and no document overflow.
 - Topic 07 WSL pre-push: `/home/mathloop/.local/share/practiceloop/venv/bin/python scripts/pre-push.py` from `/home/mathloop/.local/share/practiceloop/worktree-07-ext4` — Ruff check, format check, mypy and `test-db.py` all passed; `test-db.py` took 674s and included DB/E2E checks. Direct `python` invocation could not start because this distro has no `python` alias.
+- Topic 07 hosted CI run 47892528272 on `4d9f480`: Frontend, Security, Changed areas, and Database isolation passed; Backend failed with two stale local-preview assertions and three `MathWorkerError` cases in `test_answer_check.py`.
+- Backend critical workflow command in WSL on section 07: 2,555 passed and the same three worker-limit cases failed in 56.10s. The same command on a clean worktree at #332 (`ad95837`) produced the same three worker-limit failures, with 2,479 passed in 52.93s. Isolated WSL worker-limit test (`-n auto`, five cases) passed 5/5; the two section-07 preview tests passed 2/2 on Windows and WSL.
