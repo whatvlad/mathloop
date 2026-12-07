@@ -5,8 +5,8 @@ Accountable human: Bohdan
 Issue / PR: Issue #330; draft PR #332 (https://github.com/whatvlad/mathloop/pull/332)
 Branch: `codex/analysis-06-derivative-applications`
 Base commit: `1f5cde82217c9f35013104c1318bcbbaea6dce43`
-Head commit: `ba6d6bdf93c61535a0184a971655a67c0146f262` (latest pushed commit; local follow-up changes remain uncommitted)
-Current status: Topic-06 content and follow-up regressions are locally verified; the dependency and test-helper fixes are not yet pushed. PR #332 remains draft pending the final follow-up push and hosted CI.
+Head commit: `54f067249c50e02f0e1b8472a23bab835d847d79` (latest pushed commit; final handoff update follows locally)
+Current status: Topic-06 content and follow-up regressions are locally verified and pushed to draft PR #332. The short hosted CI run passed; mark the PR ready and wait for the full CI before merging.
 
 Scope:
 - Implement the nine requested topic-06 exercise types at Basic, Middle and Advanced levels.
@@ -50,11 +50,11 @@ Verification commands and exact results:
 - Latest full `python scripts/pre-push.py` in WSL: mypy and DB/E2E passed (DB: 1,531 passed); Ruff check and format flagged only the new serializer test formatting. That file was autoformatted in WSL; its two tests and its Ruff check/format check then passed. No implementation semantics changed after the full run.
 - The prior random DB failure came from the existing section-02 `sequence-limits` case serializing SymPy's `oo` for the public contract. The serializer helper was fixed and regression coverage added; no section-02 exercise content changed.
 - `python scripts/test-db.py --native -- tests/test_practice_api.py::test_analysis_exercise_checks_reveals_reopens_and_shares` in WSL — 8 passed.
-- Hosted PR #332 short CI run `47803799165`: `Frontend` and `Changed areas` passed; `Security` failed because `pip-audit` reported 30 advisories for pinned `filelock 4.2.4`; `Backend`, `Database isolation` and `Worksheet TeX` skipped because the PR was draft. Rerun after `ba6d6bd` was pending at last check; no full ready-for-review run is complete.
+- Hosted PR #332 short CI run `47875717897` on `54f0672`: `Frontend`, `Security` and `Changed areas` passed; `Backend`, `Database isolation` and `Worksheet TeX` skipped because the PR was draft. No full ready-for-review run is complete yet.
 - Earlier topic-06 verification is recorded in the prior commits: generator suite, 50-seed rendering, 1,350 generated tasks, strict KaTeX parsing of 9,450 fields, curriculum UI checks and responsive inspection.
 
 Checks not run and why:
-- No final all-green full `pre-push.py` run after formatting the new serializer test; its full DB, mypy and E2E components passed, and the isolated style checks passed after formatting.
+- A rerun of the full `pre-push.py` after formatting the new serializer test was not performed; its full DB, mypy and E2E components passed, and the isolated style checks passed after formatting.
 - No ready-for-review hosted CI run: the short draft run has a failing Security job, and marking ready starts the full billed workflow.
 - No topic-07 implementation yet; Issue #331 depends on #330.
 
@@ -83,7 +83,7 @@ Merge status:
 - PR #332 is open as a draft; follow-up fixes are not yet pushed and no merge has occurred.
 
 Next concrete action:
-- Commit and push the verified serializer/security fixes, rerun draft CI, mark PR #332 ready when short checks pass, then merge only after the full hosted CI is green.
+- Mark PR #332 ready; merge only after the full hosted CI is green.
 
 Message for the other agent:
 - Section 06 adds its nine exercise mode names to the API and local preview schemas/dispatch because generation was rejected before the generator ran. PR #319 was superseded by merged PR #322, so the file overlap is resolved.
