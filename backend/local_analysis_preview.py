@@ -218,6 +218,15 @@ DERIVATIVE_EXERCISES = frozenset(
         "implicit-derivative",
         "parametric-derivative",
         "differential-approximation",
+        "tangent-normal-line",
+        "monotonicity-intervals",
+        "local-extrema",
+        "global-extrema",
+        "convexity-inflections",
+        "mean-value-theorem",
+        "lhopital-limits",
+        "applied-optimization",
+        "related-rates",
     }
 )
 # Section 02 numeric sequences: type -> level -> versions, in the type list's order.
@@ -293,6 +302,15 @@ class Generate(BaseModel):
             "implicit-derivative",
             "parametric-derivative",
             "differential-approximation",
+            "tangent-normal-line",
+            "monotonicity-intervals",
+            "local-extrema",
+            "global-extrema",
+            "convexity-inflections",
+            "mean-value-theorem",
+            "lhopital-limits",
+            "applied-optimization",
+            "related-rates",
         ]
         | None
     ) = None

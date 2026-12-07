@@ -206,6 +206,16 @@ AnalysisExerciseMode = Literal[
     "implicit-derivative",
     "parametric-derivative",
     "differential-approximation",
+    # Section 06
+    "tangent-normal-line",
+    "monotonicity-intervals",
+    "local-extrema",
+    "global-extrema",
+    "convexity-inflections",
+    "mean-value-theorem",
+    "lhopital-limits",
+    "applied-optimization",
+    "related-rates",
 ]
 
 
