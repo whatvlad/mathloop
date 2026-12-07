@@ -5,7 +5,7 @@ Implementation agent: Codex
 Issues: #330 (done), #331 (active)
 Branch: `codex/analysis-07-antiderivative-methods-integrated`
 Base commit: `ad95837a6708d2927f2c45820e372a4e2c87242c`
-Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a4e2c87242c`; the Issue queue was updated with `finish-issue.py 330 --apply`. Topic 07 is implemented on this isolated branch; PR #333 is ready for review. The first full hosted run found two stale preview expectations and three worker-limit failures; the two section-07 expectations are fixed locally, and the worker-limit failures reproduced unchanged on the clean #332 baseline.
+Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a4e2c87242c`; the Issue queue was updated with `finish-issue.py 330 --apply`. Topic 07 is implemented on this isolated branch; PR #333 is ready for review. Two stale preview expectations were fixed. A later run stopped at Ruff formatting before backend tests; the format issue is corrected locally. Three worker-limit failures from the first run reproduced unchanged on the clean #332 baseline.
 
 ## Decision log
 
@@ -27,6 +27,7 @@ Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a
 - Visible curriculum: keep section 07 in the existing Analysis tree and revise legacy tree/random-practice tests to assert its availability while preserving their Topic 01 draw assertion.
 - WSL invocation: call the MathLoop test virtual environment's absolute Python path because the distro has no `python` command alias.
 - Hosted CI diagnosis: update only the two local-preview assertions affected by adding `basic-integrals`; compare the three `MathWorkerError` failures with clean #332 and keep the shared worker outside the section-07 patch.
+- Formatting: use repository Ruff output to correct the changed preview assertion line; verify the focused WSL format check before the next push.
 
 ## Progress
 
@@ -68,3 +69,4 @@ Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a
 - Topic 07 WSL pre-push: `/home/mathloop/.local/share/practiceloop/venv/bin/python scripts/pre-push.py` from `/home/mathloop/.local/share/practiceloop/worktree-07-ext4` — Ruff check, format check, mypy and `test-db.py` all passed; `test-db.py` took 674s and included DB/E2E checks. Direct `python` invocation could not start because this distro has no `python` alias.
 - Topic 07 hosted CI run 47892528272 on `4d9f480`: Frontend, Security, Changed areas, and Database isolation passed; Backend failed with two stale local-preview assertions and three `MathWorkerError` cases in `test_answer_check.py`.
 - Backend critical workflow command in WSL on section 07: 2,555 passed and the same three worker-limit cases failed in 56.10s. The same command on a clean worktree at #332 (`ad95837`) produced the same three worker-limit failures, with 2,479 passed in 52.93s. Isolated WSL worker-limit test (`-n auto`, five cases) passed 5/5; the two section-07 preview tests passed 2/2 on Windows and WSL.
+- Hosted CI run 47895892249 on `08a3012` stopped at Ruff format check for the updated unknown-topic assertion before starting backend tests. The assertion was formatted and `ruff format --check tests/test_local_analysis_preview.py` passed on Windows and WSL; the focused preview tests passed 2/2 again.
