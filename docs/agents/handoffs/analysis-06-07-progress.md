@@ -5,7 +5,7 @@ Implementation agent: Codex
 Issues: #330 (done), #331 (active)
 Branch: `codex/analysis-07-antiderivative-methods-integrated`
 Base commit: `ad95837a6708d2927f2c45820e372a4e2c87242c`
-Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a4e2c87242c`; the Issue queue was updated with `finish-issue.py 330 --apply`. Topic 07 is implemented on this isolated branch from the current `main`; full local verification and the WSL pre-push gate passed. No topic-07 push or PR has been created yet.
+Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a4e2c87242c`; the Issue queue was updated with `finish-issue.py 330 --apply`. Topic 07 is implemented and pushed on this isolated branch; draft PR #333 is open. Full local verification and the WSL pre-push gate passed; hosted CI awaits the ready-for-review run.
 
 ## Decision log
 
@@ -39,7 +39,7 @@ Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a
 - [x] Add regression coverage for mode contracts, preview dispatch, saved-practice generation, and visibility in the Analysis topic tree.
 - [x] Verify all 18 generator families over 125 parameter triples each and 50 seeds each; inspect topic-07 preview examples at narrow width.
 - [x] Finish full WSL `python scripts/pre-push.py`, update section-07 HANDOFF, and run final local diff/status checks.
-- [ ] Push and open draft PR #331, complete hosted CI, merge, then run `finish-issue.py 331 --apply`.
+- [ ] Mark draft PR #333 ready, merge after full hosted CI passes, then run `finish-issue.py 331 --apply`.
 
 ## Verification log
 

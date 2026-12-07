@@ -2,11 +2,11 @@
 
 Agent: Codex (with authorized read-only Claude A2A audit and mathematical review)
 Accountable human: Bohdan
-Issue / PR: #331 / no PR created yet
+Issue / PR: #331 / #333
 Branch: `codex/analysis-07-antiderivative-methods-integrated`
 Base commit: `ad95837a6708d2927f2c45820e372a4e2c87242c`
-Head commit: `d07bcde4dd90fed694736bb9fc6b722f0b75f706` (implementation and preview integration; this handoff follows in a documentation commit)
-Current status: Local implementation complete; full Windows/WSL pre-push gate passed. No 07 commit has been pushed and no PR exists yet.
+Head commit: `54d48faca91fa0dd8af9eaf63c9e4144ae94b6fb` (functional implementation; branch follows with documentation-only updates)
+Current status: Branch pushed and PR #333 is open as a draft. Full Windows/WSL pre-push gate passed; hosted checks are pending the ready-for-review run.
 
 ## Scope
 
@@ -60,7 +60,7 @@ Issue #331, after dependency #330 merged. Adds only Analysis section 07: table-b
 
 ## Checks not run and why
 
-- Hosted CI, PR review, merge, Issue closure and project-queue completion are pending the authorized first push and draft PR creation.
+- Ready-for-review hosted CI, PR review, merge, Issue closure and project-queue completion are pending.
 - Live/deployed application behavior is unverified; preview inspection was local.
 
 ## Open findings and risks
@@ -70,10 +70,10 @@ Issue #331, after dependency #330 merged. Adds only Analysis section 07: table-b
 
 Dependencies: #330 is complete and merged as PR #332. Issue #331 is `In Progress` at Order 1.
 Potential overlap with the other agent: the old A2A worktree and its pre-existing untracked files were preserved. Current-main preview/API integration is in this branch; PR #319 had already been superseded by merged PR #322, so no active PR overlap remains.
-Uncommitted changes or recovery instructions: implementation is committed through `d07bcde4dd90fed694736bb9fc6b722f0b75f706`; handoff/progress documentation is the only pending local change for its follow-up commit. `.playwright-mcp/` and `frontend/tsconfig.tsbuildinfo` are not staged.
+Uncommitted changes or recovery instructions: Documentation-only updates follow functional implementation commit `54d48faca91fa0dd8af9eaf63c9e4144ae94b6fb`; they do not change app code. `.playwright-mcp/` and `frontend/tsconfig.tsbuildinfo` were not staged.
 
 Review status (if requested): Claude A2A read-only mathematical review found no defects; all generator families were checked independently by regression tests.
-Merge status: Not merged; no PR created yet.
+Merge status: PR #333 is a draft and is not merged.
 
-Next concrete action: commit this documentation update, push the feature branch, create draft PR #331, mark it ready when complete, and merge only after the ready-for-review hosted CI run is green. Then run `python scripts/finish-issue.py 331` followed by `--apply` and verify the queue.
+Next concrete action: push this handoff update, mark PR #333 ready when complete, and merge only after the ready-for-review hosted CI run is green. Then run `python scripts/finish-issue.py 331` followed by `--apply` and verify the queue.
 Message for the other agent: No additional Claude handoff is pending. The mathematical audit was read-only; the current branch contains the integrated section-07 implementation and verification results.
