@@ -130,7 +130,7 @@ it('shows Section 04 types only under continuity and asymptotes in the local pre
   ), { status: 200 })));
   await act(async () => root.render(<LocalAnalysisPreview />));
 
-  expect(host.textContent).toContain('Topics 01–05');
+  expect(host.textContent).toContain('Topics 01–06');
   const groups = [...host.querySelectorAll('details.pl-local-topic-group')];
   expect(groups.map(group => group.querySelector(':scope > summary')?.textContent)).toEqual([
     'Function limits', 'Continuity and asymptotes',
@@ -149,6 +149,40 @@ it('shows Section 04 types only under continuity and asymptotes in the local pre
     .find(button => button.textContent?.includes('Generate problem'))!.click());
   expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({
     topic: 'limits-and-continuity', level: 1, exerciseType: 'root-approximation',
+  });
+
+  await act(async () => root.unmount());
+  vi.unstubAllGlobals();
+  host.remove();
+});
+
+it('lists all Section 06 exercise types and requests a selected type in the local preview', async () => {
+  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  vi.stubGlobal('fetch', vi.fn(async (path: string) => new Response(JSON.stringify(
+    path.endsWith('/topics')
+      ? { items: [{ slug: 'differential-calculus', levels: [1, 2, 3] }] }
+      : { id: 'test', statement: String.raw`\\text{Find the tangent line}`, ...(path.endsWith('/problems') ? { topic: 'differential-calculus', level: 1 } : {}) },
+  ), { status: 200 })));
+  await act(async () => root.render(<LocalAnalysisPreview />));
+
+  const group = [...host.querySelectorAll('details.pl-local-topic-group')]
+    .find(item => item.querySelector(':scope > summary')?.textContent === 'Derivative applications')! as HTMLDetailsElement;
+  const types = [...group.querySelectorAll<HTMLButtonElement>(':scope > ul > li > button')];
+  expect(types.map(button => button.textContent)).toEqual([
+    'Tangent and normal lines', 'Intervals of monotonicity', 'Local extrema',
+    'Largest and smallest values on a set', 'Convexity and inflection points', 'Mean Value Theorem',
+    'Limits using L’Hôpital’s rule', 'Applied optimization', 'Rates of change and related rates',
+  ]);
+  await act(async () => types[0].click());
+  expect([...host.querySelectorAll<HTMLOptionElement>('select option')].map(option => option.text))
+    .toEqual(['Basic', 'Middle', 'Advanced']);
+  await act(async () => [...host.querySelectorAll('button')]
+    .find(button => button.textContent?.includes('Generate problem'))!.click());
+  expect(JSON.parse(String(vi.mocked(fetch).mock.calls.at(-1)![1]?.body))).toMatchObject({
+    topic: 'differential-calculus', level: 1, exerciseType: 'tangent-normal-line',
   });
 
   await act(async () => root.unmount());

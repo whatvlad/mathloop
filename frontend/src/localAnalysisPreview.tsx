@@ -21,7 +21,7 @@ import type { Plot2dSpec, VisualSpec } from './visual/spec';
 import { startTheme } from './theme';
 
 type PreviewTopic = { slug: string; levels: Difficulty[] };
-type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise' | 'sequence-limits' | 'sequence-monotonicity' | 'sequence-bounds' | 'sequence-e-limits' | 'limit-finite-point' | 'limit-infinity' | 'limit-standard' | 'limit-one-sided' | 'limit-parameters' | 'continuity-classification' | 'straight-line-asymptotes' | 'root-approximation' | 'derivative-definition' | 'explicit-derivative' | 'higher-order-derivative' | 'implicit-derivative' | 'parametric-derivative' | 'differential-approximation'; title: string };
+type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise' | 'sequence-limits' | 'sequence-monotonicity' | 'sequence-bounds' | 'sequence-e-limits' | 'limit-finite-point' | 'limit-infinity' | 'limit-standard' | 'limit-one-sided' | 'limit-parameters' | 'continuity-classification' | 'straight-line-asymptotes' | 'root-approximation' | 'derivative-definition' | 'explicit-derivative' | 'higher-order-derivative' | 'implicit-derivative' | 'parametric-derivative' | 'differential-approximation' | 'tangent-normal-line' | 'monotonicity-intervals' | 'local-extrema' | 'global-extrema' | 'convexity-inflections' | 'mean-value-theorem' | 'lhopital-limits' | 'applied-optimization' | 'related-rates'; title: string };
 const EXERCISES: ExerciseChoice[] = [
   { topic: 'functions-and-sequences', level: 1, type: 'function-composition', title: 'Function composition' },
   { topic: 'functions-and-sequences', level: 1, type: 'function-range', title: 'Range of a function' },
@@ -68,6 +68,15 @@ const EXERCISES: ExerciseChoice[] = [
   { topic: 'differential-calculus', level: 1, type: 'implicit-derivative', title: 'Implicit derivative' },
   { topic: 'differential-calculus', level: 1, type: 'parametric-derivative', title: 'Derivative of a parametric curve' },
   { topic: 'differential-calculus', level: 1, type: 'differential-approximation', title: 'Differential and linear approximation' },
+  { topic: 'differential-calculus', level: 1, type: 'tangent-normal-line', title: 'Tangent and normal lines' },
+  { topic: 'differential-calculus', level: 1, type: 'monotonicity-intervals', title: 'Intervals of monotonicity' },
+  { topic: 'differential-calculus', level: 1, type: 'local-extrema', title: 'Local extrema' },
+  { topic: 'differential-calculus', level: 1, type: 'global-extrema', title: 'Largest and smallest values on a set' },
+  { topic: 'differential-calculus', level: 1, type: 'convexity-inflections', title: 'Convexity and inflection points' },
+  { topic: 'differential-calculus', level: 1, type: 'mean-value-theorem', title: 'Mean Value Theorem' },
+  { topic: 'differential-calculus', level: 1, type: 'lhopital-limits', title: 'Limits using L’Hôpital’s rule' },
+  { topic: 'differential-calculus', level: 1, type: 'applied-optimization', title: 'Applied optimization' },
+  { topic: 'differential-calculus', level: 1, type: 'related-rates', title: 'Rates of change and related rates' },
 ];
 type PreviewProblem = {
   id: string; topic: string; level: Difficulty; statement: string;
@@ -174,7 +183,7 @@ export function LocalAnalysisPreview() {
   };
   return <div className="pl-page">
     <header className="pl-nav pl-nav--bare"><Logo to="/practice" /><ThemeToggle /></header>
-    <div className="pl-wrap pl-api-notice"><p className="pl-small pl-muted">Local preview · No account required · Topics 01–05</p></div>
+    <div className="pl-wrap pl-api-notice"><p className="pl-small pl-muted">Local preview · No account required · Topics 01–06</p></div>
     <button type="button" className="pl-btn pl-btn--secondary pl-local-menu-toggle" aria-expanded={menuOpen} aria-controls="local-analysis-topics" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close topics' : 'Choose topic'}</button>
     <div className="pl-workspace"><div id="local-analysis-topics" className={`pl-local-topic-panel${menuOpen ? ' is-open' : ''}`}>
       <aside className="pl-practice-sidebar is-open" aria-label="Practice topics"><div className="pl-sidebar-tree">
