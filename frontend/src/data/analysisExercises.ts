@@ -1,7 +1,7 @@
 import type { Difficulty } from './types';
 
 /**
- * Analysis exercise types for Topic 01 and sections 02–06 (#315, #316, #330). Titles and grouping live here;
+ * Analysis exercise types for Topic 01 and sections 02–07 (#315, #316, #330, #331). Titles and grouping live here;
  * the server catalogue (`exercises` on GET /topics) decides which types and
  * levels a signed-in learner is offered.
  */
@@ -60,6 +60,12 @@ export const ANALYSIS_EXERCISES = [
   { slug: 'lhopital-limits', topic: 'differential-calculus', title: 'Limits using L’Hôpital’s rule' },
   { slug: 'applied-optimization', topic: 'differential-calculus', title: 'Applied optimization' },
   { slug: 'related-rates', topic: 'differential-calculus', title: 'Rates of change and related rates' },
+  { slug: 'table-antiderivative', topic: 'basic-integrals', title: 'Table-based antiderivative' },
+  { slug: 'integral-substitution', topic: 'basic-integrals', title: 'Integration by substitution' },
+  { slug: 'integral-by-parts', topic: 'basic-integrals', title: 'Integration by parts' },
+  { slug: 'rational-function-integral', topic: 'basic-integrals', title: 'Integral of a rational function' },
+  { slug: 'trigonometric-integral', topic: 'basic-integrals', title: 'Trigonometric integral' },
+  { slug: 'integration-method-choice', topic: 'basic-integrals', title: 'Choosing and combining integration methods' },
 ] as const;
 
 export type AnalysisExercise = (typeof ANALYSIS_EXERCISES)[number];

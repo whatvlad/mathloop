@@ -66,7 +66,12 @@ it('shows Analysis as the local preview tree: reworked topics and their types in
   mocked.catalogue = {
     areas: [{ slug: 'algebra', name: 'Algebra', mixed: null }, { slug: 'mathematical-analysis', name: 'Mathematical Analysis', mixed: null }],
     topics: [
-      { slug: 'basic-integrals', name: 'Basic integrals', area: 'mathematical-analysis', availableDifficulties: [1, 2] },
+      { slug: 'basic-integrals', name: 'Basic integrals', area: 'mathematical-analysis', availableDifficulties: [1, 2],
+        exercises: [
+          { slug: 'table-antiderivative', levels: [1, 2, 3] }, { slug: 'integral-substitution', levels: [1, 2, 3] },
+          { slug: 'integral-by-parts', levels: [1, 2, 3] }, { slug: 'rational-function-integral', levels: [1, 2, 3] },
+          { slug: 'trigonometric-integral', levels: [1, 2, 3] }, { slug: 'integration-method-choice', levels: [1, 2, 3] },
+        ] },
       { slug: 'series', name: 'Series', area: 'mathematical-analysis', availableDifficulties: [1] },
       { slug: 'trigonometric-functions', name: 'Trigonometric functions', area: 'mathematical-analysis', availableDifficulties: [1, 2],
         exercises: [{ slug: 'trig-square', levels: [1, 2, 3] }, { slug: 'trig-equations', levels: [1, 2, 3] }] },
@@ -80,13 +85,13 @@ it('shows Analysis as the local preview tree: reworked topics and their types in
   const root = createRoot(element);
   await act(async () => root.render(<PracticeSidebar />));
   const analysis = [...element.querySelectorAll('details')].find(item => item.querySelector(':scope > summary')?.textContent === 'Mathematical Analysis')!;
-  // Old, not yet reworked topics are not listed.
-  expect(analysis.textContent).not.toContain('Basic integrals');
+  // Topic 07 is now part of the tree; other old, not yet reworked topics remain hidden.
+  expect(analysis.textContent).toContain('Indefinite integrals and their methods');
   expect(analysis.textContent).not.toContain('Series');
   expect([...analysis.querySelectorAll('summary')].map(summary => summary.textContent)).toEqual([
     'Mathematical Analysis', 'Functions, logic and elementary transformations',
     'Functions and sequences', 'Algebraic and logarithmic domains', 'Ranges, composition and inverse functions',
-    'Trigonometric functions and equations',
+    'Trigonometric functions and equations', 'Indefinite integrals', 'Indefinite integrals and their methods',
   ]);
   const links = [...analysis.querySelectorAll<HTMLAnchorElement>('a')];
   expect(links.map(link => link.getAttribute('href'))).toEqual([
@@ -95,6 +100,12 @@ it('shows Analysis as the local preview tree: reworked topics and their types in
     '/dashboard?area=mathematical-analysis&topic=functions-and-sequences&type=function-range',
     '/dashboard?area=mathematical-analysis&topic=trigonometric-functions&type=trig-equations',
     '/dashboard?area=mathematical-analysis&topic=trigonometric-functions&type=trig-square',
+    '/dashboard?area=mathematical-analysis&topic=basic-integrals&type=table-antiderivative',
+    '/dashboard?area=mathematical-analysis&topic=basic-integrals&type=integral-substitution',
+    '/dashboard?area=mathematical-analysis&topic=basic-integrals&type=integral-by-parts',
+    '/dashboard?area=mathematical-analysis&topic=basic-integrals&type=rational-function-integral',
+    '/dashboard?area=mathematical-analysis&topic=basic-integrals&type=trigonometric-integral',
+    '/dashboard?area=mathematical-analysis&topic=basic-integrals&type=integration-method-choice',
   ]);
   expect(links.filter(link => link.getAttribute('aria-current') === 'page').map(link => link.textContent)).toEqual(['Range of a function']);
   // The current type's folders are open.

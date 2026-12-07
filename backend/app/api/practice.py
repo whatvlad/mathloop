@@ -216,6 +216,13 @@ AnalysisExerciseMode = Literal[
     "lhopital-limits",
     "applied-optimization",
     "related-rates",
+    # Section 07
+    "table-antiderivative",
+    "integral-substitution",
+    "integral-by-parts",
+    "rational-function-integral",
+    "trigonometric-integral",
+    "integration-method-choice",
 ]
 
 

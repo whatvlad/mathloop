@@ -82,7 +82,7 @@ it('offers each canonical geometry topic once with three current levels', async 
   await act(async () => root.unmount()); element.remove();
 });
 
-it('hides old Analysis topics and draws a Topic 01 exercise type instead of the old pool', async () => {
+it('shows Topic 07 in the tree and draws a selected Topic 01 exercise type', async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   mocked.catalogue = {
     areas: [{ slug: 'mathematical-analysis', name: 'Mathematical Analysis', mixed: null }],
@@ -93,12 +93,12 @@ it('hides old Analysis topics and draws a Topic 01 exercise type instead of the 
     ],
   };
   localStorage.clear();
-  localStorage.setItem('practiceloop:random-selection:test-account', JSON.stringify({ 'basic-integrals': 1, 'functions-and-sequences': 2 }));
+  localStorage.setItem('practiceloop:random-selection:test-account', JSON.stringify({ 'functions-and-sequences': 2 }));
   const element = document.createElement('div');
   document.body.append(element);
   const root = createRoot(element);
   await act(async () => root.render(<RandomPracticePage accountId="test-account" />));
-  expect(element.textContent).not.toContain('Basic integrals');
+  expect(element.textContent).toContain('Basic integrals');
   expect(element.textContent).toContain('Functions and sequences');
   vi.mocked(generateProblem).mockClear().mockResolvedValue({ id: 'random-2' } as PublicProblem);
   const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});

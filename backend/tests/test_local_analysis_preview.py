@@ -496,11 +496,13 @@ def test_catalogue_includes_the_reworked_function_limits_group():
         "trigonometric-functions",
         "limits-and-continuity",
         "differential-calculus",
+        "basic-integrals",
     ]
     assert [item["levels"] for item in items] == [
         [1, 2, 3, 4],
         [1, 2, 3, 4, 5],
         [1, 2, 3, 4],
+        [1, 2, 3, 4, 5],
         [1, 2, 3, 4, 5],
         [1, 2, 3, 4, 5],
         [1, 2, 3, 4, 5],
@@ -527,9 +529,7 @@ def test_generate_and_reveal_keep_private_data_separate():
 
 def test_rejects_unavailable_topics_levels_and_private_routes():
     assert (
-        client.post(
-            "/analysis-preview/problems", json={"topic": "basic-integrals", "level": 1}
-        ).status_code
+        client.post("/analysis-preview/problems", json={"topic": "series", "level": 1}).status_code
         == 422
     )
     assert (

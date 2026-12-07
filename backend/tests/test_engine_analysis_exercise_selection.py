@@ -1,4 +1,4 @@
-"""Topic 01 Analysis exercise types in production practice (#316).
+"""Analysis exercise types in production practice.
 
 The production mapping, prepared pools, prompt graphs and staged solutions must
 equal the local preview's for every offered (type, level).
@@ -33,14 +33,15 @@ PREPARED = [
     for topic, exercise, level, versions in OFFERED
     for version in versions
 ]
+PREVIEW_TYPES = set(preview.Generate.model_fields["exerciseType"].annotation.__args__[0].__args__)
+PREVIEW_PREPARED = [item for item in PREPARED if item[1] in PREVIEW_TYPES]
 client = TestClient(preview.app)
 
 
 def test_every_preview_type_and_level_is_offered_in_order() -> None:
-    assert len(OFFERED) == (27 + 4 + 5 + 3 + 6 + 9) * 3
-    assert sorted(exercise for exercises in EXERCISES.values() for exercise in exercises) == sorted(
-        preview.Generate.model_fields["exerciseType"].annotation.__args__[0].__args__
-    )
+    assert len(OFFERED) == (27 + 4 + 5 + 3 + 6 + 9 + 6) * 3
+    offered_types = {exercise for exercises in EXERCISES.values() for exercise in exercises}
+    assert offered_types == PREVIEW_TYPES
     assert list(EXERCISES["exponential-and-logarithmic"]) == [
         "exp-equations",
         "exp-inequalities",
@@ -508,6 +509,7 @@ def test_prepared_answers_check_exactly(
     from test_engine_elementary import source
     from test_engine_elementary_api import wrong
 
+    from app.engine.answers.antiderivative import AntiderivativeAnswer
     from app.math_input import parse_answer_input
 
     record = (
@@ -530,6 +532,8 @@ def test_prepared_answers_check_exactly(
     states = {sp.oo: "inf", -sp.oo: "-inf", "does_not_exist": "does_not_exist"}
 
     def limit_source(answer) -> str:
+        if isinstance(answer, AntiderivativeAnswer):
+            return str(answer.primitive).replace("**", "^").replace("log(", "ln(") + "+C"
         if isinstance(answer, LimitAnswer):
             if answer.expected in states:
                 return states[answer.expected]
@@ -539,6 +543,8 @@ def test_prepared_answers_check_exactly(
         return source(answer)
 
     def limit_wrong(answer) -> str:
+        if isinstance(answer, AntiderivativeAnswer):
+            return limit_source(answer).replace("+C", "+x+C")
         if isinstance(answer, LimitAnswer):
             right = limit_source(answer)
             return "0" if answer.expected in states else f"({right})+1"

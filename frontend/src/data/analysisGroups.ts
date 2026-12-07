@@ -21,6 +21,10 @@ export const analysisGroups: AlgebraGroup[] = [
     { title: 'Single-variable derivatives', topic: 'differential-calculus', section: DERIVATIVES_SECTION, note: 'Chosen exercise types' },
     { title: 'Derivative applications', topic: 'differential-calculus', section: DERIVATIVE_APPLICATIONS_SECTION, note: 'Chosen exercise types' },
   ] },
+  // Section 07 types are offered in the Basic integrals topic.
+  { title: 'Indefinite integrals', items: [
+    { title: 'Indefinite integrals and their methods', topic: 'basic-integrals', note: 'Chosen exercise types' },
+  ] },
 ];
 
 export const ANALYSIS_AREA = 'mathematical-analysis';

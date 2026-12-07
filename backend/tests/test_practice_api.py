@@ -265,6 +265,13 @@ def test_invalid_analysis_exercise_selection_is_422(
         ("functions-and-sequences", "sequence-monotonicity", 3),
         ("functions-and-sequences", "sequence-bounds", 2),
         ("functions-and-sequences", "sequence-e-limits", 2),
+        # Section 07: each integration method through the saved-practice contract.
+        ("basic-integrals", "table-antiderivative", 1),
+        ("basic-integrals", "integral-substitution", 2),
+        ("basic-integrals", "integral-by-parts", 3),
+        ("basic-integrals", "rational-function-integral", 2),
+        ("basic-integrals", "trigonometric-integral", 3),
+        ("basic-integrals", "integration-method-choice", 2),
     ],
 )
 def test_analysis_exercise_checks_reveals_reopens_and_shares(
@@ -318,7 +325,8 @@ def test_analysis_exercise_checks_reveals_reopens_and_shares(
     assert shown.status_code == 200, shown.text
     issued = engine.pooled(record)
     assert shown.json() == solution_payload(issued.steps, record)
-    assert any(step.get("visual") for step in shown.json()["steps"])
+    if topic != "basic-integrals":
+        assert any(step.get("visual") for step in shown.json()["steps"])
     reopened = client.get(f"/problems/{problem_id}").json()
     assert reopened["solution"] == shown.json()
     assert reopened["problem"]["lastAttempt"]["result"] == "correct"

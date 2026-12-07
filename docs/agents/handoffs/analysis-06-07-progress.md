@@ -2,10 +2,10 @@
 
 Accountable human: Bohdan
 Implementation agent: Codex
-Issues: #330 (active), #331 (after #330)
-Branch: `codex/analysis-06-derivative-applications`
-Base commit: `1f5cde82217c9f35013104c1318bcbbaea6dce43`
-Current status: topic-06 PR #332 is ready at pushed commit de4e631aa5349c681efd3af3c075eec6145612d5; full hosted CI is green. Local-preview UI fix 2ac54e1 and handoff update are committed locally and require a follow-up push plus fresh CI. Topic 07 has not started.
+Issues: #330 (done), #331 (active)
+Branch: `codex/analysis-07-antiderivative-methods-integrated`
+Base commit: `ad95837a6708d2927f2c45820e372a4e2c87242c`
+Current status: topic 06 is merged as PR #332 at `ad95837a6708d2927f2c45820e372a4e2c87242c`; the Issue queue was updated with `finish-issue.py 330 --apply`. Topic 07 is implemented on this isolated branch; PR #333 is ready for review. Two stale preview expectations were fixed. A later run stopped at Ruff formatting before backend tests; the format issue is corrected locally. Three worker-limit failures from the first run reproduced unchanged on the clean #332 baseline.
 
 ## Decision log
 
@@ -22,6 +22,12 @@ Current status: topic-06 PR #332 is ready at pushed commit de4e631aa5349c681efd3
 - Preview integration: API contract regression showed the nine new types also need validation/dispatch in `backend/local_analysis_preview.py`; PR #319 was superseded by merged PR #322, resolving overlap.
 - Responsive preview: production curriculum and the local generated tangent/normal example were inspected at 390 px; measured document width was 375 px. Local preview showed all nine topic-06 types, six distinct solution steps, 8 KaTeX nodes and no KaTeX errors.
 - Release: obtain approval before every push; do not merge without green full CI. The user authorized completion of pushes and merges for topics 06 and 07; follow-up commits are pushed.
+- Branch integration: preserve the existing A2A worktree and its untracked preview artifacts; use a fresh current-main worktree and cherry-pick only its topic-07 commits.
+- API/preview integration: extend the section-07 contract and local preview dispatch on the integrated branch because a model regression showed that production and preview did not accept the six new modes.
+- Visible curriculum: keep section 07 in the existing Analysis tree and revise legacy tree/random-practice tests to assert its availability while preserving their Topic 01 draw assertion.
+- WSL invocation: call the MathLoop test virtual environment's absolute Python path because the distro has no `python` command alias.
+- Hosted CI diagnosis: update only the two local-preview assertions affected by adding `basic-integrals`; compare the three `MathWorkerError` failures with clean #332 and keep the shared worker outside the section-07 patch.
+- Formatting: use repository Ruff output to correct the changed preview assertion line; verify the focused WSL format check before the next push.
 
 ## Progress
 
@@ -30,13 +36,13 @@ Current status: topic-06 PR #332 is ready at pushed commit de4e631aa5349c681efd3
 - [x] Create isolated worktree from current `main` at the recorded base.
 - [x] Audit the target coverage rows for topic 06; all 27 target cells are currently marked unassessed.
 - [x] Implement and inspect all topic 06 types; update only rows 06.01–06.09, retaining unassessed readiness.
-- [x] Push the initial topic-06 implementation and open draft PR #332; current PR head is 8aaf44fa26e580ab15d10f2f30566844ba548366.
-- [x] Add an API/preview validation regression fix after the full DB suite exposed a rejected section-06 mode; commit a3088e51c39f00ae5aebd838f04785e2336a49af is pushed.
-- [x] Close PR #319 as superseded by merged PR #322; preview-file overlap resolved.
-- [x] Commit and push the test-helper infinity serialization regression and `filelock==4.3.0` security update; full hosted CI is green.
-- [ ] Push the local-preview UI and regression fix; merge #330 after its fresh hosted CI passes.
-- [ ] Implement, test and inspect all topic 07 types and update only rows 07.01–07.06.
-- [ ] Complete topic 07 HANDOFF and keep changes local pending push approval.
+- [x] Complete topic 06, merge PR #332, and update queue Issue #330.
+- [x] Implement all six topic-07 types, expose them through the production and local-preview APIs, and update only coverage rows 07.01–07.06.
+- [x] Add regression coverage for mode contracts, preview dispatch, saved-practice generation, and visibility in the Analysis topic tree.
+- [x] Verify all 18 generator families over 125 parameter triples each and 50 seeds each; inspect topic-07 preview examples at narrow width.
+- [x] Finish full WSL `python scripts/pre-push.py`, update section-07 HANDOFF, and run final local diff/status checks.
+- [x] Mark PR #333 ready and diagnose the first full hosted CI run.
+- [ ] Push the section-07 preview expectation fix; merge only after a green full hosted CI run, then run `finish-issue.py 331 --apply`.
 
 ## Verification log
 
@@ -57,3 +63,10 @@ Current status: topic-06 PR #332 is ready at pushed commit de4e631aa5349c681efd3
 - Local preview UI regression: focused test was red because section-06 types were not selectable and the header still said Topics 01–05; after exposing the nine types and updating the header, focused test passes. Full frontend test run: 73 files, 985 tests passed; lint, typecheck and build passed.
 - Full preview equivalence is not run; the new type names are covered by an API and preview request-model regression.
 - PR #319 was closed as superseded by #322; no active preview-file overlap remains.
+- Topic 07 frontend: `npm run lint`, `npm run typecheck`, `npm test -- --run` (**73 files, 987 tests passed**), and `npm run build` all passed; Vite reported the existing large-chunk advisory.
+- Topic 07 strict TeX: the generator export test passed and KaTeX strict parsing accepted **8,126 unique fields**.
+- Topic 07 preview: table-based, substitution, and method-choice examples showed 7 solution steps each; representative width was 375 px with 0 KaTeX errors and no document overflow.
+- Topic 07 WSL pre-push: `/home/mathloop/.local/share/practiceloop/venv/bin/python scripts/pre-push.py` from `/home/mathloop/.local/share/practiceloop/worktree-07-ext4` — Ruff check, format check, mypy and `test-db.py` all passed; `test-db.py` took 674s and included DB/E2E checks. Direct `python` invocation could not start because this distro has no `python` alias.
+- Topic 07 hosted CI run 47892528272 on `4d9f480`: Frontend, Security, Changed areas, and Database isolation passed; Backend failed with two stale local-preview assertions and three `MathWorkerError` cases in `test_answer_check.py`.
+- Backend critical workflow command in WSL on section 07: 2,555 passed and the same three worker-limit cases failed in 56.10s. The same command on a clean worktree at #332 (`ad95837`) produced the same three worker-limit failures, with 2,479 passed in 52.93s. Isolated WSL worker-limit test (`-n auto`, five cases) passed 5/5; the two section-07 preview tests passed 2/2 on Windows and WSL.
+- Hosted CI run 47895892249 on `08a3012` stopped at Ruff format check for the updated unknown-topic assertion before starting backend tests. The assertion was formatted and `ruff format --check tests/test_local_analysis_preview.py` passed on Windows and WSL; the focused preview tests passed 2/2 again.
