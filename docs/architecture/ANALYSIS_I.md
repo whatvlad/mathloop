@@ -152,6 +152,32 @@ trigonometric expression at 40-digit precision, along with the derivative of
 the reference primitive. Three golden seeds, Linux worker checks and the
 saved-practice integration tests cover replay and the private solution boundary.
 
+## Indefinite integration methods expansion (#331)
+
+Section 07 registers 18 immutable versions (`INGA`–`INGR`) under the existing
+Basic integrals topic: table-based antiderivatives, substitution, integration
+by parts, rational functions, trigonometric integrals, and method selection or
+combination. Each type has Basic, Middle and Advanced families. Version slugs
+and coverage rows 07.01–07.06 are recorded in the generator registry and the
+target-coverage matrix; readiness remains `unassessed` until source-item
+alignment and release review are complete.
+
+Each family draws bounded integer parameters from 1 through 5 and returns an
+`AntiderivativeAnswer` over an explicit real interval. The intervals keep roots,
+logarithms and trigonometric denominators defined on one connected branch;
+the tangent half-angle family uses a Pythagorean parameter pair so its rational
+denominator remains an exact square. Worked solutions separate transformations
+such as expansion, substitution, partial fractions and integration by parts,
+then verify the primitive against the original integrand. Every indefinite
+answer includes an arbitrary constant and uses the existing exact derivative
+checker.
+
+The focused suite differentiates every family over the complete bounded
+parameter grid, checks real-domain and answer-contract boundaries, validates
+all 18 versions through production selection and local preview, and parses
+rendered statement and solution fields with strict KaTeX. Saved-practice API
+coverage additionally checks and reveals one representative of each method.
+
 ## Definite integral expansion (#268)
 
 Versions `INCZ`–`INDV` cover AM1/54 through AM1/57 and the exam linear-cosine

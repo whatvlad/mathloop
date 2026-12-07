@@ -197,6 +197,7 @@ TOPICS = (
     "trigonometric-functions",
     "limits-and-continuity",
     "differential-calculus",
+    "basic-integrals",
 )
 LIMIT_EXERCISES = frozenset(
     {
@@ -229,6 +230,16 @@ DERIVATIVE_EXERCISES = frozenset(
         "related-rates",
     }
 )
+ANTIDERIVATIVE_EXERCISES = frozenset(
+    {
+        "table-antiderivative",
+        "integral-substitution",
+        "integral-by-parts",
+        "rational-function-integral",
+        "trigonometric-integral",
+        "integration-method-choice",
+    }
+)
 # Section 02 numeric sequences: type -> level -> versions, in the type list's order.
 SEQUENCE_EXERCISES = {
     "sequence-limits": {1: LIMIT_L1, 2: LIMIT_L2, 3: LIMIT_L3},
@@ -253,6 +264,7 @@ class Generate(BaseModel):
         "trigonometric-functions",
         "limits-and-continuity",
         "differential-calculus",
+        "basic-integrals",
     ]
     level: int = Field(ge=1, le=5)
     exerciseType: (
@@ -311,6 +323,12 @@ class Generate(BaseModel):
             "lhopital-limits",
             "applied-optimization",
             "related-rates",
+            "table-antiderivative",
+            "integral-substitution",
+            "integral-by-parts",
+            "rational-function-integral",
+            "trigonometric-integral",
+            "integration-method-choice",
         ]
         | None
     ) = None
@@ -606,6 +624,12 @@ def generate(body: Generate) -> dict[str, object]:
         elif body.exerciseType in DERIVATIVE_EXERCISES:
             versions = analysis_exercises.versions(body.topic, body.exerciseType, body.level)
             if body.topic != "differential-calculus" or not versions:
+                raise HTTPException(422, "unavailable_exercise_type")
+            topic_slug, level = body.topic, body.level
+            version = secrets.choice(versions)
+        elif body.exerciseType in ANTIDERIVATIVE_EXERCISES:
+            versions = analysis_exercises.versions(body.topic, body.exerciseType, body.level)
+            if body.topic != "basic-integrals" or not versions:
                 raise HTTPException(422, "unavailable_exercise_type")
             topic_slug, level = body.topic, body.level
             version = secrets.choice(versions)

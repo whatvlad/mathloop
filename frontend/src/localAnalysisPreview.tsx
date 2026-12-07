@@ -12,7 +12,7 @@ import './localAnalysisTree.css';
 import { Logo } from './components/AppNav';
 import { ProblemCard } from './components/ProblemCard';
 import { ThemeToggle } from './components/ThemeToggle';
-import { analysisExerciseGroups } from './data/analysisExercises';
+import { analysisExerciseGroups, type AnalysisExerciseMode } from './data/analysisExercises';
 import { analysisGroups } from './data/analysisGroups';
 import { parseAnswerInput } from './data/answerInput';
 import { difficultyLabel } from './data/difficultyLabels';
@@ -21,7 +21,7 @@ import type { Plot2dSpec, VisualSpec } from './visual/spec';
 import { startTheme } from './theme';
 
 type PreviewTopic = { slug: string; levels: Difficulty[] };
-type ExerciseChoice = { topic: string; level: Difficulty; type: 'trig-square' | 'trig-equations' | 'function-composition' | 'function-range' | 'absolute-range' | 'composed-range' | 'inverse-quadratic' | 'inverse-semicircle' | 'exp-equations' | 'exp-inequalities' | 'log-values' | 'log-equations' | 'log-inequalities' | 'domain-parabola' | 'domain-quotient' | 'domain-log-ratio' | 'domain-quartic' | 'domain-root-rational' | 'domain-rational' | 'domain-arcsin-affine' | 'domain-arctan-rational' | 'domain-arccos-square' | 'domain-arcsin-square' | 'domain-arccot-affine' | 'domain-quadratic-rational' | 'domain-mixed' | 'domain-piecewise' | 'sequence-limits' | 'sequence-monotonicity' | 'sequence-bounds' | 'sequence-e-limits' | 'limit-finite-point' | 'limit-infinity' | 'limit-standard' | 'limit-one-sided' | 'limit-parameters' | 'continuity-classification' | 'straight-line-asymptotes' | 'root-approximation' | 'derivative-definition' | 'explicit-derivative' | 'higher-order-derivative' | 'implicit-derivative' | 'parametric-derivative' | 'differential-approximation' | 'tangent-normal-line' | 'monotonicity-intervals' | 'local-extrema' | 'global-extrema' | 'convexity-inflections' | 'mean-value-theorem' | 'lhopital-limits' | 'applied-optimization' | 'related-rates'; title: string };
+type ExerciseChoice = { topic: string; level: Difficulty; type: AnalysisExerciseMode; title: string };
 const EXERCISES: ExerciseChoice[] = [
   { topic: 'functions-and-sequences', level: 1, type: 'function-composition', title: 'Function composition' },
   { topic: 'functions-and-sequences', level: 1, type: 'function-range', title: 'Range of a function' },
@@ -77,6 +77,12 @@ const EXERCISES: ExerciseChoice[] = [
   { topic: 'differential-calculus', level: 1, type: 'lhopital-limits', title: 'Limits using L’Hôpital’s rule' },
   { topic: 'differential-calculus', level: 1, type: 'applied-optimization', title: 'Applied optimization' },
   { topic: 'differential-calculus', level: 1, type: 'related-rates', title: 'Rates of change and related rates' },
+  { topic: 'basic-integrals', level: 1, type: 'table-antiderivative', title: 'Table-based antiderivative' },
+  { topic: 'basic-integrals', level: 1, type: 'integral-substitution', title: 'Integration by substitution' },
+  { topic: 'basic-integrals', level: 1, type: 'integral-by-parts', title: 'Integration by parts' },
+  { topic: 'basic-integrals', level: 1, type: 'rational-function-integral', title: 'Integral of a rational function' },
+  { topic: 'basic-integrals', level: 1, type: 'trigonometric-integral', title: 'Trigonometric integral' },
+  { topic: 'basic-integrals', level: 1, type: 'integration-method-choice', title: 'Choosing and combining integration methods' },
 ];
 type PreviewProblem = {
   id: string; topic: string; level: Difficulty; statement: string;
@@ -101,7 +107,7 @@ function LocalAnalysisProblem({ topic, choice }: { topic: PreviewTopic; choice: 
   const [visual, setVisual] = useState<VisualSpec | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const threeLevels = choice?.type === 'function-composition' || choice?.type === 'trig-equations' || choice?.type === 'trig-square' || choice?.type === 'inverse-quadratic' || choice?.type === 'inverse-semicircle' || (choice?.type.endsWith('range') ?? false) || (choice?.type.startsWith('domain-') ?? false) || (choice?.type.startsWith('log-') ?? false) || (choice?.type.startsWith('exp-') ?? false) || (choice?.type.startsWith('sequence-') ?? false) || (choice?.type.startsWith('limit-') ?? false) || choice?.type === 'continuity-classification' || choice?.type === 'straight-line-asymptotes' || choice?.type === 'root-approximation' || choice?.topic === 'differential-calculus';
+  const threeLevels = choice?.type === 'function-composition' || choice?.type === 'trig-equations' || choice?.type === 'trig-square' || choice?.type === 'inverse-quadratic' || choice?.type === 'inverse-semicircle' || (choice?.type.endsWith('range') ?? false) || (choice?.type.startsWith('domain-') ?? false) || (choice?.type.startsWith('log-') ?? false) || (choice?.type.startsWith('exp-') ?? false) || (choice?.type.startsWith('sequence-') ?? false) || (choice?.type.startsWith('limit-') ?? false) || choice?.type === 'continuity-classification' || choice?.type === 'straight-line-asymptotes' || choice?.type === 'root-approximation' || choice?.topic === 'differential-calculus' || choice?.topic === 'basic-integrals';
   const normalizedTopicLevels = !choice && topic.levels.length >= 3
     ? [topic.levels[0], topic.levels[Math.ceil((topic.levels.length - 1) / 2)], topic.levels.at(-1)!]
     : null;
@@ -183,7 +189,7 @@ export function LocalAnalysisPreview() {
   };
   return <div className="pl-page">
     <header className="pl-nav pl-nav--bare"><Logo to="/practice" /><ThemeToggle /></header>
-    <div className="pl-wrap pl-api-notice"><p className="pl-small pl-muted">Local preview · No account required · Topics 01–06</p></div>
+    <div className="pl-wrap pl-api-notice"><p className="pl-small pl-muted">Local preview · No account required · Topics 01–07</p></div>
     <button type="button" className="pl-btn pl-btn--secondary pl-local-menu-toggle" aria-expanded={menuOpen} aria-controls="local-analysis-topics" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close topics' : 'Choose topic'}</button>
     <div className="pl-workspace"><div id="local-analysis-topics" className={`pl-local-topic-panel${menuOpen ? ' is-open' : ''}`}>
       <aside className="pl-practice-sidebar is-open" aria-label="Practice topics"><div className="pl-sidebar-tree">
